@@ -47,6 +47,12 @@ The decompiler must be given the same libraries that Prism uses. Without them, a
 
 ## Verification
 
+### v0.0.6
+
+- Built from the official jar in throwaway Prism folders, once with the live decompiler download and once with the network blocked. Both succeeded.
+- Every class file matches the development build, except the two that the decompiler writes in different forms (`RConThreadClient` and `ThreadDownloadImageDataINNER1`, both equivalent) and the manifest.
+- The 3 new classes (`SinglePlayerTicks`, `Benchmark`, `FpsDisplay`) are stored whole in `player/new/`.
+
 ### v0.0.5
 
 - Built twice from the official jar in throwaway Prism folders: once with the live decompiler download, and once with the network blocked.

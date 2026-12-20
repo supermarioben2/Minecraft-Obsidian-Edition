@@ -1,5 +1,5 @@
 {
- "version": "v0.0.5",
+ "version": "v0.0.6",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -56,12 +56,25 @@
   },
   "net/minecraft/server/MinecraftServer.java": {
    "before": "e7b64f5de3cc410a8d09299ec40e7093d90e61026927319315d619c05f3ec37c",
-   "after": "49c2b9ceabf11ea5a6280d4c1304bc39591781cdb55eb3dd7405c09926c66691",
+   "after": "1c9c27659e727bfd4b0e4d4d56921febf4baddd8fd2c7caca5acddc5fab782d5",
    "edits": [
     {
      "line": 2,
      "count": 1,
      "check": "3a8ad2b7cad32c20"
+    },
+    {
+     "line": 12,
+     "count": 0,
+     "check": "c7bf8cb907acb4b0",
+     "write": [
+      [
+       306,
+       331,
+       "file"
+      ],
+      "SinglePlayerTicks;"
+     ]
     },
     {
      "line": 29,
@@ -101,9 +114,61 @@
      "check": "6175acdda536f726"
     },
     {
-     "line": 410,
+     "line": 309,
+     "count": 0,
+     "check": "c188678a303d7950",
+     "write": [
+      "\t\t\t\t\t// Smooth single player: one tick for each tick of the game, while it is in step.\n\t\t\t\t\tif(SinglePlayerTicks.serverMayTick(this)) {\n\t\t\t\t\t\tthis.tick();\n\t\t\t\t\t\tSinglePlayerTicks.serverTickDone();\n\t\t\t\t\t\t",
+      [
+       9444,
+       9475,
+       "file"
+      ],
+      "\t\t\t\t\t\tvar50 = 0L;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 411,
      "count": 10,
-     "check": "43a1277315ebe2bb"
+     "check": "bb9935a257135bb4"
+    },
+    {
+     "line": 425,
+     "count": 0,
+     "check": "bc2c4fbd2cda1c9b",
+     "write": [
+      "\t\t// Smooth single player: the player's packets are read before the world ticks, not after, so a hit or a step shows a tick sooner.\n\t\tboolean var9 = SinglePlayerTicks.serverInStep();\n\t\tif(var9",
+      [
+       11951,
+       11989,
+       "file"
+      ],
+      "connection\");\n\t\t\t",
+      [
+       14863,
+       14918,
+       "file"
+      ],
+      "\t",
+      [
+       12078,
+       12113,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 472,
+     "count": 1,
+     "check": "63445cbeca6734cf",
+     "write": [
+      "\t\tif(!var9) {\n\t",
+      [
+       0,
+       54
+      ],
+      "\n\t\t}\n"
+     ]
     },
     {
      "line": 624,
@@ -119,6 +184,40 @@
      "line": 890,
      "count": 4,
      "check": "41d40719c13ca1b1"
+    }
+   ]
+  },
+  "net/minecraft/src/AnvilChunkLoader.java": {
+   "before": "e202d5f9ab4db9c9ef6f13346cd3697fd9b2ec04371be4b46e71b6f1ebca368a",
+   "after": "e8a5053c73a983b7d0af92a57f88f5104f44da88ee1332451bb7050b2a2fe583",
+   "edits": [
+    {
+     "line": 151,
+     "count": 0,
+     "check": "16a0d9a07b447e5c",
+     "write": [
+      "\t\t// Black sky-light patches. The same name later versions use, so they do not redo the work.\n\t\t",
+      [
+       4406,
+       4423,
+       "file"
+      ],
+      "LightPopulated\", var1.skyLightFinished);"
+     ]
+    },
+    {
+     "line": 241,
+     "count": 0,
+     "check": "0a83bbdeff95cb82",
+     "write": [
+      "\t\tvar5.skyLightFinished ",
+      [
+       7252,
+       7271,
+       "file"
+      ],
+      "LightPopulated\");"
+     ]
     }
    ]
   },
@@ -441,6 +540,210 @@
     }
    ]
   },
+  "net/minecraft/src/Chunk.java": {
+   "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
+   "after": "fd9560c854542613827981b92630e7081a4a671f765c646b6cc6193b5fb8e844",
+   "edits": [
+    {
+     "line": 25,
+     "count": 0,
+     "check": "093c59e70c321730",
+     "write": [
+      "\t// Black sky-light patches: true once the sky light has been finished with every chunk it depends on in place. Saved.\n\tpublic boolean skyLightFinished;"
+     ]
+    },
+    {
+     "line": 467,
+     "count": 0,
+     "check": "07777bdd75ebc993",
+     "write": [
+      "\t\t\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "skyLightChanges != null && var6",
+      [
+       13274,
+       13317,
+       "file"
+      ],
+      " != var5",
+      [
+       10813,
+       10836,
+       "file"
+      ],
+      "noteSkyLightChange",
+      [
+       22688,
+       22719,
+       "file"
+      ],
+      ", var3 >> 4);\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 774,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Black sky-light patches: whether some columns still wait for their sideways sky light to be checked. */\n\tpublic boolean hasSkyLightGapsToCheck() {\n\t\treturn ",
+      [
+       4493,
+       4518,
+       "file"
+      ],
+      ";\n\t}\n\n\t/**\n\t * Black sky-light patches: checks where sky light should spread sideways in every column of this chunk, now.\n\t * The caller makes sure that every chunk within 2 of this one is loaded, or most checks are skipped.\n\t */\n\tpublic void recheckAllSkyLightGaps",
+      [
+       26547,
+       26579,
+       "file"
+      ],
+      "16; ++var1) {\n\t\t\t",
+      [
+       4772,
+       4815,
+       "file"
+      ],
+      [
+       11322,
+       11360,
+       "file"
+      ],
+      "var2);\n\t\t\t}\n\t\t}\n\n\t\t",
+      [
+       1054,
+       1073,
+       "file"
+      ],
+      "();\n\t\tthis.relightDarkSpots();\n\t}\n\n\t/**\n\t * Black sky-light patches: sky light that should have come in from the side, under overhangs and trees and into water,\n\t * is skipped while a chunk next to it is missing. This finds blocks darker than a neighbour allows and lights them again.\n\t * Sky light fades out within 15 blocks, so only blocks less than 15 below the lowest open sky nearby are looked at.\n\t */\n\tprivate void relightDarkSpots",
+      [
+       2648,
+       2671,
+       "file"
+      ],
+      [
+       786,
+       804,
+       "file"
+      ],
+      "\n\t\tfor(int var2 = -1; var2 <= 1",
+      [
+       2724,
+       2754,
+       "file"
+      ],
+      "-1; var3 <= 1; ++var3) {\n\t\t\t\tvar1 = Math.min(var1, this.worldObj.getChunkFromChunkCoords(this.xPosition + ",
+      [
+       16210,
+       16231,
+       "file"
+      ],
+      "+ var3)",
+      [
+       3581,
+       3599,
+       "file"
+      ],
+      ";\n\t\t\t}\n\t\t}\n\n\t\tvar1 = Math.max(1, var1 - 15)",
+      [
+       1290,
+       1320,
+       "file"
+      ],
+      "16; ++var4) {\n\t\t\tfor(int var5 = 0; var5 < 16; ++var5) {\n\t\t\t\tint var6 ",
+      [
+       26826,
+       26852,
+       "file"
+      ],
+      "var4;\n\t\t\t\tint var7 ",
+      [
+       26870,
+       26896,
+       "file"
+      ],
+      "var5;\n\n\t\t\t\tfor(int var8 ",
+      [
+       4942,
+       4964,
+       "file"
+      ],
+      "var4, var5) - 1; var8 >= var1; --var8) {\n\t\t\t\t\tint var9 = ",
+      [
+       8967,
+       9002,
+       "file"
+      ],
+      "var4, var8, var5)];\n\t\t\t\t\tif(var9 < 15) {\n\t\t\t\t\t\tvar9 = Math.max(1, var9);\n\t\t\t\t\t\tint var10 = this.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var4, var8, var5);\n\t\t\t\t\t\tif(var10 < 15 - var9) {\n\t\t\t\t\t\t\tint var11 = Math.max(Math.max(this.worldObj.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var6 + 1, var8, var7), this.worldObj.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var6 - 1, var8, var7)), Math.max(this.worldObj.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var6, var8, var7 + 1), this.worldObj.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var6, var8, var7 - 1)));\n\t\t\t\t\t\t\tvar11 = Math.max(var11, Math.max(this.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var4, var8 + 1, var5), this.",
+      [
+       12974,
+       13005,
+       "file"
+      ],
+      ".Sky, var4, var8 - 1, var5)));\n\t\t\t\t\t\t\tif(var11 - var9 > var10) {\n\t\t\t\t\t\t\t\t",
+      [
+       6464,
+       6514,
+       "file"
+      ],
+      "var6, var8, var7);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ChunkProviderServer.java": {
+   "before": "6fe2ed55a2fd2b22d83576b7dd75d8e20d62c0558b99ee5334df6b9451db0cb6",
+   "after": "fb4e93e3aafdaebf677333b82d4262f8d0b9b2e2742b5d640f61618b47e3538c",
+   "edits": [
+    {
+     "line": 182,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Black sky-light patches: every loaded chunk. */\n\tList getLoadedChunks() {\n\t\treturn this.g;\n\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/CommandHelp.java": {
    "before": "bc5c56bd375938748b716fb6f4a4540f969c0005ecac3c9ae794fbe86178d714",
    "after": "5714d14e0f30e1597383353bcf8087c0f3ec2ffd9242f452285f5d628e62893c",
@@ -613,8 +916,24 @@
   },
   "net/minecraft/src/Entity.java": {
    "before": "da0a1f3270144351cd5422fbbb037c4578f257e679fe217ecf82d4edd1739e56",
-   "after": "351796e6b2674fb7fec834f3d35da49240ad710848c3e9722ba5755037424f99",
+   "after": "0507dda139b2814e6403a929c51137acfd53625d72ce1c3f6b3072c843972f3a",
    "edits": [
+    {
+     "line": 64,
+     "count": 0,
+     "check": "f31c71e981664be0",
+     "write": [
+      "\t// MC-201: the direction of the minecart this entity rides, the last time it could be told.\n\tprivate double minecartHeading = Double.NaN;"
+     ]
+    },
+    {
+     "line": 71,
+     "count": 0,
+     "check": "94a4ae977c6612fd",
+     "write": [
+      "\t// Smooth single player: a position from the server, waiting for this entity's update on the client.\n\tprivate boolean serverMoveWaiting;\n\tprivate double serverMoveX;\n\tprivate double serverMoveY;\n\tprivate double serverMoveZ;\n\tprivate float serverMoveYaw;\n\tprivate float serverMovePitch;"
+     ]
+    },
     {
      "line": 958,
      "count": 0,
@@ -738,6 +1057,105 @@
        "file"
       ],
       "setBounds(var3[0], var3[1], var3[2], var3[3], var3[4], var3[5]);"
+     ]
+    },
+    {
+     "line": 1127,
+     "count": 1,
+     "check": "e0983547d44cd974",
+     "write": [
+      "\t\t\t\t// MC-201: a minecart's own yaw flips round and arrives from the server in steps, so the rider turns with its rail instead.\n\t\t\t\tboolean var6 = this.turnsWithMinecart() ",
+      [
+       15170,
+       15191,
+       "file"
+      ],
+      "instanceof EntityMinecart;\n\t\t\t\tif(var6) {\n\t\t\t\t\tdouble var7 = ((EntityMinecart",
+      [
+       36684,
+       36702,
+       "file"
+      ],
+      ").getRailHeading();\n\t\t\t\t\tif(!Double.isNaN(var7)) {\n\t\t\t\t\t\tdouble var9 = Double.isNaN(this.minecartHeading) ? 0.0D : MathHelper.wrapAngleTo180_double(var7 - this.minecartHeading);\n\t\t\t\t\t\tthis.minecartHeading = var7;\n\t\t\t\t\t\t// Rolling back the way it came does not spin the view round.\n\t\t\t\t\t\tif(Math.abs(var9) > 135.0D) {\n\t\t\t\t\t\t\t",
+      [
+       40291,
+       40309,
+       "file"
+      ],
+      "wrapAngleTo180_double(var9 + 180.0D);\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\t",
+      [
+       34977,
+       35005,
+       "file"
+      ],
+      "var9;\n\t\t\t\t\t}\n\t\t\t\t} else {\n\t",
+      [
+       0,
+       108
+      ],
+      "\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 1165,
+     "count": 0,
+     "check": "b558b06dadbe0716",
+     "write": [
+      "\t\t\t\tif(var6) {\n\t\t\t\t\t// MC-201: the turn was worked out but, since 1.3.1, never applied.\n\t\t\t\t\t",
+      [
+       5242,
+       5296,
+       "file"
+      ],
+      "var1);\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 1167,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\t/** MC-201: whether this entity's view turns with a minecart it rides. Only the player at this computer. */\n\t",
+      [
+       1048,
+       1066,
+       "file"
+      ],
+      "turnsWithMinecart() {\n\t\treturn false;"
+     ]
+    },
+    {
+     "line": 1186,
+     "count": 0,
+     "check": "e8cb45de644c70e0",
+     "write": [
+      "\t\tthis.minecartHeading = Double.NaN;"
+     ]
+    },
+    {
+     "line": 1201,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\t/** Smooth single player: where the server had this entity this tick, to be put there after its own update. */\n\tvoid setServerMove",
+      [
+       24670,
+       24743,
+       "file"
+      ],
+      "serverMoveWaiting = true;\n\t\tthis.serverMoveX = var1;\n\t\tthis.serverMoveY = var3;\n\t\tthis.serverMoveZ = var5;\n\t\tthis.serverMoveYaw = var7;\n\t\tthis.serverMovePitch = var8;\n\t}\n\n\t/** Smooth single player: after this entity's update on the client, puts it where the server had it, so it is drawn one tick behind. */\n\tvoid placeAtServerMove() {\n\t\tif(this.serverMoveWaiting) {\n\t\t\tthis.serverMoveWaiting = false",
+      [
+       37594,
+       37616,
+       "file"
+      ],
+      "this.serverMoveX, this.serverMoveY, this.serverMoveZ",
+      [
+       31865,
+       31893,
+       "file"
+      ],
+      "serverMoveYaw, this.serverMovePitch);\n\t\t}\n"
      ]
     }
    ]
@@ -871,6 +1289,20 @@
        "file"
       ],
       "return null;\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityClientPlayerMP.java": {
+   "before": "90bafab0bab599118bcf09f2eef7750599c24980913ea5f312b35f35a8cffe3b",
+   "after": "93d4efcb9e22be897b84196e6d8c1a05ef422edfd8c55b9c17892fed106f4416",
+   "edits": [
+    {
+     "line": 112,
+     "count": 0,
+     "check": "2dbaad75911e1654",
+     "write": [
+      "\t\t// Obsidian Edition: /benchmark is the game's own command, so it works on any server and is never sent.\n\t\tif(Benchmark.command(this.mc, var1)) {\n\t\t\treturn;\n\t\t}\n"
      ]
     }
    ]
@@ -1069,8 +1501,24 @@
   },
   "net/minecraft/src/EntityLivingBase.java": {
    "before": "4a2b59545dfd9ec75e91c012bae5a8289ab65f8639b0836050f10c5685e86bd4",
-   "after": "e34c8164c615a52f192166b21c8b82c1dd2d7ab014f731dcfe38ea43d14c9b86",
+   "after": "ee6d48e9addb37d90a2a132da114a744177614eed01ff828b5cd6233c74970d6",
    "edits": [
+    {
+     "line": 13,
+     "count": 0,
+     "check": "cc0ff5ca3381b156",
+     "write": [
+      "\t// MC-17876: health above the normal maximum that was cut while loading, before the gear that allows it was back on.\n\tprivate float healthCutOnLoad;"
+     ]
+    },
+    {
+     "line": 39,
+     "count": 0,
+     "check": "383b9cfce59ef615",
+     "write": [
+      "\t// Smooth single player: a head turn from the server, waiting for this mob's update.\n\tprivate float serverHeadYaw;\n\tprivate boolean serverHeadYawWaiting;"
+     ]
+    },
     {
      "line": 196,
      "count": 0,
@@ -1136,6 +1584,37 @@
      ]
     },
     {
+     "line": 360,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}\n\n\t\t// MC-17876: gear's extra hearts are left out of the saved attributes and only come back with the next equipment update.\n\t\t",
+      [
+       10897,
+       10920,
+       "file"
+      ],
+      " ",
+      [
+       10322,
+       10380,
+       "file"
+      ],
+      "this.healthCutOnLoad = Math.max(0.0F, ",
+      [
+       10942,
+       10964,
+       "file"
+      ],
+      " - ",
+      [
+       8946,
+       8964,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 660,
      "count": 1,
      "check": "935d696688010714",
@@ -1153,6 +1632,25 @@
        19,
        93
       ]
+     ]
+    },
+    {
+     "line": 787,
+     "count": 1,
+     "check": "8d031031fe73a04f",
+     "write": [
+      "\t\t// MC-944: Resistance no longer reduces starvation, like Protection.\n",
+      [
+       0,
+       78
+      ],
+      " ",
+      [
+       24162,
+       24186,
+       "file"
+      ],
+      "starve) {"
      ]
     },
     {
@@ -1220,7 +1718,18 @@
        36020,
        "file"
       ],
-      "}\n\t\t}\n\t}\n"
+      "}\n\t\t}\n\n\t\t// MC-17876: the gear is back on, so give back the health that was cut while loading, as far as it allows.\n\t\tif(this.healthCutOnLoad ",
+      [
+       16155,
+       16183,
+       "file"
+      ],
+      [
+       6009,
+       6026,
+       "file"
+      ],
+      "+ this.healthCutOnLoad);\n\t\t\tthis.healthCutOnLoad = 0.0F;\n\t\t}\n\t}\n"
      ]
     },
     {
@@ -1233,6 +1742,193 @@
        373
       ],
       "updateEquipment();"
+     ]
+    },
+    {
+     "line": 1269,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tif(this.serverHeadYawWaiting) {\n\t\t\tthis.serverHeadYawWaiting = false;\n\t\t\t",
+      [
+       2777,
+       2805,
+       "file"
+      ],
+      "serverHeadYaw;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1336,
+     "count": 1,
+     "check": "02079f1cb8d5d6c0",
+     "write": [
+      "\t\t// Smooth single player: this mob is already where the server had it. Moving it again here, pushed by a player\n\t\t// walking past or by a hit, made it jitter and snap back. Only its legs and footing are updated.\n\t\tif(this.followsServerExactly()) {\n\t\t\tthis.updateLegsAndFooting();\n\t\t} else {\n\t",
+      [
+       0,
+       66
+      ],
+      "\n\t\t}"
+     ]
+    },
+    {
+     "line": 1497,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Smooth single player: the head turn the server sent, made during this mob's next update so that it is drawn smoothly. */\n\tvoid setServerHeadYaw",
+      [
+       16320,
+       16342,
+       "file"
+      ],
+      "serverHeadYaw = var1;\n\t\tthis.serverHeadYawWaiting = true;\n\t}\n\n\t/** Smooth single player: a mob on the client, in step with the server, that nobody here rides or controls. */\n\tprivate boolean followsServerExactly(",
+      [
+       42859,
+       42886,
+       "file"
+      ],
+      "isRemote && ",
+      [
+       39316,
+       39337,
+       "file"
+      ],
+      " && SinglePlayerTicks.inStep() && !(",
+      [
+       4758,
+       4786,
+       "file"
+      ],
+      ") && !(this.riddenByEntity instanceof EntityPlayerSP);\n\t}\n\n\t/** Smooth single player: what ",
+      [
+       30932,
+       30953,
+       "file"
+      ],
+      " did for a mob's looks: its legs swing as it moves, and it knows when it stands on something. */\n\tprivate void updateLegsAndFooting() {\n\t\tthis.onGround = !this.worldObj.getCollidingBoundingBoxes",
+      [
+       41191,
+       41215,
+       "file"
+      ],
+      "copy().offset(0.0D, -0.08D, 0.0D)).isEmpty();\n\t\t",
+      [
+       34296,
+       34347,
+       "file"
+      ],
+      [
+       38523,
+       38547,
+       "file"
+      ],
+      [
+       34364,
+       34390,
+       "file"
+      ],
+      "var3 ",
+      [
+       36116,
+       36160,
+       "file"
+      ],
+      [
+       21307,
+       21330,
+       "file"
+      ],
+      "var1 * var1 + var3 * var3) * 4.0F;\n\t\tif(var5 > 1.0F) {\n\t\t\tvar5 ",
+      [
+       34531,
+       34571,
+       "file"
+      ],
+      "var5 ",
+      [
+       34577,
+       34654,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityMinecart.java": {
+   "before": "8569281ecb4181eed5a8edf00479fa797fed0975465cfae1cfdbb67a57320419",
+   "after": "0f32f1b66fd13e228ef11f85648dacc73c214893bf2549f81281a3c06b04791c",
+   "edits": [
+    {
+     "line": 279,
+     "count": 0,
+     "check": "1a8a4195beaada98",
+     "write": [
+      "\t}\n\n\t/**\n\t * MC-201: the direction this cart is travelling along its rail, in degrees like rotationYaw,\n\t * or NaN when it is not on a rail or moving too slowly to tell.\n\t */\n\tpublic double getRailHeading() {\n\t\tint var1 ",
+      [
+       13236,
+       13280,
+       "file"
+      ],
+      [
+       6377,
+       6422,
+       "file"
+      ],
+      "int var3 ",
+      [
+       13286,
+       13329,
+       "file"
+      ],
+      [
+       6477,
+       6524,
+       "file"
+      ],
+      ", var2 - 1, var3)) {\n\t\t\t--var2;\n\t\t}\n\n\t\tint var4 ",
+      [
+       6632,
+       6663,
+       "file"
+      ],
+      ", var2, var3);\n\t\t",
+      [
+       5512,
+       5531,
+       "file"
+      ],
+      "posX - this.lastTickPosX;\n\t\tdouble var7 = this.posZ - this.lastTickPosZ",
+      [
+       14896,
+       14930,
+       "file"
+      ],
+      "var4) || var5 * var5 + var7 * var7 < 0.0025D) {\n\t\t\treturn Double.NaN;\n\t\t}\n\n\t\t",
+      [
+       6725,
+       6771,
+       "file"
+      ],
+      ", var2, var3);\n\t\t",
+      [
+       9337,
+       9373,
+       "file"
+      ],
+      "var4",
+      [
+       9377,
+       9416,
+       "file"
+      ],
+      "// The line the rail piece runs along (a curve as the line between its two ends), facing east, then south-east and so on.\n\t\tdouble var10 = var9 == 0 || var9 == 4 || var9 == 5 ? 90.0D : (var9 == 7 || var9 == 9 ? 45.0D : (var9 == 6 || var9 == 8 ? 135.0D : 0.0D));\n\t\t// Of its two ends, the one the cart is heading for.\n\t\tif(var5 * Math.cos(Math.toRadians(var10)) + var7 * Math.sin(Math.toRadians(var10)) < 0.0D) {\n\t\t\tvar10 += 180.0D;\n\t\t}\n\n\t\t// rotationYaw 0 faces south (+Z) and 90 faces west, so it is 90 degrees behind an angle measured from east (+X).\n\t\treturn ",
+      [
+       5614,
+       5647,
+       "file"
+      ],
+      "var10 - 90.0D);"
      ]
     }
    ]
@@ -1293,9 +1989,266 @@
     }
    ]
   },
+  "net/minecraft/src/EntityPlayerMP.java": {
+   "before": "9c65f8bcbb1d1e8426df4b000079c0e64e14a7054213755d07a6a85b409bc12e",
+   "after": "138c234c010c68726420f2734479b75aee8ffcf21d9d9cd10fa32eabb0ad6fb4",
+   "edits": [
+    {
+     "line": 128,
+     "count": 0,
+     "check": "46516a26722a30c6",
+     "write": [
+      "\t\t\t\tif(var9 != null) {\n\t\t\t\t\t// Black sky-light patches: finish the chunk's light before it is sent, where possible. Changes it makes\n\t\t\t\t\t// to chunks this player already has are sent again, but not to this one, which is still waiting here.\n\t\t\t\t\t",
+      [
+       4208,
+       4237,
+       "file"
+      ],
+      "finishSkyLight",
+      [
+       4156,
+       4188,
+       "file"
+      ],
+      ";\n\t\t\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityPlayerSP.java": {
+   "before": "f5f784fcdf678457a4e65e88eb9a859965bdf2fe40b0e53c4b87b8997a4648fe",
+   "after": "e8ffd28120424104502a3b576156b1d8525d99b4659d57d3cb5ce8c59b78a8ff",
+   "edits": [
+    {
+     "line": 341,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t// MC-201\n\t",
+      [
+       10742,
+       10760,
+       "file"
+      ],
+      "turnsWithMinecart() {\n\t\treturn true;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityRenderer.java": {
+   "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
+   "after": "4650b9d8c245552035cc7a9b075172a94b75906bd7c033204d028bbf59389f22",
+   "edits": [
+    {
+     "line": 783,
+     "count": 0,
+     "check": "81d2f5c86636e1ec",
+     "write": [
+      "\t\t\t\tlong var23 = Benchmark.begin();"
+     ]
+    },
+    {
+     "line": 790,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\n\t\t\t\tBenchmark.end(Benchmark.CHUNKS, var23);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityTrackerEntry.java": {
+   "before": "646d748a499847752ebd39e1883400b8a074aac9cb38a02d6d0411c59f1129bd",
+   "after": "2bd0c91cb67e4caaf7a47f113fdb5b3bc6543a8992699bf0ac415fc1cccd68e0",
+   "edits": [
+    {
+     "line": 31,
+     "count": 0,
+     "check": "b1a220bbd2e8bcac",
+     "write": [
+      "\t// Smooth single player: the exact position last sent.\n\tprivate double sentExactX = Double.NaN;\n\tprivate double sentExactY = Double.NaN;\n\tprivate double sentExactZ = Double.NaN;"
+     ]
+    },
+    {
+     "line": 44,
+     "count": 0,
+     "check": "f08fbb04392c9db8",
+     "write": [
+      "\t}\n\n\t/** Smooth single player: sent every tick (but not paintings and item frames, which never move). */\n\tprivate boolean inStep() {\n\t\treturn SinglePlayerTicks.serverInStep(",
+      [
+       14367,
+       14404,
+       "file"
+      ],
+      "EntityHanging);"
+     ]
+    },
+    {
+     "line": 91,
+     "count": 1,
+     "check": "f38e131de8be1971",
+     "write": [
+      [
+       0,
+       149
+      ],
+      " || this.inStep()) {"
+     ]
+    },
+    {
+     "line": 107,
+     "count": 0,
+     "check": "a01bc07bb97b46c4",
+     "write": [
+      "\t\t\t\t// Smooth single player: every move and turn, however small, every tick.\n\t\t\t\tif(this.inStep()) {\n\t\t\t\t\tvar11 |",
+      [
+       2153,
+       2178,
+       "file"
+      ],
+      " != this.sentExactX ",
+      [
+       1992,
+       2014,
+       "file"
+      ],
+      "posY != this.sentExactY ",
+      [
+       1992,
+       2014,
+       "file"
+      ],
+      "posZ != this.sentExactZ;\n\t\t\t\t\tvar12 |= var5 != ",
+      [
+       1364,
+       1388,
+       "file"
+      ],
+      "|| var6 != ",
+      [
+       1452,
+       1477,
+       "file"
+      ],
+      ";\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 136,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\t// Smooth single player: the exact position goes with every move, for a game in the same program.\n\t\t\t\tif(var10 instanceof Packet30Entity) {\n\t\t\t\t\t((Packet30Entity)var10).exactX ",
+      [
+       2153,
+       2183,
+       "file"
+      ],
+      "\t\t((Packet30Entity)var10).exactY ",
+      [
+       2210,
+       2240,
+       "file"
+      ],
+      "\t\t((Packet30Entity)var10).exactZ ",
+      [
+       2267,
+       2297,
+       "file"
+      ],
+      "\t} else if(var10 instanceof ",
+      [
+       5394,
+       5416,
+       "file"
+      ],
+      ") {\n\t\t\t\t\t((",
+      [
+       5394,
+       5416,
+       "file"
+      ],
+      ")var10).exactX ",
+      [
+       2153,
+       2183,
+       "file"
+      ],
+      "\t\t((",
+      [
+       5394,
+       5416,
+       "file"
+      ],
+      ")var10).exactY ",
+      [
+       2210,
+       2240,
+       "file"
+      ],
+      "\t\t((",
+      [
+       5394,
+       5416,
+       "file"
+      ],
+      ")var10).exactZ ",
+      [
+       2267,
+       2297,
+       "file"
+      ],
+      "\t}\n"
+     ]
+    },
+    {
+     "line": 138,
+     "count": 0,
+     "check": "63da9d4b2f316efb",
+     "write": [
+      "\t\t\t\t\tthis.sentExactX ",
+      [
+       2153,
+       2183,
+       "file"
+      ],
+      "\t\tthis.sentExactY ",
+      [
+       2210,
+       2240,
+       "file"
+      ],
+      "\t\tthis.sentExactZ ",
+      [
+       2267,
+       2293,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 171,
+     "count": 1,
+     "check": "585047b8163c4ce7",
+     "write": [
+      [
+       0,
+       47
+      ],
+      " || this.inStep() && var2 != ",
+      [
+       7716,
+       7737,
+       "file"
+      ],
+      "{"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/EntityWither.java": {
    "before": "17173da5579fe0f98e57aad0e59c8fe0284850dda37a28a6210940d320093d04",
-   "after": "e10bb9a0deceefa95521da6cf7980e074463272501cef398cc595e5c4f0e85d4",
+   "after": "63cfea49150f7856d4ef58de6e27de0417f98277baabf0908700b9d8e26e245c",
    "edits": [
     {
      "line": 167,
@@ -1315,6 +2268,19 @@
        "file"
       ],
       "}\n"
+     ]
+    },
+    {
+     "line": 237,
+     "count": 1,
+     "check": "381da36698ad7e4a",
+     "write": [
+      "\t\t\t\t\t\t\t\t// MC-29279: the wither's body spares command blocks too, as its blue skulls do.\n",
+      [
+       0,
+       131
+      ],
+      " && var11 != Block.commandBlock.blockID) {"
      ]
     }
    ]
@@ -1366,12 +2332,24 @@
   },
   "net/minecraft/src/EnumOptions.java": {
    "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
-   "after": "bb5f74b81ce4d7b6f2120b85dfcd7761f7db746a2cbf3ebbd52e9a9fec046439",
+   "after": "e37610e583654638806c683635d27a2f277a8f62a0e69a1216b4587009084e5c",
    "edits": [
     {
      "line": 26,
      "count": 1,
      "check": "d9223e17875eb312"
+    },
+    {
+     "line": 34,
+     "count": 1,
+     "check": "d5872af945e42d7d",
+     "write": [
+      [
+       0,
+       68
+      ],
+      ",\n\t// Obsidian Edition: the FPS counter and graph (FpsDisplay).\n\tFPS_DISPLAY(\"Show FPS\", false, false);"
+     ]
     }
    ]
   },
@@ -1444,7 +2422,7 @@
   },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "d845aafc0f64b358192335c23e4625ee5bf2ffa4354c92d44c3d4c42ef113b7d",
+   "after": "7dac77c919a43fbd6deb3646ec59123d75ad2c267f83c5bffdbb42df7a39543d",
    "edits": [
     {
      "line": 38,
@@ -1456,7 +2434,21 @@
      "count": 0,
      "check": "7279560bfc714e7c",
      "write": [
-      "\tpublic String menuBackground = MenuBackground.DEFAULT;"
+      "\tpublic String menuBackground = MenuBackground.DEFAULT;\n\t/** Obsidian Edition: FpsDisplay.OFF, COUNTER, GRAPH or BOTH. Off by default. */\n\tpublic int fpsDisplay = FpsDisplay.OFF;"
+     ]
+    },
+    {
+     "line": 185,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "FPS_DISPLAY) {\n\t\t\tthis.fpsDisplay = (FpsDisplay.mode(this) + var2) % FpsDisplay.NAMES.length;\n\t\t}\n"
      ]
     },
     {
@@ -1468,6 +2460,20 @@
      "line": 292,
      "count": 2,
      "check": "55efde7825f04892"
+    },
+    {
+     "line": 316,
+     "count": 0,
+     "check": "c6a0d75ffe35e860",
+     "write": [
+      "\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "FPS_DISPLAY) {\n\t\t\treturn \"Show FPS: \" + FpsDisplay.NAMES[FpsDisplay.mode(this)];\n\t\t}\n"
+     ]
     },
     {
      "line": 478,
@@ -1485,7 +2491,19 @@
        13014,
        "file"
       ],
-      "menuBackground\")) {\n\t\t\t\t\t\tthis.menuBackground = var3[1];\n\t\t\t\t\t}\n"
+      "menuBackground\")) {\n\t\t\t\t\t\tthis.menuBackground ",
+      [
+       14872,
+       14915,
+       "file"
+      ],
+      "fpsDisplay\")) {\n\t\t\t\t\t\tthis.fpsDisplay ",
+      [
+       14692,
+       14727,
+       "file"
+      ],
+      "this.fpsDisplay = FpsDisplay.mode(this);\n\t\t\t\t\t}\n"
      ]
     },
     {
@@ -1493,7 +2511,13 @@
      "count": 0,
      "check": "4e39b41ab98260b0",
      "write": [
-      "\t\t\tvar1.println(\"menuBackground:\" + this.menuBackground);"
+      "\t\t\tvar1.println(\"menuBackground:\" + this.menuBackground",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "fpsDisplay:\" + this.fpsDisplay);"
      ]
     },
     {
@@ -1522,6 +2546,20 @@
        47
       ],
       "a server\");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiIngame.java": {
+   "before": "168ca9f223274266f722a6437009a5e8880b5d48fa1360a3c78303c310c4e552",
+   "after": "bd9e78118d694663e003f49df7aa1aa6f3eaae2e9e71570a7ed6d1e85f4ee8e3",
+   "edits": [
+    {
+     "line": 209,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tFpsDisplay.draw(this.mc, var8);"
      ]
     }
    ]
@@ -1865,14 +2903,76 @@
   },
   "net/minecraft/src/GuiVideoSettings.java": {
    "before": "aa35d93f908b7ba0d53155509dd20b97c96ccbbec2b92f69db025accaa0d5614",
-   "after": "0f575c9d525ffa687cd4a176e5ff54d80d761d9582a7b875b7bef0baca6c789c",
+   "after": "b9f02ef51b165023a9836ccce62853e1ebc11321b0d2fae4b9c6ba2e45444d50",
    "edits": [
     {
-     "line": 17,
+     "line": 7,
      "count": 1,
-     "check": "7c578889dab8fb54",
+     "check": "6a09c5f89a69a292",
      "write": [
-      "\t\t",
+      [
+       0,
+       428
+      ],
+      ", EnumOptions.FPS_DISPLAY};"
+     ]
+    },
+    {
+     "line": 33,
+     "count": 1,
+     "check": "afd2335b860db0ba",
+     "write": [
+      "\t\t// Obsidian Edition: eight rows (with Show FPS and Menu Background), 22 apart instead of 24, so the last\n\t\t// row stays above Done on the smallest screens.\n",
+      [
+       0,
+       9
+      ],
+      "(",
+      [
+       9,
+       31
+      ],
+      ") - 2;"
+     ]
+    },
+    {
+     "line": 40,
+     "count": 1,
+     "check": "98c32ee8df1c5c8c",
+     "write": [
+      [
+       0,
+       119
+      ],
+      "22",
+      [
+       121,
+       234
+      ]
+     ]
+    },
+    {
+     "line": 42,
+     "count": 1,
+     "check": "9924aa2599ee12a2",
+     "write": [
+      [
+       0,
+       124
+      ],
+      "22",
+      [
+       126,
+       191
+      ]
+     ]
+    },
+    {
+     "line": 47,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\n\t\t",
       [
        873,
        898,
@@ -1881,43 +2981,24 @@
       "201",
       [
        1625,
-       1647,
+       1691,
        "file"
       ],
-      [
-       923,
-       948,
-       "file"
-      ],
-      "150, 20, \"Menu Background...\"));\n",
-      [
-       0,
-       47
-      ],
-      "+ 5",
-      [
-       52,
-       77
-      ],
-      "150, 20, ",
-      [
-       77,
-       106
-      ]
+      "22 * (var8 >> 1), 150, 20, \"Menu Background...\"));"
      ]
     },
     {
-     "line": 58,
+     "line": 56,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "874d9ec68d070912",
      "write": [
-      "\t\t\tif(var1.id == 201",
+      "\t\t\t}\n\n\t\t\tif(var1.id == 201",
       [
        2410,
        2483,
        "file"
       ],
-      "new GuiMenuBackground(this));\n\t\t\t}\n"
+      "new GuiMenuBackground(this));"
      ]
     }
    ]
@@ -2012,6 +3093,56 @@
     }
    ]
   },
+  "net/minecraft/src/ItemInWorldManager.java": {
+   "before": "b66bf867e646d6636beecd1bab789602e0ee98ea48f61cdd47acd672981eb762",
+   "after": "89aa6cc19550d4c3f5e1d17f6d98b8f4750967d7752cb157d356f82121750bdb",
+   "edits": [
+    {
+     "line": 18,
+     "count": 0,
+     "check": "06bf3202b41da329",
+     "write": [
+      "\t// Blocks coming back when the server lags: when mining of the current block began, by the clock.\n\tprivate long digStartTime;"
+     ]
+    },
+    {
+     "line": 99,
+     "count": 0,
+     "check": "c4badce386f2a314",
+     "write": [
+      "\t\t\t\tthis.digStartTime = System.nanoTime();"
+     ]
+    },
+    {
+     "line": 125,
+     "count": 0,
+     "check": "bf3c7d78bb321300",
+     "write": [
+      "\t\t\t// Blocks coming back when the server lags: a server that falls behind (making new land, saving) runs fewer\n\t\t\t// ticks than the player mined for, so it refused the block and sent it back. Real time counts too.\n\t\t\tvar4 = Math.max(var4, (int)((System.nanoTime() - this.digStartTime) / 50000000L));"
+     ]
+    },
+    {
+     "line": 144,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** Blocks coming back: this block is still being mined here and will break by itself in a moment. */\n\tboolean willFinishBreaking",
+      [
+       4159,
+       4194,
+       "file"
+      ],
+      "return ",
+      [
+       1369,
+       1402,
+       "file"
+      ],
+      "&& this.posX == var1 && this.posY == var2 && this.posZ == var3;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ItemMonsterPlacer.java": {
    "before": "7df7ddec3b76beae1a1fc3c1ca8646d25b7b76ba68ebe52953ca78107cfb1dc4",
    "after": "83611da0bf765b65a75b6d68f98cb00442211577727cc606d8431c9021fff5a7",
@@ -2095,9 +3226,93 @@
     }
    ]
   },
+  "net/minecraft/src/MemoryConnection.java": {
+   "before": "a5760112bc4b23f55a1dcc5f743b79ecd2ad92ff6309be3e0061e7a101276a59",
+   "after": "7e34de366e2bb0b2a739de637d3734bbc7a93f823ba86510f7ca22d5cdff5ccf",
+   "edits": [
+    {
+     "line": 18,
+     "count": 0,
+     "check": "f05498e276392efc",
+     "write": [
+      "\t// Smooth single player: packets queued for this connection to read (by any thread), and read so far.\n\tprivate final java.util.concurrent.atomic.AtomicLong packetsQueued = new java.util.concurrent.atomic.AtomicLong();\n\tprivate long packetsRead;"
+     ]
+    },
+    {
+     "line": 22,
+     "count": 0,
+     "check": "30e51ac2c6bd3c3b",
+     "write": [
+      "\t\tthis.noteGameConnection();"
+     ]
+    },
+    {
+     "line": 26,
+     "count": 0,
+     "check": "03bad922cf4e5e90",
+     "write": [
+      "\t\tthis.noteGameConnection();\n\t}\n\n\tprivate void noteGameConnection() {\n\t\tif",
+      [
+       1339,
+       1357,
+       "file"
+      ],
+      " instanceof NetClientHandler) {\n\t\t\tSinglePlayerTicks.setGameConnection(this);\n\t\t}\n\n\t}\n\n\tlong packetsQueued() {\n\t\treturn this.packetsQueued.get();"
+     ]
+    },
+    {
+     "line": 48,
+     "count": 0,
+     "check": "5c33b9865f74fcbe",
+     "write": [
+      "\t\t// Smooth single player: in step, only what whole server ticks sent.\n\t\tlong var3 = SinglePlayerTicks.readLimit(this);"
+     ]
+    },
+    {
+     "line": 49,
+     "count": 1,
+     "check": "d5b2638f1fff57fe",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "this.packetsRead < var3 && ",
+      [
+       23,
+       43
+      ]
+     ]
+    },
+    {
+     "line": 51,
+     "count": 0,
+     "check": "8dc68560371ab5b0",
+     "write": [
+      "\t\t\t++this.packetsRead;\n\t\t\tlong var5 = Benchmark.begin();"
+     ]
+    },
+    {
+     "line": 52,
+     "count": 0,
+     "check": "acea375105f24bb8",
+     "write": [
+      "\t\t\tBenchmark.packet(var2.getPacketId(), var5);"
+     ]
+    },
+    {
+     "line": 104,
+     "count": 0,
+     "check": "0c6c8b2992d45c24",
+     "write": [
+      "\t\t\tthis.packetsQueued.incrementAndGet();"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "3a2160e11ba80032f842741f54b8d609edbd9e9e0e5bf11dfa14440b03aa3bdc",
+   "after": "d364feca70cf29b631b34ed3d5ad640b0b2e1bbbb09a959e48d7e01b0dfbb9e2",
    "edits": [
     {
      "line": 17,
@@ -2129,7 +3344,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.5\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.6\";"
      ]
     },
     {
@@ -2138,9 +3353,30 @@
      "check": "f1b1f42f43f2ccae"
     },
     {
+     "line": 80,
+     "count": 0,
+     "check": "f8eb3a6ab8e34a97",
+     "write": [
+      "\n\t/** Obsidian Edition: frames in the last second, for the FPS display. */\n\tpublic static int getDebugFPS() {\n\t\treturn debugFPS;\n\t}"
+     ]
+    },
+    {
      "line": 119,
      "count": 2,
      "check": "5b91da8593bc60de"
+    },
+    {
+     "line": 146,
+     "count": 0,
+     "check": "502cbe38b60b2a27",
+     "write": [
+      "\n\t\ttry {\n\t\t\t// Obsidian Edition: a running benchmark is saved too; it may show what led up to the crash.\n\t\t\tBenchmark.stopIfOn(this",
+      [
+       23057,
+       23093,
+       "file"
+      ]
+     ]
     },
     {
      "line": 187,
@@ -2172,6 +3408,28 @@
        "file"
       ],
       ");"
+     ]
+    },
+    {
+     "line": 565,
+     "count": 0,
+     "check": "8537478edcf2d6c8",
+     "write": [
+      "\t\t\t// Smooth single player: with a tick just before this one in the same frame, the server's tick may still be running.\n\t\t\tSinglePlayerTicks.waitForServer(var3 > 0);\n\t\t\tlong var13 = Benchmark.begin();"
+     ]
+    },
+    {
+     "line": 566,
+     "count": 0,
+     "check": "b7831e63a1507f90",
+     "write": [
+      "\t\t\tBenchmark.end(Benchmark.TICKS, var13);\n\t\t}\n\n\t\t// Smooth single player: the frame is drawn now, after its ticks ran, not when they began.\n\t\t",
+      [
+       34050,
+       34075,
+       "file"
+      ],
+      "SinglePlayerTicks.inStep()) {\n\t\t\tthis.timer.catchUp();"
      ]
     },
     {
@@ -2223,11 +3481,11 @@
      ]
     },
     {
-     "line": 664,
+     "line": 662,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\tprivate boolean isMenuFrameLimited",
+      "\t\t// Obsidian Edition: the end of the frame, for the benchmark recorder and the FPS graph.\n\t\tBenchmark.frame(this);\n\t}\n\n\tprivate boolean isMenuFrameLimited",
       [
        47651,
        47678,
@@ -2245,7 +3503,7 @@
        22749,
        "file"
       ],
-      "2) * 5);\n\t\t\tDisplay.processMessages();\n\t\t\tMouse.poll();\n\t\t}\n\n\t\treturn Mouse.isButtonDown(0) != var1;\n\t}\n"
+      "2) * 5);\n\t\t\tDisplay.processMessages();\n\t\t\tMouse.poll();\n\t\t}\n\n\t\treturn Mouse.isButtonDown(0) != var1;"
      ]
     },
     {
@@ -2345,6 +3603,22 @@
      ]
     },
     {
+     "line": 1303,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\t// Smooth single player: this tick shows exactly the server tick the last one allowed.\n\t\t\t\tSinglePlayerTicks.readServerTick(this);"
+     ]
+    },
+    {
+     "line": 1340,
+     "count": 0,
+     "check": "aff374b112432347",
+     "write": [
+      "\t\t// Smooth single player: the server's turn.\n\t\tSinglePlayerTicks.clientTickDone(this);"
+     ]
+    },
+    {
      "line": 1378,
      "count": 6,
      "check": "5fec2041580c9d78",
@@ -2357,6 +3631,14 @@
        93,
        139
       ]
+     ]
+    },
+    {
+     "line": 1394,
+     "count": 0,
+     "check": "3a2442175c7fa98b",
+     "write": [
+      "\t\t\t// Obsidian Edition: leaving the world (or quitting) saves a running benchmark.\n\t\t\tBenchmark.stopIfOn(this);"
      ]
     },
     {
@@ -2378,7 +3660,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "d67146fae0d3ce881e54a86e88aae8284defd7df1ae46f118f8633359b0bebd6",
+   "after": "bb517072cc01e8e15547c87f3447ffde7898b570bd554a936c748ccc7b54f205",
    "edits": [
     {
      "line": 39,
@@ -2413,6 +3695,22 @@
      ]
     },
     {
+     "line": 68,
+     "count": 0,
+     "check": "d94b628054b9e19d",
+     "write": [
+      "\t\tlong var1 = Benchmark.begin();"
+     ]
+    },
+    {
+     "line": 71,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\n\t\tBenchmark.end(Benchmark.PACKETS, var1);"
+     ]
+    },
+    {
      "line": 103,
      "count": 1,
      "check": "decfb502e57a76ae",
@@ -2427,6 +3725,119 @@
        25
       ],
       ");"
+     ]
+    },
+    {
+     "line": 134,
+     "count": 0,
+     "check": "c5d87e96025e8f47",
+     "write": [
+      "\t\t// Smooth single player: the exact position, from a server in the same program (item frames and leash knots go by their block).\n\t\tif(!Double.isNaN(var1.exactX) && var1.type != 71 && var1.type != 77) {\n\t\t\tvar2 = var1.exactX;\n\t\t\tvar4 = var1.exactY;\n\t\t\tvar6 = var1.exactZ;\n\t\t}"
+     ]
+    },
+    {
+     "line": 218,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\tSinglePlayerTicks.spawned((Entity)var8);"
+     ]
+    },
+    {
+     "line": 231,
+     "count": 0,
+     "check": "62ee185b962427b1",
+     "write": [
+      "\t\tSinglePlayerTicks.spawned(var2);"
+     ]
+    },
+    {
+     "line": 309,
+     "count": 0,
+     "check": "067988101e2cd0bc",
+     "write": [
+      "\t\t\t// Smooth single player: the exact position, which needs no lift to make up for rounding.\n\t\t\tif(!Double.isNaN(var1.exactX)) {\n\t\t\t\tvar3 = var1.exactX;\n\t\t\t\tvar5 = var1.exactY;\n\t\t\t\tvar7 = var1.exactZ;\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 311,
+     "count": 1,
+     "check": "1a91693469d51bbd",
+     "write": [
+      "\t\t\tSinglePlayerTicks.serverMoved(",
+      [
+       3,
+       7
+      ],
+      ", ",
+      [
+       32,
+       61
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 331,
+     "count": 0,
+     "check": "067988101e2cd0bc",
+     "write": [
+      "\t\t\t// Smooth single player: the exact position.\n\t\t\tif(!Double.isNaN(var1.exactX)) {\n\t\t\t\tvar3 = var1.exactX;\n\t\t\t\tvar5 = var1.exactY;\n\t\t\t\tvar7 = var1.exactZ;\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 333,
+     "count": 1,
+     "check": "1a91693469d51bbd",
+     "write": [
+      "\t\t\tSinglePlayerTicks.serverMoved(",
+      [
+       3,
+       7
+      ],
+      ", ",
+      [
+       32,
+       61
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 341,
+     "count": 1,
+     "check": "79901ff6fac0ad5f",
+     "write": [
+      "\t\t\t// Smooth single player: read before the mob's update, so it turns its head during the update, and smoothly.\n\t\t\tif(SinglePlayerTicks.inStep() ",
+      [
+       19516,
+       19535,
+       "file"
+      ],
+      [
+       8503,
+       8527,
+       "file"
+      ],
+      [
+       36282,
+       36307,
+       "file"
+      ],
+      "setServerHeadYaw(var3);\n\t\t\t} else {\n\t",
+      [
+       0,
+       33
+      ],
+      "\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 549,
+     "count": 0,
+     "check": "c5d87e96025e8f47",
+     "write": [
+      "\t\t// Smooth single player: the exact position.\n\t\tif(!Double.isNaN(var1.exactX)) {\n\t\t\tvar2 = var1.exactX;\n\t\t\tvar4 = var1.exactY;\n\t\t\tvar6 = var1.exactZ;\n\t\t}"
      ]
     },
     {
@@ -2503,8 +3914,89 @@
   },
   "net/minecraft/src/NetServerHandler.java": {
    "before": "b4eb6ef8ef6a6d1c3ac345468e269d5a83e8f10e70f489a280f602ea2fe52de1",
-   "after": "bdb072ad893859de8e2a1656636cd744ad0ca441e9874334ee2290798f4d18e1",
+   "after": "61ba1d35fca6917aab72c81ebdfd850e8b26c98a4c02695297f8ce66018bca2c",
    "edits": [
+    {
+     "line": 76,
+     "count": 0,
+     "check": "cb93b3eff965ab31",
+     "write": [
+      "\t}\n\n\t/** Rubber-banding in single player: the chunks under the player's feet at this place have been sent to them. */\n\tprivate boolean landSentAt(WorldServer var1, double var2, double var4) {\n\t\tPlayerManager var6 = var1.getPlayerManager();\n\n\t\tfor(int var7 = -1; var7 <= 1; var7 += 2) {\n\t\t\tfor(int var8 = -1; var8 <= 1; var8 += 2) {\n\t\t\t\tint var9 = MathHelper.floor_double(var2 + (double)var7 * 0.3D) >> 4;\n\t\t\t\tint var10 = MathHelper.floor_double(var4 + (double)var8 * 0.3D) >> 4;\n\t\t\t\tif(!var6.isPlayerWatchingChunk",
+      [
+       6960,
+       6980,
+       "file"
+      ],
+      "var9, var10)) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn true;"
+     ]
+    },
+    {
+     "line": 207,
+     "count": 1,
+     "check": "f513335d77b7a70d",
+     "write": [
+      "\t\t\t\t// Rubber-banding in single player: the player at this computer is trusted, as with moving too quickly above.\n\t\t\t\t// When the server lagged behind, or had not yet broken a block the player walked into, it pulled them back.\n\t\t\t\t// Only where the land has already been sent to their screen: where it has not (after a teleport, a\n\t\t\t\t// respawn or flying fast), the game cannot see the ground yet, and the server must still hold them up.\n\t\t\t\tboolean var36 = ",
+      [
+       15124,
+       15156,
+       "file"
+      ],
+      [
+       6456,
+       6523,
+       "file"
+      ],
+      " && this.landSentAt(var2, ",
+      [
+       4393,
+       4413,
+       "file"
+      ],
+      "lastPosZ) && this.landSentAt(var2, var5, var9);\n",
+      [
+       0,
+       125
+      ],
+      " && !var36) {"
+     ]
+    },
+    {
+     "line": 214,
+     "count": 1,
+     "check": "e74311749ecdf16b",
+     "write": [
+      [
+       0,
+       74
+      ],
+      " && !var36) {"
+     ]
+    },
+    {
+     "line": 300,
+     "count": 1,
+     "check": "8fc12e7df24c7862",
+     "write": [
+      "\t\t\t\t// Blocks coming back: not sent back when it breaks by itself in a moment. It popped back, its cracks were gone, and players mined it again.\n",
+      [
+       0,
+       45
+      ],
+      " ",
+      [
+       7744,
+       7788,
+       "file"
+      ],
+      "willFinishBreaking",
+      [
+       11288,
+       11306,
+       "file"
+      ],
+      ") {"
+     ]
+    },
     {
      "line": 519,
      "count": 0,
@@ -2578,6 +4070,86 @@
     }
    ]
   },
+  "net/minecraft/src/Packet23VehicleSpawn.java": {
+   "before": "e407dff331f610690d87e08fea4f8cc1681ed3b88a675948e1a7019cbd1bb308",
+   "after": "72d158ef4a88973c49b84670b8d2f93a4dc18577aae5a01d62e73b31ca82398d",
+   "edits": [
+    {
+     "line": 18,
+     "count": 0,
+     "check": "1752f929786ed693",
+     "write": [
+      "\t// Smooth single player: the exact position, set by the server. It is never written to a network, which keeps the\n\t// vanilla format: a game in the same program gets this very packet, and uses it instead of the position rounded to 1/32 block.\n\tpublic double exactX = Double.NaN;\n\tpublic double exactY = Double.NaN;\n\tpublic double exactZ = Double.NaN;"
+     ]
+    },
+    {
+     "line": 28,
+     "count": 0,
+     "check": "d5cfadec563b1c40",
+     "write": [
+      "\t\tthis.exactX = var1.posX;\n\t\tthis.exactY = var1.posY;\n\t\tthis.exactZ = var1.posZ;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet24MobSpawn.java": {
+   "before": "8e5692ffebe7e1b954967d73334e38833885fece0a23c56042da9e509ba1fdc1",
+   "after": "c1fa91e8f427c88d31203a646bec91e1e74560ad146cfda79c531bc0051223b8",
+   "edits": [
+    {
+     "line": 19,
+     "count": 0,
+     "check": "0014fbe6d3189b49",
+     "write": [
+      "\t// Smooth single player: the exact position, set by the server. It is never written to a network, which keeps the\n\t// vanilla format: a game in the same program gets this very packet, and uses it instead of the position rounded to 1/32 block.\n\tpublic double exactX = Double.NaN;\n\tpublic double exactY = Double.NaN;\n\tpublic double exactZ = Double.NaN;"
+     ]
+    },
+    {
+     "line": 28,
+     "count": 0,
+     "check": "ab51ed51c0b318c5",
+     "write": [
+      "\t\tthis.exactX = var1.posX;\n\t\tthis.exactY = var1.posY;\n\t\tthis.exactZ = var1.posZ;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet30Entity.java": {
+   "before": "2952264492f3cb8dd60d7274af26f1e1d7f89df46c9208adfbb7cfe32902177c",
+   "after": "f1838160f2466d89de2592fc3a2d20da8ab8c89f8099c5048ea7f225444abbbb",
+   "edits": [
+    {
+     "line": 14,
+     "count": 0,
+     "check": "e151bcf96729c7b2",
+     "write": [
+      "\t// Smooth single player: the exact position, set by the server. It is never written to a network, which keeps the\n\t// vanilla format: a game in the same program gets this very packet, and uses it instead of the position rounded to 1/32 block.\n\tpublic double exactX = Double.NaN;\n\tpublic double exactY = Double.NaN;\n\tpublic double exactZ = Double.NaN;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet34EntityTeleport.java": {
+   "before": "c000e563fd21a238c2be10b1e348a2d97b3578f3c8ab72f894afdbdfe4e3fe7a",
+   "after": "e9cfebd0726642fd21eb333d4cd05d263d5665a6a18d8c52de360c1b533a7760",
+   "edits": [
+    {
+     "line": 13,
+     "count": 0,
+     "check": "88e14a1ecb703b98",
+     "write": [
+      "\t// Smooth single player: the exact position, set by the server. It is never written to a network, which keeps the\n\t// vanilla format: a game in the same program gets this very packet, and uses it instead of the position rounded to 1/32 block.\n\tpublic double exactX = Double.NaN;\n\tpublic double exactY = Double.NaN;\n\tpublic double exactZ = Double.NaN;"
+     ]
+    },
+    {
+     "line": 19,
+     "count": 0,
+     "check": "d5cfadec563b1c40",
+     "write": [
+      "\t\tthis.exactX = var1.posX;\n\t\tthis.exactY = var1.posY;\n\t\tthis.exactZ = var1.posZ;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Packet70GameEvent.java": {
    "before": "73aa0727c1b5144a16927329696b3154daa71599887bd7c877c55021242136b8",
    "after": "3594f44092918018464e6d07436aa140e1e42d827d29640cef61b6d129236d95",
@@ -2600,6 +4172,62 @@
        "file"
       ],
       "int THUNDER_STOPPED = 102;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/PlayerInstance.java": {
+   "before": "90dad99aea906a14b43c0e4e8eb51efeb2013739bb18de8fe42ecf0879c5421a",
+   "after": "c961f6a0eee9477de4876653354593ba2a38c44310194967ba17dd1695e4ad4a",
+   "edits": [
+    {
+     "line": 85,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Black sky-light patches: sends these sections of the chunk again, the way a large change is sent. */\n\tvoid resendSections(int var1",
+      [
+       2611,
+       2742,
+       "file"
+      ],
+      [
+       5622,
+       5642,
+       "file"
+      ],
+      "64;\n\t\t",
+      [
+       2737,
+       2765,
+       "file"
+      ],
+      "var1;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/PlayerManager.java": {
+   "before": "71554adf0cf609abafeb7da407667dada1e08d3d3a7bdc04b2bca78226919bdc",
+   "after": "6473501e7724fe76cef383b54e558201d8c7fb86387c6dedd05d43a39089afc8",
+   "edits": [
+    {
+     "line": 55,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends these 16-block sections of a chunk again to the players who already have it. */\n\tvoid resendChunkSections",
+      [
+       2024,
+       2059,
+       "file"
+      ],
+      [
+       5871,
+       5916,
+       "file"
+      ],
+      "var1, var2, false);\n\t\tif(var4 != null) {\n\t\t\tvar4.resendSections(var3);"
      ]
     }
    ]
@@ -2939,6 +4567,47 @@
     }
    ]
   },
+  "net/minecraft/src/SoundUpdaterMinecart.java": {
+   "before": "dce3c0d551b54ad72695ccc9fce9e62e1dabbce405fcc7755f6b19e02b3ca803",
+   "after": "d94d4ba88dbb76864c8c7a5c326538d76949225baaf94e825e983a1e9bf8780b",
+   "edits": [
+    {
+     "line": 19,
+     "count": 0,
+     "check": "0d70ef0736df83ef",
+     "write": [
+      "\t\t// Minecart sounds play at normal speed from the start. They used to begin at a pitch of 0 and take 20 seconds to reach it.\n\t\t",
+      [
+       2646,
+       2677,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 65,
+     "count": 8,
+     "check": "91e57faa8c2bfa79"
+    },
+    {
+     "line": 79,
+     "count": 1,
+     "check": "c89ae79871de1adf"
+    },
+    {
+     "line": 102,
+     "count": 1,
+     "check": "f8d53b5a773eaa29",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "if(!var1) {\n\t\t\t// Only once the cart is quiet. This also ran on the tick a sound started, and stopped it again, so the sound stuttered."
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/StatFileWriter.java": {
    "before": "cba7efe3063723fb75e09d4597d9da5125f58d5da4378f95e4ca38cd18226a96",
    "after": "0b3bab5bbd1ea866328f4188fad0a391bcee080712a302441bd997626911d84e",
@@ -3125,7 +4794,7 @@
   },
   "net/minecraft/src/TcpConnection.java": {
    "before": "f06de0854f88f897a82b7a87a8541ddd4a711587845d8673805865338f5c57c7",
-   "after": "6c5d20fdddd6af3e89779e4027a819d441a43155a36906b1ac1fe162e0458986",
+   "after": "9f36b21f3d23c2077ccad3f540f330ab847ac7d22190d5c093bd2022113a4759",
    "edits": [
     {
      "line": 52,
@@ -3157,6 +4826,28 @@
        8063,
        "file"
       ]
+     ]
+    },
+    {
+     "line": 294,
+     "count": 0,
+     "check": "7e7bb85be6224b72",
+     "write": [
+      "\t\t\t\tlong var3 = Benchmark.begin();"
+     ]
+    },
+    {
+     "line": 295,
+     "count": 0,
+     "check": "48d5df5473cd3e94",
+     "write": [
+      "\t\t\t\tBenchmark.packet(",
+      [
+       3727,
+       3745,
+       "file"
+      ],
+      ", var3);"
      ]
     }
    ]
@@ -3220,9 +4911,137 @@
     }
    ]
   },
+  "net/minecraft/src/Timer.java": {
+   "before": "37ab7106cabc0f97a90f93ef5e69b26bc644df3ac504176b9a7d91d95340bc76",
+   "after": "ab8a8b4af7020e6d1e0a032a3bd62ff7b6fcc8f29f5a464a41943b39e73002eb",
+   "edits": [
+    {
+     "line": 24,
+     "count": 1,
+     "check": "5d6b6c129a0fb361",
+     "write": [
+      "\t\t// Timed to the microsecond: it was whole milliseconds, so how far a frame is between two ticks jumped in steps.\n",
+      [
+       0,
+       24
+      ],
+      [
+       500,
+       521,
+       "file"
+      ],
+      ".0E9D;"
+     ]
+    },
+    {
+     "line": 62,
+     "count": 0,
+     "check": "a32a3bb7121485eb",
+     "write": [
+      "\n\t/**\n\t * Smooth single player: after a frame's ticks ran, adds the time they took, so the frame is drawn as of now,\n\t * not as of before them. The next updateTimer counts on from here.\n\t */\n\tpublic void catchUp() {\n\t\tdouble var1 = (double)",
+      [
+       500,
+       521,
+       "file"
+      ],
+      ".0E9D;\n\t\tdouble var3 = (var1 ",
+      [
+       1260,
+       1308,
+       "file"
+      ],
+      "if(var3 > 0.0D && var3 <= 1.0D) ",
+      [
+       1171,
+       1194,
+       "file"
+      ],
+      "var1;\n\t\t\t",
+      [
+       1420,
+       1490,
+       "file"
+      ],
+      "var3 ",
+      [
+       1496,
+       1556,
+       "file"
+      ],
+      "\t",
+      [
+       1728,
+       1754,
+       "file"
+      ],
+      "Math.min(",
+      [
+       1420,
+       1444,
+       "file"
+      ],
+      ", 1.0F);\n\t\t}\n\n\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/World.java": {
+   "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
+   "after": "789c4ba57449d3369012a4e4df39c6ca285b13533787458f5b20b83dc2c4eb51",
+   "edits": [
+    {
+     "line": 622,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\t/**\n\t * Black sky-light patches: while not null, the 16-block sections whose sky light changed, as chunk position and bits.\n\t * Players' games work out light for the blocks they see change, but not for sky light that is corrected later.\n\t */\n\tpublic java.util.Map skyLightChanges;\n\n\tvoid noteSkyLightChange",
+      [
+       5344,
+       5379,
+       "file"
+      ],
+      "java.util.Map var6 = this.skyLightChanges;\n\t\tif(var6 != null) {\n\t\t\tLong var4 = Long.valueOf(",
+      [
+       58204,
+       58221,
+       "file"
+      ],
+      ".chunkXZ2Int(var1, var2));\n\t\t\tInteger var5 = (Integer)var6.get(var4);\n\t\t\tvar6.put(var4",
+      [
+       81888,
+       81906,
+       "file"
+      ],
+      "(var5 == null ? 0 : var5.intValue()) | 1 << var3));\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1407,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\t\t\t}\n\n\t\t\t// Smooth single player: items, arrows and the like move by themselves on the client; then they go where the server had them.\n\t\t\tif(this.isRemote) {\n\t\t\t\tvar1.placeAtServerMove();"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldRenderer.java": {
+   "before": "e804430da6da9984779ecaf0db4836f05fa24a5a6dd8d569ba83a050ac25c330",
+   "after": "449a56d5a452e4c7de104092d44b17d6005d43e5e203648bec434becfcf3d80d",
+   "edits": [
+    {
+     "line": 97,
+     "count": 0,
+     "check": "1a8d2020a03d6b9d",
+     "write": [
+      "\t\t\t\t++Benchmark.chunkBuilds;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/WorldServer.java": {
    "before": "eaf38591e342768b31b441737aca0121259aee638c4588ea292f9bfdd7a48a53",
-   "after": "42cab67a65e832fbb13a46c5a6d224064eac9684454efd522f5348f231ff77e7",
+   "after": "b051afd8d33501db008d2f7f99721cfc59d644cfc6bf532ebdf710b35c4912e4",
    "edits": [
     {
      "line": 21,
@@ -3230,6 +5049,107 @@
      "check": "08b9d3f5438c2772",
      "write": [
       "\t/** MC-673: whether this world's players were last told that it is thundering. */\n\tprivate boolean toldThundering;"
+     ]
+    },
+    {
+     "line": 188,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t// Black sky-light patches: where finishSkyLight looked last, and how many loaded chunks it looks at each tick.\n\tprivate int skyLightCursor",
+      [
+       956,
+       980,
+       "file"
+      ],
+      "int SKY_LIGHT_CHUNKS_PER_TICK = 64;\n\n\t/**\n\t * Black sky-light patches. While a chunk is made and decorated, light that should spread into chunks that do not exist\n\t * yet is skipped, which leaves dark patches under overhangs, by lakes and at the edge of explored land.\n\t * Once everything a chunk's light depends on is in place, this finishes it, once, and sends any changes to players.\n\t * Returns true if it did.\n\t */\n\tpublic boolean finishSkyLight",
+      [
+       9436,
+       9455,
+       "file"
+      ],
+      ") {\n\t\tif(this.provider.hasNoSky || !",
+      [
+       14746,
+       14773,
+       "file"
+      ],
+      ".chunkExists(var1, var2)) {\n\t\t\treturn false;\n\t\t}\n\n\t\tChunk var3 ",
+      [
+       6786,
+       6817,
+       "file"
+      ],
+      "var1, var2);\n\t\tif(var3.skyLightFinished || !var3.isTerrainPopulated) {\n\t\t\treturn false;\n\t\t}\n\n\t\t// Light reaches 17 blocks when it is updated, so all chunks within 2 must be loaded,\n\t\t// and the decorations of the chunks next to this one reach into it, so they must be in place too.\n\t\tif(!this.doChunksNearChunkExist(var1 * 16 + 8, 64, var2 * 16 + 8, 32)) {\n\t\t\treturn false;\n\t\t}\n\n\t\tint var4;\n\t\tint var5;\n\t\tfor(var4 = -1; var4 <= 1; ++var4) {\n\t\t\tfor(var5 = -1; var5 <= 1; ++var5) {\n\t\t\t\tif(!",
+      [
+       6788,
+       6817,
+       "file"
+      ],
+      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\tvar3.recheckAllSkyLightGaps();\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tthis.sendRecordedSkyLight();\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\t",
+      [
+       4891,
+       4912,
+       "file"
+      ],
+      "skyLightChanges.entrySet()",
+      [
+       4913,
+       4956,
+       "file"
+      ],
+      "java.util.Map.Entry var2 = (java.util.Map.Entry)var1.next();\n\t\t\tlong var3 = ((Long)var2.getKey()).longValue();\n\t\t\t",
+      [
+       4127,
+       4149,
+       "file"
+      ],
+      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/** Black sky-light patches: looks through some of the loaded chunks for ones that can be finished now. */\n\tprivate void finishSomeSkyLight() {\n\t\tList var1 = ",
+      [
+       14746,
+       14773,
+       "file"
+      ],
+      ".getLoadedChunks();\n\t\tint var2 = Math.min(var1.size(), SKY_LIGHT_CHUNKS_PER_TICK);\n\n\t\t",
+      [
+       11754,
+       11798,
+       "file"
+      ],
+      "this.skyLightCursor = (this.skyLightCursor + 1) % var1.size();\n\t\t\tChunk var4 = (Chunk)var1.get(this.skyLightCursor);\n\t\t\tif(!var4.skyLightFinished) {\n\t\t\t\tthis.finishSkyLight(var4.xPosition, var4.zPosition);\n\t\t\t}\n\t\t}\n\n\t}\n"
+     ]
+    },
+    {
+     "line": 190,
+     "count": 0,
+     "check": "a630c55fd7859104",
+     "write": [
+      "\t\t",
+      [
+       3198,
+       3229,
+       "file"
+      ],
+      "finishSkyLight\");\n\t\tthis.finishSomeSkyLight",
+      [
+       4073,
+       4096,
+       "file"
+      ],
+      "endSection();"
+     ]
+    },
+    {
+     "line": 202,
+     "count": 1,
+     "check": "4046eda155838b1e",
+     "write": [
+      "\t\t\t// Black sky-light patches: send what this corrects, if anything, to the players who already have it.\n\t\t\tif(var7.hasSkyLightGapsToCheck()) {\n\t\t\t\tthis.startSkyLightRecording();\n\t",
+      [
+       0,
+       25
+      ],
+      "\n\t\t\t\tthis.sendRecordedSkyLight();\n\t\t\t}"
      ]
     },
     {

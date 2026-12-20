@@ -12,7 +12,7 @@ Ordinary patch files are not safe to publish either: they quote the original cod
 ## Decision
 
 Players supply the official 1.6.4 jar. `player/build_obsidian.py` decompiles it, applies our changes, compiles it and installs a Prism instance.
-Instructions for players are in [player/README.md](../../player/README.md).
+Instructions for players are in the [main README](../../README.md), with details in [player/README.md](../../player/README.md).
 
 ### What is published
 

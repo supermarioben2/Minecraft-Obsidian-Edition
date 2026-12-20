@@ -7,6 +7,7 @@ All notable project changes, newest first. Do not include usernames, home folder
 ### Added
 
 - A script that lets players build and install the game from their own official copy of Minecraft 1.6.4. See [player/README.md](../player/README.md) and [ADR 0003](ADR/0003-player-builds.md).
+- A main [README](../README.md) with an overview and a step-by-step installation guide.
 
 ## v0.0.4: OPSec Update (2026-12-20)
 

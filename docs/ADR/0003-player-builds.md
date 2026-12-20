@@ -1,0 +1,62 @@
+# ADR 0003: Letting players build the game themselves
+
+- **Date:** 2026-12-20
+- **Status:** Proposed. Works on Linux; not yet published.
+- **Scope:** Distribution tooling only. No game source changes.
+
+## Context
+
+The game jar and the decompiled source contain Mojang's work and must not be published, so the GitHub repository alone cannot be played.
+Ordinary patch files are not safe to publish either: they quote the original code that they remove or that surrounds each change.
+
+## Decision
+
+Players supply the official 1.6.4 jar. `player/build_obsidian.py` decompiles it, applies our changes, compiles it and installs a Prism instance.
+Instructions for players are in [player/README.md](../../player/README.md).
+
+### What is published
+
+| File | Contents |
+| --- | --- |
+| `player/build_obsidian.py` | The player script. Standard Python only |
+| `player/new/` | Source files written entirely for this project |
+| `player/changes.json` | Edits to existing files |
+
+`changes.json` holds only text we wrote:
+
+- Removed code is stored as a line number, a line count and a checksum.
+- Kept code is stored as character positions in the player's own file.
+- Each edited file has a checksum for before and after.
+
+`scripts/make_player_files.py` writes `changes.json` and `new/` from the local source tree. **Run it after every game change, before a release.**
+It stops if a picture, language or other resource file was changed, because the format does not carry those yet.
+
+### Differences between decompiles
+
+The decompiler is not fully repeatable. In eight runs, 1,560 of 1,562 files were always identical.
+`RConThreadClient` and `ThreadDownloadImageDataINNER1` each come out in one of two equivalent forms. We edit only the second.
+When a file does not match its "before" checksum, each edit is placed by the checksum of the lines it replaces, and the build stops unless exactly one place fits.
+
+The decompiler must be given the same libraries that Prism uses. Without them, about 20 files differ.
+
+### Safety checks
+
+- The Minecraft jar, the libraries and the decompiler must match known checksums.
+- An instance with the same name that this project did not make is never touched.
+- Nothing is installed unless every step succeeded.
+
+## Verification
+
+- From the official jar to an installed instance in 14 seconds on the development computer, with the network blocked and the decompiler supplied by hand.
+- 2,446 of 2,448 files in the resulting jar are identical to the released v0.0.4 jar.
+  The others are the manifest and `ThreadDownloadImageDataINNER1`, as explained above.
+- All 1,563 classes pass JVM verification. Menus, the block picker, a new world, and skins online and offline were checked in the running game.
+- The changes applied cleanly to eight separate decompiles, also when converted to Windows line endings.
+- Updating kept the world and settings. Thirteen failure cases gave a clear message and changed nothing.
+- **Not yet tested:** Windows, macOS, the live decompiler download, and launching the new instance from Prism itself.
+
+## Consequences
+
+- The build depends on the RetroMCP-Legacy v1.0.0 download staying available. A copy can be supplied with `--decompiler`.
+- The build also needs a Java 8 JDK, because newer versions cannot compile for Java 6.
+- `build_jar.sh` and `install_prism.sh` remain the tools for development.

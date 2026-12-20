@@ -1,0 +1,1231 @@
+{
+ "version": "v0.0.4",
+ "sourceFiles": 1562,
+ "delete": [
+  "net/minecraft/src/GuiSnooper.java",
+  "net/minecraft/src/GuiSnooperList.java",
+  "net/minecraft/src/IPlayerUsage.java",
+  "net/minecraft/src/PlayerUsageSnooper.java",
+  "net/minecraft/src/PlayerUsageSnooperThread.java",
+  "net/minecraft/src/RunnableTitleScreen.java"
+ ],
+ "edit": {
+  "net/minecraft/client/main/Main.java": {
+   "before": "01eecc50cd0cb25fb5aa2b10e120ceaf05f46a5ca044719944c97247a2ee82d5",
+   "after": "162d5431cc1074b792780427360eb90014e684b650896ccc90cfa7bf69149690",
+   "edits": [
+    {
+     "line": 16,
+     "count": 0,
+     "check": "e08708d1b65485a6",
+     "write": [
+      "import net.minecraft.src.PrivacyFilter;"
+     ]
+    },
+    {
+     "line": 20,
+     "count": 0,
+     "check": "8ac94b28a0a699b8",
+     "write": [
+      "\t\tPrivacyFilter.installOnConsole();"
+     ]
+    },
+    {
+     "line": 74,
+     "count": 1,
+     "check": "3e03fada9ea70675",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "Ignored",
+      [
+       52,
+       62
+      ],
+      ".size() + \" unknown launch arguments\");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/server/MinecraftServer.java": {
+   "before": "e7b64f5de3cc410a8d09299ec40e7093d90e61026927319315d619c05f3ec37c",
+   "after": "49c2b9ceabf11ea5a6280d4c1304bc39591781cdb55eb3dd7405c09926c66691",
+   "edits": [
+    {
+     "line": 2,
+     "count": 1,
+     "check": "3a8ad2b7cad32c20"
+    },
+    {
+     "line": 29,
+     "count": 1,
+     "check": "9ac0265b4f6bfef9"
+    },
+    {
+     "line": 34,
+     "count": 1,
+     "check": "772eb5e7938d509c"
+    },
+    {
+     "line": 39,
+     "count": 1,
+     "check": "d905fb5d85c14c36"
+    },
+    {
+     "line": 54,
+     "count": 1,
+     "check": "1930f09a6d9552ac",
+     "write": [
+      [
+       0,
+       73
+      ],
+      " {"
+     ]
+    },
+    {
+     "line": 57,
+     "count": 1,
+     "check": "63611468438485f6"
+    },
+    {
+     "line": 280,
+     "count": 4,
+     "check": "6175acdda536f726"
+    },
+    {
+     "line": 410,
+     "count": 10,
+     "check": "43a1277315ebe2bb"
+    },
+    {
+     "line": 624,
+     "count": 1,
+     "check": "ad12548697af7cc8"
+    },
+    {
+     "line": 741,
+     "count": 46,
+     "check": "33af44f4e801ea3c"
+    },
+    {
+     "line": 890,
+     "count": 4,
+     "check": "41d40719c13ca1b1"
+    }
+   ]
+  },
+  "net/minecraft/src/CrashReport.java": {
+   "before": "4f600efe2777c60afd99c035940cb56b810c543bf4b614fb8fda0598387701ec",
+   "after": "b9decb3acaa064a569817a17f9fb7059fb1dcaa686417c9e7eec018b0ca8e297",
+   "edits": [
+    {
+     "line": 123,
+     "count": 1,
+     "check": "b973a09581346c2c",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "PrivacyFilter.clean(",
+      [
+       9,
+       24
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/DedicatedServer.java": {
+   "before": "9fd62ea52428a57e2f2f0b5af5aa660c88c9734580bdee28502e7cb4b32e7925",
+   "after": "36e5ccad00a9a96d2eae6731d4515eba2a2fbf3152600db896c88280bf705c22",
+   "edits": [
+    {
+     "line": 183,
+     "count": 1,
+     "check": "c1fd74f2911a48a8",
+     "write": [
+      "\tpublic",
+      [
+       10,
+       46
+      ]
+     ]
+    },
+    {
+     "line": 194,
+     "count": 10,
+     "check": "9c2bca2d606f9532"
+    }
+   ]
+  },
+  "net/minecraft/src/DedicatedServerListenThread.java": {
+   "before": "31d574dc69c52781d5c11bd2ef473cdb8a627d07c76979ff5de2d7f13c2fae5c",
+   "after": "6e015289d62e7b089fcd4e13ddf7731f3a622e79c7ac252640c11d156eb19157",
+   "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "import java.io.IOException;"
+     ]
+    },
+    {
+     "line": 8,
+     "count": 1,
+     "check": "1748cf6d6f5c9f06",
+     "write": [
+      [
+       0,
+       86
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityPlayer.java": {
+   "before": "e73caa3944269873c0b55db9ecf19b255d2cc1953df7702986f3c4caace92d05",
+   "after": "f1c09c58517b304da325e2413cd8da85fc6226bdaf3ec2e60697f9d177e2180b",
+   "edits": [
+    {
+     "line": 46,
+     "count": 0,
+     "check": "5c9652823787983b",
+     "write": [
+      "\t\tPrivacyFilter.addPlayerName(var2);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EnumOptions.java": {
+   "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
+   "after": "bb5f74b81ce4d7b6f2120b85dfcd7761f7db746a2cbf3ebbd52e9a9fec046439",
+   "edits": [
+    {
+     "line": 26,
+     "count": 1,
+     "check": "d9223e17875eb312"
+    }
+   ]
+  },
+  "net/minecraft/src/EnumOptionsHelper.java": {
+   "before": "4c281fe4d8c5fd6774e5c0cee4783069649c3efc72036aa046ecab8dd43ceaf6",
+   "after": "ed73993a80d7599ecc0939c1bb9cd4265ece97515ff90d81fb61a2024147a3e9",
+   "edits": [
+    {
+     "line": 52,
+     "count": 5,
+     "check": "95c14de7b1f9f65d"
+    }
+   ]
+  },
+  "net/minecraft/src/FileResourcePack.java": {
+   "before": "fa49f4d8804fcdd04a8cedab06d47fade63e3edbc4dfa019b9488dfedef090f7",
+   "after": "f670a988ca46951cb74464468bf3f4a0089a222a05ed75a02e3cafacab5530be",
+   "edits": [
+    {
+     "line": 81,
+     "count": 1,
+     "check": "6c4215539ecb981d",
+     "write": [
+      [
+       0,
+       27
+      ],
+      "throws Throwable {"
+     ]
+    },
+    {
+     "line": 86,
+     "count": 1,
+     "check": "6087efa81621b308",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/FolderResourcePack.java": {
+   "before": "273a5961bd317a37add96877dfc06affa3c1f1793258ba605d719c4b34203d06",
+   "after": "78a9c20893f21df5fc0051afdfad8359fd491c0bcc1ea68a9a67a40045ded66a",
+   "edits": [
+    {
+     "line": 29,
+     "count": 1,
+     "check": "d93230928088a37f",
+     "write": [
+      [
+       0,
+       32
+      ],
+      "(java.io.FileFilter)",
+      [
+       32,
+       63
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GameSettings.java": {
+   "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
+   "after": "d845aafc0f64b358192335c23e4625ee5bf2ffa4354c92d44c3d4c42ef113b7d",
+   "edits": [
+    {
+     "line": 38,
+     "count": 1,
+     "check": "6141790e402f7e95"
+    },
+    {
+     "line": 41,
+     "count": 0,
+     "check": "7279560bfc714e7c",
+     "write": [
+      "\tpublic String menuBackground = MenuBackground.DEFAULT;"
+     ]
+    },
+    {
+     "line": 241,
+     "count": 4,
+     "check": "fd52ec36372fcc59"
+    },
+    {
+     "line": 292,
+     "count": 2,
+     "check": "55efde7825f04892"
+    },
+    {
+     "line": 478,
+     "count": 4,
+     "check": "773f58bc650e8edb"
+    },
+    {
+     "line": 534,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\t\tif(var3[0].equals(\"menuBackground\")) {\n\t\t\t\t\t\tthis.menuBackground = var3[1];\n\t\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 569,
+     "count": 0,
+     "check": "4e39b41ab98260b0",
+     "write": [
+      "\t\t\tvar1.println(\"menuBackground:\" + this.menuBackground);"
+     ]
+    },
+    {
+     "line": 579,
+     "count": 1,
+     "check": "83002f96d9d58d19"
+    },
+    {
+     "line": 587,
+     "count": 1,
+     "check": "92802a3d9d73e804"
+    }
+   ]
+  },
+  "net/minecraft/src/GuiConnecting.java": {
+   "before": "0bb401e5636ae731d4f06a591f668e68d07efe9260cfe38f251d5e63ab3375f4",
+   "after": "f14455b3b311b3ea864344722039b7671c7f757202c5b09e9e1b1c116f405a33",
+   "edits": [
+    {
+     "line": 24,
+     "count": 1,
+     "check": "bec5844bc94744a8",
+     "write": [
+      [
+       0,
+       47
+      ],
+      "a server\");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiMainMenu.java": {
+   "before": "66e2bc050b231dc33148fed3af680d6487b60418dd204531ff4eec413e1de50f",
+   "after": "715d26f20d1fc2775a1392185b81a043ed284e2f61202fd39e2e5c8b0ceeb0a9",
+   "edits": [
+    {
+     "line": 123,
+     "count": 1,
+     "check": "c47fadf2b0d5d576"
+    },
+    {
+     "line": 137,
+     "count": 12,
+     "check": "67011a15917b71c9"
+    },
+    {
+     "line": 415,
+     "count": 1,
+     "check": "e0e600f5382f8f5a",
+     "write": [
+      [
+       0,
+       16
+      ],
+      [
+       17,
+       26
+      ],
+      ".OBSIDIAN_EDITION_TITLE;"
+     ]
+    },
+    {
+     "line": 420,
+     "count": 1,
+     "check": "4959b7118c0c4c8d"
+    },
+    {
+     "line": 422,
+     "count": 0,
+     "check": "6e9f599047280f5d",
+     "write": [
+      "\t\tint var11 = this.height - 10;\n\t\tif(this.fontRenderer.getStringWidth(var9) + this.fontRenderer.getStringWidth(var10) + 4 > this.width) {\n\t\t\tvar11 -= 10;\n\t\t}\n\n\t\tthis.drawString(this.fontRenderer, var9, 2, var11, 16777215);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiNewChat.java": {
+   "before": "18e1e2ed5667040df48512fcb9994d03423bd069aee9b20dbc4ab69a31776cc6",
+   "after": "1ce3ce885ab0306910124d932e3ad15f6e93850bab7270dc94b42d3cedb84634",
+   "edits": [
+    {
+     "line": 112,
+     "count": 1,
+     "check": "aadf487f5331b0cd"
+    }
+   ]
+  },
+  "net/minecraft/src/GuiOptions.java": {
+   "before": "faefeb950facad586de0ca360cb23b5cac1bc19eb1e66df6af5c9d81bc63ffbb",
+   "after": "8c36cdbcb4daec8330e3ab1d260d7fa0ea6ed95cc4b7ae22d5796519f35a1066",
+   "edits": [
+    {
+     "line": 40,
+     "count": 2,
+     "check": "49863717143cd8f2",
+     "write": [
+      [
+       0,
+       49
+      ],
+      "75",
+      [
+       52,
+       131
+      ]
+     ]
+    },
+    {
+     "line": 72,
+     "count": 5,
+     "check": "8d6554be9a7197c4"
+    }
+   ]
+  },
+  "net/minecraft/src/GuiScreen.java": {
+   "before": "9258144cd22a62749a59d519de59144f81df910f6bcb229b4da20d0702c0c074",
+   "after": "358e8b3b7d38cb73c2ce266a4ed11aaf6bd3dbc3098da0304c19f7f64f2ba33f",
+   "edits": [
+    {
+     "line": 182,
+     "count": 1,
+     "check": "15a990a457748ee6",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiScreenSelectLocation.java": {
+   "before": "7077ff657b34931eba041a2aa3056a52355cfa7aba0a09fece11be9f38ac3769",
+   "after": "1a72f234dc94d1dabf3c5ba5f76021e242adcc5e102f12453b3af05c0de824b5",
+   "edits": [
+    {
+     "line": 194,
+     "count": 10,
+     "check": "f8872ececf2895ca",
+     "write": [
+      "\t\tMenuBackground.drawList(",
+      [
+       2,
+       21
+      ],
+      ", ",
+      [
+       239,
+       260
+      ],
+      "this.field_104106_i, this.field_104098_a, ",
+      [
+       268,
+       289
+      ],
+      "this.field_104093_g - this.func_104090_g() - 7, ",
+      [
+       311,
+       316
+      ],
+      "func_104090_g() + 7);"
+     ]
+    },
+    {
+     "line": 256,
+     "count": 1,
+     "check": "aee36d5c95a83455"
+    },
+    {
+     "line": 264,
+     "count": 16,
+     "check": "191a0e0b09f00665"
+    },
+    {
+     "line": 334,
+     "count": 1,
+     "check": "86cb2422de7a66ad",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiSlot.java": {
+   "before": "edfc4d3a3ff0af1f643a8d1b79b57219a2f6897ced30a83f299a69dc61c6f532",
+   "after": "27ace08020c8efd1423c868aaba7138bad90e3f374170b215efec22aaa06b199",
+   "edits": [
+    {
+     "line": 224,
+     "count": 10,
+     "check": "12aba5b8d24e0134",
+     "write": [
+      "\t\tMenuBackground.drawList(",
+      [
+       2,
+       9
+      ],
+      ", ",
+      [
+       227,
+       238
+      ],
+      "this.right, this.top, ",
+      [
+       246,
+       259
+      ],
+      [
+       281,
+       286
+      ],
+      "getBoxLeft(), ",
+      [
+       318,
+       323
+      ],
+      "getBoxRight());"
+     ]
+    },
+    {
+     "line": 270,
+     "count": 1,
+     "check": "aee36d5c95a83455"
+    },
+    {
+     "line": 278,
+     "count": 16,
+     "check": "f8ceb5c89e77dd62"
+    },
+    {
+     "line": 340,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprotected int getBoxLeft() {\n\t\treturn this.width - this.getBoxRight();\n\t}\n\n\t/** Wide enough for the entries and the scroll bar. */\n\tprotected int getBoxRight() {\n\t\treturn Math.max(this.width / 2 + 114, this.getScrollBarX() + 7);\n\t}\n"
+     ]
+    },
+    {
+     "line": 348,
+     "count": 1,
+     "check": "86cb2422de7a66ad",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiVideoSettings.java": {
+   "before": "aa35d93f908b7ba0d53155509dd20b97c96ccbbec2b92f69db025accaa0d5614",
+   "after": "0f575c9d525ffa687cd4a176e5ff54d80d761d9582a7b875b7bef0baca6c789c",
+   "edits": [
+    {
+     "line": 17,
+     "count": 1,
+     "check": "7c578889dab8fb54",
+     "write": [
+      "\t\tthis.i.add(new GuiButton(201, this.width / 2 - 155, this.height / 6 + 168, 150, 20, \"Menu Background...\"));\n",
+      [
+       0,
+       47
+      ],
+      "+ 5",
+      [
+       52,
+       77
+      ],
+      "150, 20, ",
+      [
+       77,
+       106
+      ]
+     ]
+    },
+    {
+     "line": 58,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tif(var1.id == 201) {\n\t\t\t\tthis.mc.gameSettings.saveOptions();\n\t\t\t\tthis.mc.displayGuiScreen(new GuiMenuBackground(this));\n\t\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiWinGame.java": {
+   "before": "41c7aa482b1b14228150244478de02d516c384586392c2a4a5522c22b3f96d6c",
+   "after": "4157532f338da71902ba0550b130eebe0c24661d4e80552e6da7738f548394ac",
+   "edits": [
+    {
+     "line": 103,
+     "count": 1,
+     "check": "92519da7dcd68d23",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "1.0F / MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/IntegratedServer.java": {
+   "before": "8ef673e473352cca636d05b94b037e8ccb60923b2aa859560873aca36eba7d6d",
+   "after": "40b33c125b5ebd0d35cfe31cd8cb836a103586af23aaaa730fd13912f6c9da42",
+   "edits": [
+    {
+     "line": 84,
+     "count": 1,
+     "check": "d9c9a826507b47ce",
+     "write": [
+      "\tpublic",
+      [
+       10,
+       24
+      ]
+     ]
+    },
+    {
+     "line": 136,
+     "count": 9,
+     "check": "9bc5d5700d10d5d4"
+    }
+   ]
+  },
+  "net/minecraft/src/IntegratedServerListenThread.java": {
+   "before": "6274874283f357d4459e868d6e728271e69ee10043a6f51ce346f12242b4bbba",
+   "after": "1341e4b275b5a4d6d0fae58c4f6d60c49e444499028bb8b2b78f2910f8ee8eba",
+   "edits": [
+    {
+     "line": 13,
+     "count": 1,
+     "check": "713409cd3876ab0b",
+     "write": [
+      [
+       0,
+       60
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/LoadingScreenRenderer.java": {
+   "before": "d67269ce197ca66e94ce19fbc5472e994dd50e9f0dca2bc32c83b669a79aec21",
+   "after": "5195a1ae5b92bacfa5b476e1901ca2382c8aaa41efbcd47228cfe99b34aac898",
+   "edits": [
+    {
+     "line": 79,
+     "count": 1,
+     "check": "cf19243ac424cf54",
+     "write": [
+      [
+       0,
+       17
+      ],
+      "MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/LogFormatter.java": {
+   "before": "bb07ca419041b3d18b51966fb78c98a2e7c7015abd49df0219b36d7d432b31a4",
+   "after": "ed571734a6ca2cc7ae893bc3c9fa71652f8f5d8747dfd61cccbac9738ed0d55a",
+   "edits": [
+    {
+     "line": 34,
+     "count": 1,
+     "check": "7f8639f842d43b80",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "PrivacyFilter.clean(",
+      [
+       9,
+       24
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Minecraft.java": {
+   "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
+   "after": "02fe66fb27666aa5de588ae96318e84151a0a9ea1cba0c2601c2ba3de6ca3aba",
+   "edits": [
+    {
+     "line": 17,
+     "count": 1,
+     "check": "26174692d383322c"
+    },
+    {
+     "line": 23,
+     "count": 1,
+     "check": "85d7606d764dc6be"
+    },
+    {
+     "line": 27,
+     "count": 2,
+     "check": "509e7d970739e168"
+    },
+    {
+     "line": 32,
+     "count": 1,
+     "check": "fa3cf6c7b147ac1b",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "{\n\tpublic static final String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.4\";"
+     ]
+    },
+    {
+     "line": 49,
+     "count": 1,
+     "check": "f1b1f42f43f2ccae"
+    },
+    {
+     "line": 119,
+     "count": 2,
+     "check": "5b91da8593bc60de"
+    },
+    {
+     "line": 187,
+     "count": 1,
+     "check": "0c60f5aeb1a5acd1",
+     "write": [
+      [
+       0,
+       19
+      ],
+      "OBSIDIAN_EDITION_TITLE);"
+     ]
+    },
+    {
+     "line": 264,
+     "count": 0,
+     "check": "d8a346310968580f",
+     "write": [
+      "\t\tthis.renderEngine.loadTexture(Gui.optionsBackground, new MenuBackgroundTexture(this.gameSettings));"
+     ]
+    },
+    {
+     "line": 651,
+     "count": 4,
+     "check": "1922309e746ad065"
+    },
+    {
+     "line": 1378,
+     "count": 6,
+     "check": "5fec2041580c9d78",
+     "write": [
+      [
+       9,
+       92
+      ],
+      [
+       93,
+       139
+      ]
+     ]
+    },
+    {
+     "line": 1618,
+     "count": 39,
+     "check": "7eb2fc05cfda490c"
+    },
+    {
+     "line": 1667,
+     "count": 4,
+     "check": "e7f091b8c38cf501"
+    },
+    {
+     "line": 1697,
+     "count": 4,
+     "check": "f44e786bbf26ba51"
+    }
+   ]
+  },
+  "net/minecraft/src/NetClientHandler.java": {
+   "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
+   "after": "de55834ab4576e201fe66f75084e5eec07de94c0ea0d8e4fc6c6935e7ee93552",
+   "edits": [
+    {
+     "line": 39,
+     "count": 1,
+     "check": "f55a0f61cbe90163",
+     "write": [
+      [
+       0,
+       64
+      ],
+      "throws IOException {"
+     ]
+    },
+    {
+     "line": 45,
+     "count": 1,
+     "check": "4b901f261226b4e7",
+     "write": [
+      [
+       0,
+       80
+      ],
+      "throws IOException {"
+     ]
+    },
+    {
+     "line": 103,
+     "count": 1,
+     "check": "decfb502e57a76ae",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "PrivacyFilter.clean(",
+      [
+       10,
+       25
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/NetLoginHandler.java": {
+   "before": "b09ada32c7c42020a2a2ae5bf3f94edf60dc9c8bc175f05de70d9a03fbd4bd85",
+   "after": "c0c1562d7448c900d6c18c8a66da4d39ad9302fec37b38e68e401e788988e773",
+   "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "import java.io.IOException;"
+     ]
+    },
+    {
+     "line": 27,
+     "count": 1,
+     "check": "852ee7042976bf86",
+     "write": [
+      [
+       0,
+       72
+      ],
+      "throws IOException {"
+     ]
+    },
+    {
+     "line": 176,
+     "count": 1,
+     "check": "6fc1ee48fa47a566",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "\"A connecting player\";"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/SelectionListBase.java": {
+   "before": "0c1640afeab0a84d18ddaf45d665d69a418fd35a47f46ea04a6070c226b069fa",
+   "after": "23884947e1f179bda7201d3280229e0e1785bd106eb8a526ce522d588fdf5800",
+   "edits": [
+    {
+     "line": 149,
+     "count": 10,
+     "check": "6b47f423333e4df0",
+     "write": [
+      "\t\tMenuBackground.drawList(",
+      [
+       2,
+       9
+      ],
+      ", ",
+      [
+       227,
+       247
+      ],
+      "this.field_96617_g, this.field_96616_f, ",
+      [
+       255,
+       275
+      ],
+      [
+       842,
+       862
+      ],
+      [
+       870,
+       875
+      ],
+      "field_96617_g);"
+     ]
+    },
+    {
+     "line": 192,
+     "count": 1,
+     "check": "aee36d5c95a83455"
+    },
+    {
+     "line": 198,
+     "count": 16,
+     "check": "1821f82ebdfab335"
+    }
+   ]
+  },
+  "net/minecraft/src/ServerConfigurationManager.java": {
+   "before": "b44f602b91cd9967f512b9a86cfc6ddc4b6568183f671b0c4ec70eef02d2cd61",
+   "after": "412586be531716f4a649b0d7545e9bd22fddb8192fb58009a94536371c3d20c8",
+   "edits": [
+    {
+     "line": 43,
+     "count": 6,
+     "check": "de0dfbae936966a3",
+     "write": [
+      [
+       116,
+       147
+      ],
+      "\"A player",
+      [
+       192,
+       303
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ServerListenThread.java": {
+   "before": "4405de8d3b21110b20ef4fbb317b9df4bb83336839cf1287af7fa600b424b93f",
+   "after": "f8b2776a0b7570d9b68aed409d7323157171dd3efda6715069a92605cd155cab",
+   "edits": [
+    {
+     "line": 20,
+     "count": 1,
+     "check": "9f3449c9914ee329",
+     "write": [
+      [
+       0,
+       81
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Session.java": {
+   "before": "48d7e2652561d52598a71ae4df3c6125549d610a3d544899ee019f71ffc0f510",
+   "after": "733393861ae670a82b7aa01ded9d8a075384e3fb63cddfb0f6cc8bf33a4514dc",
+   "edits": [
+    {
+     "line": 9,
+     "count": 0,
+     "check": "3a52aa67f1327050",
+     "write": [
+      "\t\tPrivacyFilter.addPlayerName(var1);\n\t\tPrivacyFilter.addSessionId(var2);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/SoundPoolURLConnection.java": {
+   "before": "57ff3ee35c1423d3203c3dd9e1ddc7c26ff808971caba23a06ff449bfdf7091b",
+   "after": "326b124c6a2f112616fb078c26d708d1a4746728bbf3e22aecbbef58fbe6bc18",
+   "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "import java.io.IOException;"
+     ]
+    },
+    {
+     "line": 19,
+     "count": 1,
+     "check": "b99d7f408fe389ce",
+     "write": [
+      [
+       0,
+       37
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/StatFileWriter.java": {
+   "before": "cba7efe3063723fb75e09d4597d9da5125f58d5da4378f95e4ca38cd18226a96",
+   "after": "0b3bab5bbd1ea866328f4188fad0a391bcee080712a302441bd997626911d84e",
+   "edits": [
+    {
+     "line": 34,
+     "count": 1,
+     "check": "43ba24e224f7288f",
+     "write": [
+      [
+       0,
+       36
+      ],
+      "a stats file\");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/StatsSyncher.java": {
+   "before": "4816c0480675878c8d3f65d034f9b6cafc216e8512a3086460013b3c7c825ddb",
+   "after": "34bdae45c0dd7ee5b824ba716a46f4bf21d25ce4e4f7cb45e19d9c0cd16e08ae",
+   "edits": [
+    {
+     "line": 28,
+     "count": 6,
+     "check": "244854e4b91bf7d1",
+     "write": [
+      "\t\tString var6 = (new MD5String(\"obsidian-stats\")).getMD5String(var5);\n",
+      [
+       0,
+       37
+      ],
+      "var6",
+      [
+       41,
+       97
+      ],
+      "var6",
+      [
+       101,
+       150
+      ],
+      "var6",
+      [
+       154,
+       210
+      ],
+      "var6",
+      [
+       214,
+       263
+      ],
+      "var6",
+      [
+       267,
+       323
+      ],
+      "var6",
+      [
+       327,
+       338
+      ],
+      "\n\t\tthis.renameStatsFiles(var3, var5);"
+     ]
+    },
+    {
+     "line": 35,
+     "count": 6,
+     "check": "1033743da7bbbf7e",
+     "write": [
+      [
+       0,
+       8
+      ],
+      "renameStatsFiles",
+      [
+       20,
+       27
+      ],
+      [
+       38,
+       42
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 50,
+     "count": 0,
+     "check": "7c2b17bf33b8e0f5",
+     "write": [
+      "\t}\n\n\tprivate void renameStatsFiles(File var1, String var2) {\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \"_unsent.dat\", this.e);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \".dat\", this.f);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \"_unsent.old\", this.i);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \".old\", this.j);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \"_unsent.tmp\", this.g);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \".tmp\", this.h);"
+     ]
+    },
+    {
+     "line": 101,
+     "count": 1,
+     "check": "d625a11f47ac0f57",
+     "write": [
+      [
+       0,
+       42
+      ],
+      "(String)null",
+      [
+       71,
+       89
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/TcpConnection.java": {
+   "before": "f06de0854f88f897a82b7a87a8541ddd4a711587845d8673805865338f5c57c7",
+   "after": "6c5d20fdddd6af3e89779e4027a819d441a43155a36906b1ac1fe162e0458986",
+   "edits": [
+    {
+     "line": 52,
+     "count": 1,
+     "check": "96f1237841fc1f74",
+     "write": [
+      [
+       0,
+       81
+      ],
+      "throws IOException {"
+     ]
+    },
+    {
+     "line": 56,
+     "count": 1,
+     "check": "c2f9b295ed33ddc5",
+     "write": [
+      [
+       0,
+       98
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ThreadDownloadImageDataINNER1.java": {
+   "before": "b3eb7203a5cde3d1255a9943b0ca5e2950f9c4f79eb705de835adf22aeed6880",
+   "after": "47566cee9c25fd154024687f56d38080d017b998ed1194f8598a6aa40326674b",
+   "edits": [
+    {
+     "line": 18,
+     "count": 1,
+     "check": "a09716c71c94ab1a",
+     "write": [
+      "\t\t\tString var3 = SkinLookup.getCurrentAddress(ThreadDownloadImageData.getImageUrl(this.theThreadDownloadImageData), Minecraft.getMinecraft().getProxy());\n\t\t\tif(var3 == null) {\n\t\t\t\treturn;\n\t\t\t}\n\n",
+      [
+       0,
+       38
+      ],
+      "var3",
+      [
+       106,
+       161
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ThreadLanServerFind.java": {
+   "before": "df5e7f5a71373d100cdcc255a90adcdb70d2153a2445958d02e1b963adb06500",
+   "after": "29bd986e33d2f1990c147f9a3f63318d32d75ba5499a6de97df3a80ca3cb6017",
+   "edits": [
+    {
+     "line": 13,
+     "count": 1,
+     "check": "fa5d545bb58c918d",
+     "write": [
+      [
+       0,
+       48
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ThreadLanServerPing.java": {
+   "before": "6fa404de0912cf3867b670be6a4304f477e0aac3674c27584858eadb4ab3841c",
+   "after": "1a53186295fd27909ce92a085b7165207f2aa9a24bdbe488ed547ab037940361",
+   "edits": [
+    {
+     "line": 13,
+     "count": 1,
+     "check": "469ee4d6264be773",
+     "write": [
+      [
+       0,
+       54
+      ],
+      "throws IOException {"
+     ]
+    }
+   ]
+  }
+ }
+}

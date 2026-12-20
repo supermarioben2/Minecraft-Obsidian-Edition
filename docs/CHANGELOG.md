@@ -2,6 +2,12 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## Unreleased
+
+### Added
+
+- A script that lets players build and install the game from their own official copy of Minecraft 1.6.4. See [player/README.md](../player/README.md) and [ADR 0003](ADR/0003-player-builds.md).
+
 ## v0.0.4: OPSec Update (2026-12-20)
 
 Built, tested automatically, and played from Prism without problems. The first GitHub release; its notes cover everything since v0.0.1-test.
@@ -67,7 +73,6 @@ Built, installed and launched in Prism, then replaced by v0.0.3.
 - The window title and main menu now say "Minecraft: Obsidian Edition v0.0.2" instead of "Minecraft 1.6.4". See [Game name and version text](branding.md).
   - `Minecraft`: new constant `OBSIDIAN_EDITION_TITLE`, used for the window title.
   - `GuiMainMenu`: `drawScreen` shows the same constant, and moves it up one line in narrow windows so it does not overlap the copyright notice.
-- `CLAUDE.md` is no longer tracked in this repository. It stays on the development machine with its own local history.
 
 ### Tested
 
@@ -85,7 +90,6 @@ The Git tag covers scripts and docs only; the game source and jar are never publ
 - `scripts/prism_env.sh`: shared settings for the two scripts above.
 - Prism instance "Minecraft Obsidian Edition" (local only, not in Git). See [ADR 0002](ADR/0002-prism-packaging.md).
 - `scripts/compile_check.sh`: compiles the full source tree and logs the result.
-- `CLAUDE.md`: project rules.
 - Local, gitignored backup of this version in `work/backups/v0.0.1-test/`.
 - This changelog.
 

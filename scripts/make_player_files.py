@@ -18,6 +18,9 @@ GAME = ROOT / "work/retromcp-164/minecraft"
 BEFORE, AFTER = GAME / "src_original", GAME / "src"
 OUT = ROOT / "player"
 SHORTEST_COPY = 4  # shorter matches are noise, such as a lone bracket
+SHORTEST_MOVE = 16  # shortest text to look up elsewhere in the original file
+# The decompiler writes this file in one of two ways, so positions in the whole file would not be reliable.
+VARIES = "net/minecraft/src/ThreadDownloadImageDataINNER1.java"
 
 
 def sha(text):
@@ -46,7 +49,30 @@ def rewrite(old, new):
     return parts
 
 
-def edits(old, new):
+def without_moved_code(text, original):
+    """Replaces code that was moved from elsewhere in the original file by its position there."""
+    tokens = re.findall(r"\w+|\s|[^\w\s]", text)
+    parts, i = [], 0
+    while i < len(tokens):
+        found, j, run = -1, i, ""
+        while j < len(tokens) and not tokens[i].isspace():
+            at = original.find(run + tokens[j])
+            if at < 0:
+                break
+            found, run, j = at, run + tokens[j], j + 1
+        if len(re.sub(r"\s", "", run)) >= SHORTEST_MOVE:
+            parts.append([found, found + len(run), "file"])
+            i = j
+        else:
+            if parts and isinstance(parts[-1], str):
+                parts[-1] += tokens[i]
+            else:
+                parts.append(tokens[i])
+            i += 1
+    return parts
+
+
+def edits(old, new, name):
     a, b = old.split("\n"), new.split("\n")
     result = []
     for tag, i, j, k, m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -57,6 +83,9 @@ def edits(old, new):
         edit["check"] = sha("\n".join(a[i:j] if j > i else a[i - 1:i]))[:16]
         if m > k:
             edit["write"] = rewrite("\n".join(a[i:j]), "\n".join(b[k:m]))
+            if name != VARIES:
+                edit["write"] = [piece for part in edit["write"] for piece in
+                                 (without_moved_code(part, old) if isinstance(part, str) else [part])]
         result.append(edit)
     return result
 
@@ -80,7 +109,7 @@ def main():
     for name in sorted(before & after):
         old, new = read(BEFORE / name), read(AFTER / name)
         if old != new:
-            changes["edit"][name] = {"before": sha(old), "after": sha(new), "edits": edits(old, new)}
+            changes["edit"][name] = {"before": sha(old), "after": sha(new), "edits": edits(old, new, name)}
 
     new_files = OUT / "new"
     if new_files.exists():

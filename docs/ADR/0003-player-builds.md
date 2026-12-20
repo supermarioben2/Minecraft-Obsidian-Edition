@@ -1,7 +1,7 @@
 # ADR 0003: Letting players build the game themselves
 
 - **Date:** 2026-12-20
-- **Status:** Proposed. Works on Linux; not yet published.
+- **Status:** Accepted. First used for v0.0.5. Works on Linux.
 - **Scope:** Distribution tooling only. No game source changes.
 
 ## Context
@@ -25,7 +25,7 @@ Instructions for players are in the [main README](../../README.md), with details
 `changes.json` holds only text we wrote:
 
 - Removed code is stored as a line number, a line count and a checksum.
-- Kept code is stored as character positions in the player's own file.
+- Kept code is stored as character positions in the player's own file. Since v0.0.5 this includes code that moved to another place in the same file.
 - Each edited file has a checksum for before and after.
 
 `scripts/make_player_files.py` writes `changes.json` and `new/` from the local source tree. **Run it after every game change, before a release.**
@@ -34,7 +34,7 @@ It stops if a picture, language or other resource file was changed, because the 
 ### Differences between decompiles
 
 The decompiler is not fully repeatable. In eight runs, 1,560 of 1,562 files were always identical.
-`RConThreadClient` and `ThreadDownloadImageDataINNER1` each come out in one of two equivalent forms. We edit only the second.
+`RConThreadClient` and `ThreadDownloadImageDataINNER1` each come out in one of two equivalent forms. We edit only the second, and never store positions in the whole file for it.
 When a file does not match its "before" checksum, each edit is placed by the checksum of the lines it replaces, and the build stops unless exactly one place fits.
 
 The decompiler must be given the same libraries that Prism uses. Without them, about 20 files differ.
@@ -47,13 +47,21 @@ The decompiler must be given the same libraries that Prism uses. Without them, a
 
 ## Verification
 
+### v0.0.5
+
+- Built twice from the official jar in throwaway Prism folders: once with the live decompiler download, and once with the network blocked.
+- Every class file matches the development build, except the two that the decompiler writes in different forms.
+- `changes.json` was compared with the original source. Nothing of Mojang's is left in it beyond method headers and common one-line statements.
+
+### First version
+
 - From the official jar to an installed instance in 14 seconds on the development computer, with the network blocked and the decompiler supplied by hand.
 - 2,446 of 2,448 files in the resulting jar are identical to the released v0.0.4 jar.
   The others are the manifest and `ThreadDownloadImageDataINNER1`, as explained above.
 - All 1,563 classes pass JVM verification. Menus, the block picker, a new world, and skins online and offline were checked in the running game.
 - The changes applied cleanly to eight separate decompiles, also when converted to Windows line endings.
 - Updating kept the world and settings. Thirteen failure cases gave a clear message and changed nothing.
-- **Not yet tested:** Windows, macOS, the live decompiler download, and launching the new instance from Prism itself.
+- **Not yet tested:** Windows, macOS, and launching the new instance from Prism itself.
 
 ## Consequences
 

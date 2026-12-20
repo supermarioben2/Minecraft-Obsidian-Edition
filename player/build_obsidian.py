@@ -217,8 +217,19 @@ def apply_edits(text, change, name):
     for start, edit in sorted(places, key=lambda place: place[0], reverse=True):
         end = start + edit["count"]
         old = "\n".join(lines[start:end])
-        # Text is ours; a pair of numbers is a range to keep from the player's own file.
-        new = "".join(part if isinstance(part, str) else old[part[0]:part[1]] for part in edit.get("write", []))
+        # Text is ours. Two numbers are a range to keep from the replaced lines of the player's own file,
+        # and with "file" after them, a range from anywhere in that file.
+        new = ""
+        for part in edit.get("write", []):
+            if isinstance(part, str):
+                new += part
+            elif len(part) == 2:
+                new += old[part[0]:part[1]]
+            elif expected:
+                new += text[part[0]:part[1]]
+            else:
+                raise Problem(f"{name} did not decompile as expected, so it could not be changed. "
+                              "Please run this again. If it keeps happening, report it.")
         lines[start:end] = new.split("\n") if "write" in edit else []
     result = "\n".join(lines)
     if expected and sha256(result) != change["after"]:

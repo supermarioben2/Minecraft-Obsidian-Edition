@@ -6,7 +6,8 @@ How the game shows its name and version, and what to change for a new version.
 
 1. Change `OBSIDIAN_EDITION_TITLE` in `Minecraft.java` (package `net.minecraft.src`).
 2. Run `scripts/build_jar.sh`, then `scripts/install_prism.sh`.
-3. Add the version to `docs/CHANGELOG.md`.
+3. Run `scripts/make_player_files.py`, so that players get the same version.
+4. Add the version to `docs/CHANGELOG.md`, and update the version and the lists of changes in `README.md`.
 
 ## Where it is used
 

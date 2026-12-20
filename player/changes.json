@@ -1,5 +1,5 @@
 {
- "version": "v0.0.4",
+ "version": "v0.0.5",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -19,7 +19,12 @@
      "count": 0,
      "check": "e08708d1b65485a6",
      "write": [
-      "import net.minecraft.src.PrivacyFilter;"
+      [
+       376,
+       401,
+       "file"
+      ],
+      "PrivacyFilter;"
      ]
     },
     {
@@ -117,6 +122,399 @@
     }
    ]
   },
+  "net/minecraft/src/Block.java": {
+   "before": "7da235515ff0f61ad76a43cf2405834aac7126fb42614156bae9ed1578af6e27",
+   "after": "e86a7b9afa6ea145852ff92576b36be24c422929f47288cc50f0fc9eeaaa9f28",
+   "edits": [
+    {
+     "line": 35,
+     "count": 1,
+     "check": "380fc35d0ee5d5d7",
+     "write": [
+      "\t// MC-30070: flowing lava had hardness 0, so explosions removed it but not still lava.\n",
+      [
+       0,
+       107
+      ],
+      "100",
+      [
+       108,
+       203
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockCauldron.java": {
+   "before": "57217ecb69acf467225c368d246cc8854ef88b69869e3a9d83336a46dd44db08",
+   "after": "ea4815e6f365e1972b9b4e947e912b4198db69d5bf14b22d409d7196e5cb0df3",
+   "edits": [
+    {
+     "line": 113,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** MC-3871: water in a cauldron puts out whatever is burning in it and uses up one level. */\n\tpublic void onEntityCollidedWithBlock",
+      [
+       2171,
+       2220,
+       "file"
+      ],
+      " var5) {\n\t\tint var6 ",
+      [
+       2507,
+       2528,
+       "file"
+      ],
+      [
+       2456,
+       2491,
+       "file"
+      ],
+      ");\n\t\tfloat var7 = (float)var3 + (6.0F + (float)(3 * var6)) / 16.0F;\n\t\tif(!var1.isRemote && var6 > 0 && var5.isBurning() && !var5.isImmuneToFire && var5.boundingBox.minY <= (double)var7) {\n\t\t\tvar5.extinguish();\n\t\t\tvar5.setFlag(0, false);\n\t\t\t",
+      [
+       2773,
+       2813,
+       "file"
+      ],
+      "var6 - 1, 2);\n\t\t\t",
+      [
+       2826,
+       2879,
+       "file"
+      ],
+      "}\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockFire.java": {
+   "before": "551e1b85e17510104cabed83ead9d885a755a785936cb5563d8bc4693afd6734",
+   "after": "72b35c0d5ea3c47df1872f7ad05a8aa8aebf63a7dd4961b9e530b1f67fc11afa",
+   "edits": [
+    {
+     "line": 30,
+     "count": 0,
+     "check": "895ac8b844304cff",
+     "write": [
+      "\t\t",
+      [
+       356,
+       379,
+       "file"
+      ],
+      "carpet",
+      [
+       1225,
+       1243,
+       "file"
+      ],
+      " // MC-14865"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockPortal.java": {
+   "before": "0acb07a0b48987a265c15cf9c8f2778b03593d16b418eb049baa5056dfdad477",
+   "after": "817c3dab5a4340e4c429b0af0be8c333277489c8595217749c5da1df1e4a212d",
+   "edits": [
+    {
+     "line": 12,
+     "count": 1,
+     "check": "e79b72c81e601123",
+     "write": [
+      [
+       0,
+       34
+      ],
+      ") && var1.getGameRules().getGameRuleBooleanValue(\"doMobSpawning\"",
+      [
+       34,
+       85
+      ]
+     ]
+    },
+    {
+     "line": 54,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** MC-10077: obsidian beside the frame can make both directions look possible, so each one is tried. */"
+     ]
+    },
+    {
+     "line": 55,
+     "count": 2,
+     "check": "2d87a7f920aea799"
+    },
+    {
+     "line": 58,
+     "count": 1,
+     "check": "56294748fe164471",
+     "write": [
+      "\t\t\tif(this.",
+      [
+       1599,
+       1617,
+       "file"
+      ],
+      [
+       319,
+       343,
+       "file"
+      ],
+      "1, 0)) {\n\t\t\t\treturn true;\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 62,
+     "count": 1,
+     "check": "a5f8718f81a8bb9c",
+     "write": [
+      "\t\t\treturn this.",
+      [
+       1599,
+       1617,
+       "file"
+      ],
+      [
+       319,
+       343,
+       "file"
+      ],
+      "0, 1);"
+     ]
+    },
+    {
+     "line": 65,
+     "count": 7,
+     "check": "ed9d10f47ebd9d76",
+     "write": [
+      [
+       22,
+       39
+      ],
+      "}"
+     ]
+    },
+    {
+     "line": 73,
+     "count": 12,
+     "check": "22723432b49fca0d",
+     "write": [
+      "\tprivate ",
+      [
+       1591,
+       1657,
+       "file"
+      ],
+      ", int var5, int var6",
+      [
+       4470,
+       4499,
+       "file"
+      ],
+      " ",
+      [
+       2085,
+       2123,
+       "file"
+      ],
+      "var2 -= var5;\n\t\t\tvar4 -= var6;\n\t\t}\n\n",
+      [
+       1,
+       15
+      ],
+      [
+       16,
+       26
+      ],
+      [
+       27,
+       68
+      ],
+      [
+       69,
+       105
+      ],
+      [
+       106,
+       181
+      ],
+      [
+       182,
+       239
+      ],
+      [
+       240,
+       332
+      ],
+      [
+       333,
+       344
+      ],
+      [
+       345,
+       388
+      ]
+     ]
+    },
+    {
+     "line": 87,
+     "count": 0,
+     "check": "49be74c7dc34069e",
+     "write": [
+      "\t\t\t\t\t",
+      [
+       2588,
+       2649,
+       "file"
+      ],
+      "return false;"
+     ]
+    },
+    {
+     "line": 90,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}"
+     ]
+    },
+    {
+     "line": 91,
+     "count": 4,
+     "check": "a0b92ec5e9f6ffcb",
+     "write": [
+      [
+       1,
+       40
+      ],
+      [
+       41,
+       75
+      ],
+      [
+       76,
+       175
+      ]
+     ]
+    },
+    {
+     "line": 96,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}"
+     ]
+    },
+    {
+     "line": 97,
+     "count": 2,
+     "check": "19e2023548df4a58",
+     "write": [
+      [
+       1,
+       15
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockRedstoneLight.java": {
+   "before": "0254767d73c0a30ac7a12cea440c2c4648b12067d3d5a2b3ba35ea32f92a1037",
+   "after": "e7d03fa819f2a39c5bcf6b6fd3c31341646fd313b8295dfda5584996da83e23f",
+   "edits": [
+    {
+     "line": 49,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** MC-3973: Silk Touch gives the normal lamp, even when it is lit. */\n\tprotected ItemStack createStackedBlock(int var1) {\n\t\treturn new ItemStack(",
+      [
+       1370,
+       1392,
+       "file"
+      ],
+      ");\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandHelp.java": {
+   "before": "bc5c56bd375938748b716fb6f4a4540f969c0005ecac3c9ae794fbe86178d714",
+   "after": "5714d14e0f30e1597383353bcf8087c0f3ec2ffd9242f452285f5d628e62893c",
+   "edits": [
+    {
+     "line": 42,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t// MC-12769: for a page number, say what is wrong with it.\n\t\t\tif(var2[0].matches(\"[+-]?[0-9]+\")) {\n\t\t\t\tthrow var10;\n\t\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandTime.java": {
+   "before": "427947e7b0a9e3ed1a87aa2661e49289b83a17813281c6adf88d582d9cb7ef7c",
+   "after": "1ef27c5b97f6923652175ab9abe9d56816e5aa08ac5f6d2d43cc852cbd730666",
+   "edits": [
+    {
+     "line": 25,
+     "count": 1,
+     "check": "9b9eed6a3175254c",
+     "write": [
+      [
+       0,
+       12
+      ],
+      "13000;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandWeather.java": {
+   "before": "af634e064457bf47bcda467a472ccc76ba428e6ae14be9dd4eda76beba923296",
+   "after": "c50a0788ba6a6e86e1d2053e9f688d7aa635e2b84c74eca97d45d2b630bcab39",
+   "edits": [
+    {
+     "line": 21,
+     "count": 0,
+     "check": "ce4ecacaa1ecc1a3",
+     "write": [
+      "\t\t\t// MC-12913: check the name first, so that a wrong one changes nothing.\n\t\t\tif(!",
+      [
+       812,
+       845,
+       "file"
+      ],
+      " && !",
+      [
+       986,
+       1018,
+       "file"
+      ],
+      " && ",
+      [
+       1163,
+       1207,
+       "file"
+      ],
+      [
+       1208,
+       1283,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
+     "line": 39,
+     "count": 4,
+     "check": "ed44fd43bc43e6af"
+    }
+   ]
+  },
   "net/minecraft/src/CrashReport.java": {
    "before": "4f600efe2777c60afd99c035940cb56b810c543bf4b614fb8fda0598387701ec",
    "after": "b9decb3acaa064a569817a17f9fb7059fb1dcaa686417c9e7eec018b0ca8e297",
@@ -189,9 +587,687 @@
     }
    ]
   },
+  "net/minecraft/src/EnchantmentProtection.java": {
+   "before": "840df9dfb95f6b1003b16797f4a1ca10803485a44bcc1bc65331106d76c54116",
+   "after": "23f7e6798c8a9db07641efa48c93b079a284ab39a91b2814c8221ae968bf602e",
+   "edits": [
+    {
+     "line": 31,
+     "count": 1,
+     "check": "5ef2857051390011",
+     "write": [
+      [
+       0,
+       29
+      ],
+      " || ",
+      [
+       1381,
+       1402,
+       "file"
+      ],
+      "starve) {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Entity.java": {
+   "before": "da0a1f3270144351cd5422fbbb037c4578f257e679fe217ecf82d4edd1739e56",
+   "after": "351796e6b2674fb7fec834f3d35da49240ad710848c3e9722ba5755037424f99",
+   "edits": [
+    {
+     "line": 958,
+     "count": 0,
+     "check": "268a599a43091de4",
+     "write": [
+      "\t\t\tvar1.setTag(\"ObsidianBox",
+      [
+       29068,
+       29111,
+       "file"
+      ],
+      [
+       3726,
+       3742,
+       "file"
+      ],
+      [
+       7570,
+       7593,
+       "file"
+      ],
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "minZ",
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "maxX",
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "maxY",
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "maxZ}));"
+     ]
+    },
+    {
+     "line": 1015,
+     "count": 0,
+     "check": "48b79799fcdab728",
+     "write": [
+      "\t\t\t\tthis.restoreBoundingBox(var1);"
+     ]
+    },
+    {
+     "line": 1022,
+     "count": 0,
+     "check": "d8d9008ff6db309e",
+     "write": [
+      "\t\t}\n\t}\n\n\t/**\n\t * MC-2025: rebuilding the box from the position is off by a rounding error, which can leave it just inside a block that\n\t * then no longer stops the entity. The saved box is only used if nothing else about the position or size has changed.\n\t */\n\tprivate void restoreBoundingBox",
+      [
+       28509,
+       28535,
+       "file"
+      ],
+      [
+       30386,
+       30421,
+       "file"
+      ],
+      "ObsidianBox\");\n\t\tif(var2.tagCount() == 6) {\n\t\t\tdouble[] var3 = ",
+      [
+       29093,
+       29111,
+       "file"
+      ],
+      [
+       3726,
+       3742,
+       "file"
+      ],
+      [
+       7570,
+       7593,
+       "file"
+      ],
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "minZ",
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "maxX",
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "maxY",
+      [
+       7570,
+       7589,
+       "file"
+      ],
+      "maxZ};\n\n\t\t\tfor(int var4 = 0; var4 < var3.length; ++var4) {\n\t\t\t\tdouble var5 ",
+      [
+       30950,
+       30978,
+       "file"
+      ],
+      "var4)).data;\n\t\t\t\tif(!(Math.abs(var5 - var3[var4]) < 0.001D)) {\n\t\t\t\t\treturn;\n\t\t\t\t}\n\n\t\t\t\tvar3[var4] = var5",
+      [
+       11516,
+       11544,
+       "file"
+      ],
+      "setBounds(var3[0], var3[1], var3[2], var3[3], var3[4], var3[5]);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityAIArrowAttack.java": {
+   "before": "f1a1ef6958f99eb4bd0fcf60e928e38cd87c49c74fd2eae8f00f5b89bf5e45d0",
+   "after": "8fcc04fc4b6da868e78080dc3227ee4d4c576de2278b92f8ef313e77b5704cae",
+   "edits": [
+    {
+     "line": 45,
+     "count": 1,
+     "check": "9c071a13a29c35e2",
+     "write": [
+      [
+       0,
+       73
+      ],
+      " && !EntityLiving.isCreativePlayer",
+      [
+       1769,
+       1789,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityAICreeperSwell.java": {
+   "before": "9d8f1b3110df2fa626f60465a2b1934d6ec9d1cb96dc4e75e267876d71858343",
+   "after": "2cce5384e3d9cfaa200d5a7c6efc7ff0791c22a9644e268a08c51e2921699abb",
+   "edits": [
+    {
+     "line": 26,
+     "count": 1,
+     "check": "0de29084e4c1ebdd",
+     "write": [
+      [
+       0,
+       37
+      ],
+      " || EntityLiving.isCreativePlayer",
+      [
+       1036,
+       1065,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityAIMate.java": {
+   "before": "f1b9af13701745fc1f8ed2d28951e738bcbc58a5bda7e14dca3882d8bda3144a",
+   "after": "872d8145e36fad0ecb09c0a2d568a2eaab4214cb41069bd5fa02121be8c36e18",
+   "edits": [
+    {
+     "line": 85,
+     "count": 1,
+     "check": "88722de30ec64663",
+     "write": [
+      "\t\t\tif(this.theWorld.getGameRules().getGameRuleBooleanValue(\"doMobLoot\")) { // MC-28400\n\t",
+      [
+       0,
+       152
+      ],
+      "\n\t\t\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityAIMoveIndoors.java": {
+   "before": "52ba21cffb4da12fa97b1dade9eccce103d8fac069180a6aaac400020827f8a4",
+   "after": "411376d454894b24c641e7cfb28df7d27a78938e40a890a3d71c1573b7bfcd12",
+   "edits": [
+    {
+     "line": 14,
+     "count": 1,
+     "check": "2cb5d76e98098417",
+     "write": [
+      [
+       0,
+       51
+      ],
+      "isRainingHere",
+      [
+       79,
+       131
+      ]
+     ]
+    },
+    {
+     "line": 30,
+     "count": 0,
+     "check": "bd9e71c954cc140b",
+     "write": [
+      "\t\t}\n\t}\n\n\t/** MC-1105: rain is world-wide, but it never falls in dry biomes such as deserts. */\n\tprivate boolean isRainingHere() {\n\t\tif",
+      [
+       358,
+       384,
+       "file"
+      ],
+      "isRaining()) {\n\t\t\treturn false;\n\t\t} else {\n\t\t\tBiomeGenBase ",
+      [
+       743,
+       774,
+       "file"
+      ],
+      "getBiomeGenForCoords",
+      [
+       813,
+       899,
+       "file"
+      ],
+      "posZ));\n\t\t\treturn var1.canSpawnLightningBolt() || var1.getEnableSnow();"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityBoat.java": {
+   "before": "2b05d7fe01c9bf3867d9ada3fd593c3c8ee3a2850dac146acf08cafaee6b550e",
+   "after": "44ae884a3af5eb7b0ba05fa69d9a616257333561c20ad7a87f7e3ef78a0b4980",
+   "edits": [
+    {
+     "line": 37,
+     "count": 0,
+     "check": "e65531f82f913b7f",
+     "write": [
+      "\t\t// MC-16435: boats hit every entity, so the item of a broken lily pad could stop and break the boat.\n\t\tif(var1 instanceof EntityItem && ((EntityItem)var1).getEntityItem().itemID ",
+      [
+       10150,
+       10183,
+       "file"
+      ],
+      "return null;\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityCreature.java": {
+   "before": "392a07dedb1c1c74a57762c3f8ef15b26ca0b51f21e5df236407a75692e5b39b",
+   "after": "eb7e6205735cde1a74c04d39451fc8a6e1d1ebc04b2998f4e7027dea7bb69d90",
+   "edits": [
+    {
+     "line": 33,
+     "count": 0,
+     "check": "87f7deb16e4d07c0",
+     "write": [
+      "\t\tif(isCreativePlayer",
+      [
+       1559,
+       1587,
+       "file"
+      ],
+      [
+       1653,
+       1683,
+       "file"
+      ],
+      "\t",
+      [
+       4459,
+       4489,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityDragon.java": {
+   "before": "bde38d1250e705c51c713a607a8eada51744e3a6f144a4086711e30ebb79102c",
+   "after": "d9782fc1c2320965415f01a120588e947ae4e8daf88e47f369007ba0bf7b37ae",
+   "edits": [
+    {
+     "line": 129,
+     "count": 0,
+     "check": "9b3a787eb85b3cbd",
+     "write": [
+      "\t\t\t\tif(isCreativePlayer(this.target)) {\n\t\t\t\t\t",
+      [
+       14516,
+       14538,
+       "file"
+      ],
+      "\t\t\t",
+      [
+       13825,
+       13847,
+       "file"
+      ],
+      "true;\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 335,
+     "count": 0,
+     "check": "d2d4b1121af48eba",
+     "write": [
+      "\t\tEntity var8 = null;"
+     ]
+    },
+    {
+     "line": 336,
+     "count": 1,
+     "check": "dee4f7f310ec8f3c",
+     "write": [
+      "\t\t\tvar8",
+      [
+       14,
+       86
+      ],
+      "\n\t\t}\n\n\t\tif(var8 != null && !isCreativePlayer(var8)) {\n\t\t\tthis.target = var8;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityGhast.java": {
+   "before": "dc6a12b77eb5e63d646d7f74278525fdf5c83daf72f732e7512e3d9ccbfc9b1a",
+   "after": "1f0727c16086a286ce323301667b712f76c5834f6647da22574c5871dfc259b3",
+   "edits": [
+    {
+     "line": 77,
+     "count": 1,
+     "check": "57c7c9ade079b6ae",
+     "write": [
+      [
+       0,
+       36
+      ],
+      "(",
+      [
+       36,
+       62
+      ],
+      " || isCreativePlayer",
+      [
+       3314,
+       3336,
+       "file"
+      ],
+      ") {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityHorse.java": {
+   "before": "fe66ab6677d92d20df707fe558145c7ed8754f4c8120482f3a3faf1870360f43",
+   "after": "f0a668f533070f79c388b1163cabbea8a634bc5eaf5542c7ca28e77fbb58bbc7",
+   "edits": [
+    {
+     "line": 330,
+     "count": 1,
+     "check": "954ede7758b66e0f",
+     "write": [
+      [
+       0,
+       6
+      ],
+      [
+       19,
+       51
+      ],
+      " // MC-28625: was only for a horse without armour"
+     ]
+    },
+    {
+     "line": 1072,
+     "count": 1,
+     "check": "5375e47da00eb8d9",
+     "write": [
+      "\t\t\t// MC-28768: the limits were 4 and 8, which left the second parent 1 chance in 5 and new markings none.\n",
+      [
+       0,
+       13
+      ],
+      "2) {"
+     ]
+    },
+    {
+     "line": 1074,
+     "count": 1,
+     "check": "f589008bb1e2a783",
+     "write": [
+      [
+       0,
+       20
+      ],
+      "4) {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityLiving.java": {
+   "before": "beb8df469817990e7678f084b167ad4e53458c2c7908070870849aab0ab04aa6",
+   "after": "31be9ec4e0658aaac3824680fa438b635c02f736f4a49fb313707d5a9653655d",
+   "edits": [
+    {
+     "line": 77,
+     "count": 0,
+     "check": "ba202c227e797ae7",
+     "write": [
+      "\t}\n\n\t/** MC-2638, MC-4592: Creative players can't be hurt, so mobs must not target them. */\n\tstatic boolean isCreativePlayer(Entity var0) {\n\t\treturn var0 instanceof EntityPlayer && ((EntityPlayer)var0).capabilities.disableDamage;"
+     ]
+    },
+    {
+     "line": 380,
+     "count": 0,
+     "check": "62be8121371f00ca",
+     "write": [
+      "\t\tif(isCreativePlayer(",
+      [
+       2192,
+       2209,
+       "file"
+      ],
+      ")) {\n\t\t\tthis.",
+      [
+       2228,
+       2244,
+       "file"
+      ],
+      [
+       13596,
+       13614,
+       "file"
+      ],
+      "null);\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityLivingBase.java": {
+   "before": "4a2b59545dfd9ec75e91c012bae5a8289ab65f8639b0836050f10c5685e86bd4",
+   "after": "e34c8164c615a52f192166b21c8b82c1dd2d7ab014f731dcfe38ea43d14c9b86",
+   "edits": [
+    {
+     "line": 196,
+     "count": 0,
+     "check": "02845910491bf20f",
+     "write": [
+      "\t\t} else ",
+      [
+       6275,
+       6315,
+       "file"
+      ],
+      [
+       8418,
+       8435,
+       "file"
+      ],
+      " - ",
+      [
+       8398,
+       8416,
+       "file"
+      ],
+      "> 100) {\n\t\t\t// MC-22927: forget who attacked after 5 seconds. Animals panic for as long as they remember.\n\t\t\t",
+      [
+       6364,
+       6410,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 211,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t",
+      [
+       1495,
+       1513,
+       "file"
+      ],
+      "canDropLoot() {\n\t\treturn !this.isChild();\n\t}\n"
+     ]
+    },
+    {
+     "line": 215,
+     "count": 1,
+     "check": "4552a2544d1ac660",
+     "write": [
+      [
+       0,
+       78
+      ],
+      [
+       79,
+       84
+      ],
+      "canDropLoot",
+      [
+       91,
+       165
+      ]
+     ]
+    },
+    {
+     "line": 660,
+     "count": 1,
+     "check": "935d696688010714",
+     "write": [
+      [
+       0,
+       6
+      ],
+      [
+       7,
+       12
+      ],
+      "canDropLoot",
+      [
+       19,
+       93
+      ]
+     ]
+    },
+    {
+     "line": 988,
+     "count": 1,
+     "check": "c9053c5803209268",
+     "write": [
+      [
+       0,
+       8
+      ],
+      " var1.getItem().requiresMultipleRenderPasses() ? var1.getItem().getIconFromDamageForRenderPass(var1.getItemDamage(), var2) :",
+      [
+       8,
+       29
+      ]
+     ]
+    },
+    {
+     "line": 1142,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Shows changed equipment to other players and applies its effects, such as attack damage. Server only. */\n\tprotected void updateEquipment() {\n\t\t",
+      [
+       19260,
+       19301,
+       "file"
+      ],
+      [
+       35430,
+       35480,
+       "file"
+      ],
+      [
+       35481,
+       35532,
+       "file"
+      ],
+      [
+       35533,
+       35585,
+       "file"
+      ],
+      [
+       35586,
+       35727,
+       "file"
+      ],
+      "if(var3 != null) {\n\t\t\t\t\t",
+      [
+       35753,
+       35831,
+       "file"
+      ],
+      "}\n\n\t\t\t\tif(var4 != null) {\n\t\t\t\t\t",
+      [
+       35865,
+       35942,
+       "file"
+      ],
+      "}\n\n\t\t\t\t",
+      [
+       35951,
+       36020,
+       "file"
+      ],
+      "}\n\t\t}\n\t}\n"
+     ]
+    },
+    {
+     "line": 1157,
+     "count": 16,
+     "check": "d6fd59ef402ed2ae",
+     "write": [
+      [
+       365,
+       373
+      ],
+      "updateEquipment();"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityMooshroom.java": {
+   "before": "e875ce871ff9bbf075be8995140ed0fed082ac49dbeb5001e5add54e5e629a10",
+   "after": "8f799af03547bb30a0d4623d33afd6cb9695f11a88f2c1b8c3babe6107efdd74",
+   "edits": [
+    {
+     "line": 26,
+     "count": 0,
+     "check": "585c074ffee7685e",
+     "write": [
+      "\t\t\t\tthis.playSound(\"mob.sheep.shear\", 1.0F, 1.0F); // MC-29088"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityPig.java": {
+   "before": "7821bf08040180965af5514b261ea23bab4e0590cd6da2ffdc9609089334d948",
+   "after": "e10c2a45beec5bb122d0333467600f3da70f1b93161bb103200d10f38ae49339",
+   "edits": [
+    {
+     "line": 120,
+     "count": 0,
+     "check": "3313a20e68a2c31d",
+     "write": [
+      "\t\t\tvar2.setCurrentItemOrArmor(0, new ItemStack(Item.swordGold));"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/EntityPlayer.java": {
    "before": "e73caa3944269873c0b55db9ecf19b255d2cc1953df7702986f3c4caace92d05",
-   "after": "f1c09c58517b304da325e2413cd8da85fc6226bdaf3ec2e60697f9d177e2180b",
+   "after": "25666d7a0a22674bd212e04bc3ca1990dd646b1bccdacea4536f34d30ebdd6cc",
    "edits": [
     {
      "line": 46,
@@ -199,6 +1275,91 @@
      "check": "5c9652823787983b",
      "write": [
       "\t\tPrivacyFilter.addPlayerName(var2);"
+     ]
+    },
+    {
+     "line": 764,
+     "count": 0,
+     "check": "db3383543546fa3a",
+     "write": [
+      "\t\t// MC-28289: equipment is checked once a tick, so an item that was only just selected has to be applied here.\n\t\t",
+      [
+       2916,
+       2954,
+       "file"
+      ],
+      "updateEquipment();\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityWither.java": {
+   "before": "17173da5579fe0f98e57aad0e59c8fe0284850dda37a28a6210940d320093d04",
+   "after": "e10bb9a0deceefa95521da6cf7980e074463272501cef398cc595e5c4f0e85d4",
+   "edits": [
+    {
+     "line": 167,
+     "count": 0,
+     "check": "ce78e80644e897b6",
+     "write": [
+      "\t\t\t\tif(isCreativePlayer(",
+      [
+       2277,
+       2329,
+       "file"
+      ],
+      "var1)))) {\n\t\t\t\t\t",
+      [
+       7308,
+       7340,
+       "file"
+      ],
+      "}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityWitherSkull.java": {
+   "before": "2a88445b663dc3551b3bb457d151d76adc459252a3df81d9f05cebe31c7711c2",
+   "after": "3468fe799ee948cee8d17ea62c75660dd062406b777751c405d01678756efe3e",
+   "edits": [
+    {
+     "line": 28,
+     "count": 1,
+     "check": "24152daa530ba8eb",
+     "write": [
+      "\t\t// MC-29279: command blocks are as strong as bedrock.\n",
+      [
+       0,
+       110
+      ],
+      " && var6 != Block.commandBlock) {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityZombie.java": {
+   "before": "697a82e91e5e4dc93d8efa79d6bbf2311e072113f94d45e7cc5eea10dec4a21c",
+   "after": "a056f1c92b344747c6fb23868f43cba2ca7ef73cc4bac27c570c3e2ed49effbf",
+   "edits": [
+    {
+     "line": 54,
+     "count": 0,
+     "check": "d9834a7d8f723e89",
+     "write": [
+      "\t}\n\n\t/** MC-4150: baby zombies drop loot and experience. As in 1.7, they give 2.5 times the base experience. */\n\t",
+      [
+       2372,
+       2390,
+       "file"
+      ],
+      "canDropLoot() {\n\t\treturn true;\n\t}\n\n\tprotected int getExperiencePoints",
+      [
+       10980,
+       11004,
+       "file"
+      ],
+      "int var2 = super.getExperiencePoints(var1);\n\t\treturn this.isChild() ? var2 + (int)((float)this.experienceValue * 1.5F) : var2;"
      ]
     }
    ]
@@ -250,7 +1411,11 @@
        0,
        21
       ],
-      "throws IOException {"
+      [
+       730,
+       750,
+       "file"
+      ]
      ]
     }
    ]
@@ -314,7 +1479,13 @@
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t\t\t\t\tif(var3[0].equals(\"menuBackground\")) {\n\t\t\t\t\t\tthis.menuBackground = var3[1];\n\t\t\t\t\t}\n"
+      "\t\t\t\t\t",
+      [
+       12995,
+       13014,
+       "file"
+      ],
+      "menuBackground\")) {\n\t\t\t\t\t\tthis.menuBackground = var3[1];\n\t\t\t\t\t}\n"
      ]
     },
     {
@@ -395,7 +1566,87 @@
      "count": 0,
      "check": "6e9f599047280f5d",
      "write": [
-      "\t\tint var11 = this.height - 10;\n\t\tif(this.fontRenderer.getStringWidth(var9) + this.fontRenderer.getStringWidth(var10) + 4 > this.width) {\n\t\t\tvar11 -= 10;\n\t\t}\n\n\t\tthis.drawString(this.fontRenderer, var9, 2, var11, 16777215);"
+      "\t\tint var11 = this.height - 10;\n\t\tif",
+      [
+       15016,
+       15050,
+       "file"
+      ],
+      "var9) + ",
+      [
+       15476,
+       15516,
+       "file"
+      ],
+      "+ 4 > this.width) {\n\t\t\tvar11 -= 10",
+      [
+       15277,
+       15330,
+       "file"
+      ],
+      "var11, 16777215);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiMultiplayer.java": {
+   "before": "068141dc55da9132256d05f9a1635b48bda2b63712f4480d5d2873708accdaea",
+   "after": "398b5a4487f71a157e17a331af86ba02cecb5c6522683593096b66e9c8109f80",
+   "edits": [
+    {
+     "line": 10,
+     "count": 0,
+     "check": "1cc0ba6a68dce5e4",
+     "write": [
+      [
+       233,
+       256,
+       "file"
+      ],
+      "Mouse;"
+     ]
+    },
+    {
+     "line": 70,
+     "count": 0,
+     "check": "a38c6fc530b2fb1d",
+     "write": [
+      "\t\t// MC-12731: LAN worlds are listed after the saved servers, but only saved servers can be edited or deleted.\n\t\tboolean var2 = var1 ",
+      [
+       2809,
+       2839,
+       "file"
+      ],
+      [
+       7874,
+       7908,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 71,
+     "count": 2,
+     "check": "f9b00d2741c49717",
+     "write": [
+      [
+       0,
+       31
+      ],
+      "var2",
+      [
+       35,
+       67
+      ],
+      "var2;"
+     ]
+    },
+    {
+     "line": 230,
+     "count": 0,
+     "check": "af795e77253c3b37",
+     "write": [
+      "\t\t// MC-3575: the server list reacts to the second click while drawing, before that click is handed to\n\t\t// the open screen. Drop it here, or the connecting screen would receive it and press Cancel.\n\t\twhile(Mouse.next()) {\n\t\t}\n"
      ]
     }
    ]
@@ -475,12 +1726,32 @@
        239,
        260
       ],
-      "this.field_104106_i, this.field_104098_a, ",
+      [
+       5966,
+       5987,
+       "file"
+      ],
+      [
+       6205,
+       6226,
+       "file"
+      ],
       [
        268,
        289
       ],
-      "this.field_104093_g - this.func_104090_g() - 7, ",
+      [
+       913,
+       933,
+       "file"
+      ],
+      "- ",
+      [
+       2987,
+       3007,
+       "file"
+      ],
+      " - 7, ",
       [
        311,
        316
@@ -563,7 +1834,19 @@
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\tprotected int getBoxLeft() {\n\t\treturn this.width - this.getBoxRight();\n\t}\n\n\t/** Wide enough for the entries and the scroll bar. */\n\tprotected int getBoxRight() {\n\t\treturn Math.max(this.width / 2 + 114, this.getScrollBarX() + 7);\n\t}\n"
+      "\tprotected int getBoxLeft",
+      [
+       11435,
+       11460,
+       "file"
+      ],
+      "- this.getBoxRight();\n\t}\n\n\t/** Wide enough for the entries and the scroll bar. */\n\tprotected int getBoxRight() {\n\t\treturn Math.max(this.width / 2 + 114, ",
+      [
+       3522,
+       3542,
+       "file"
+      ],
+      " + 7);\n\t}\n"
      ]
     },
     {
@@ -589,7 +1872,24 @@
      "count": 1,
      "check": "7c578889dab8fb54",
      "write": [
-      "\t\tthis.i.add(new GuiButton(201, this.width / 2 - 155, this.height / 6 + 168, 150, 20, \"Menu Background...\"));\n",
+      "\t\t",
+      [
+       873,
+       898,
+       "file"
+      ],
+      "201",
+      [
+       1625,
+       1647,
+       "file"
+      ],
+      [
+       923,
+       948,
+       "file"
+      ],
+      "150, 20, \"Menu Background...\"));\n",
       [
        0,
        47
@@ -611,7 +1911,13 @@
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t\t\tif(var1.id == 201) {\n\t\t\t\tthis.mc.gameSettings.saveOptions();\n\t\t\t\tthis.mc.displayGuiScreen(new GuiMenuBackground(this));\n\t\t\t}\n"
+      "\t\t\tif(var1.id == 201",
+      [
+       2410,
+       2483,
+       "file"
+      ],
+      "new GuiMenuBackground(this));\n\t\t\t}\n"
      ]
     }
    ]
@@ -670,7 +1976,80 @@
        0,
        60
       ],
-      "throws IOException {"
+      [
+       725,
+       745,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ItemAxe.java": {
+   "before": "99867690376eca514f85b413bcc033e59a5291376d92929b28fec2154cb469ce",
+   "after": "acb7310e88eb1a07761db3b5e302d6106e5f6b4b6eca05570f6b21550e467c9e",
+   "edits": [
+    {
+     "line": 3,
+     "count": 1,
+     "check": "9de421c7308f47e4",
+     "write": [
+      [
+       0,
+       123
+      ],
+      "woodDoubleSlab",
+      [
+       138,
+       146
+      ],
+      "woodSingleSlab",
+      [
+       161,
+       200
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ItemMonsterPlacer.java": {
+   "before": "7df7ddec3b76beae1a1fc3c1ca8646d25b7b76ba68ebe52953ca78107cfb1dc4",
+   "after": "83611da0bf765b65a75b6d68f98cb00442211577727cc606d8431c9021fff5a7",
+   "edits": [
+    {
+     "line": 85,
+     "count": 1,
+     "check": "31b89eeba05b24fa",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "Material var9 = ",
+      [
+       8,
+       47
+      ],
+      ";\n\t\t\t\t\tif(var9",
+      [
+       47,
+       65
+      ],
+      " || var9 == Material.lava) { // MC-31031"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ItemSaddle.java": {
+   "before": "55fd37cc1c4a24f5e9e550ab02de29a2a42ce6a5afcd803d33340d3d93c3efb7",
+   "after": "8a3809e7b3cdf7c79a917eee7a8522f88306fb50a4bb3ba0032ab9318834243b",
+   "edits": [
+    {
+     "line": 14,
+     "count": 0,
+     "check": "629d193ddcc17c8c",
+     "write": [
+      "\t\t\t\tif(!var4.worldObj.isRemote) {\n\t\t\t\t\tvar4.playSound(\"mob.horse.leather\", 0.5F, 1.0F); // MC-28405\n\t\t\t\t}\n"
      ]
     }
    ]
@@ -718,7 +2097,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "02fe66fb27666aa5de588ae96318e84151a0a9ea1cba0c2601c2ba3de6ca3aba",
+   "after": "3a2160e11ba80032f842741f54b8d609edbd9e9e0e5bf11dfa14440b03aa3bdc",
    "edits": [
     {
      "line": 17,
@@ -744,7 +2123,13 @@
        0,
        23
       ],
-      "{\n\tpublic static final String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.4\";"
+      "{\n\t",
+      [
+       1115,
+       1135,
+       "file"
+      ],
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.5\";"
      ]
     },
     {
@@ -774,13 +2159,190 @@
      "count": 0,
      "check": "d8a346310968580f",
      "write": [
-      "\t\tthis.renderEngine.loadTexture(Gui.optionsBackground, new MenuBackgroundTexture(this.gameSettings));"
+      "\t\t",
+      [
+       10548,
+       10577,
+       "file"
+      ],
+      "(Gui.optionsBackground, new MenuBackgroundTexture",
+      [
+       47191,
+       47210,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 582,
+     "count": 0,
+     "check": "ee2ebe250b779bb0",
+     "write": [
+      "\t\tboolean var10 = this.isMenuFrameLimited() && this.waitForMenuFrame();"
+     ]
+    },
+    {
+     "line": 584,
+     "count": 0,
+     "check": "79f1ec8f7252d335",
+     "write": [
+      "\t\t}\n\n\t\tif(var10 ",
+      [
+       21875,
+       21904,
+       "file"
+      ],
+      ") {\n\t\t\t// Screens with a list throw away clicks that are still waiting when they are drawn, so handle them first.\n\t\t\t",
+      [
+       34874,
+       34907,
+       "file"
+      ]
      ]
     },
     {
      "line": 651,
      "count": 4,
      "check": "1922309e746ad065"
+    },
+    {
+     "line": 658,
+     "count": 1,
+     "check": "d179994f5dd55fcc",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "!this.isMenuFrameLimited() && ",
+      [
+       5,
+       36
+      ]
+     ]
+    },
+    {
+     "line": 664,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprivate boolean isMenuFrameLimited",
+      [
+       47651,
+       47678,
+       "file"
+      ],
+      " == null && ",
+      [
+       22669,
+       22694,
+       "file"
+      ],
+      "== 2;\n\t}\n\n\t/**\n\t * MC-11037: waits as long as the limit asks, but in five steps that watch the left mouse button. Lists only look\n\t * at the button when they are drawn, so a quick click between two slow frames would be missed. This has to run\n\t * right before drawing: after that, the next tick would take the mouse wheel events that lists need.\n\t */\n\tprivate boolean waitForMenuFrame() {\n\t\tboolean var1 = Mouse.isButtonDown(0);\n\n\t\tfor(int var2 = 0; var2 < 5 && Mouse.isButtonDown(0) == var1; ++var2",
+      [
+       22697,
+       22749,
+       "file"
+      ],
+      "2) * 5);\n\t\t\tDisplay.processMessages();\n\t\t\tMouse.poll();\n\t\t}\n\n\t\treturn Mouse.isButtonDown(0) != var1;\n\t}\n"
+     ]
+    },
+    {
+     "line": 665,
+     "count": 1,
+     "check": "ce1a0f47c2d52908",
+     "write": [
+      "\t\t// MC-11037: every menu without a world gets the title screen's limit, not just the title screen.\n",
+      [
+       0,
+       39
+      ],
+      [
+       43392,
+       43414,
+       "file"
+      ],
+      " || ",
+      [
+       39,
+       80
+      ],
+      ")",
+      [
+       80,
+       120
+      ]
+     ]
+    },
+    {
+     "line": 896,
+     "count": 0,
+     "check": "ed8f660149248dfa",
+     "write": [
+      "\t\t\t\t// MC-9686: the target may have been broken earlier in this tick. Aim again, or the new block is placed against air.\n\t\t\t\t",
+      [
+       49481,
+       49512,
+       "file"
+      ],
+      " ",
+      [
+       29635,
+       29701,
+       "file"
+      ],
+      "this.theWorld.isAirBlock",
+      [
+       30662,
+       30684,
+       "file"
+      ],
+      "blockX",
+      [
+       29908,
+       29931,
+       "file"
+      ],
+      "blockY",
+      [
+       29908,
+       29931,
+       "file"
+      ],
+      "blockZ",
+      [
+       32122,
+       32152,
+       "file"
+      ],
+      [
+       33981,
+       34003,
+       "file"
+      ],
+      "\t\t}"
+     ]
+    },
+    {
+     "line": 1172,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\t\t\t\t// MC-9686: the timer is 4 if something was used in this tick. Aim again, so that a block that was just placed isn't left floating.\n\t\t\t\t\t\t\t",
+      [
+       33658,
+       33687,
+       "file"
+      ],
+      "== 4) {\n\t\t\t\t\t\t\t\t",
+      [
+       33961,
+       34003,
+       "file"
+      ],
+      "\t\t\t\t\t}\n"
+     ]
     },
     {
      "line": 1378,
@@ -816,7 +2378,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "de55834ab4576e201fe66f75084e5eec07de94c0ea0d8e4fc6c6935e7ee93552",
+   "after": "d67146fae0d3ce881e54a86e88aae8284defd7df1ae46f118f8633359b0bebd6",
    "edits": [
     {
      "line": 39,
@@ -827,7 +2389,11 @@
        0,
        64
       ],
-      "throws IOException {"
+      [
+       3562,
+       3582,
+       "file"
+      ]
      ]
     },
     {
@@ -839,7 +2405,11 @@
        0,
        80
       ],
-      "throws IOException {"
+      [
+       3562,
+       3582,
+       "file"
+      ]
      ]
     },
     {
@@ -857,6 +2427,38 @@
        25
       ],
       ");"
+     ]
+    },
+    {
+     "line": 934,
+     "count": 0,
+     "check": "562acc8d4e2f03a8",
+     "write": [
+      "\t\t} else if(var3 == ",
+      [
+       33760,
+       33778,
+       "file"
+      ],
+      "THUNDER_STARTED || var3 == ",
+      [
+       33760,
+       33778,
+       "file"
+      ],
+      "THUNDER_STOPPED",
+      [
+       33897,
+       33936,
+       "file"
+      ],
+      "setThundering(var3 == ",
+      [
+       33760,
+       33778,
+       "file"
+      ],
+      "THUNDER_STARTED);"
      ]
     }
    ]
@@ -899,6 +2501,221 @@
     }
    ]
   },
+  "net/minecraft/src/NetServerHandler.java": {
+   "before": "b4eb6ef8ef6a6d1c3ac345468e269d5a83e8f10e70f489a280f602ea2fe52de1",
+   "after": "bdb072ad893859de8e2a1656636cd744ad0ca441e9874334ee2290798f4d18e1",
+   "edits": [
+    {
+     "line": 519,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * MC-14165, MC-14518, MC-15548: measures like the player's own game does, from the eyes to the edge of the entity.\n\t * Measuring from feet to feet turned down clicks that had already shown a result. The extra block allows for movement.\n\t */\n\tprivate boolean isWithinReach(Entity var1) {\n\t\tAxisAlignedBB var2 = var1.boundingBox;\n\t\tdouble ",
+      [
+       4570,
+       4599,
+       "file"
+      ],
+      " + (double",
+      [
+       19018,
+       19037,
+       "file"
+      ],
+      "getEyeHeight();\n\t\tdouble var5 = Math.max(0.0D, Math.max(var2.minX ",
+      [
+       5955,
+       5979,
+       "file"
+      ],
+      [
+       4436,
+       4456,
+       "file"
+      ],
+      "posX - var2.maxX));\n\t\tdouble var7 = Math.max(0.0D, Math.max(var2.minY - var3, var3 - var2.maxY));\n\t\tdouble var9 = Math.max(0.0D, Math.max(var2.minZ ",
+      [
+       6055,
+       6079,
+       "file"
+      ],
+      [
+       4436,
+       4456,
+       "file"
+      ],
+      "posZ - var2.maxZ));\n\t\t",
+      [
+       10643,
+       10676,
+       "file"
+      ],
+      [
+       8567,
+       8602,
+       "file"
+      ],
+      "? 7.0D : 4.0D;\n\t\treturn var5 * var5 + ",
+      [
+       10725,
+       10751,
+       "file"
+      ],
+      "< var11 * var11;\n\t}\n"
+     ]
+    },
+    {
+     "line": 530,
+     "count": 1,
+     "check": "2b6d3124ccd7f8e0",
+     "write": [
+      [
+       0,
+       58
+      ],
+      " || this.isWithinReach(var3)) {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet70GameEvent.java": {
+   "before": "73aa0727c1b5144a16927329696b3154daa71599887bd7c877c55021242136b8",
+   "after": "3594f44092918018464e6d07436aa140e1e42d827d29640cef61b6d129236d95",
+   "edits": [
+    {
+     "line": 8,
+     "count": 0,
+     "check": "7321b67f5ef9fd7c",
+     "write": [
+      "\t/** MC-673: tells clients about thunder. The original game ignores these types; Silver Edition uses the same ones. */\n\t",
+      [
+       159,
+       179,
+       "file"
+      ],
+      "int THUNDER_STARTED = 101;\n\t",
+      [
+       159,
+       179,
+       "file"
+      ],
+      "int THUNDER_STOPPED = 102;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RecipeFireworks.java": {
+   "before": "ade4b8947e2c3b9ede3debb14eb711250045b94ba2385bb2dca14a89f70bb78d",
+   "after": "e2163694a69e633b1310556df820fd699ba1d594cae4fcd9778790fa5d341d89",
+   "edits": [
+    {
+     "line": 54,
+     "count": 1,
+     "check": "694c4361e4838852",
+     "write": [
+      [
+       0,
+       32
+      ],
+      "\"tag\"); // MC-13565: loaded items have this name, and only equal names stack"
+     ]
+    },
+    {
+     "line": 61,
+     "count": 1,
+     "check": "bed631aff9c68f63",
+     "write": [
+      [
+       0,
+       73
+      ],
+      ".copy().setName(\"\")); // MC-13565: names in a list are lost when saved"
+     ]
+    },
+    {
+     "line": 74,
+     "count": 1,
+     "check": "1033490fef1ce8c9",
+     "write": [
+      [
+       0,
+       31
+      ],
+      "\"tag\"); // MC-13565"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RenderBiped.java": {
+   "before": "a2e788260c385295e90f48d9b0d467a3e549460d39d3df2b33f8d9f37ee0342d",
+   "after": "a0d7effc81aa288dea4647654aa8cdc71678cf53eeee44ba62d6e7d1fbbfe05a",
+   "edits": [
+    {
+     "line": 206,
+     "count": 3,
+     "check": "8ecafb1fec99de9e",
+     "write": [
+      "\t\t\tint var8 = ",
+      [
+       68,
+       113
+      ],
+      " ? 2 : 1;\n\n\t\t\tfor(int var9 = 0; var9 < var8; ++var9) {\n\t\t\t\tint var10 = var4.getItem().getColorFromItemStack(var4, var9);\n\t\t\t\tGL11.glColor4f((float)(var10 ",
+      [
+       2466,
+       2487,
+       "file"
+      ],
+      ", (float)(var10 >> 8 & 255) / 255.0F, (float)(var10 & 255) / 255.0F, 1.0F);",
+      [
+       116,
+       176
+      ],
+      "var9);"
+     ]
+    },
+    {
+     "line": 211,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tGL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RenderWitch.java": {
+   "before": "4e52633d6dfe7b32fa0701937f5027f622afd4e35450694589213b0404a80c99",
+   "after": "bb44204fb6c89ec4d6e68533461777f138150c7818fdb6dcdfd801192152ef8c",
+   "edits": [
+    {
+     "line": 75,
+     "count": 3,
+     "check": "8ecafb1fec99de9e",
+     "write": [
+      "\t\t\tint var6 = ",
+      [
+       68,
+       113
+      ],
+      " ? 2 : 1;\n\n\t\t\tfor(int var7 = 0; var7 < var6; ++var7) {\n\t\t\t\tint var8 = var4.getItem().getColorFromItemStack(var4, var7);\n\t\t\t\tGL11.glColor4f((float)(var8 >> 16 & 255) / 255.0F, (float)(var8 >> 8 & 255) / 255.0F, (float)(var8 & 255) / 255.0F, 1.0F);",
+      [
+       116,
+       176
+      ],
+      "var7);"
+     ]
+    },
+    {
+     "line": 80,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tGL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/SelectionListBase.java": {
    "before": "0c1640afeab0a84d18ddaf45d665d69a418fd35a47f46ea04a6070c226b069fa",
    "after": "23884947e1f179bda7201d3280229e0e1785bd106eb8a526ce522d588fdf5800",
@@ -918,7 +2735,16 @@
        227,
        247
       ],
-      "this.field_96617_g, this.field_96616_f, ",
+      [
+       4544,
+       4564,
+       "file"
+      ],
+      [
+       4777,
+       4797,
+       "file"
+      ],
       [
        255,
        275
@@ -948,7 +2774,7 @@
   },
   "net/minecraft/src/ServerConfigurationManager.java": {
    "before": "b44f602b91cd9967f512b9a86cfc6ddc4b6568183f671b0c4ec70eef02d2cd61",
-   "after": "412586be531716f4a649b0d7545e9bd22fddb8192fb58009a94536371c3d20c8",
+   "after": "d1e0dfad91542855b977c82e274cfa9642c0a72c06f6cc0e13439835b2dd96ee",
    "edits": [
     {
      "line": 43,
@@ -964,6 +2790,59 @@
        192,
        303
       ]
+     ]
+    },
+    {
+     "line": 362,
+     "count": 0,
+     "check": "79711fbdbb85657d",
+     "write": [
+      "\t\t\t\t// MC-29424: move into the portal first. Joining the world tells other players where this one is.\n\t\t\t\t",
+      [
+       14272,
+       14369,
+       "file"
+      ],
+      [
+       14422,
+       14493,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 363,
+     "count": 1,
+     "check": "f14aecc4ebc1bc75"
+    },
+    {
+     "line": 365,
+     "count": 1,
+     "check": "cfecb0eff7d525c9"
+    },
+    {
+     "line": 616,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tif(var2",
+      [
+       2155,
+       2171,
+       "file"
+      ],
+      "isThundering",
+      [
+       21179,
+       21249,
+       "file"
+      ],
+      [
+       10492,
+       10509,
+       "file"
+      ],
+      ".THUNDER_STARTED, 0));\n\t\t}\n"
      ]
     }
    ]
@@ -996,6 +2875,40 @@
      "check": "3a52aa67f1327050",
      "write": [
       "\t\tPrivacyFilter.addPlayerName(var1);\n\t\tPrivacyFilter.addSessionId(var2);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/SoundManager.java": {
+   "before": "03a2a6367112eef05566eee3fe5df4272b867e8dd3d02c008cebeea189aa210e",
+   "after": "55c79aedad2319851231eafc511feb8f1c1e0724ae8218a7feb54385f1a321c0",
+   "edits": [
+    {
+     "line": 115,
+     "count": 1,
+     "check": "6484ac3a3921cc28"
+    },
+    {
+     "line": 118,
+     "count": 1,
+     "check": "d8f23a46586bcf8e"
+    },
+    {
+     "line": 120,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\t// MC-29321: music discs start at the Sound volume, so they keep following it. This matches playStreaming.\n\t\t\t",
+      [
+       3512,
+       3542,
+       "file"
+      ],
+      [
+       6413,
+       6446,
+       "file"
+      ]
      ]
     }
    ]
@@ -1117,7 +3030,79 @@
      "count": 0,
      "check": "7c2b17bf33b8e0f5",
      "write": [
-      "\t}\n\n\tprivate void renameStatsFiles(File var1, String var2) {\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \"_unsent.dat\", this.e);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \".dat\", this.f);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \"_unsent.old\", this.i);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \".old\", this.j);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \"_unsent.tmp\", this.g);\n\t\tthis.func_77412_a(var1, \"stats_\" + var2 + \".tmp\", this.h);"
+      "\t}\n\n\tprivate void renameStatsFiles",
+      [
+       1664,
+       1687,
+       "file"
+      ],
+      ") {\n\t\t",
+      [
+       1063,
+       1081,
+       "file"
+      ],
+      "var1, \"stats_\" + var2 ",
+      [
+       1103,
+       1131,
+       "file"
+      ],
+      [
+       1063,
+       1081,
+       "file"
+      ],
+      "var1, \"stats_\" + var2 ",
+      [
+       1172,
+       1193,
+       "file"
+      ],
+      [
+       1063,
+       1081,
+       "file"
+      ],
+      "var1, \"stats_\" + var2 ",
+      [
+       1234,
+       1262,
+       "file"
+      ],
+      [
+       1063,
+       1081,
+       "file"
+      ],
+      "var1, \"stats_\" + var2 ",
+      [
+       1303,
+       1324,
+       "file"
+      ],
+      [
+       1063,
+       1081,
+       "file"
+      ],
+      "var1, \"stats_\" + var2 ",
+      [
+       1365,
+       1393,
+       "file"
+      ],
+      [
+       1063,
+       1081,
+       "file"
+      ],
+      "var1, \"stats_\" + var2 ",
+      [
+       1434,
+       1452,
+       "file"
+      ]
      ]
     },
     {
@@ -1151,7 +3136,11 @@
        0,
        81
       ],
-      "throws IOException {"
+      [
+       8043,
+       8063,
+       "file"
+      ]
      ]
     },
     {
@@ -1163,7 +3152,11 @@
        0,
        98
       ],
-      "throws IOException {"
+      [
+       8043,
+       8063,
+       "file"
+      ]
      ]
     }
    ]
@@ -1223,6 +3216,81 @@
        54
       ],
       "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldServer.java": {
+   "before": "eaf38591e342768b31b441737aca0121259aee638c4588ea292f9bfdd7a48a53",
+   "after": "42cab67a65e832fbb13a46c5a6d224064eac9684454efd522f5348f231ff77e7",
+   "edits": [
+    {
+     "line": 21,
+     "count": 0,
+     "check": "08b9d3f5438c2772",
+     "write": [
+      "\t/** MC-673: whether this world's players were last told that it is thundering. */\n\tprivate boolean toldThundering;"
+     ]
+    },
+    {
+     "line": 702,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t",
+      [
+       15826,
+       15844,
+       "file"
+      ],
+      "hasNoSky && this.toldThundering !",
+      [
+       3062,
+       3079,
+       "file"
+      ],
+      [
+       7140,
+       7161,
+       "file"
+      ],
+      "this.toldThundering ",
+      [
+       3062,
+       3079,
+       "file"
+      ],
+      "isThundering();\n\t\t\t",
+      [
+       18035,
+       18068,
+       "file"
+      ],
+      "sendPacketToAllPlayersInDimension",
+      [
+       21807,
+       21830,
+       "file"
+      ],
+      "this.toldThundering ? ",
+      [
+       21812,
+       21829,
+       "file"
+      ],
+      ".THUNDER_STARTED : ",
+      [
+       21812,
+       21829,
+       "file"
+      ],
+      ".THUNDER_STOPPED, 0)",
+      [
+       19019,
+       19046,
+       "file"
+      ],
+      ");\n\t\t}\n"
      ]
     }
    ]

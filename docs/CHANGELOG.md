@@ -2,12 +2,60 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
-## Unreleased
+## v0.0.5: Fixes & Optimisation Update, Part 1 (2026-12-20)
+
+Fixes 40 bugs from the original 1.6.4. Each fix was tested against v0.0.4. The second release on GitHub, and the first that players can build and install themselves.
 
 ### Added
 
 - A script that lets players build and install the game from their own official copy of Minecraft 1.6.4. See [player/README.md](../player/README.md) and [ADR 0003](ADR/0003-player-builds.md).
 - A main [README](../README.md) with an overview and a step-by-step installation guide.
+
+### Changed
+
+- The window title and main menu now say "Minecraft: Obsidian Edition v0.0.5".
+- The [README](../README.md) describes the game and its bug fixes in plain language.
+
+### Fixed
+
+Bugs from the original 1.6.4. See [Vanilla bug fixes](bug-fixes.md).
+
+- MC-673: thunderstorms darken the sky for every player.
+- MC-944: Protection enchantments no longer reduce starvation damage.
+- MC-1105: villagers no longer go indoors because it is raining in another biome.
+- MC-1865: spawn eggs, firework stars, dyed armour and other coloured items show their colours when held by mobs.
+- MC-2025: mobs and items no longer slip into walls and fences after a world is reloaded.
+- MC-2638, MC-4592: mobs no longer target players in Creative, including players who switch to it during a fight.
+- MC-3575: double-clicking a server no longer presses Cancel on the connecting screen.
+- MC-3871: water in a cauldron puts out burning players and mobs, using one level.
+- MC-3973: Silk Touch on a lit redstone lamp gives a normal lamp.
+- MC-4150: baby zombies drop loot and experience.
+- MC-4973: nether portals no longer spawn zombie pigmen when `doMobSpawning` is off.
+- MC-5550: players can sleep straight after `/time set night`.
+- MC-9686: breaking and placing at the same moment no longer leaves a block floating in the air.
+- MC-10077: nether portals light when there is more obsidian next to the frame.
+- MC-10257: zombie pigmen made by lightning hold a gold sword.
+- MC-11027, MC-15688: axes speed up wooden slabs instead of stone slabs, and no longer break stone slabs in Adventure mode.
+- MC-11037: every menu without a world loaded has the same frame limit as the title screen. Very quick clicks in lists and on their buttons always register.
+- MC-12731: LAN worlds can no longer be edited or deleted in the server list, which crashed the game.
+- MC-12769: `/help` with a page number out of range says so instead of "Unknown command".
+- MC-12913: `/weather` with a wrong name no longer resets the weather timers.
+- MC-13565: newly crafted fireworks and firework stars stack with older ones.
+- MC-14165, MC-14518, MC-15548: leads, feeding animals and getting on horses work from a few blocks away.
+- MC-14865: carpets burn.
+- MC-16435: boats break lily pads without breaking themselves.
+- MC-22927: animals calm down a few seconds after being hit.
+- MC-28289: attacking straight after switching items uses the new item's damage.
+- MC-28400: breeding gives no experience when `doMobLoot` is off.
+- MC-28405: saddling a pig plays the saddle sound.
+- MC-28625: swapping horse armour plays the armour sound.
+- MC-28768: foals take their markings from both parents equally, and sometimes get new ones.
+- MC-29088: shearing a mooshroom plays the shear sound.
+- MC-29279: blue wither skulls no longer destroy command blocks.
+- MC-29321: music discs follow the Sound volume instead of the Music volume.
+- MC-29424: other players see you in the right place after you use a portal.
+- MC-30070: explosions no longer destroy flowing lava.
+- MC-31031: spawn eggs work on lava.
 
 ## v0.0.4: OPSec Update (2026-12-20)
 

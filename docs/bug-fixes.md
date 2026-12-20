@@ -1,0 +1,255 @@
+# Vanilla bug fixes
+
+Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edition fixes. For a plain-language list, see the [README](../README.md#bugs-weve-fixed). Numbers refer to Mojang's bug tracker.
+
+The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
+
+## v0.0.5
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-673 | Thunderstorms looked like ordinary rain | The server now tells players when thunder starts and stops | 13w39a (1.7) |
+| MC-944 | Protection enchantments reduced starvation damage | Protection no longer applies to starvation | 13w36a (1.7) |
+| MC-1105 | Desert villagers went indoors when it rained elsewhere | Villagers check whether rain or snow can fall in their biome | 13w39a (1.7) |
+| MC-1865 | Spawn eggs, firework stars and dyed armour were white when held by mobs | Mobs now use the right picture and colour for each layer of an item | 1.7.2 |
+| MC-2025 | Mobs slipped into walls and fences after a world was reloaded | The exact collision box is saved with each entity | 15w45a (1.9) and 17w47a (1.13) |
+| MC-2638, MC-4592 | Mobs kept attacking players who switched to Creative, or who hit them in Creative | Every mob drops a Creative player as its target | 1.7 |
+| MC-3575 | Double-clicking a server could press Cancel on the connecting screen | The second click is used up by the server list | 1.7 |
+| MC-3871 | Water in a cauldron did not put out fire | It does, and uses one level of water | 1.7 |
+| MC-3973 | Silk Touch on a lit redstone lamp gave a lit lamp | It gives the normal lamp | 1.7 |
+| MC-4150 | Baby zombies dropped no loot or experience | They drop both | 1.7 |
+| MC-4973 | Nether portals spawned zombie pigmen with `doMobSpawning` off | Portals follow the rule | 13w37a (1.7) |
+| MC-5550 | `/time set night` set a time too early for sleeping | It sets 13000 instead of 12500 | 13w36a (1.7) |
+| MC-9686 | Breaking and placing at the same moment could leave a block floating | The game aims again between the two actions | 1.7.2 |
+| MC-10077 | Portals did not light with obsidian next to the frame on the other axis | Both directions are tried | 13w37a (1.7) |
+| MC-10257 | Zombie pigmen made by lightning had no weapon | They get a gold sword | 13w36a (1.7) |
+| MC-11027, MC-15688 | Axes were fast on stone slabs, and could break them in Adventure mode | The axe's list names the wooden slabs instead | 13w43a (1.7) |
+| MC-11037 | Menus without a world drew thousands of frames a second | They share the title screen's limit | 1.7.2 |
+| MC-12731 | Edit and Delete on a LAN world crashed the game | Both buttons stay off for LAN worlds | 13w36a (1.7) |
+| MC-12769 | `/help 99` answered "Unknown command" | It says the number is too big or too small | 13w43a (1.7) |
+| MC-12913 | `/weather` with a wrong name reset the weather timers | The name is checked first | by 1.7.9 |
+| MC-13565 | New fireworks did not stack with ones that had been saved | New ones use the same internal names as saved ones | 13w41b (1.7) |
+| MC-14165, MC-14518, MC-15548 | Leads, feeding and mounting from a few blocks away only appeared to work | The server measures reach the way the player's own game does | 1.7.2 |
+| MC-14865 | Carpets were fireproof | They burn | 13w41b (1.7) |
+| MC-16435 | Boats broke on lily pads | Only the lily pad breaks | 13w41a (1.7) |
+| MC-22927 | Animals panicked forever after a hit | They forget who hit them after 5 seconds | 13w36a (1.7) |
+| MC-28289 | An attack right after switching items used the old item's damage | Held items are applied just before the attack | Still open |
+| MC-28400 | Breeding gave experience with `doMobLoot` off | Breeding follows the rule | 13w37a (1.7) |
+| MC-28405 | Saddling a pig was silent | It plays the saddle sound | 13w39a (1.7) |
+| MC-28625 | Swapping horse armour was silent | Every change of armour plays the armour sound | 13w38a (1.7) |
+| MC-28768 | Foals mostly took one parent's markings, and never new ones | Both parents count equally, with a small chance of new markings | 13w37a (1.7) |
+| MC-29088 | Shearing a mooshroom was silent | It plays the shear sound | 13w37a (1.7) |
+| MC-29279 | Blue wither skulls destroyed command blocks | Command blocks resist them, like bedrock | 13w36a (1.7) |
+| MC-29321 | Music discs switched to the Music volume when a volume setting changed | They always follow the Sound volume | 13w36a (1.7) |
+| MC-29424 | After a portal, other players saw you in the wrong place | You are moved into the portal before others are told where you are | 13w43a (1.7) |
+| MC-30070 | Explosions destroyed flowing lava | Flowing lava is as strong as still lava | 1.8 |
+| MC-31031 | Spawn eggs worked on water but not on lava | They work on both | 13w43a (1.7) |
+
+### MC-673: dark thunderstorms
+
+- `WorldServer.updateWeather` compares the thunder setting with what players were last told, so it also catches changes made by `/weather` and by sleeping.
+- `ServerConfigurationManager.updateTimeAndWeatherForPlayer` tells players who join or change dimension during a storm.
+- It uses `Packet70GameEvent` types 101 and 102, the same numbers as Silver Edition. The original game ignores them.
+- Both the server and the player need the fix. Original 1.6.4 players can still join, and Obsidian Edition can still join original servers, but the sky stays as it was.
+
+### MC-944: starvation
+
+Only starvation and only Protection are affected. The Resistance effect still reduces starvation, as in the original.
+
+### MC-1105: villagers and rain
+
+Villagers in dry biomes still go indoors at night and during thunderstorms, because the game treats a thunderstorm as dark enough for monsters everywhere, deserts included.
+
+### MC-1865: items held by mobs
+
+- `RenderBiped` sets the colour for each layer, as Silver Edition does. That is not enough on its own: `EntityLivingBase.getItemIcon` also returned the base picture for every layer, which made creeper eggs solid black.
+- `RenderWitch` has its own copy of the drawing code and needed the same change. Without it, the corrected pictures would have made witches' potions white.
+- Two other items gain their colour from the same change: potions and lily pads held by mobs.
+
+### MC-2025: mobs in walls
+
+- Rebuilding the box from the saved position is off by a tiny rounding error. That can place a mob just inside a block, which then no longer stops it.
+- `Entity` saves the box as `ObsidianBox`. It is used only if it matches the saved position and size to within 0.001 blocks, so old worlds and edited saves still load normally.
+- Older versions ignore the extra data. A world saved with the fix was opened in v0.0.4 with nothing missing or moved below the floor.
+- The bug report lists another cause that is not covered here: baby animals growing up next to a wall.
+
+### MC-2638 and MC-4592: Creative players
+
+- `EntityLiving.isCreativePlayer` is the one shared check. It uses `disableDamage`, as the original game does when mobs look for a target.
+- `EntityLiving.updateAITasks` (zombies, skeletons, wolves and so on) and `EntityCreature.updateEntityActionState` (spiders, endermen, blazes, pigmen) clear the target before the mob acts.
+- Silver Edition makes the first check in `EntityAITarget`. That misses zombies called by other zombies, so ours is made for every mob, every tick.
+- Some mobs remember a target separately and needed their own check: skeletons and witches (`EntityAIArrowAttack`), creepers already about to explode (`EntityAICreeperSwell`), ghasts, the wither's side heads and the Ender Dragon.
+- Projectiles already in the air still land. Mobs go back to attacking when the player returns to Survival.
+
+### MC-3575: double-clicking a server
+
+The server list notices clicks while it is being drawn, before the same click is passed to the open screen. `GuiMultiplayer.connectToServer` now throws away waiting mouse events first. Silver Edition ignores Cancel for 0.3 seconds instead, which can run out on a slow computer.
+
+### MC-3871: cauldrons
+
+- The water height is worked out as in 1.7: the entity has to reach the water.
+- `BlockCauldron` also updates comparators, and clears the burning state at once so that one entity never uses two levels.
+- Entities that are immune to fire are ignored. A blaze counts as burning while it attacks and would otherwise empty the cauldron.
+- Dropped items are not put out. The original game pushes them out of cauldrons, so they never stay in the water.
+
+### MC-3973: lit lamps
+
+Lit lamps already in a world or an inventory are not changed.
+
+### MC-4150: baby zombies
+
+- This includes baby zombie villagers and baby zombie pigmen. Other baby animals still drop nothing.
+- Baby zombies give 12 experience instead of 5, the same 2.5 times bonus as 1.7.
+
+### MC-4973: pigmen from portals
+
+Only natural spawning is affected. Spawn eggs still work with the rule off, and the spawn rate with the rule on is the same.
+
+### MC-5550: night
+
+In clear weather, beds work from about 12540. `/time set 12500` still sets exactly 12500.
+
+### MC-9686: floating blocks
+
+- `Minecraft.clickMouse` aims again before placing if the targeted block is gone. Silver Edition does this too, after every attack.
+- Holding both buttons could cause the same problem in the opposite order: a block was placed, then the block supporting it was broken in the same tick. `Minecraft.runTick` now also aims again after placing.
+- If there is another block behind the broken one, the new block is placed against that. If there is nothing in reach, nothing is placed. A player on the bug tracker reported that 1.7 ignores the second click instead.
+- The fix is in the player's own game, so it needs nothing from the server.
+
+### MC-10077: portals
+
+- `BlockPortal.tryToCreatePortal` tries a frame along the X axis, then one along the Z axis, like Silver Edition. Each try starts from the place that was lit.
+- If two complete frames cross and the fire is inside both, the X axis frame lights.
+- Incomplete or blocked frames still do not light, and frames keep their original size.
+
+### MC-10257: pigmen from lightning
+
+The sword can drop when the pigman is killed, at the same rate as for other zombie pigmen. Zombie pigmen already in a world are not changed.
+
+### MC-11027 and MC-15688: axes and slabs
+
+Axes were already fast on wooden slabs, because the game checks the material too. Stone slabs now take an axe as long as a bare hand, and still need a pickaxe to drop.
+
+### MC-11037: menu frame limit
+
+- `Minecraft.getLimitFramerate` applies the title screen's limit (35 frames a second) whenever no world is loaded, like Silver Edition. Menus inside a world still follow the player's setting.
+- Lists only look at the mouse button when they are drawn, so at 35 frames a second they missed very short clicks, such as touchpad taps. `Minecraft.waitForMenuFrame` watches the button while it waits, and draws at once when it changes.
+- Screens with a list also throw away button clicks that arrive between two ticks. `Minecraft.runGameLoop` now handles a click as soon as it arrives. In v0.0.4, 59 of 100 clicks of 20 ms on Join Server and Cancel registered; now all do.
+
+### MC-12731: LAN worlds
+
+Clicking a LAN world already turned Edit and Delete off, but `GuiMultiplayer.initGuiControls` turned them back on when the window was resized or the player returned from a failed connection. Silver Edition ignores the buttons instead.
+
+### MC-12769: help pages
+
+The limits are the real ones for that player: someone without operator rights has fewer pages. A number too long for the game to read, such as 99999999999, is reported as not valid. Words still give "Unknown command".
+
+### MC-13565: fireworks
+
+- The game compares hidden names inside the item's data, and saving changes two of them. Silver Edition corrects the outer name in `ItemStack.setTagCompound`. `RecipeFireworks` corrects that one and the name of each star inside a rocket; without the second, rockets with stars would still not stack after a reload.
+- This covers firework stars as well as rockets. Different fireworks still do not stack.
+
+### MC-14165, MC-14518 and MC-15548: reach
+
+- The player's game measures from the eyes to the nearest edge of the animal. The server measured from feet to feet, so it could refuse a click that had already shown a lead, hearts or a turn towards the horse.
+- `NetServerHandler.isWithinReach` uses the player's way of measuring: up to 7 blocks in Creative and 4 in Survival, as in Silver Edition. That is one block more than the player's game can aim, to allow for movement. Anything the old check accepted still works.
+- Attacks use the same check, so far hits in Creative count too.
+- The server no longer needs a clear view for this, because a click past the edge of a block was refused as well. The player's own game still does not aim through blocks, but a cheating one could now reach a little further through a wall: in Survival, 4.4 blocks to the middle of a cow instead of 3.
+- The fix is on the server. On an original server, the old behaviour stays.
+
+### MC-14865: carpets
+
+Carpets use the same values as 1.7 and Silver Edition: they catch fire easily and last a little longer than wool. Nothing burns with `doFireTick` off.
+
+### MC-16435: boats and lily pads
+
+- Lily pads already let boats through. The boat was stopped by the item a broken lily pad drops, because boats bump into every entity, and breaking needs only one bump at speed.
+- `EntityBoat.getCollisionBox` ignores dropped lily pads. Silver Edition skips the breaking when a lily pad is next to the boat, which would also save a boat that hits a wall there.
+- Boats still break on solid blocks, and still bump into other items, animals and boats.
+
+### MC-22927: panic
+
+- `EntityLivingBase` forgets an attacker after 100 ticks, like 1.7 and Silver Edition. An animal finishes the run it is on, so it usually calms down after 5 to 8 seconds. Horses can take up to about 12.
+- Animals still panic while they burn. Wolves and iron golems keep fighting, because they remember their target separately.
+- A pet that was told to sit stays up while its owner is under attack. That now ends after 5 seconds as well.
+
+### MC-28289: switching and attacking
+
+- Equipment was applied once a tick, so a switch and an attack in the same tick used the old damage. `EntityPlayer.attackTargetEntityWithCurrentItem` now calls `EntityLivingBase.updateEquipment` first, as Silver Edition does.
+- Mojang's tracker lists this bug as open again, so it is not certain that 1.7 fixed it.
+
+### MC-28400: breeding
+
+This covers every animal that can be bred. The babies are still born with the rule off.
+
+### MC-28405, MC-28625 and MC-29088: sounds
+
+- The server plays each sound once, so everyone nearby hears it.
+- Taking horse armour off plays the armour sound too, as in Silver Edition. Swapping armour for the same kind stays silent.
+
+### MC-28768: foals
+
+Each parent's markings have 2 chances in 5, and the last one picks any of the five markings. Colours already worked and are unchanged. Foals already in a world keep their markings.
+
+### MC-29279: command blocks
+
+Only the skulls are covered. The wither itself can still break command blocks by flying into them after it is hurt (`EntityWither.updateAITasks`).
+
+### MC-29321: music discs
+
+Discs play at half the Sound volume, as they always did when they started. Turning Music down to 0 no longer stops a disc. Turning Sound down to 0 silences it, and it carries on when Sound is turned up again.
+
+### MC-29424: portals
+
+- `ServerConfigurationManager.transferEntityToWorld` let the player join the new world first and moved them into the portal afterwards. Other players were only told about the first place.
+- The order is now the other way round, as the bug report suggests and as Silver Edition does. Portals that still have to be made, the End, and items and animals use the same code and still work.
+- The fix is on the server, so players with the original game see it too.
+
+### MC-30070: flowing lava
+
+Flowing lava also protects the blocks behind it from explosions now, as water and still lava do. Blue wither skulls still destroy all lava.
+
+### MC-31031: spawn eggs
+
+The animal or monster appears in the lava, so most of them burn.
+
+## Testing
+
+Each fix was checked in the old and the new build:
+
+| Bug | Before | After |
+| --- | --- | --- |
+| MC-673 | Sunlight 0.75 in a thunderstorm, the same as rain | 0.58, for every player with the fix |
+| MC-944 | 0.40 damage on average from 1.00 starvation, in full Protection IV | 1.00 |
+| MC-1105 | Desert villagers go indoors in rain | They stay out. Plains and snowy biomes are unchanged |
+| MC-1865 | White or grey items | Correct colours. Other items look identical |
+| MC-2025 | 61 of 3,200 got into a wall after a reload; 8 of 512 escaped from crowded pens | 0 and 0 |
+| MC-2638, MC-4592 | Of 17 kinds of mob that chose a target, all kept it after the switch to Creative, most until the end of the test | None did. Hostile mobs attack again in Survival |
+| MC-3575 | Cancel was pressed by 41 of 60 double-clicks | 0 of 60. Pressing Cancel on purpose still works |
+| MC-3871 | Nothing was put out | Zombies, cows, chickens, arrows and players were, for one level each |
+| MC-3973 | Lit lamp | Normal lamp. Six other blocks are unchanged |
+| MC-4150 | No items, no experience | About 1 item, as for adults, and 12 experience. Picked-up gear is always returned |
+| MC-4973 | 10, 16 and 25 pigmen in 20,000 portal updates on Easy, Normal and Hard, with the rule on or off | The same with the rule on, none with it off |
+| MC-5550 | A 2 second wait before sleeping, or no sleep at all with `doDaylightCycle` off | Sleep at once in both cases |
+| MC-9686 | In Creative, a block floated in 9 of 24 tries with both buttons held. In Survival, in 2 of 16 | 0 of 24 and 0 of 16. Ordinary breaking and placing are unchanged |
+| MC-10077 | An obsidian wall behind the frame stopped it lighting | It lights from either lower block, in both directions. In 7,500 random frames, every portal that lit before still lights the same way |
+| MC-10257 | None had a sword | All do. They stay peaceful until attacked |
+| MC-11027, MC-15688 | An Efficiency V diamond axe broke a stone slab in 6 ticks, and any axe broke it in Adventure mode | 200 ticks, the same as by hand, and not in Adventure mode. Of 3,423 combinations of tool and block, only axes on stone slabs changed |
+| MC-11037 | 5,000 to 9,000 frames a second on Max FPS, 120 on Balanced | About 35 in all nine menus tested. Clicks down to 10 ms, the mouse wheel, dragging and typing work as before |
+| MC-12731 | The game crashed | Edit and Delete are off for LAN worlds, and still work for saved servers |
+| MC-12769 | "Unknown command" | "The number you have entered (99) is too big, it must be at most 6" |
+| MC-12913 | Both timers changed | Neither changes. Correct names work as before |
+| MC-13565 | New and saved ones did not stack | They do: by hand, with shift-click, when picked up and on the ground |
+| MC-14165, MC-14518, MC-15548 | In Creative, 87 to 93 of 100 clicks that the player's game accepted also worked on the server | All of them, in 36,000 random clicks with leads, food, horses and attacks, in Creative and Survival |
+| MC-14865 | 0 of 384 carpets burned | 364 of 384. Wool and stone are unchanged |
+| MC-16435 | 25 of 25 boats broke on a lily pad field, after about 11 blocks | 0 of 25, with 67 lily pads broken on the way. All boats still break on a stone wall |
+| MC-22927 | Every animal still panicked after 45 seconds | None for longer than 12 seconds, most for about 6. A second hit makes them panic again |
+| MC-28289 | Wrong damage in 26 of 30 switches between six items | 0 of 30, also with Strength and Sharpness, and after 2,000 random switches and hits |
+| MC-28400 | One orb for each baby, with the rule on or off | The same with the rule on, none with it off. All eight kinds of animal still have babies |
+| MC-28405, MC-28625, MC-29088 | Silent | One sound each. Baby pigs, pigs that already have a saddle, baby mooshrooms and reloaded horses stay silent |
+| MC-28768 | 80% one parent, 20% the other, 0% new, in 20,000 foals | 40%, 40% and 20% random |
+| MC-29279 | Destroyed | Not destroyed. Of all blocks, command blocks are the only change for blue skulls |
+| MC-29321 | The disc jumped from 0.4 to 0.5 when Music changed, and stopped at Music 0 | It stays at 0.4, and follows only the Sound slider. Background music is unchanged |
+| MC-29424 | Others saw the player about 50 blocks away, in both directions | Exactly where they are, with real game clients too |
+| MC-30070 | TNT destroyed 799 of 1,522 flowing lava blocks | 0. Of all blocks, flowing lava is the only change for TNT and creepers |
+| MC-31031 | 0 of 24 kinds of egg worked on lava | All 24, with their names, using one egg each in Survival |

@@ -3,24 +3,127 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-It's still early in development. So far it has:
+**Current version: v0.0.5, Fixes & Optimisation Update, Part 1.** It fixes 40 bugs from the original game, with more to come in Part 2.
 
+- [What's different](#whats-different)
+- [Bugs we've fixed](#bugs-weve-fixed)
+- [Good to know](#good-to-know)
+- [Installing](#installing)
+- [Updating](#updating)
+- [If something goes wrong](#if-something-goes-wrong)
+
+## What's different
+
+It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
+
+- **Fewer bugs:** 40 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Working skins and capes:** they stopped loading in the original 1.6.4.
-- **Custom menu backgrounds:** choose from 92 blocks.
+- **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
 
-The [changelog](docs/CHANGELOG.md) lists everything that has changed.
+## Bugs we've fixed
 
-## How installing works
+These bugs are in the original 1.6.4. Mojang fixed most of them in later versions, but never in 1.6.4 itself.
+
+The MC numbers are from Mojang's public bug tracker. You can look any of them up at [bugs.mojang.com](https://bugs.mojang.com).
+
+### Animals
+
+| What's better now | Bug |
+| --- | --- |
+| Putting a lead on an animal works from a few blocks away. Before, it could look attached when it wasn't. | MC-14165 |
+| Getting on a horse from a few blocks away works, instead of just turning you around. | MC-14518 |
+| Feeding animals from a few blocks away works. Before, you could see hearts but get no baby. | MC-15548 |
+| Animals calm down a few seconds after being hit. They used to run around in a panic forever. | MC-22927 |
+| Foals can take after either parent, and sometimes have new markings. Before, they mostly copied one parent. | MC-28768 |
+| Animals and items no longer slip into walls and fences when you reload your world. | MC-2025 |
+| Saddling a pig makes a sound. | MC-28405 |
+| Swapping a horse's armour makes a sound. | MC-28625 |
+| Shearing a mooshroom makes a sound. | MC-29088 |
+
+### Monsters and villagers
+
+| What's better now | Bug |
+| --- | --- |
+| Monsters leave you alone in Creative mode, even if you switch to it in the middle of a fight. | MC-2638, MC-4592 |
+| Baby zombies drop items and experience, like grown-up ones. | MC-4150 |
+| Zombie pigmen created by lightning carry their gold sword. | MC-10257 |
+| Desert villagers no longer hide indoors because it's raining somewhere else. | MC-1105 |
+| Coloured items held by monsters, such as spawn eggs and dyed armour, show their real colours instead of white. | MC-1865 |
+
+### Fighting and surviving
+
+| What's better now | Bug |
+| --- | --- |
+| If you switch to your sword and hit straight away, you do sword damage. Before, the hit counted as the item you held a moment earlier. | MC-28289 |
+| Protection armour no longer protects you from starving. | MC-944 |
+| Water in a cauldron puts you out if you're on fire. It uses up one level of water. | MC-3871 |
+
+### Building and blocks
+
+| What's better now | Bug |
+| --- | --- |
+| Breaking and placing at the same moment no longer leaves a block floating in the air. | MC-9686 |
+| Carpets burn, like the wool they're made of. | MC-14865 |
+| Axes cut wooden slabs quickly, rather than stone ones. | MC-11027 |
+| Axes can't break stone slabs in Adventure mode any more. | MC-15688 |
+| Using Silk Touch on a glowing redstone lamp gives you a normal lamp. | MC-3973 |
+| TNT no longer destroys flowing lava, just as it never destroyed still lava. | MC-30070 |
+| Spawn eggs work on lava as well as water. | MC-31031 |
+| New fireworks stack with the ones you made earlier. | MC-13565 |
+
+### Getting around
+
+| What's better now | Bug |
+| --- | --- |
+| Boats glide through lily pads and break them, instead of falling apart themselves. | MC-16435 |
+| Nether portals light even if there's extra obsidian next to the frame. | MC-10077 |
+| After you go through a portal, other players see you where you really are. Before, you could appear about 50 blocks away. | MC-29424 |
+
+### Weather and sound
+
+| What's better now | Bug |
+| --- | --- |
+| Thunderstorms look properly dark, instead of like ordinary rain. | MC-673 |
+| Music discs follow the **Sound** slider all the time. Before, they jumped to the **Music** slider when you changed a volume setting. | MC-29321 |
+
+### Menus and multiplayer
+
+| What's better now | Bug |
+| --- | --- |
+| Double-clicking a server joins it, instead of sometimes pressing Cancel by accident. | MC-3575 |
+| The server list no longer crashes the game when you edit or delete someone's LAN world. Those buttons are now switched off for LAN worlds. | MC-12731 |
+| Menus no longer make your computer work hard for nothing. | MC-11037 |
+
+### Commands and map making
+
+These matter if you use cheats, run a server or make maps.
+
+| What's better now | Bug |
+| --- | --- |
+| You can go to bed straight after `/time set night`. | MC-5550 |
+| `/help` with a page that doesn't exist tells you so, instead of "Unknown command". | MC-12769 |
+| A typing mistake in `/weather` no longer changes the weather's timing. | MC-12913 |
+| Breeding gives no experience when the `doMobLoot` rule is off. | MC-28400 |
+| Nether portals don't create zombie pigmen when the `doMobSpawning` rule is off. | MC-4973 |
+| The wither's blue skulls can't destroy command blocks. | MC-29279 |
+
+Want the technical details? See [Vanilla bug fixes](docs/bug-fixes.md). The [changelog](docs/CHANGELOG.md) lists every change in every version.
+
+## Good to know
+
+- **Your worlds:** worlds from normal 1.6.4 and older versions of Obsidian Edition should open as usual. This is still an early version, so back up any world you care about.
+- **Multiplayer:** you can join normal 1.6.4 servers, and friends with normal 1.6.4 can join you. Many of the fixes run on the computer that hosts the game, so you won't get all of them on a normal 1.6.4 server.
+- **Modern skins:** the game shows them without their outer clothing layers, because 1.6.4 can't draw those.
+- **Windows and Mac:** Obsidian Edition has only been tested on Linux so far. It should work on the others too.
+
+## Installing
 
 We can't give you a finished game to download, because it would contain Mojang's work. Instead, this project includes a small program called the **player script**.
 It takes your own copy of Minecraft 1.6.4, adds our changes, and puts the result in Prism Launcher for you.
 
 Your normal Minecraft, your other Prism instances and their worlds are not changed.
-
-> **Tested on Linux only.** It should also work on Windows and Mac, but nobody has tried it there yet.
-
-## Installing
 
 You only need to do steps 1 to 4 once.
 
@@ -92,13 +195,17 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition" and the version number in the bottom left of the main menu.
-
-To change the menu background, go to **Options > Video Settings > Menu Background**.
+You should see "Minecraft: Obsidian Edition v0.0.5" in the bottom left of the main menu.
 
 ## Updating
 
-Close Minecraft, then repeat steps 5 to 7 with the new version. Your worlds and settings are kept, but it's always wise to back up worlds you care about.
+Already playing an older version of Obsidian Edition?
+
+1. Back up any worlds you care about.
+2. Close Minecraft.
+3. Repeat steps 5 to 7 with the new version.
+
+Your worlds and settings are kept.
 
 ## Removing it
 

@@ -2,7 +2,10 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
-## 2026-12-19
+## v0.0.1-test (2026-12-20)
+
+First test version: the unmodified-gameplay 1.6.4 baseline, compiled from source and launched in Prism.
+The Git tag covers scripts and docs only; the game source and jar are never published.
 
 ### Added
 
@@ -12,6 +15,7 @@ All notable project changes, newest first. Do not include usernames, home folder
 - Prism instance "Minecraft Obsidian Edition" (local only, not in Git). See [ADR 0002](ADR/0002-prism-packaging.md).
 - `scripts/compile_check.sh`: compiles the full source tree and logs the result.
 - `CLAUDE.md`: project rules.
+- Local, gitignored backup of this version in `work/backups/v0.0.1-test/`.
 - This changelog.
 
 ### Changed
@@ -26,4 +30,4 @@ All notable project changes, newest first. Do not include usernames, home folder
 
 ### Known gaps
 
-- The game has not been launched from this build yet.
+- Not yet tested: reopening a saved world, opening to LAN, joining a server, and loading resource packs.

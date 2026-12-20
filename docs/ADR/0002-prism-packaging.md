@@ -1,7 +1,7 @@
 # ADR 0002: Packaging for Prism Launcher
 
 - **Date:** 2026-12-19
-- **Status:** Accepted. Scripts and instance are in place; first launch is pending.
+- **Status:** Accepted. First launch succeeded on 2026-12-19.
 - **Scope:** Build and install tooling only. No game source changes.
 
 ## Context
@@ -46,10 +46,15 @@ Paths are resolved at run time, so no username or home folder is stored in Git.
 - The build has 1562 classes and every non-code file from the original jar.
 - Create, update, rollback and both refusal cases were tested against a temporary Prism folder.
 - Prism detected and loaded the new instance.
-- **Not yet verified:** that Prism starts the game from this jar, and that the game plays correctly.
+- Prism started the game with `minecraft-obsidian.jar` as the only game jar on its launch command.
+- First session, about three minutes: a new world was created, played, paused, saved and closed, with no crash report.
+  The only `SEVERE` log line, `Realms: Server not available!`, also appears in the unmodified 1.6.4 instance.
+- **Not yet tested:** reopening a saved world, opening to LAN, joining a server, and loading resource packs.
 
 ## Consequences
 
 - The jar and any export of the instance contain Mojang files and must not be shared.
 - A 1.6.4 instance must have been launched in Prism once, so that its libraries are downloaded.
+- Each test version can be kept in `work/backups/<version>/` (gitignored): source tree, jar, diff from the baseline and checksums.
+  Backups are read-only, for reference only, and sit on the same disk as the project.
 - To undo everything, delete the "Minecraft Obsidian Edition" instance in Prism. This also deletes its worlds.

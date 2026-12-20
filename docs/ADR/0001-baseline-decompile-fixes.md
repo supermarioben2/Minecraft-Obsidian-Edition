@@ -47,7 +47,7 @@ All are resolved by restoring `throws` in 10 files, with no logic removed:
 - `./scripts/compile_check.sh` exits 0 with 0 errors, 2 existing warnings and 1562 classes.
 - All 1562 classes load and pass JVM bytecode verification (`-Xverify:all`).
 - `FolderResourcePack.getResourceDomains()` returns the expected folders for a test resource pack.
-- The game itself has not been launched from this build.
+- Launched in Prism on 2026-12-19 as `v0.0.1-test`; see [ADR 0002](0002-prism-packaging.md).
 
 ## Consequences
 

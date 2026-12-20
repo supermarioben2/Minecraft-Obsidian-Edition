@@ -1,0 +1,85 @@
+# Privacy: what the game logs, saves and sends
+
+From v0.0.3, Obsidian Edition does not write session tokens or personal details to its logs, console output or crash reports.
+It also sends no usage statistics to Mojang. See [Telemetry](#telemetry).
+
+A session token is the temporary key that proves a player is logged in. Anyone who has it could act as that player until it expires.
+The original 1.6.4 writes it to `output-client.log` on every start.
+
+## How it works
+
+There are two layers:
+
+1. **Removed at the source.** The code that wrote personal details no longer does.
+2. **`PrivacyFilter` as a safety net.** Log files, console output and crash reports pass through `PrivacyFilter.clean`.
+
+| Removed | Shown instead |
+| --- | --- |
+| Session tokens, in plain or web address form | `[session-token-removed]` |
+| Names of the player and of other players seen in the session | `[player]` |
+| IP addresses, and host names attached to them | `[address]` |
+| Home folder path | `~` |
+| User names in other folder paths | `[user]` |
+
+## Changes by class
+
+| Class | Change |
+| --- | --- |
+| `PrivacyFilter` | New. Cleans text, and wraps the console streams |
+| `Main` | Turns on console filtering first; no longer prints unknown launch arguments, only how many there were |
+| `Session`, `EntityPlayer` | Tell the filter which token and player names to remove |
+| `LogFormatter`, `CrashReport` | Pass their finished text through the filter |
+| `Minecraft` | No longer logs the username and session ID at startup |
+| `NetClientHandler` | Cleans the login error shown on the "Disconnected" screen, which could include the token |
+| `GuiNewChat`, `MinecraftServer.sendChatToPlayer` | No longer log chat |
+| `GuiConnecting` | No longer logs the server address |
+| `ServerConfigurationManager`, `NetLoginHandler` | No longer log player names and IP addresses when players join or fail to join |
+| `GameSettings` | No longer saves the last Direct Connect address to `options.txt` |
+| `StatsSyncher`, `StatFileWriter` | Statistics files no longer contain the username or use it in the file name |
+
+Statistics files are named with a code calculated from the username, so each account keeps its own statistics.
+The code is not readable, but someone who already knows a username could calculate it and check for a match.
+Existing files are renamed automatically.
+
+## Still saved, because the game needs it
+
+- **World saves:** `players/<username>.dat` holds each player's inventory and position. Signs, written books, tamed animals and player heads can also hold names.
+- **Server list:** `servers.dat` holds the servers a player chooses to save.
+
+World names, resource pack names, seeds and coordinates can still appear in logs and crash reports.
+
+## Outside the game's control
+
+- The launcher keeps its own account files and logs.
+- If Java itself crashes, it can write an `hs_err_pid*.log` file that includes system details. Do not share those publicly.
+- Versions before v0.0.3 still log the token. This includes rolling back with `install_prism.sh --rollback`.
+
+## Telemetry
+
+The original 1.6.4 has a usage reporter called the "snooper". It sent system, graphics and world details with a random ID to `snoop.minecraft.net`, once for the game and once for the built-in singleplayer server.
+It is removed, not just switched off, so there is no setting that can turn it back on.
+
+| Class | Change |
+| --- | --- |
+| `PlayerUsageSnooper`, `PlayerUsageSnooperThread`, `IPlayerUsage` | Deleted. These collected and sent the data |
+| `GuiSnooper`, `GuiSnooperList` | Deleted. This was the "Snooper Settings" screen |
+| `Minecraft`, `MinecraftServer`, `IntegratedServer`, `DedicatedServer` | No longer collect data or start the snooper |
+| `GameSettings`, `EnumOptions`, `EnumOptionsHelper` | `snooperEnabled` option removed. An old `snooperEnabled` line in `options.txt` is ignored, and disappears at the next save |
+| `GuiOptions` | "Snooper Settings" button removed, "Resource Packs" button centred |
+| `RunnableTitleScreen` | Deleted. At every start it asked Mojang whether Realms was available, sending the username and session token |
+| `GuiMainMenu` | No longer runs that Realms check, so the Realms button never appears |
+
+## Still contacts Mojang
+
+These are game features, not telemetry:
+
+- **Skins and capes** are looked up by player name through Mojang's public profile service. The token is not sent. See [Skins and capes](skins.md).
+- **Online login** sends the token to `session.minecraft.net`, which it needs to join online servers.
+
+Sounds and other assets are downloaded by Prism, not by the game.
+
+## For future changes
+
+- Do not log names, addresses, chat or tokens. The filter is a backup, not a replacement for this.
+- Log through `ILogAgent`. New code that writes its own files must call `PrivacyFilter.clean` itself.
+- A future dedicated server would need a console reply that does not go through `MinecraftServer.sendChatToPlayer`, which no longer logs.

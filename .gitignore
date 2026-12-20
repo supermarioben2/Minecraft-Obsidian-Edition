@@ -3,3 +3,6 @@ work/
 jars/
 assets/
 libraries/
+
+# Local project notes: history is kept privately, not on GitHub
+CLAUDE.md

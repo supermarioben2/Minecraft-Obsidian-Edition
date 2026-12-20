@@ -2,6 +2,16 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## Unreleased
+
+### Changed
+
+- `CLAUDE.md` is no longer tracked in this repository. It stays on the development machine with its own local history.
+
+### Tested
+
+- Reopening a saved world works in `v0.0.1-test`. LAN, servers and resource packs are still untested.
+
 ## v0.0.1-test (2026-12-20)
 
 First test version: the unmodified-gameplay 1.6.4 baseline, compiled from source and launched in Prism.

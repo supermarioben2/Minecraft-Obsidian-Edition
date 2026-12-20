@@ -49,7 +49,8 @@ Paths are resolved at run time, so no username or home folder is stored in Git.
 - Prism started the game with `minecraft-obsidian.jar` as the only game jar on its launch command.
 - First session, about three minutes: a new world was created, played, paused, saved and closed, with no crash report.
   The only `SEVERE` log line, `Realms: Server not available!`, also appears in the unmodified 1.6.4 instance.
-- **Not yet tested:** reopening a saved world, opening to LAN, joining a server, and loading resource packs.
+- Second session: the saved world reopened and closed without errors.
+- **Not yet tested:** opening to LAN, joining a server, and loading resource packs.
 
 ## Consequences
 

@@ -3,9 +3,11 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.5, Fixes & Optimisation Update, Part 1.** It fixes 40 bugs from the original game, with more to come in Part 2.
+**Current version: v0.0.6, Fixes & Optimisation Update, Part 2 of 3.** Single player runs much more smoothly, you can measure how well the game runs, and 11 more bugs are fixed. Part 3 is still to come.
 
 - [What's different](#whats-different)
+- [Smoother single player](#smoother-single-player)
+- [Measuring performance](#measuring-performance)
 - [Bugs we've fixed](#bugs-weve-fixed)
 - [Good to know](#good-to-know)
 - [Installing](#installing)
@@ -16,17 +18,40 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
-- **Fewer bugs:** 40 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
+- **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
+- **Fewer bugs:** 51 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Working skins and capes:** they stopped loading in the original 1.6.4.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
 
+## Smoother single player
+
+Since Minecraft 1.3, single player has run a small server in the background, with its own clock. The two clocks drifted apart, so mobs, dropped items and arrows moved in little jerks and were shown a fraction of a second behind where they really were.
+
+In Obsidian Edition, the game and its server take turns again, as single player did before 1.3:
+
+- Mobs, items and arrows move evenly and are shown exactly where they are.
+- When you hit a mob, it's knocked back straight away.
+- Mobs no longer jitter when you walk past them.
+- If the game gets busy (for example while it makes new land), it doesn't slow down. Blocks you've mined stay mined, and you're not pulled back while walking.
+
+This only applies to single player. Worlds opened to LAN and servers work as in the original game.
+
+## Measuring performance
+
+**FPS counter and graph:** turn it on in **Options > Video Settings > Show FPS**. Choose a counter, a graph of how long each frame took, or both. It's off by default.
+
+**Benchmark:** type `/benchmark` in chat to start recording, play for a while, then type it again. The game saves a report in the `benchmarks` folder of your game folder. It shows your average frame rate, how bad the slowest moments were, any stutters and what caused them, and a line for each second. Leaving the world also saves it.
+
+It's handy for comparing settings, or for telling us exactly where the game slowed down. The report includes your graphics card, settings and position in the world, but no names. [More about benchmarks.](docs/benchmarks.md)
+
 ## Bugs we've fixed
 
 These bugs are in the original 1.6.4. Mojang fixed most of them in later versions, but never in 1.6.4 itself.
 
-The MC numbers are from Mojang's public bug tracker. You can look any of them up at [bugs.mojang.com](https://bugs.mojang.com).
+The MC numbers are from Mojang's public bug tracker. You can look any of them up at [bugs.mojang.com](https://bugs.mojang.com). "No report" means we couldn't find one.
 
 ### Animals
 
@@ -41,6 +66,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Saddling a pig makes a sound. | MC-28405 |
 | Swapping a horse's armour makes a sound. | MC-28625 |
 | Shearing a mooshroom makes a sound. | MC-29088 |
+| Mobs in single player are shown where they really are, and no longer jitter when you walk past or hit them. | No report |
 
 ### Monsters and villagers
 
@@ -57,7 +83,9 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | What's better now | Bug |
 | --- | --- |
 | If you switch to your sword and hit straight away, you do sword damage. Before, the hit counted as the item you held a moment earlier. | MC-28289 |
-| Protection armour no longer protects you from starving. | MC-944 |
+| Protection armour and the Resistance effect no longer protect you from starving. | MC-944 |
+| Extra hearts from armour you're wearing are no longer lost when your world loads. This goes for mobs too. | MC-17876 |
+| In single player, a mob you hit is knocked back straight away, and doesn't jump back. | No report |
 | Water in a cauldron puts you out if you're on fire. It uses up one level of water. | MC-3871 |
 
 ### Building and blocks
@@ -72,6 +100,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | TNT no longer destroys flowing lava, just as it never destroyed still lava. | MC-30070 |
 | Spawn eggs work on lava as well as water. | MC-31031 |
 | New fireworks stack with the ones you made earlier. | MC-13565 |
+| Blocks you've mined no longer reappear when the game is busy. | No report |
 
 ### Getting around
 
@@ -80,6 +109,16 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Boats glide through lily pads and break them, instead of falling apart themselves. | MC-16435 |
 | Nether portals light even if there's extra obsidian next to the frame. | MC-10077 |
 | After you go through a portal, other players see you where you really are. Before, you could appear about 50 blocks away. | MC-29424 |
+| Riding a minecart round a corner, your view turns with the cart again. | MC-201 |
+| Minecart sounds no longer stutter, or start slow and low. | No report |
+| In single player, you're no longer pulled back while walking when the game is busy. | No report |
+
+### Light and graphics
+
+| What's better now | Bug |
+| --- | --- |
+| No more black patches of darkness under overhangs and trees, in lakes and in the distance. | No report |
+| Movement is smooth at high frame rates. Before, the game timed frames only to the nearest thousandth of a second. | No report |
 
 ### Weather and sound
 
@@ -107,14 +146,14 @@ These matter if you use cheats, run a server or make maps.
 | A typing mistake in `/weather` no longer changes the weather's timing. | MC-12913 |
 | Breeding gives no experience when the `doMobLoot` rule is off. | MC-28400 |
 | Nether portals don't create zombie pigmen when the `doMobSpawning` rule is off. | MC-4973 |
-| The wither's blue skulls can't destroy command blocks. | MC-29279 |
+| The wither can't destroy command blocks, with its blue skulls or with its body. | MC-29279 |
 
 Want the technical details? See [Vanilla bug fixes](docs/bug-fixes.md). The [changelog](docs/CHANGELOG.md) lists every change in every version.
 
 ## Good to know
 
 - **Your worlds:** worlds from normal 1.6.4 and older versions of Obsidian Edition should open as usual. This is still an early version, so back up any world you care about.
-- **Multiplayer:** you can join normal 1.6.4 servers, and friends with normal 1.6.4 can join you. Many of the fixes run on the computer that hosts the game, so you won't get all of them on a normal 1.6.4 server.
+- **Multiplayer:** you can join normal 1.6.4 servers, and friends with normal 1.6.4 can join you. Many of the fixes run on the computer that hosts the game, so you won't get all of them on a normal 1.6.4 server. Smoother single player is for single player only.
 - **Modern skins:** the game shows them without their outer clothing layers, because 1.6.4 can't draw those.
 - **Windows and Mac:** Obsidian Edition has only been tested on Linux so far. It should work on the others too.
 
@@ -195,7 +234,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.5" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.6" in the bottom left of the main menu.
 
 ## Updating
 

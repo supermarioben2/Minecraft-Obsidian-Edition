@@ -2,7 +2,30 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
-## v0.0.5: Fixes & Optimisation Update, Part 1 (2026-12-20)
+## v0.0.6: Fixes & Optimisation Update, Part 2 of 3 (2026-12-20)
+
+Smooth single player, a benchmark recorder and an FPS display, and 11 more fixes. Each fix was tested against v0.0.5. See [Vanilla bug fixes](bug-fixes.md) and [Benchmarks](benchmarks.md).
+
+### Added
+
+- Smooth single player: the game and its built-in server tick in step, as single player did before 1.3. Every tick shows exactly one server tick, so mobs, items and projectiles move evenly and are one tick behind instead of three to five. The game never waits for the server. Hosted worlds and servers keep vanilla timing. Based on Silver Edition's approach.
+- Benchmark recorder: type `/benchmark` in chat to start recording, and again (or leave the world) to save `benchmarks/benchmark_<date>.txt` with average FPS, 1% and 0.1% lows, frame time percentiles, stutters, server tick times, memory, the slowest frames with what they spent their time on, and one line per second. See [Benchmarks](benchmarks.md).
+- Show FPS (Video Settings, off by default): a frame counter, a frame time graph, or both in one panel. Shows when a benchmark records.
+
+### Fixed
+
+- MC-944: the Resistance effect no longer reduces starvation damage, like Protection since v0.0.5.
+- MC-29279: a wither that is hurt no longer destroys command blocks around it, like its blue skulls since v0.0.5.
+- MC-201: riding a minecart, your view turns with the cart round corners again.
+- Minecart sounds no longer stutter, or start slowed down.
+- MC-17876: extra hearts from worn gear are no longer lost when a world loads.
+- Black patches of darkness under overhangs, in lakes and in the distance: sky light is finished once a chunk's neighbours exist. Chunks are saved with the `LightPopulated` tag.
+- Blocks you mined no longer come back when the server lags, and the player at this computer is no longer rubber-banded.
+- Mobs and items are shown at their exact places in single player, and mobs no longer jitter when you walk past or hit them.
+- Knockback in single player no longer shows a tick late or snaps back.
+- Frames are timed to the microsecond instead of the millisecond.
+
+## v0.0.5: Fixes & Optimisation Update, Part 1 of 3 (2026-12-20)
 
 Fixes 40 bugs from the original 1.6.4. Each fix was tested against v0.0.4. The second release on GitHub, and the first that players can build and install themselves.
 

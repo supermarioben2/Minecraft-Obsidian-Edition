@@ -4,6 +4,115 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.6
+
+Part 2 of 3 of the fixes & optimisation update. The first two finish fixes from v0.0.5.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-944 (rest) | The Resistance effect reduced starvation damage, and Resistance V stopped it completely | Resistance no longer applies to starvation | 1.9, which made starvation ignore Resistance |
+| MC-29279 (rest) | A wither that was hurt destroyed command blocks around it | Its body spares command blocks, as its skulls do | 1.7. No separate bug report was found |
+| MC-201 | Riding a minecart round a corner, your view stayed facing the old way | Your view turns with the cart again | Later versions |
+| No report | Minecart sounds stuttered, or started very slow and low and took 20 seconds to reach full speed | The sound starts at full pitch and is never stopped on the tick it starts | Later versions |
+| MC-17876 | Extra hearts from worn gear were lost each time a world loaded, for players and mobs | The health is given back once the gear counts again | Still open in Mojang's tracker |
+| No report | Black patches of darkness under overhangs and trees, in lakes and in the distance | A chunk's sky light is finished once its neighbours exist, and the corrections are sent to players | 1.7, which added a similar step |
+| Smooth single player | Since 1.3, mobs, items and projectiles in single player stuttered and were shown three to five ticks late | The game and its built-in server tick in step, as before 1.3. Each tick shows exactly one server tick, one tick behind | Never in vanilla |
+| No report | Blocks you mined came back when the server lagged | The server counts real time as well as its ticks, and does not send back a block that is about to break | Not checked |
+| No report | Rubber-banding in single player: pulled back when the server's world was behind | The player at this computer is trusted, as vanilla already did for moving too quickly | Not checked |
+| No report | Mobs and items shown in slightly wrong places in single player; mobs jittered when you walked past or hit them | Exact positions in single player, and mobs there are no longer moved a second time on screen | Never in vanilla |
+| No report | Knockback showed a tick late and snapped back | It shows on the next tick, where the server has it | Not checked |
+| No report | Frames were timed to the millisecond, so motion was uneven at high frame rates | Timed to the microsecond | Not checked |
+
+### MC-944: Resistance and starvation
+
+- `EntityLivingBase.applyPotionDamageCalculations` skipped Resistance only for falling out of the world. It now skips starvation too.
+- Nothing else changes: every other kind of damage is reduced exactly as before, and Protection still works with Resistance against them.
+- Starving is now the same with or without the effect: down to 10 health on Easy, 1 on Normal, and death on Hard.
+
+### MC-29279: the wither's body
+
+- After it is hurt, the wither breaks the blocks around it a second later (`EntityWither.updateAITasks`), unless `mobGriefing` is off. It already spared bedrock and End portal blocks, and now spares command blocks.
+- Its explosion when it is made already left command blocks alone, because they are as strong as bedrock.
+
+### MC-201: the view in a minecart
+
+- `Entity.updateRidden` worked out how far the cart turned, but since 1.3.1 it never applied the turn to the rider's view. It also measured the cart's own direction, which flips when a cart reverses.
+- The turn now comes from the rail the cart is on (`EntityMinecart.getRailHeading`) and the way it is moving. A turn of more than 135 degrees in one tick is a cart rolling back, not a corner, so the view does not spin round.
+- Only the player at this computer turns (`EntityPlayerSP.turnsWithMinecart`). Other players and mobs in carts are unchanged, and you can still look round with the mouse.
+- Silver Edition keeps one record for all carts, so another rider nearby can confuse it. Ours keeps one for each rider.
+
+### Minecart sounds
+
+- `SoundUpdaterMinecart` raised the pitch from 0 by a tiny step each tick, so a moving cart sounded slowed down for its first 20 seconds. It now starts at full pitch, like Silver Edition and later versions.
+- On the tick a sound was started, the sound system could still report it as not playing, so the same code stopped it again. Over and over, this made the sound stutter. It is now stopped only when the cart is quiet.
+
+### MC-17876: extra hearts
+
+- When a game is saved, the bonus from worn gear is taken off first (`EntityLivingBase.writeEntityToNBT`). On loading, the health was cut down to the maximum without it, and the gear only counted again a tick later.
+- `EntityLivingBase` now remembers how much was cut on loading and gives it back on that first tick (`updateEquipment`). Health that was below the old maximum is not changed, and health can never go above the real maximum.
+- Health Boost and held items were not affected, because they are saved differently.
+
+### Black sky-light patches
+
+- A chunk's sky light can only be worked out properly when the chunks around it exist. Chunks at the edge of the loaded area, and blocks that trees and lakes from a neighbour placed into them, were left too dark. The game only repaired a few of these later, and never told players' games about the repair.
+- `WorldServer.finishSkyLight` finishes a chunk once every chunk within 2 is loaded and the chunks next to it are fully generated. It checks every column again (`Chunk.recheckAllSkyLightGaps`), then lights any block that is darker than a neighbour allows (`Chunk.relightDarkSpots`).
+- This happens just before a chunk is sent to a player, and for up to 64 chunks a tick in the background. Sections that change are sent again to players who already have them (`PlayerInstance.resendSections`), and so are later repairs made while chunks tick.
+- Finished chunks are saved with the `LightPopulated` tag, the same name later versions use, so this is done once per chunk. Older worlds are finished as you visit them. Older versions of the game ignore the tag.
+- This is our own design. Finishing a chunk takes about 0.4 ms.
+
+### Smooth single player
+
+Since 1.3, single player has run a server on its own thread with its own clock. The game and the server drift apart, so one tick of the game showed the moves of zero, one or two server ticks. To hide that, mobs glided to each new position over three ticks, and so were shown three to five ticks late. This is our own version of Silver Edition's fix, and works the same way (`SinglePlayerTicks`).
+
+- In a single player world that is not open to LAN, each game tick lets the server run one tick (`Minecraft.runTick`, `MinecraftServer.run`). The game reads what that tick sent just before it moves entities, and only whole server ticks (`MemoryConnection.processReadPackets`), so each tick shows exactly one server tick.
+- The game never waits for the server, so it never runs in slow motion. The one exception: when a frame runs two ticks in a row (low frame rates), the second waits up to 10 ms for the server. The server waits for the game for at most a quarter of a second, then goes back to its own clock until the game ticks again.
+- The server reads the player's packets before it ticks the world, not after (`MinecraftServer.updateTimeLightAndEntities`). A hit or a step shows one tick sooner.
+- In step, every move and turn of every entity is sent every tick (`EntityTrackerEntry`). Paintings and item frames are left out, because they never move.
+- Hosted worlds and servers keep vanilla timing. Starting the game with `-Dobsidian.vanillaTicks=true` turns this off, for comparisons.
+- After a frame's ticks run, the frame is drawn as of that moment, not as of before the ticks (`Timer.catchUp`). This applies only in step.
+
+### Exact positions, jittery mobs and knockback
+
+- The server puts each entity's exact position into the packets that move or make it (`Packet30Entity`, `Packet34EntityTeleport`, `Packet24MobSpawn`, `Packet23VehicleSpawn`). These are never written to a network, so the network format is unchanged. A game in the same program receives the very same packet, and uses the exact position instead of one rounded to 1/32 of a block. Item frames and leash knots still go by their block.
+- Mobs glide to the server's position in one tick instead of three.
+- In step, mobs on screen are no longer moved again by the game's own physics (`EntityLivingBase.onLivingUpdate`). A player walking past or a hit used to push them on screen, and the next position from the server pulled them back. Their legs still swing, and they still know when they stand on something. Mobs you ride are left alone.
+- Items, arrows, fireballs and the like still move by themselves on screen. In step, after their own update they are put where the server had them (`Entity.placeAtServerMove`), including on the tick they appear. They used to be a tick ahead on their own guess.
+- Head turns from the server are made during the mob's update, so they stay smooth now that packets are read first.
+
+### Mining and rubber-banding
+
+- `ItemInWorldManager.blockRemoving` counted only server ticks. A server that fell behind (making new land, saving) counted fewer ticks than the player mined for, refused the block and sent it back. Real time now counts too, so nobody can mine faster than a player really can.
+- If the block still needs a moment on the server, it is no longer sent back to the player (`NetServerHandler.handleBlockDig`). It popped back, its cracks were gone, and players mined it again.
+- `NetServerHandler.handleFlying` pulled players back when its own move did not end where the player said ("moved wrongly"). The player at this computer is now trusted, as vanilla already did for moving too quickly. Other players on a LAN world are checked as before.
+- The trust only applies where the land under the player has already been sent to them (`NetServerHandler.landSentAt`). After a teleport, a respawn or fast flying, the game may not have the ground yet, and the player falls on screen. There the server still puts them back on top, as vanilla does. Silver Edition trusts the host everywhere.
+
+### Frame timing
+
+`Timer.updateTimer` read the clock in whole milliseconds, so how far a frame was between two ticks jumped in steps of a fiftieth. It now reads it to the microsecond.
+
+### Testing v0.0.6
+
+Compared with v0.0.5, in a real game server without internet (`work/tests/run_sim8.sh` and `run_sim9.sh`) and in the real game (`run_cli2.sh` and `run_cli3.sh`).
+
+| Bug | Before | After |
+| --- | --- | --- |
+| MC-944 | A player starving on Hard lost 8, 6, 4, 2 and 0 health from 10 hits, with Resistance I to V | 10 at every level. Every other kind of damage is reduced exactly as before |
+| MC-29279 | 0 of 165 command blocks left around a hurt wither | 165 of 165. Stone and obsidian are still broken, and bedrock still is not. Of all blocks, only command blocks changed. Nothing changes with `mobGriefing` off |
+| MC-201 | Riding a powered loop, the cart turned 1901 degrees and the view 0 | The view turned with the cart and stayed side-on to the track on every straight. On straight track, after reversing and with the mouse, nothing changes |
+| Minecart sound | Pitch started at 0 and was 0.14 after 3 seconds. With a stand-in sound system that answers at once, the sound was started and stopped 259 times and silent the whole ride | Pitch 1.0 from the start. Started twice, stopped once, never silent, however late the sound system answers |
+| MC-17876 | After saving and loading, a player with a +10 helmet went from 30/30 to 20/30, and so did a zombie. In the real game, 44/44 became 34/44 | Both keep 30/30, and 44/44 in the real game. A hurt player keeps the same health. Health Boost and held items stay as they were |
+| Sky light | Within 64 blocks of spawn, 580 to 780 blocks were too dark on screen, compared with light worked out again from scratch | 0 to 25 blocks. On the server, 19 to 34 became 0 to 18. Server tick time is unchanged |
+| Smooth single player | Each game tick saw 1 server tick in 196 of 200 and 2 in 4. A pig moved by the server was shown 3 ticks late and up to 0.51 blocks off, and moved evenly in 115 of 190 ticks | 1 server tick in every game tick. The pig was 1 tick late and exactly in place, and moved evenly in all 194 ticks. Frame rate and server tick time are unchanged |
+| Positions | Items were up to 0.41 blocks off, arrows up to 16.8, a cow you walk into up to 0.18 | Items 0.05, arrows and the cow exactly in place |
+| Knockback | A hit cow first moved on screen 4 ticks after the hit | 2 ticks after the hit, which is the next tick, exactly where the server had it |
+| Slow server | With each server tick slowed to 70 ms, the game kept 19.5 ticks a second; a hit cow snapped back 0.05 | The game kept 19.6 ticks a second, so nothing runs in slow motion; no snapping back |
+| Mining | With each server tick slowed to 150 ms, both mined dirt blocks came back and the player was stuck behind them | Nothing came back, and the player walked straight through |
+| Rubber-banding | Walking where only the server still had a block: pulled back, stuck at 2.8 blocks | Not pulled back, walked on to 9.1 blocks |
+| Teleporting | Teleported 4 times onto land the game had not received yet: put back on top 4/4 | The same (4/4). Trusting the host everywhere left the player a block deep in the ground 4/4 |
+| Other | Pausing stops the world. Going to the Nether and back, opening to LAN (vanilla timing again), quitting and opening the world again all work | The same |
+
+All earlier tests give the same results as v0.0.5, apart from random variation.
+
 ## v0.0.5
 
 | Bug | What was wrong | Fix | Mojang fixed it in |
@@ -54,7 +163,7 @@ The fixes are written for this project. [Minecraft Silver Edition](https://githu
 
 ### MC-944: starvation
 
-Only starvation and only Protection are affected. The Resistance effect still reduces starvation, as in the original.
+Only starvation and only Protection are affected. Resistance is covered in v0.0.6.
 
 ### MC-1105: villagers and rain
 
@@ -193,7 +302,7 @@ Each parent's markings have 2 chances in 5, and the last one picks any of the fi
 
 ### MC-29279: command blocks
 
-Only the skulls are covered. The wither itself can still break command blocks by flying into them after it is hurt (`EntityWither.updateAITasks`).
+Only the skulls are covered. The wither's body is covered in v0.0.6.
 
 ### MC-29321: music discs
 

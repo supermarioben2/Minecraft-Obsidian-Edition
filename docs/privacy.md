@@ -48,6 +48,8 @@ Existing files are renamed automatically.
 
 World names, resource pack names, seeds and coordinates can still appear in logs and crash reports.
 
+- **Benchmark reports** (from v0.0.6, only when you type `/benchmark`): the Java version, operating system name, CPU thread count, memory, graphics card name, window size, video settings, and the player's position each second. No names, folders or addresses. Check a report before sharing it if the position matters to you. See [Benchmarks](benchmarks.md).
+
 ## Outside the game's control
 
 - The launcher keeps its own account files and logs.

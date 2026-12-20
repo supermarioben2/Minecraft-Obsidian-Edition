@@ -2,6 +2,27 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.4: OPSec Update (2026-12-20)
+
+Built, tested automatically, and played from Prism without problems. The first GitHub release; its notes cover everything since v0.0.1-test.
+
+### Added
+
+- Menu background setting: choose from 92 blocks, with search and live preview, under Video Settings. See [Menu background](menu-background.md).
+
+### Changed
+
+- Obsidian replaces dirt as the default menu background.
+- Background blocks are half their old size in menus and a quarter in the credits, and follow the GUI Scale setting everywhere.
+- Scrolling lists show a see-through black box over a still background, instead of a second background that scrolls.
+- The window title and main menu now say "Minecraft: Obsidian Edition v0.0.4".
+
+### Tested
+
+- In the running game, from 640x480 to 4K and at two GUI scales: search, clicking, scrolling, reset, saving, reopening the game, and use inside a world.
+- The world, server, resource pack, language, general statistics, superflat and Realms lists display correctly. The Blocks and Items statistics tabs are untested.
+- All 92 blocks load. Invalid settings and damaged resource packs fall back to obsidian, or to a plain color if obsidian is damaged too.
+
 ## v0.0.3 (2026-12-20)
 
 Built and installed in Prism. Played from Prism without problems before the skin fix was added; the skin fix is tested automatically only.

@@ -56,6 +56,30 @@ final class SkinLookup {
 		return getTextureAddress(getTextures(name, proxy), kind);
 	}
 
+	/** Whether this is the address of a skin made for slim arms. Asks nothing: only knows players already looked up. */
+	static boolean isSlimSkin(String address) {
+		if(!address.startsWith(OLD_SKIN_ADDRESS) || !address.endsWith(".png")) {
+			return false;
+		}
+
+		JsonObject[] result;
+		synchronized(players) {
+			result = (JsonObject[])players.get(address.substring(OLD_SKIN_ADDRESS.length(), address.length() - 4));
+		}
+
+		if(result == null) {
+			return false;
+		}
+
+		synchronized(result) {
+			try {
+				return "slim".equals(result[0].getAsJsonObject("SKIN").getAsJsonObject("metadata").get("model").getAsString());
+			} catch (RuntimeException e) {
+				return false; // no such entry: a skin with normal arms
+			}
+		}
+	}
+
 	/** The skin and cape download at the same time, so they share one lookup per player. */
 	private static JsonObject getTextures(String name, Proxy proxy) throws IOException {
 		JsonObject[] result;

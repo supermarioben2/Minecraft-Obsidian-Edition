@@ -1,5 +1,5 @@
 {
- "version": "v0.0.6",
+ "version": "v0.0.7",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -313,6 +313,119 @@
     }
    ]
   },
+  "net/minecraft/src/BlockFluid.java": {
+   "before": "bc04d8124179667c275f3c0c9e1fdff2d02e0c8b36e7c17372159eb904e54e24",
+   "after": "f21a736a7c2eb55d5511581ec05ca1b3b67f8728864de406f4375c267000e823",
+   "edits": [
+    {
+     "line": 399,
+     "count": 1,
+     "check": "40bb999af5dd22bf",
+     "write": [
+      [
+       0,
+       8
+      ],
+      "spawnParticleForAll",
+      [
+       21,
+       135
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockLeaves.java": {
+   "before": "e097b33447acf4f55fc71f699ef6d6886c83d44323cfa1043de7290ebed679b9",
+   "after": "586c925dd42b3fd7bc6f5de7d8bd498db16c9f861f23b7a0dd9c64fb439f781b",
+   "edits": [
+    {
+     "line": 10,
+     "count": 1,
+     "check": "24d8b0359d65778e"
+    },
+    {
+     "line": 75,
+     "count": 7,
+     "check": "9c7685528c6a0be5",
+     "write": [
+      [
+       19,
+       27
+      ],
+      "var7 = LeafSupport.REACH",
+      [
+       38,
+       48
+      ],
+      "if(!",
+      [
+       1894,
+       1923,
+       "file"
+      ],
+      "var7, var3 - var7, var4 - var7, var2 + var7, var3 + var7, var4 + var7)",
+      [
+       157,
+       166
+      ],
+      "return; // decide once the land around is loaded; vanilla used the answer of the last leaf it checked"
+     ]
+    },
+    {
+     "line": 84,
+     "count": 72,
+     "check": "7e3e53953c97e342",
+     "write": [
+      [
+       15,
+       22
+      ],
+      "LeafSupport.isHeldUp(",
+      [
+       22,
+       26
+      ],
+      ", ",
+      [
+       44,
+       48
+      ],
+      [
+       55,
+       61
+      ],
+      [
+       68,
+       74
+      ],
+      [
+       120,
+       124
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockLog.java": {
+   "before": "e140df445c9f13e412dbc625b4fdca118450e35f2e22b156a8b9ae0fc347f08a",
+   "after": "3a846808d49795739cb8786964b125f0f37f475c9c7d7ed219d058e8a42a3562",
+   "edits": [
+    {
+     "line": 24,
+     "count": 1,
+     "check": "f40a4c0db768bbae",
+     "write": [
+      "\t\tint",
+      [
+       6,
+       14
+      ],
+      "LeafSupport.REACH; // vanilla 4; every leaf this log may have held up has to check again"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/BlockPortal.java": {
    "before": "0acb07a0b48987a265c15cf9c8f2778b03593d16b418eb049baa5056dfdad477",
    "after": "817c3dab5a4340e4c429b0af0be8c333277489c8595217749c5da1df1e4a212d",
@@ -520,6 +633,44 @@
     }
    ]
   },
+  "net/minecraft/src/BlockPumpkin.java": {
+   "before": "82b3b8c21f5ad4c39cf19c7e7fba2fbed16823733dddc62aa29b685099ecbd2a",
+   "after": "44f461b1759f62c2646a061cf605511b923b233056a98acef448cbab34b0f38e",
+   "edits": [
+    {
+     "line": 34,
+     "count": 1,
+     "check": "dca9aaf07dd58306",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "spawnParticleForAll",
+      [
+       22,
+       176
+      ]
+     ]
+    },
+    {
+     "line": 57,
+     "count": 1,
+     "check": "73b2ea6ba8c1fc7f",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "spawnParticleForAll",
+      [
+       23,
+       179
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/BlockRedstoneLight.java": {
    "before": "0254767d73c0a30ac7a12cea440c2c4648b12067d3d5a2b3ba35ea32f92a1037",
    "after": "e7d03fa819f2a39c5bcf6b6fd3c31341646fd313b8295dfda5584996da83e23f",
@@ -540,9 +691,100 @@
     }
    ]
   },
+  "net/minecraft/src/BlockRedstoneTorch.java": {
+   "before": "8183e96497acda03ec4845bb61491e402df28b893affb281ac34a4f3779186d2",
+   "after": "e36ee06a728e4a070deb0192fc09c310d27e1a716f476b825a3a82672a3e8ce4",
+   "edits": [
+    {
+     "line": 108,
+     "count": 1,
+     "check": "69fa76183c55d7dd",
+     "write": [
+      [
+       0,
+       11
+      ],
+      "spawnParticleForAll",
+      [
+       24,
+       72
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockSand.java": {
+   "before": "175f860bbdb6391e9f6bc3a19744737a7ffe06d815a15dcd83835031a2643baf",
+   "after": "2854f6b71c15dd2c7232fd31e82e4f90744625850ee72afcc8202c1b7b86b903",
+   "edits": [
+    {
+     "line": 17,
+     "count": 1,
+     "check": "6baa06047c977cba",
+     "write": [
+      "\t\t// World generation puts most sand and gravel on solid ground. Vanilla still queued a check for each block,\n\t\t// so exploring filled the queue with millions and every other update (redstone, water) waited behind them.\n\t\t",
+      [
+       949,
+       967,
+       "file"
+      ],
+      "|| var1.isRemote || ",
+      [
+       870,
+       910,
+       "file"
+      ],
+      ") {\n\t",
+      [
+       0,
+       80
+      ],
+      "\n\t\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockSkull.java": {
+   "before": "b071da322417cbfe05fb54d1a33ad5993b2bc9f8187ab1ae1b1d19117f2518c9",
+   "after": "f7f7bc1a316fdfc977524211d3f56fc23d1872f93d4329c979e8e1a51e5eb376",
+   "edits": [
+    {
+     "line": 132,
+     "count": 1,
+     "check": "17ad0ef348a35ac7",
+     "write": [
+      [
+       0,
+       11
+      ],
+      "spawnParticleForAll",
+      [
+       24,
+       193
+      ]
+     ]
+    },
+    {
+     "line": 166,
+     "count": 1,
+     "check": "c276f3af4bd42c3a",
+     "write": [
+      [
+       0,
+       11
+      ],
+      "spawnParticleForAll",
+      [
+       24,
+       193
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
-   "after": "fd9560c854542613827981b92630e7081a4a671f765c646b6cc6193b5fb8e844",
+   "after": "8923a0fe66770bab4b6badcccd058506c45307c2cf0351963411de0d5b9b886d",
    "edits": [
     {
      "line": 25,
@@ -582,6 +824,49 @@
        "file"
       ],
       ", var3 >> 4);\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 470,
+     "count": 0,
+     "check": "22804678e9bbf2c2",
+     "write": [
+      "\t\t\t// Nether light: only worlds without a sky have their block light finished later (WorldServer.finishSkyLight)\n\t\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "skyLightChanges != null ",
+      [
+       6351,
+       6368,
+       "file"
+      ],
+      [
+       14213,
+       14234,
+       "file"
+      ],
+      "var6",
+      [
+       13355,
+       13401,
+       "file"
+      ],
+      "!= ",
+      [
+       6452,
+       6478,
+       "file"
+      ],
+      "noteSkyLightChange",
+      [
+       22688,
+       22719,
+       "file"
+      ],
+      ", var3 >> 4);\n\t\t\t}\n"
      ]
     },
     {
@@ -727,19 +1012,63 @@
       ],
       "var6, var8, var7);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n"
      ]
+    },
+    {
+     "line": 905,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Nether light: this chunk's light is the server's work, there is nothing to check. */\n\tvoid skipRelightChecks",
+      [
+       26475,
+       26507,
+       "file"
+      ],
+      "4096;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ChunkProviderHell.java": {
+   "before": "80c540ec8b35891262eb982ebdb3a2f0952eb5d5d02900d8855e4ae65946afeb",
+   "after": "2ed834ce7a2279b68f44bf2851046aa09ebb90e1e97958ac2ac77a2d843e1b94",
+   "edits": [
+    {
+     "line": 194,
+     "count": 1,
+     "check": "21b4cbefa3c803a6",
+     "write": [
+      "\t\t// Nether light: WorldServer.finishSkyLight works it out once, instead of 512 ticks of checks"
+     ]
     }
    ]
   },
   "net/minecraft/src/ChunkProviderServer.java": {
    "before": "6fe2ed55a2fd2b22d83576b7dd75d8e20d62c0558b99ee5334df6b9451db0cb6",
-   "after": "fb4e93e3aafdaebf677333b82d4262f8d0b9b2e2742b5d640f61618b47e3538c",
+   "after": "4b379fa577b191fb03c4c228b5f7566e411f93d8362b540249ff6c37b45e96e2",
    "edits": [
     {
-     "line": 182,
+     "line": 146,
+     "count": 0,
+     "check": "6310ade38ea6bbe5",
+     "write": [
+      "\t\t\t\tboolean var5 = this.worldObj.startRecordingNewLand();"
+     ]
+    },
+    {
+     "line": 147,
+     "count": 0,
+     "check": "5df09b19777ee8b5",
+     "write": [
+      "\t\t\t\tif(var5) {\n\t\t\t\t\tthis.worldObj.keepRecordedLight();\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 180,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t/** Black sky-light patches: every loaded chunk. */\n\tList getLoadedChunks() {\n\t\treturn this.g;\n\t}\n"
+      "\t}\n\n\t/** Black sky-light patches: every loaded chunk. */\n\tList getLoadedChunks() {\n\t\treturn this.g;"
      ]
     }
    ]
@@ -886,6 +1215,112 @@
        86
       ],
       "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EffectRenderer.java": {
+   "before": "2c2057c400604626e458780be2bf77147f6365a48e737ae6805bbefe21ec6e66",
+   "after": "d0a5b8b4f9421fb12274fdf77bf5378b3425e67d9a82024c6cd9ac8b8eab3bd8",
+   "edits": [
+    {
+     "line": 13,
+     "count": 0,
+     "check": "2dc2f5ac709f8d88",
+     "write": [
+      "\t/** Particles and water: the last round of checks, null when a tick has moved the particles since. */\n\tprivate BehindWater behindWater;\n\tprivate int waterRound;"
+     ]
+    },
+    {
+     "line": 37,
+     "count": 0,
+     "check": "c32881c85d8ea6fa",
+     "write": [
+      "\t\tthis.behindWater = null;"
+     ]
+    },
+    {
+     "line": 50,
+     "count": 0,
+     "check": "2dd5ee08865b9ee6",
+     "write": [
+      "\t\tthis.",
+      [
+       1091,
+       1107,
+       "file"
+      ],
+      "var1, var2, (BehindWater)null);\n\t}\n\n\t/** Particles and water: draws the particles that may be seen through water or another see-through block, before it is drawn. */\n\tpublic void renderParticlesBehindWater",
+      [
+       1106,
+       1136,
+       "file"
+      ],
+      "double var3 ",
+      [
+       1374,
+       1442,
+       "file"
+      ],
+      " + (double)",
+      [
+       1149,
+       1166,
+       "file"
+      ],
+      "objectX;\n\t\tdouble var5 ",
+      [
+       1466,
+       1534,
+       "file"
+      ],
+      " + (double)",
+      [
+       1149,
+       1166,
+       "file"
+      ],
+      "objectY;\n\t\tdouble var7 ",
+      [
+       1558,
+       1626,
+       "file"
+      ],
+      " + (double)",
+      [
+       1149,
+       1166,
+       "file"
+      ],
+      "objectZ;\n\t\tif(this.behindWater == null || this.behindWater.cameraMoved(var3, var5, var7)) {\n\t\t\tthis.behindWater = new BehindWater(var1.worldObj, var3, var5, var7, ++this.waterRound);\n\t\t}\n\n\t\tthis.",
+      [
+       1091,
+       1107,
+       "file"
+      ],
+      "var1, var2, this.behindWater);\n\t}\n\n\tpublic boolean hasParticles() {\n\t\treturn !this.c[0].isEmpty() || !this.c[1].isEmpty() || !this.c[2].isEmpty();\n\t}\n\n\tprivate ",
+      [
+       1086,
+       1130,
+       "file"
+      ],
+      ", BehindWater var12) {"
+     ]
+    },
+    {
+     "line": 83,
+     "count": 0,
+     "check": "9a3f647c6ad4b93b",
+     "write": [
+      "\t\t\t\t\tif(var12 != null && !var12.mayHide(var11)) {\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 119,
+     "count": 0,
+     "check": "1070d309d9c081c9",
+     "write": [
+      "\t\tthis.behindWater = null;"
      ]
     }
    ]
@@ -1208,8 +1643,24 @@
   },
   "net/minecraft/src/EntityAIMate.java": {
    "before": "f1b9af13701745fc1f8ed2d28951e738bcbc58a5bda7e14dca3882d8bda3144a",
-   "after": "872d8145e36fad0ecb09c0a2d568a2eaab4214cb41069bd5fa02121be8c36e18",
+   "after": "d7f5f806156ed31ad1b28d9657761921106d95cd747524f89c57cc019afd86ac",
    "edits": [
+    {
+     "line": 82,
+     "count": 1,
+     "check": "0e659478db7aa723",
+     "write": [
+      [
+       0,
+       18
+      ],
+      "spawnParticleForAll",
+      [
+       31,
+       362
+      ]
+     ]
+    },
     {
      "line": 85,
      "count": 1,
@@ -1269,6 +1720,44 @@
        "file"
       ],
       "posZ));\n\t\t\treturn var1.canSpawnLightningBolt() || var1.getEnableSnow();"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityAnimal.java": {
+   "before": "bb1bad50fcb0cb0d8448617a0b519d4499b952094aa72b2990f54fde5f784f8f",
+   "after": "d0e57ff99bc2196cc4f614b8d557d209c01478f06577636d3c70fd9f5dd8ea24",
+   "edits": [
+    {
+     "line": 70,
+     "count": 1,
+     "check": "de9f0e49901e4579",
+     "write": [
+      [
+       0,
+       20
+      ],
+      "spawnParticleForAll",
+      [
+       33,
+       293
+      ]
+     ]
+    },
+    {
+     "line": 105,
+     "count": 1,
+     "check": "d5716482dbdac608",
+     "write": [
+      [
+       0,
+       18
+      ],
+      "spawnParticleForAll",
+      [
+       31,
+       291
+      ]
      ]
     }
    ]
@@ -1339,7 +1828,7 @@
   },
   "net/minecraft/src/EntityDragon.java": {
    "before": "bde38d1250e705c51c713a607a8eada51744e3a6f144a4086711e30ebb79102c",
-   "after": "d9782fc1c2320965415f01a120588e947ae4e8daf88e47f369007ba0bf7b37ae",
+   "after": "aaf82d41586c9ec71ee3bb9d07711be9cdad7ec53d9ccb7c2460219ed59286e1",
    "edits": [
     {
      "line": 129,
@@ -1381,13 +1870,142 @@
       ],
       "\n\t\t}\n\n\t\tif(var8 != null && !isCreativePlayer(var8)) {\n\t\t\tthis.target = var8;"
      ]
+    },
+    {
+     "line": 390,
+     "count": 1,
+     "check": "6215770228f9d55f",
+     "write": [
+      [
+       0,
+       17
+      ],
+      "spawnParticleForAll",
+      [
+       30,
+       86
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityEnderman.java": {
+   "before": "3642029cf5e9834aeb954f39ed880c6fb11203f62d1f264ce80546897c5b4c08",
+   "after": "52e6f7394794f67053d9657b6bfb218ba60845fd488d6534b54aec8436d2935f",
+   "edits": [
+    {
+     "line": 139,
+     "count": 1,
+     "check": "c841adb259d4737e",
+     "write": [
+      "\t\t// Server effects: only the server teleports it. A client in the rain moved its own copy to a different\n\t\t// random place, with a trail pointing there, until the server put it right.\n",
+      [
+       0,
+       4
+      ],
+      [
+       3219,
+       3247,
+       "file"
+      ],
+      [
+       4,
+       38
+      ],
+      ") {"
+     ]
+    },
+    {
+     "line": 242,
+     "count": 1,
+     "check": "fb8b9b008e083eb2",
+     "write": [
+      [
+       0,
+       18
+      ],
+      "spawnParticleForAll",
+      [
+       31,
+       108
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntityFX.java": {
+   "before": "9d849900765c5782d368e81c03685c5da0e690626a83c6e1a41e8b432bcb2d9f",
+   "after": "1e291563dc9a574ec878acb421f14d5cf474b7e187f4b542f0a76924932e8066",
+   "edits": [
+    {
+     "line": 16,
+     "count": 0,
+     "check": "f98b9fa2e9826c80",
+     "write": [
+      "\t/** Particles and water: the round this particle was last checked in, and the results of that check and the one before. */\n\tint waterRound;\n\tboolean behindWater;\n\tboolean wasBehindWater;"
+     ]
     }
    ]
   },
   "net/minecraft/src/EntityGhast.java": {
    "before": "dc6a12b77eb5e63d646d7f74278525fdf5c83daf72f732e7512e3d9ccbfc9b1a",
-   "after": "1f0727c16086a286ce323301667b712f76c5834f6647da22574c5871dfc259b3",
+   "after": "6b1dbf6de6049051c7c46f7f88fb98576365635b0f5413ca981a5e48911bc793",
    "edits": [
+    {
+     "line": 39,
+     "count": 0,
+     "check": "1fa07576d50b27d2",
+     "write": [
+      "\t\t",
+      [
+       1071,
+       1098,
+       "file"
+      ],
+      "17, Byte.valueOf(NO_COUNTER));\n\t}\n\n\t// Ghast swell (MC-165038): a ghast grows with its attack counter before it shoots. Since 1.3 only the server\n\t// had the counter, so ghasts never swelled. The server now shares it (slot 17; unmodified clients ignore it).\n\tprivate static final byte NO_COUNTER = -128;\n\n\tpublic void onUpdate() {\n\t\tif(",
+      [
+       4419,
+       4448,
+       "file"
+      ],
+      [
+       1457,
+       1504,
+       "file"
+      ],
+      "\tbyte var1 ",
+      [
+       4459,
+       4501,
+       "file"
+      ],
+      "17);\n\t\t\tif(var1 != NO_COUNTER) {\n\t\t\t\t",
+      [
+       4111,
+       4132,
+       "file"
+      ],
+      "var1;\n\t\t\t} else {\n\t\t\t\t// A server without it: count the last half of the swell, while the ghast shows its shooting face.\n\t\t\t\t",
+      [
+       4111,
+       4132,
+       "file"
+      ],
+      "this.",
+      [
+       514,
+       531,
+       "file"
+      ],
+      "? Math.min(20, Math.max(10, ",
+      [
+       1482,
+       1500,
+       "file"
+      ],
+      ") + 1) : 0;\n\t\t\t}\n\t\t}\n\n\t\tsuper.onUpdate();"
+     ]
+    },
     {
      "line": 77,
      "count": 1,
@@ -1409,6 +2027,42 @@
        "file"
       ],
       ") {"
+     ]
+    },
+    {
+     "line": 127,
+     "count": 0,
+     "check": "89253640d749830a",
+     "write": [
+      "\t\t\t}\n\n\t\t\tif(",
+      [
+       542,
+       582,
+       "file"
+      ],
+      "17) != (byte)",
+      [
+       1482,
+       1500,
+       "file"
+      ],
+      [
+       4583,
+       4621,
+       "file"
+      ],
+      "17",
+      [
+       1100,
+       1121,
+       "file"
+      ],
+      [
+       1482,
+       1500,
+       "file"
+      ],
+      "));"
      ]
     }
    ]
@@ -1501,7 +2155,7 @@
   },
   "net/minecraft/src/EntityLivingBase.java": {
    "before": "4a2b59545dfd9ec75e91c012bae5a8289ab65f8639b0836050f10c5685e86bd4",
-   "after": "ee6d48e9addb37d90a2a132da114a744177614eed01ff828b5cd6233c74970d6",
+   "after": "ecd723276baa0647dce500336bab55900a8a6644ebc580d10a985cda65b41580",
    "edits": [
     {
      "line": 13,
@@ -1516,7 +2170,7 @@
      "count": 0,
      "check": "383b9cfce59ef615",
      "write": [
-      "\t// Smooth single player: a head turn from the server, waiting for this mob's update.\n\tprivate float serverHeadYaw;\n\tprivate boolean serverHeadYawWaiting;"
+      "\t// Smooth single player: a head turn from the server, waiting for this mob's update.\n\tprivate float serverHeadYaw;\n\tprivate int serverHeadYawSteps;"
      ]
     },
     {
@@ -1749,13 +2403,31 @@
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t\tif(this.serverHeadYawWaiting) {\n\t\t\tthis.serverHeadYawWaiting = false;\n\t\t\t",
+      "\t\tif(this.serverHeadYawSteps == 1) {\n\t\t\t",
       [
        2777,
        2805,
        "file"
       ],
-      "serverHeadYaw;\n\t\t}\n"
+      "serverHeadYaw;\n\t\t} else if(this.serverHeadYawSteps > 1) {\n\t\t\t",
+      [
+       2777,
+       2798,
+       "file"
+      ],
+      "+",
+      [
+       37999,
+       38038,
+       "file"
+      ],
+      "serverHeadYaw - ",
+      [
+       2777,
+       2797,
+       "file"
+      ],
+      ") / (float)this.serverHeadYawSteps;\n\t\t}\n\n\t\tif(this.serverHeadYawSteps > 0) {\n\t\t\t--this.serverHeadYawSteps;\n\t\t}\n"
      ]
     },
     {
@@ -1776,13 +2448,7 @@
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t/** Smooth single player: the head turn the server sent, made during this mob's next update so that it is drawn smoothly. */\n\tvoid setServerHeadYaw",
-      [
-       16320,
-       16342,
-       "file"
-      ],
-      "serverHeadYaw = var1;\n\t\tthis.serverHeadYawWaiting = true;\n\t}\n\n\t/** Smooth single player: a mob on the client, in step with the server, that nobody here rides or controls. */\n\tprivate boolean followsServerExactly(",
+      "\t/** Smooth single player: the head turn the server sent, made during this mob's next update so that it is drawn smoothly.\n\t * Head turns: elsewhere the server sends it every 3 ticks at most, so it is spread over 3 updates. */\n\tvoid setServerHeadYaw(float var1, int var2) {\n\t\tthis.serverHeadYaw = var1;\n\t\tthis.serverHeadYawSteps = var2;\n\t}\n\n\t/** Smooth single player: a mob on the client, in step with the server, that nobody here rides or controls. */\n\tprivate boolean followsServerExactly(",
       [
        42859,
        42886,
@@ -2037,7 +2703,7 @@
   },
   "net/minecraft/src/EntityRenderer.java": {
    "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
-   "after": "4650b9d8c245552035cc7a9b075172a94b75906bd7c033204d028bbf59389f22",
+   "after": "c5ea52ea794ee39e0ad77b28f418a79a99f7a52b56398b6293b7a80eab26a01c",
    "edits": [
     {
      "line": 783,
@@ -2054,12 +2720,137 @@
      "write": [
       "\n\t\t\t\tBenchmark.end(Benchmark.CHUNKS, var23);"
      ]
+    },
+    {
+     "line": 815,
+     "count": 1,
+     "check": "403b4192c42b81b0",
+     "write": [
+      "\t\t\t\t// Particles and water: here only those that may show through water; all of them after the water\n\t\t\t\tif(var6.hasParticles() && var5.seesThroughBlocks()) {\n\t",
+      [
+       0,
+       9
+      ],
+      "renderParticlesBehindWater",
+      [
+       24,
+       37
+      ],
+      "\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 865,
+     "count": 0,
+     "check": "33bdb3385a0a90a5",
+     "write": [
+      "\t\t\t",
+      [
+       29628,
+       29667,
+       "file"
+      ],
+      "// Particles and water: they were drawn before the water, which then covered those in front of it too\n\t\t\t\t",
+      [
+       30040,
+       30093,
+       "file"
+      ],
+      [
+       17458,
+       17497,
+       "file"
+      ],
+      [
+       30093,
+       30170,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
+     "line": 937,
+     "count": 1,
+     "check": "2e3b4c2923edc4b1",
+     "write": [
+      "\t\t\t\t// Silent rain: the sound comes from where a splash is, so with Minimal the splashes are still placed, but not shown\n",
+      [
+       0,
+       10
+      ],
+      ">>= 1;"
+     ]
+    },
+    {
+     "line": 939,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\tboolean var24 ",
+      [
+       3359,
+       3382,
+       "file"
+      ],
+      "particleSetting != 2;"
+     ]
+    },
+    {
+     "line": 951,
+     "count": 1,
+     "check": "615f46fd40be4cf5",
+     "write": [
+      "\t\t\t\t\t\t\tif(var24) {\n\t",
+      [
+       0,
+       225
+      ],
+      "\n\t\t\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 960,
+     "count": 1,
+     "check": "e4c8b858ae8795bf",
+     "write": [
+      "\t\t\t\t\t\t\tif(var24) {\n\t",
+      [
+       0,
+       206
+      ],
+      "\n\t\t\t\t\t\t\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EntitySlime.java": {
+   "before": "07f23b88e41c171600e8eec0ac0189e27a7177cb35889b7a6412200a8e4ed008",
+   "after": "dc86a7863436e9a3932ae728611eff6432a58477f2081bb41aafb476ec13738a",
+   "edits": [
+    {
+     "line": 57,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t// Slime squish: remember the old squish before changing it (it was copied after, so it never moved smoothly).\n\t\t",
+      [
+       1656,
+       1698,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 58,
+     "count": 1,
+     "check": "3490486ae9e8a3f0"
     }
    ]
   },
   "net/minecraft/src/EntityTrackerEntry.java": {
    "before": "646d748a499847752ebd39e1883400b8a074aac9cb38a02d6d0411c59f1129bd",
-   "after": "2bd0c91cb67e4caaf7a47f113fdb5b3bc6543a8992699bf0ac415fc1cccd68e0",
+   "after": "7a1886def44bb4a0203df3c866e8d85f1b5f005b671d7b0ae1fa2f9ee85e6f53",
    "edits": [
     {
      "line": 31,
@@ -2231,17 +3022,86 @@
      "count": 1,
      "check": "585047b8163c4ce7",
      "write": [
+      "\t\t\t// Head turns: every change is sent (1.4 degrees), not only turns of 5.6 degrees or more, so heads turn smoothly.\n",
       [
        0,
-       47
+       6
       ],
-      " || this.inStep() && var2 != ",
       [
-       7716,
-       7737,
-       "file"
+       15,
+       20
+      ],
+      "!=",
+      [
+       21,
+       43
       ],
       "{"
+     ]
+    },
+    {
+     "line": 243,
+     "count": 2,
+     "check": "502eabb75e23a97f",
+     "write": [
+      "\t\t\t// Invisible after a teleport: where the entity is now. This used to go by the position last sent to players, which\n\t\t\t// is still the old one right after a teleport, and it isn't checked again until the entity has moved 4 blocks.\n",
+      [
+       0,
+       29
+      ],
+      [
+       38,
+       43
+      ],
+      [
+       2160,
+       2178,
+       "file"
+      ],
+      [
+       60,
+       91
+      ],
+      [
+       100,
+       105
+      ],
+      [
+       2274,
+       2293,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 312,
+     "count": 1,
+     "check": "670fd7adf4214a66",
+     "write": [
+      [
+       0,
+       82
+      ],
+      [
+       1188,
+       1212,
+       "file"
+      ],
+      [
+       82,
+       101
+      ],
+      "posX) >> 4",
+      [
+       12472,
+       12498,
+       "file"
+      ],
+      [
+       114,
+       133
+      ],
+      "posZ) >> 4);"
      ]
     }
    ]
@@ -3312,7 +4172,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "d364feca70cf29b631b34ed3d5ad640b0b2e1bbbb09a959e48d7e01b0dfbb9e2",
+   "after": "5c3499d0b51fbc300d8b7bf783a69094a7b232061c642d201289293629bb64af",
    "edits": [
     {
      "line": 17,
@@ -3344,7 +4204,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.6\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.7\";"
      ]
     },
     {
@@ -3411,6 +4271,26 @@
      ]
     },
     {
+     "line": 296,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** The game's own textures and sounds, without any resource pack. */\n\tpublic ",
+      [
+       3660,
+       3680,
+       "file"
+      ],
+      "getDefaultResourcePack() {\n\t\treturn ",
+      [
+       4338,
+       4364,
+       "file"
+      ],
+      ";"
+     ]
+    },
+    {
      "line": 565,
      "count": 0,
      "check": "8537478edcf2d6c8",
@@ -3429,7 +4309,13 @@
        34075,
        "file"
       ],
-      "SinglePlayerTicks.inStep()) {\n\t\t\tthis.timer.catchUp();"
+      "SinglePlayerTicks.inStep()) {\n\t\t\tthis.timer.catchUp();\n\t\t",
+      [
+       42430,
+       42466,
+       "file"
+      ],
+      "this.theWorld.updateQueuedLight();"
      ]
     },
     {
@@ -3660,7 +4546,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "bb517072cc01e8e15547c87f3447ffde7898b570bd554a936c748ccc7b54f205",
+   "after": "e7b034331180eb08dbd1be640e832827176af779db751e426cc0a89680672b89",
    "edits": [
     {
      "line": 39,
@@ -3808,23 +4694,30 @@
      "count": 1,
      "check": "79901ff6fac0ad5f",
      "write": [
-      "\t\t\t// Smooth single player: read before the mob's update, so it turns its head during the update, and smoothly.\n\t\t\tif(SinglePlayerTicks.inStep() ",
+      "\t\t\t// Smooth single player: read before the mob's update, so it turns its head during the update, and smoothly.\n\t\t\t// Head turns: the same everywhere else, except for other players, whose update doesn't read it.\n\t\t\t",
       [
-       19516,
+       36095,
+       36130,
+       "file"
+      ],
+      " && ",
+      [
+       41711,
+       41729,
+       "file"
+      ],
+      [
        19535,
+       19555,
        "file"
       ],
-      [
-       8503,
-       8527,
-       "file"
-      ],
+      ") {\n\t\t\t\t",
       [
        36282,
        36307,
        "file"
       ],
-      "setServerHeadYaw(var3);\n\t\t\t} else {\n\t",
+      "setServerHeadYaw(var3, SinglePlayerTicks.inStep() ? 1 : 3);\n\t\t\t} else {\n\t",
       [
        0,
        33
@@ -3833,11 +4726,39 @@
      ]
     },
     {
+     "line": 431,
+     "count": 1,
+     "check": "94531c38bc2daaf8",
+     "write": [
+      "\t\t\tif(var1.lightByServer) {\n\t\t\t\tvar2.skipRelightChecks();\n\t\t\t} else ",
+      [
+       3,
+       96
+      ]
+     ]
+    },
+    {
      "line": 549,
      "count": 0,
      "check": "c5d87e96025e8f47",
      "write": [
       "\t\t// Smooth single player: the exact position.\n\t\tif(!Double.isNaN(var1.exactX)) {\n\t\t\tvar2 = var1.exactX;\n\t\t\tvar4 = var1.exactY;\n\t\t\tvar6 = var1.exactZ;\n\t\t}"
+     ]
+    },
+    {
+     "line": 908,
+     "count": 1,
+     "check": "baf7284fad45de59",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "if(var1.lightByServer) {\n\t\t\t\t\tvar5.skipRelightChecks();\n\t\t\t\t} else ",
+      [
+       4,
+       70
+      ]
      ]
     },
     {
@@ -4150,6 +5071,220 @@
     }
    ]
   },
+  "net/minecraft/src/Packet51MapChunk.java": {
+   "before": "203898098e28a80d75b5a20fc829341ef0d97d584da9c93cdf78d4ee1a12b9e8",
+   "after": "dba9c79d88d29c3280d85acabdc1f31e40d839cb1fb164304d150c0008bef673",
+   "edits": [
+    {
+     "line": 17,
+     "count": 0,
+     "check": "ecae5307f353e7c5",
+     "write": [
+      "\t/** Nether light: only the light is new, and the server has worked it out in full. Only set within one computer: it isn't part of what is sent. */\n\tboolean lightByServer;"
+     ]
+    },
+    {
+     "line": 106,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Nether light: sections of nothing but air were left out, so the light of the lava sea was missing in them. */\n\tprivate static boolean hasBlockLight(",
+      [
+       2817,
+       2837,
+       "file"
+      ],
+      " var0) {\n\t\tbyte[] var1 = var0",
+      [
+       4075,
+       4096,
+       "file"
+      ],
+      ".data;\n\n\t\tfor(int var2 = 0; var2 < var1.length; ++var2) {\n\t\t\tif(var1[var2] != 0) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n"
+     ]
+    },
+    {
+     "line": 117,
+     "count": 0,
+     "check": "4d08152ff6636521",
+     "write": [
+      "\t\tif(var1",
+      [
+       4244,
+       4324,
+       "file"
+      ],
+      [
+       3115,
+       3135,
+       "file"
+      ],
+      " && !(",
+      [
+       4213,
+       4244,
+       "file"
+      ],
+      " && hasBlockLight(var4[var8]))) {\n\t\t\t\t\tvar2 &= ~(1 << var8);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 118,
+     "count": 1,
+     "check": "fe2ea216a45995e8",
+     "write": [
+      [
+       0,
+       24
+      ],
+      [
+       60,
+       90
+      ]
+     ]
+    },
+    {
+     "line": 128,
+     "count": 1,
+     "check": "fe2ea216a45995e8",
+     "write": [
+      [
+       0,
+       24
+      ],
+      [
+       60,
+       90
+      ]
+     ]
+    },
+    {
+     "line": 137,
+     "count": 1,
+     "check": "fe2ea216a45995e8",
+     "write": [
+      [
+       0,
+       24
+      ],
+      [
+       60,
+       90
+      ]
+     ]
+    },
+    {
+     "line": 145,
+     "count": 1,
+     "check": "fe2ea216a45995e8",
+     "write": [
+      [
+       0,
+       24
+      ],
+      [
+       60,
+       90
+      ]
+     ]
+    },
+    {
+     "line": 154,
+     "count": 1,
+     "check": "a55e54e814be4e60",
+     "write": [
+      [
+       0,
+       25
+      ],
+      [
+       61,
+       91
+      ]
+     ]
+    },
+    {
+     "line": 164,
+     "count": 1,
+     "check": "e24901f4d20bd147",
+     "write": [
+      [
+       0,
+       25
+      ],
+      [
+       61,
+       132
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet56MapChunks.java": {
+   "before": "a03cd21bad0b9267498026256e2860c3f5afdd647edb5d4d04aa9ae0f3aa79fe",
+   "after": "c39233d9c14e971cc8d75dd5d6372b62747a9533195becbc05462461869ec057",
+   "edits": [
+    {
+     "line": 19,
+     "count": 0,
+     "check": "95d5a60eeb5a1796",
+     "write": [
+      "\t/** Nether light: the server works out the light of these chunks in full. Only set within one computer, like ",
+      [
+       1086,
+       1103,
+       "file"
+      ],
+      "lightByServer. */\n\tboolean lightByServer;"
+     ]
+    },
+    {
+     "line": 32,
+     "count": 0,
+     "check": "66473f00d5bc2e9b",
+     "write": [
+      "\t\tthis.lightByServer ",
+      [
+       885,
+       907,
+       "file"
+      ],
+      [
+       867,
+       884,
+       "file"
+      ],
+      ";"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet63WorldParticles.java": {
+   "before": "b14cf21f7067f2b43b856b67fa519ddac5b42d0d3e5ea2d9d752c3c3b9d9ce52",
+   "after": "9e7876c19a7efba795576aa77da577d4977f531439b2e3de2d39de43fc0ffe7b",
+   "edits": [
+    {
+     "line": 16,
+     "count": 0,
+     "check": "a44fdcb5254c7c1e",
+     "write": [
+      "\n\tpublic ",
+      [
+       123,
+       145,
+       "file"
+      ],
+      "() {\n\t}\n\n\t// Server effects: one particle at an exact place. 1.6.4 could read this packet but never sent it.\n\tpublic ",
+      [
+       123,
+       145,
+       "file"
+      ],
+      "(String var1, float var2, float var3, float var4, float var5) {\n\t\tthis.a = var1;\n\t\tthis.posX = var2;\n\t\tthis.posY = var3;\n\t\tthis.posZ = var4;\n\t\tthis.speed = var5;\n\t\tthis.quantity = 1;\n\t}"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Packet70GameEvent.java": {
    "before": "73aa0727c1b5144a16927329696b3154daa71599887bd7c877c55021242136b8",
    "after": "3594f44092918018464e6d07436aa140e1e42d827d29640cef61b6d129236d95",
@@ -4178,21 +5313,53 @@
   },
   "net/minecraft/src/PlayerInstance.java": {
    "before": "90dad99aea906a14b43c0e4e8eb51efeb2013739bb18de8fe42ecf0879c5421a",
-   "after": "c961f6a0eee9477de4876653354593ba2a38c44310194967ba17dd1695e4ad4a",
+   "after": "99c70f7cef6a778b613782b2d247470e6679d2558a6699b08063d79572ecb0ed",
    "edits": [
     {
-     "line": 85,
+     "line": 70,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t/** Black sky-light patches: sends these sections of the chunk again, the way a large change is sent. */\n\tvoid resendSections(int var1",
+      "\t\t// The light of 64 or more changed blocks still has to reach the chunks around this one: the game checks that\n\t\tthis.lightOnly = false;"
+     ]
+    },
+    {
+     "line": 83,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** Nether light: whether what will be sent is corrected light only, without changed blocks. */\n\tprivate boolean lightOnly;\n\n\t/** Nether light: whether a player has this chunk, and isn't still waiting for it. */\n\tboolean isSent() {\n\t\tfor(int ",
+      [
+       5094,
+       5116,
+       "file"
+      ],
+      "b.size(); ++var1) {\n\t\t\tif(!(",
+      [
+       3208,
+       3235,
+       "file"
+      ],
+      "var1))",
+      [
+       3253,
+       3291,
+       "file"
+      ],
+      "return true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n\n\t/** Black sky-light patches: sends these sections of the chunk again, the way a large change is sent. */\n\tvoid resendSections(int var1",
       [
        2611,
-       2742,
+       2737,
        "file"
       ],
       [
-       5622,
+       2617,
+       2654,
+       "file"
+      ],
+      "this.lightOnly = true;\n\t\t}\n\n\t\t",
+      [
+       5617,
        5642,
        "file"
       ],
@@ -4202,21 +5369,72 @@
        2765,
        "file"
       ],
-      "var1;\n\t}\n"
+      "var1;"
+     ]
+    },
+    {
+     "line": 113,
+     "count": 1,
+     "check": "3144bf0dc8259924",
+     "write": [
+      [
+       0,
+       5
+      ],
+      [
+       1366,
+       1382,
+       "file"
+      ],
+      " var7 = ",
+      [
+       40,
+       228
+      ],
+      ";\n\t\t\t\t\tvar7.lightByServer = this.lightOnly && ",
+      [
+       948,
+       1000,
+       "file"
+      ],
+      "provider.hasNoSky",
+      [
+       4209,
+       4251,
+       "file"
+      ],
+      "var7);"
      ]
     }
    ]
   },
   "net/minecraft/src/PlayerManager.java": {
    "before": "71554adf0cf609abafeb7da407667dada1e08d3d3a7bdc04b2bca78226919bdc",
-   "after": "6473501e7724fe76cef383b54e558201d8c7fb86387c6dedd05d43a39089afc8",
+   "after": "0f8f0e447c359688e97ebbe5eaf258471c9a716c1436d6225662cfc47f50c34f",
    "edits": [
     {
      "line": 55,
      "count": 0,
      "check": "4ffaefcc81db12fe",
      "write": [
-      "\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends these 16-block sections of a chunk again to the players who already have it. */\n\tvoid resendChunkSections",
+      "\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends these 16-block sections of a chunk again to the players who already have it. */\n\t/** Nether light: whether a player has been sent this chunk already. */\n\tboolean isChunkSent",
+      [
+       1638,
+       1657,
+       "file"
+      ],
+      [
+       5865,
+       5886,
+       "file"
+      ],
+      "var3 ",
+      [
+       5515,
+       5544,
+       "file"
+      ],
+      ", var2, false);\n\t\treturn var3 != null && var3.isSent();\n\t}\n\n\tvoid resendChunkSections",
       [
        2024,
        2059,
@@ -4308,6 +5526,286 @@
      "check": "e3b0c44298fc1c14",
      "write": [
       "\t\t\tGL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RenderFallingSand.java": {
+   "before": "e029cc04338bed75a9751c74458540444bfe4218ba53a24ee711b0dd0e8d3bf8",
+   "after": "76a1a1ca4250955216cbc4c3d01bdae797771b08a354120656f0117a17e291eb",
+   "edits": [
+    {
+     "line": 14,
+     "count": 1,
+     "check": "37501c3a9d565bbd",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "!LandingBlocks.shown",
+      [
+       45,
+       50
+      ],
+      ")) { // Landing blocks: hidden once the chunk draws the block, not when it arrives"
+     ]
+    },
+    {
+     "line": 38,
+     "count": 1,
+     "check": "4da5ac0c93ba4dc4",
+     "write": [
+      "\t\t\t\tint var13 = ",
+      [
+       496,
+       530,
+       "file"
+      ],
+      ";\n\t\t\t\t// Landing blocks: lit from the space above while the landed block fills its own space (no light inside)\n\t\t\t\tif(var10.isBlockOpaqueCube",
+      [
+       459,
+       496,
+       "file"
+      ],
+      "var13",
+      [
+       530,
+       567,
+       "file"
+      ],
+      ") {\n\t\t\t\t\t++var13;\n\t\t\t\t}\n\n",
+      [
+       0,
+       99
+      ],
+      "var13",
+      [
+       133,
+       186
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RenderGlobal.java": {
+   "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
+   "after": "6630e56832da37c7d9b132d310a6384a9cfc2106cb1542b69c185de5d6f436bc",
+   "edits": [
+    {
+     "line": 313,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tLandingBlocks.render",
+      [
+       71024,
+       71044,
+       "file"
+      ],
+      "); // Landing blocks: until their chunk is redrawn"
+     ]
+    },
+    {
+     "line": 1324,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Particles and water: whether any chunk in view has water, ice, a portal or another see-through block. */\n\tboolean seesThroughBlocks() {\n\t\tfor(int ",
+      [
+       6935,
+       6957,
+       "file"
+      ],
+      [
+       17196,
+       17224,
+       "file"
+      ],
+      " ++var1) {\n\t\t\t",
+      [
+       18370,
+       18388,
+       "file"
+      ],
+      " ",
+      [
+       18390,
+       18418,
+       "file"
+      ],
+      "var1];\n\t\t\tif(var2.isInFrustum && !var2",
+      [
+       21135,
+       21151,
+       "file"
+      ],
+      "1]) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n\n\t/** Landing blocks: the chunk renderer that draws this block, or null if none is placed there. */\n\tWorldRenderer rendererAt",
+      [
+       13417,
+       13452,
+       "file"
+      ],
+      [
+       6893,
+       6916,
+       "file"
+      ],
+      "== null || var2 < 0 || var2 >",
+      [
+       7648,
+       7671,
+       "file"
+      ],
+      " * 16) {\n\t\t\treturn null;\n\t\t}\n\n\t\tint var4 ",
+      [
+       51075,
+       51107,
+       "file"
+      ],
+      " ",
+      [
+       51410,
+       51437,
+       "file"
+      ],
+      "int var5 ",
+      [
+       51165,
+       51197,
+       "file"
+      ],
+      " ",
+      [
+       51735,
+       51762,
+       "file"
+      ],
+      "if(var4 < 0) {\n\t\t\tvar4 ",
+      [
+       51464,
+       51492,
+       "file"
+      ],
+      "}\n\n\t\tif(var5 < 0) {\n\t\t\tvar5 ",
+      [
+       51793,
+       51821,
+       "file"
+      ],
+      "}\n\n\t\t",
+      [
+       15284,
+       15325,
+       "file"
+      ],
+      "(var5 ",
+      [
+       8097,
+       8123,
+       "file"
+      ],
+      "(var2 >> 4)",
+      [
+       9192,
+       9229,
+       "file"
+      ],
+      "return var6 != null && var6.posX == (var1 & -16) && var6.posY == (var2 & -16) && var6.posZ == (var3 & -16) ? var6 : null;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RenderPlayer.java": {
+   "before": "74c19c845c39e43961e80f5c2abe05d92e7044727c4d46d5b3d59cec47bff954",
+   "after": "006a866548507562292defac3b662539e530f34f5482d97bdbf3ef64309c29fe",
+   "edits": [
+    {
+     "line": 7,
+     "count": 0,
+     "check": "79df5048dd043687",
+     "write": [
+      "\tprivate final ModelBiped wideModel ",
+      [
+       2652,
+       2673,
+       "file"
+      ],
+      ";\n\tprivate final ModelBiped slimModel = new ModelSlimPlayer();"
+     ]
+    },
+    {
+     "line": 12,
+     "count": 0,
+     "check": "a9de55b4d647b1de",
+     "write": [
+      "\t}\n\n\t/** Picks wide or slim arms, whichever the player's skin is made for. */\n\tprivate void chooseModel",
+      [
+       3795,
+       3827,
+       "file"
+      ],
+      "ThreadDownloadImageData var2 = ",
+      [
+       5089,
+       5110,
+       "file"
+      ],
+      [
+       11905,
+       11928,
+       "file"
+      ],
+      " = var2 != null && var2.hasSlimArms() ? this.slimModel : this.wideModel;\n\t\tthis.mainModel ",
+      [
+       2652,
+       2673,
+       "file"
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 73,
+     "count": 0,
+     "check": "ff4c573b90556c3a",
+     "write": [
+      "\t\tthis.chooseModel(var1);"
+     ]
+    },
+    {
+     "line": 202,
+     "count": 1,
+     "check": "9d67c276304f03b8",
+     "write": [
+      "\t\t\t// in the middle of the hand, which is half a pixel closer to the body on a slim arm\n",
+      [
+       0,
+       21
+      ],
+      [
+       2654,
+       2673,
+       "file"
+      ],
+      " == this.slimModel ? -(0.5F / 16.0F) : ",
+      [
+       21,
+       66
+      ]
+     ]
+    },
+    {
+     "line": 305,
+     "count": 0,
+     "check": "e844cda5b599e235",
+     "write": [
+      "\t\tthis.chooseModel",
+      [
+       14272,
+       14301,
+       "file"
+      ]
      ]
     }
    ]
@@ -4852,16 +6350,64 @@
     }
    ]
   },
+  "net/minecraft/src/TextureAtlasSprite.java": {
+   "before": "a61b796faf91c92821fac4cc88f3fda63426ee5f5d2428cfa6a0057aeb7829a3",
+   "after": "15324ef2b1a14a46496bec8ea5cca6c4186abf7a0ae921b911bbe0c0dff9d8e9",
+   "edits": [
+    {
+     "line": 141,
+     "count": 0,
+     "check": "c54af3a13eb9a82d",
+     "write": [
+      "\t\tvar5 = LogTops.fix(this.i, var5",
+      [
+       2918,
+       2943,
+       "file"
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ThreadDownloadImageData.java": {
+   "before": "4f604453011879d06df41f58c4db00b6accf565dd7da0bbca8d9f8a6c4fcf2d6",
+   "after": "5184fc8e822ecdcecfce05c33770c9e90c8e832dec9a0b72fa4f17102ba79b4f",
+   "edits": [
+    {
+     "line": 12,
+     "count": 0,
+     "check": "1cc5fcfc14e585c2",
+     "write": [
+      "\t/** Whether the downloaded skin is made for 3 pixel wide arms. Set before the picture itself. */\n\tprivate volatile boolean slimArms;"
+     ]
+    },
+    {
+     "line": 57,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tvoid setSlimArms(boolean var1) {\n\t\tthis.slimArms = var1;\n\t}\n\n\t/** Whether to draw 3 pixel wide arms. False until the skin itself is shown instead of Steve. */\n\tpublic boolean hasSlimArms() {\n\t\treturn this.slimArms && this.",
+      [
+       1354,
+       1373,
+       "file"
+      ],
+      ";\n\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ThreadDownloadImageDataINNER1.java": {
    "before": "b3eb7203a5cde3d1255a9943b0ca5e2950f9c4f79eb705de835adf22aeed6880",
-   "after": "47566cee9c25fd154024687f56d38080d017b998ed1194f8598a6aa40326674b",
+   "after": "bc3b3ada526a3c4f74dbfa32931b6932921acc52b4b4c4b5d34aff69f7f35d2a",
    "edits": [
     {
      "line": 18,
      "count": 1,
      "check": "a09716c71c94ab1a",
      "write": [
-      "\t\t\tString var3 = SkinLookup.getCurrentAddress(ThreadDownloadImageData.getImageUrl(this.theThreadDownloadImageData), Minecraft.getMinecraft().getProxy());\n\t\t\tif(var3 == null) {\n\t\t\t\treturn;\n\t\t\t}\n\n",
+      "\t\t\tString var3 = SkinLookup.getCurrentAddress(ThreadDownloadImageData.getImageUrl(this.theThreadDownloadImageData), Minecraft.getMinecraft().getProxy());\n\t\t\tif(var3 == null) {\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tthis.theThreadDownloadImageData.setSlimArms(SkinLookup.isSlimSkin(ThreadDownloadImageData.getImageUrl(this.theThreadDownloadImageData)));\n",
       [
        0,
        38
@@ -4987,14 +6533,80 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "789c4ba57449d3369012a4e4df39c6ca285b13533787458f5b20b83dc2c4eb51",
+   "after": "13b56fafcfa582916ffb2a0ed41a25f27e2527edce90f0cdf66d3607cc51cb3a",
    "edits": [
     {
-     "line": 622,
+     "line": 255,
      "count": 0,
-     "check": "3713bbfd76dcaac1",
+     "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t/**\n\t * Black sky-light patches: while not null, the 16-block sections whose sky light changed, as chunk position and bits.\n\t * Players' games work out light for the blocks they see change, but not for sky light that is corrected later.\n\t */\n\tpublic java.util.Map skyLightChanges;\n\n\tvoid noteSkyLightChange",
+      "\t\t\t\tint var11 = this.isRemote ? ",
+      [
+       8185,
+       8228,
+       "file"
+      ],
+      " : -1;"
+     ]
+    },
+    {
+     "line": 256,
+     "count": 3,
+     "check": "a19427e3e7f123cd",
+     "write": [
+      "\t\t\t\t// Nether light: in the game, a block that shines and lets light through like the old one (lava settling)\n\t\t\t\t// changes nothing. The server checks every change, since world generation relies on it.\n\t\t\t\tif(var11 < 0 || ",
+      [
+       62585,
+       62602,
+       "file"
+      ],
+      "var11] != ",
+      [
+       62585,
+       62602,
+       "file"
+      ],
+      "var4] || ",
+      [
+       62623,
+       62642,
+       "file"
+      ],
+      "var11] !",
+      [
+       62621,
+       62642,
+       "file"
+      ],
+      "var4]) {\n\t",
+      [
+       0,
+       53
+      ],
+      "\t",
+      [
+       53,
+       58
+      ],
+      "updateLightAfterChange",
+      [
+       77,
+       101
+      ],
+      "\t",
+      [
+       101,
+       131
+      ],
+      "\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 624,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Black sky-light patches: while not null, the 16-block sections whose sky light changed, as chunk position and bits.\n\t * Players' games work out light for the blocks they see change, but not for sky light that is corrected later.\n\t */\n\tpublic java.util.Map skyLightChanges;\n\n\tvoid noteSkyLightChange",
       [
        5344,
        5379,
@@ -5012,7 +6624,26 @@
        81906,
        "file"
       ],
-      "(var5 == null ? 0 : var5.intValue()) | 1 << var3));\n\t\t}\n"
+      "(var5 == null ? 0 : var5.intValue()) | 1 << var3));\n\t\t}\n\n\t}\n"
+     ]
+    },
+    {
+     "line": 877,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t// Server effects: for a particle made by code that runs only on the server. Since 1.3 those were made on the\n\t// server, where nobody sees them. A client world shows it itself; WorldServer sends it to the players nearby.\n\tpublic void spawnParticleForAll",
+      [
+       26021,
+       26119,
+       "file"
+      ],
+      "this",
+      [
+       26208,
+       26267,
+       "file"
+      ]
      ]
     },
     {
@@ -5022,13 +6653,344 @@
      "write": [
       "\t\t\t}\n\n\t\t\t// Smooth single player: items, arrows and the like move by themselves on the client; then they go where the server had them.\n\t\t\tif(this.isRemote) {\n\t\t\t\tvar1.placeAtServerMove();"
      ]
+    },
+    {
+     "line": 2097,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Nether light: the light check after a block change. The game spreads these over frames (WorldClient). */\n\tprotected void updateLightAfterChange",
+      [
+       78134,
+       78174,
+       "file"
+      ],
+      [
+       8383,
+       8423,
+       "file"
+      ],
+      "}\n\n\t/**\n\t * Nether light: whether this block changed and its own light check is still to come. Other light updates leave it to\n\t * that check. They stop 17 blocks from where they began, so they would light only part of what is around it, and then\n\t * its own check would find nothing left to do.\n\t */\n\t",
+      [
+       1752,
+       1770,
+       "file"
+      ],
+      "hasLightCheckQueued",
+      [
+       6192,
+       6234,
+       "file"
+      ],
+      "false;\n\t}\n"
+     ]
+    },
+    {
+     "line": 2214,
+     "count": 1,
+     "check": "ed9f0ad6f9c87d79",
+     "write": [
+      [
+       0,
+       21
+      ],
+      " && !this.hasLightCheckQueued",
+      [
+       65637,
+       65657,
+       "file"
+      ],
+      ")) {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldClient.java": {
+   "before": "3b0e613d0e99f5ca68eba573b01183cb0d47da87cb450c6db19fbb2755c92c5d",
+   "after": "3b8b4ca73878c5898630f04f07e10609f0f0a269d8a15686669a14c7c3654ddf",
+   "edits": [
+    {
+     "line": 15,
+     "count": 0,
+     "check": "69755aca0413ee95",
+     "write": [
+      "\t/** Nether light: changed blocks whose light still has to be checked, in order: x << 34 | z << 8 | y. */\n\tprivate final Set lightQueue = new java.util.LinkedHashSet();\n\tprivate static final long LIGHT_NANOS = 2000000L;"
+     ]
+    },
+    {
+     "line": 22,
+     "count": 0,
+     "check": "5389d74806bdeb57",
+     "write": [
+      "\t}\n\n\t/**\n\t * Nether light: a new light is worked out for up to 15 blocks around it. The server sends many at once (fire,\n\t * glowstone and lava in new land), which held up one frame for all of them, so now each frame does some.\n\t */\n\tprotected void updateLightAfterChange",
+      [
+       5695,
+       5730,
+       "file"
+      ],
+      "this.lightQueue.add(lightKey(var1, var2, var3));\n\t}\n\n\tprotected boolean hasLightCheckQueued",
+      [
+       5695,
+       5730,
+       "file"
+      ],
+      "return !this.lightQueue.isEmpty() && this.lightQueue.contains(lightKey(var1, var2, var3));\n\t}\n\n\tprivate static Long lightKey(int var0, int var1, int var2) {\n\t\treturn Long.valueOf((long)(var0 + 30000000) << 34 | (long)(var2 + 30000000) << 8 | (long)var1);\n\t}\n\n\t/** Nether light: called before each frame is drawn. Does at least one check, so light the player places shows at once. */\n\tpublic void updateQueuedLight() {\n\t\tif(!this.lightQueue.isEmpty()) {\n\t\t\t",
+      [
+       1071,
+       1102,
+       "file"
+      ],
+      "lightQueue\");\n\t\t\tlong var1 = System.nanoTime();\n\t\t\tIterator var3 = this.lightQueue.iterator();\n\n\t\t\tdo {\n\t\t\t\tlong var4 = ((Long)var3.next()).longValue();\n\t\t\t\tvar3.remove();\n\t\t\t\tthis.updateAllLightTypes((int)(var4 >>> 34) - 30000000, (int)(var4 & 255L), (int)(var4 >>> 8 & 67108863L) - 30000000);\n\t\t\t} while(var3.hasNext() && System.nanoTime() - var1 < LIGHT_NANOS);\n\n\t\t\t",
+      [
+       2488,
+       2521,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
+     "line": 66,
+     "count": 0,
+     "check": "64e98398a924cf2f",
+     "write": [
+      "\t\tlong var7 = System.nanoTime();"
+     ]
+    },
+    {
+     "line": 79,
+     "count": 1,
+     "check": "413e5f83c9d2631e",
+     "write": [
+      "\t\t\t\t// Nether light: on servers that leave light to the game, the checks may take long\n",
+      [
+       0,
+       17
+      ],
+      " || System.nanoTime() - var7 > LIGHT_NANOS) {"
+     ]
+    },
+    {
+     "line": 159,
+     "count": 0,
+     "check": "093656bc2818e77c",
+     "write": [
+      "\t\t\tif(var2 instanceof EntityFallingSand) {\n\t\t\t\tLandingBlocks.removed((EntityFallingSand)var2); // Landing blocks\n\t\t\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldGenBigTree.java": {
+   "before": "b2df7b80aced45336714302240d223cfe4760c92208d95c7a8a091dae27e046f",
+   "after": "58d8bedce02fef9325a8ad0a7cd0efce044502e092a047810adebff00267d3f0",
+   "edits": [
+    {
+     "line": 357,
+     "count": 0,
+     "check": "c25a0b21c5fb81dc",
+     "write": [
+      "\t\t\tthis.startTree();"
+     ]
+    },
+    {
+     "line": 360,
+     "count": 0,
+     "check": "1f9c3fcae254440d",
+     "write": [
+      "\t\t\tthis.finishTree(var1);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldGenHugeTrees.java": {
+   "before": "2e74986ea80680d3314775d3eebddbb4788d6e3252371b8ab21aa0f81f9bc805",
+   "after": "dad1c966d163705d05b7559ed2f2687851a1d2c039bda36eb7599654c14f345e",
+   "edits": [
+    {
+     "line": 57,
+     "count": 0,
+     "check": "57a3aa51df43fdba",
+     "write": [
+      "\t\t\t\t\tthis.startTree();"
+     ]
+    },
+    {
+     "line": 132,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\t\tthis.finishTree(var1);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldGenSwamp.java": {
+   "before": "137516b5b98e56b528cb8e7da6a80ed44bf832e21f6823e750544274d28a4598",
+   "after": "ec15033557835d80193d039ea8078de51cbc8b23513acb7fc820e0f2c9e17ba7",
+   "edits": [
+    {
+     "line": 11,
+     "count": 1,
+     "check": "ce31865533717624",
+     "write": [
+      [
+       0,
+       37
+      ],
+      "256) { // vanilla stopped at 128, the height of the world before 1.2"
+     ]
+    },
+    {
+     "line": 28,
+     "count": 1,
+     "check": "608f0f97c8f1dccc",
+     "write": [
+      [
+       0,
+       29
+      ],
+      "256) {"
+     ]
+    },
+    {
+     "line": 48,
+     "count": 1,
+     "check": "47bdf12a4180e353",
+     "write": [
+      [
+       0,
+       77
+      ],
+      "256",
+      [
+       80,
+       94
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldGenTaiga1.java": {
+   "before": "aea167d4907cc4e8212ac6091cf78f3ea94345764c4b8fc454ca5d83d4aad312",
+   "after": "97d3374b5beca968ac10de06069125c125c50a6a3c61504af65123f443518492",
+   "edits": [
+    {
+     "line": 11,
+     "count": 1,
+     "check": "ce31865533717624",
+     "write": [
+      [
+       0,
+       37
+      ],
+      "256) { // vanilla stopped at 128, the height of the world before 1.2"
+     ]
+    },
+    {
+     "line": 27,
+     "count": 1,
+     "check": "7eae3469c4bb3ba0",
+     "write": [
+      [
+       0,
+       31
+      ],
+      "256) {"
+     ]
+    },
+    {
+     "line": 43,
+     "count": 1,
+     "check": "470705f7b2724294",
+     "write": [
+      [
+       0,
+       79
+      ],
+      "256",
+      [
+       82,
+       96
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldGenerator.java": {
+   "before": "13ee7f1a3eea05326462e9733bf09360fe2967a364dafa72b52e8915b5fa42c3",
+   "after": "3ec533d8355973711eb069a67f5b85e2c690a73ed4a8f3cdefc31d4f4309798e",
+   "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "ArrayList;\n",
+      [
+       28,
+       45,
+       "file"
+      ],
+      "List;"
+     ]
+    },
+    {
+     "line": 6,
+     "count": 0,
+     "check": "c1055479fe835148",
+     "write": [
+      "\t/** The leaves placed so far, only while a big tree grows (see LeafSupport). */\n\tprivate List newLeaves;"
+     ]
+    },
+    {
+     "line": 17,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Call before and after growing a big tree, so that none of its leaves are left hanging out of reach. */\n\tprotected void startTree() {\n\t\tthis.newLeaves = new ArrayList(",
+      [
+       560,
+       583,
+       "file"
+      ],
+      "finishTree(World var1) {\n\t\tList var2 = this.newLeaves;\n\t\tthis.newLeaves = null;\n\t\tLeafSupport.trimNewTree(this, var1, var2);\n\t}\n"
+     ]
+    },
+    {
+     "line": 25,
+     "count": 0,
+     "check": "495c1c42c4433fb8",
+     "write": [
+      "\t\tif(this.newLeaves != null && var5 == Block.leaves.blockID) {\n\t\t\tthis.newLeaves.add(new int[]{var2, var3, var4});\n\t\t}\n"
+     ]
     }
    ]
   },
   "net/minecraft/src/WorldRenderer.java": {
    "before": "e804430da6da9984779ecaf0db4836f05fa24a5a6dd8d569ba83a050ac25c330",
-   "after": "449a56d5a452e4c7de104092d44b17d6005d43e5e203648bec434becfcf3d80d",
+   "after": "f9d7e4b9d12e810b72cac754dd23b97e290d0e66957a78dcc5348ea33fdaf1b9",
    "edits": [
+    {
+     "line": 27,
+     "count": 0,
+     "check": "1ada1c4bc3bc2ff7",
+     "write": [
+      "\t/** Landing blocks: how many times this chunk has been rebuilt. */\n\tint builds;"
+     ]
+    },
+    {
+     "line": 78,
+     "count": 0,
+     "check": "4fdd28784ac8f8c4",
+     "write": [
+      "\t\t\t++this.builds;"
+     ]
+    },
     {
      "line": 97,
      "count": 0,
@@ -5041,7 +7003,7 @@
   },
   "net/minecraft/src/WorldServer.java": {
    "before": "eaf38591e342768b31b441737aca0121259aee638c4588ea292f9bfdd7a48a53",
-   "after": "b051afd8d33501db008d2f7f99721cfc59d644cfc6bf532ebdf710b35c4912e4",
+   "after": "89abfa4c0dfa5b162c767428c8eea52fcf1404e600764dea801c10c5a67213cd",
    "edits": [
     {
      "line": 21,
@@ -5062,13 +7024,13 @@
        980,
        "file"
       ],
-      "int SKY_LIGHT_CHUNKS_PER_TICK = 64;\n\n\t/**\n\t * Black sky-light patches. While a chunk is made and decorated, light that should spread into chunks that do not exist\n\t * yet is skipped, which leaves dark patches under overhangs, by lakes and at the edge of explored land.\n\t * Once everything a chunk's light depends on is in place, this finishes it, once, and sends any changes to players.\n\t * Returns true if it did.\n\t */\n\tpublic boolean finishSkyLight",
+      "int SKY_LIGHT_CHUNKS_PER_TICK = 64;\n\n\t/**\n\t * Black sky-light patches. While a chunk is made and decorated, light that should spread into chunks that do not exist\n\t * yet is skipped, which leaves dark patches under overhangs, by lakes and at the edge of explored land.\n\t * Once everything a chunk's light depends on is in place, this finishes it, once, and sends any changes to players.\n\t * Nether light: worlds without a sky have the light of their lava, glowstone and fire finished here instead.\n\t * Returns true if it did.\n\t */\n\tpublic boolean finishSkyLight",
       [
        9436,
        9455,
        "file"
       ],
-      ") {\n\t\tif(this.provider.hasNoSky || !",
+      ") {\n\t\tif(!",
       [
        14746,
        14773,
@@ -5086,7 +7048,7 @@
        6817,
        "file"
       ],
-      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\tvar3.recheckAllSkyLightGaps();\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tthis.sendRecordedSkyLight();\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\t",
+      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\tif(this.provider.hasNoSky) {\n\t\t\tNetherLight.finish(this, var3);\n\t\t\tvar3.skipRelightChecks();\n\t\t} else {\n\t\t\tvar3.recheckAllSkyLightGaps();\n\t\t}\n\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tif(this.provider.hasNoSky) {\n\t\t\tthis.keepRecordedLight();\n\t\t} else {\n\t\t\tthis.sendRecordedSkyLight();\n\t\t}\n\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\t",
       [
        4891,
        4912,
@@ -5104,19 +7066,109 @@
        4149,
        "file"
       ],
-      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/** Black sky-light patches: looks through some of the loaded chunks for ones that can be finished now. */\n\tprivate void finishSomeSkyLight() {\n\t\tList var1 = ",
+      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/**\n\t * Nether light: lava, glowstone and fire put into new land light up chunks that players may have already, and nothing\n\t * tells their games. Returns false if nothing has to be recorded, or something else is recording already.\n\t */\n\tboolean startRecordingNewLand(",
+      [
+       15820,
+       15844,
+       "file"
+      ],
+      "hasNoSky || this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
+      [
+       956,
+       980,
+       "file"
+      ],
+      "int LONGEST_LIGHT_WAIT = 40",
+      [
+       956,
+       980,
+       "file"
+      ],
+      "long LIGHT_NANOS_PER_TICK = 5000000L;\n\n\t/**\n\t * Nether light: a chunk's light changes again when the chunks next to it are finished, so its corrections wait for them.\n\t * Chunks that no player has yet need none.\n\t */\n\tvoid keepRecordedLight() {\n\t\t",
+      [
+       4891,
+       4912,
+       "file"
+      ],
+      "skyLightChanges.entrySet()",
+      [
+       4913,
+       4956,
+       "file"
+      ],
+      "java.util.Map.Entry var2 = (java.util.Map.Entry)var1.next();\n\t\t\tlong var3 = ((Long)var2.getKey()).longValue();\n\t\t\tint[] var5 = (int[])this.lightToSend.get(var2.getKey())",
+      [
+       16290,
+       16318,
+       "file"
+      ],
+      "var5[0] |= ((Integer)var2.getValue()).intValue();\n\t\t\t} else if(",
+      [
+       4127,
+       4149,
+       "file"
+      ],
+      "isChunkSent((int)(var3 & 4294967295L), (int)(var3 >>> 32))) {\n\t\t\t\tthis.lightToSend.put(var2.getKey(), new int[]{((Integer)var2.getValue()).intValue(), (int)",
+      [
+       4390,
+       4414,
+       "file"
+      ],
+      "});\n\t\t\t}\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/** Nether light: sends the corrected chunks whose neighbours are finished too, or that have waited long enough. */\n\tprivate void sendKeptLight() {\n\t\t",
+      [
+       4891,
+       4912,
+       "file"
+      ],
+      "lightToSend.entrySet()",
+      [
+       4913,
+       4956,
+       "file"
+      ],
+      "java.util.Map.Entry var2 = (java.util.Map.Entry)var1.next();\n\t\t\tlong var3 = ((Long)var2.getKey()).longValue();\n\t\t\tint var5 = (int)(var3 & 4294967295L);\n\t\t\tint var6 = (int)(var3 >>> 32);\n\t\t\tint[] var7 = (int[])var2.getValue();\n\t\t\tboolean var8 = (int)",
+      [
+       4390,
+       4414,
+       "file"
+      ],
+      " - var7[1] >= LONGEST_LIGHT_WAIT;\n\n\t\t\tif(!var8) {\n\t\t\t\tvar8 = true;\n\n\t\t\t\t",
+      [
+       13671,
+       13696,
+       "file"
+      ],
+      "9 && var8; ++var9) {\n\t\t\t\t\tint var10 = var5 + var9 % 3 - 1;\n\t\t\t\t\tint var11 = var6 + var9 / 3 - 1;\n\t\t\t\t\tvar8 = ",
       [
        14746,
        14773,
        "file"
       ],
-      ".getLoadedChunks();\n\t\tint var2 = Math.min(var1.size(), SKY_LIGHT_CHUNKS_PER_TICK);\n\n\t\t",
+      ".chunkExists(var10, var11) && ",
+      [
+       6788,
+       6817,
+       "file"
+      ],
+      "var10, var11).skyLightFinished;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tif(var8) {\n\t\t\t\tvar1.remove();\n\t\t\t\t",
+      [
+       4127,
+       4149,
+       "file"
+      ],
+      "resendChunkSections(var5, var6, var7[0]);\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: looks through some of the loaded chunks for ones that can be finished now. */\n\tprivate void finishSomeSkyLight() {\n\t\tList var1 = ",
+      [
+       14746,
+       14773,
+       "file"
+      ],
+      ".getLoadedChunks();\n\t\tint var2 = Math.min(var1.size(), SKY_LIGHT_CHUNKS_PER_TICK);\n\t\tlong var5 = System.nanoTime();\n\n\t\t",
       [
        11754,
        11798,
        "file"
       ],
-      "this.skyLightCursor = (this.skyLightCursor + 1) % var1.size();\n\t\t\tChunk var4 = (Chunk)var1.get(this.skyLightCursor);\n\t\t\tif(!var4.skyLightFinished) {\n\t\t\t\tthis.finishSkyLight(var4.xPosition, var4.zPosition);\n\t\t\t}\n\t\t}\n\n\t}\n"
+      "this.skyLightCursor = (this.skyLightCursor + 1) % var1.size();\n\t\t\tChunk var4 = (Chunk)var1.get(this.skyLightCursor);\n\t\t\tif(!var4.skyLightFinished) {\n\t\t\t\tthis.finishSkyLight(var4.xPosition, var4.zPosition);\n\t\t\t\tif(this.provider.hasNoSky && System.nanoTime() - var5 > LIGHT_NANOS_PER_TICK) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.sendKeptLight();\n\t}\n"
      ]
     },
     {
@@ -5211,6 +7263,38 @@
        "file"
       ],
       ");\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 706,
+     "count": 0,
+     "check": "5e3d02322c2a8813",
+     "write": [
+      "\t}\n\n\t// Server effects: sends the particle to the players within 32 blocks (clients show particles up to 16 blocks\n\t// from the camera). The packet has no direction, so the motion becomes a random one of the same size.\n\tpublic void spawnParticleForAll(String ",
+      [
+       19383,
+       19428,
+       "file"
+      ],
+      "double var8, double var10, double var12) {\n\t\tServerConfigurationManager var14 = this.a == null ? null : ",
+      [
+       18035,
+       18067,
+       "file"
+      ],
+      ";\n\t\tif(var14 != null) {\n\t\t\tfloat var15 = (float)Math.sqrt((var8 * var8 + var10 * var10 + var12 * var12) / 3.0D);\n\t\t\tvar14",
+      [
+       18948,
+       18980,
+       "file"
+      ],
+      "var2, var4, var6, 32",
+      [
+       19016,
+       19052,
+       "file"
+      ],
+      "Packet63WorldParticles(var1, (float)var2, (float)var4, (float)var6, var15));\n\t\t}"
      ]
     }
    ]

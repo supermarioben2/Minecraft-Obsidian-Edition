@@ -47,6 +47,13 @@ The decompiler must be given the same libraries that Prism uses. Without them, a
 
 ## Verification
 
+### v0.0.7
+
+- Built from the official jar in throwaway Prism folders, once with the live decompiler download and once with the network blocked. Both succeeded.
+- Every class file matches the development build, except `RConThreadClient` in one of the two, which the decompiler writes in different forms, and the manifest.
+- The first attempt failed: a new line in `ThreadDownloadImageDataINNER1` was placed where only one of its two forms has room for it. Changes to that file must stay on lines that both forms share. This is why the player script is tested before every release.
+- The 6 new classes are stored whole in `player/new/`.
+
 ### v0.0.6
 
 - Built from the official jar in throwaway Prism folders, once with the live decompiler download and once with the network blocked. Both succeeded.

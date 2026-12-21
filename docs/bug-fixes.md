@@ -4,6 +4,140 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.7
+
+Part 3 of 3 of the fixes & optimisation update. Each fix was tested against v0.0.6.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-165038 | Ghasts never swelled up before they shot. Mob heads turned in 5-degree jumps, and slimes squished without moving smoothly | The server shares the ghast's attack counter, every head turn is sent and eased over three ticks, and the slime keeps its last squish | Ghasts: still open. Heads: later versions |
+| No report | Falling sand and gravel vanished for a moment as they landed | The falling block is drawn until the chunk is redrawn with the landed block | Later versions |
+| No report | Smoke when lava meets water or a redstone torch burns out, the puff when a golem or Wither is built, hearts when a baby animal is born, endermen's teleport trails and the dragon's blasts were made on the server, where nobody saw them | The server sends them to players within 32 blocks | Later versions |
+| No report | Particles looked as if they were under water, ice or a Nether portal, even in front of it | Particles are drawn after these blocks, and those behind them before as well | Not checked |
+| No report | Stutters while exploring the Nether, and dark patches beside lava and glowstone | The server works out a new chunk's light once, and the game spreads light updates over frames | Not checked |
+| No report | A player who teleported stayed invisible to others until they walked a few blocks | Who sees an entity is decided by where it is now | Not checked |
+| No report | Rain made no sound with Particles set to Minimal | Splashes are still placed for the sound, but not shown | Not checked |
+| No report | Spruce, birch and jungle logs showed oak wood on their ends | The game's own picture is coloured like each tree's planks and bark while loading | Later versions |
+| No report | Slim skins showed black stripes on the arms | Players with a slim skin get 3-pixel arms | 1.8 |
+| No report | Living big oak, huge jungle, swamp, pine and spruce trees shed leaves | Leaves reach 7 blocks from a log, and big trees grow none out of reach | 1.14 (the reach) |
+| No report | Pine and swamp trees didn't grow above height 128 | The limit is now the height of the world, 256 | Not checked |
+| No report | World generation queued a fall check for each block of sand and gravel | Only blocks with nothing under them are checked | Not checked |
+
+The ideas for these fixes come from Minecraft Silver Edition (MIT licence). The code is our own.
+
+### MC-165038: ghasts, heads and slimes
+
+- **Ghasts:** `RenderGhast` grows a ghast with its `attackCounter`, which counts up to 20 before a shot. Since 1.3 only the server has the counter. `EntityGhast` now keeps it in data watcher slot 17, and the game reads it each tick (`onUpdate`). Unmodified games ignore the slot. Against a server without it, the game counts the last half of the swell itself while the ghast shows its shooting face.
+- **Heads:** `EntityTrackerEntry` sent a head turn only once it reached 4/256 of a turn (5.6 degrees), and the game set it at once. Now every change is sent. Outside smooth single player mobs are checked every 3 ticks, so `EntityLivingBase.setServerHeadYaw` spreads the turn over 3 ticks, as later versions do. Other players' heads are set as before.
+- **Slimes:** `EntitySlime.onUpdate` copied `squishFactor` into `prevSquishFactor` after changing it, so the two were always equal and nothing was blended between ticks. It is now copied before.
+
+### Falling blocks landing
+
+- `RenderFallingSand` stopped drawing a falling block as soon as its block arrived. The chunk is only redrawn with the block later: in the same frame within 16 blocks, otherwise two chunks a frame, nearest first. The server may also remove the falling block before its block arrives.
+- `LandingBlocks` keeps drawing the falling block until its chunk has been rebuilt after the block arrived. `WorldRenderer.builds` counts rebuilds, so a chunk that keeps changing doesn't keep it drawn. It gives up after a second, or after half a second if the block never arrives. If the block would break into an item (on a torch, say), it lets go at once. A removed falling block is drawn with the other entities (`RenderGlobal.renderEntities`).
+- While the landed block fills its space, the falling block is lit from the space above. That space has no light inside it.
+
+### Server effects
+
+- 1.6.4 could show particles the server sent (`Packet63WorldParticles`) but never sent any. `World.spawnParticleForAll` shows a particle on the game's side. In `WorldServer` it sends it to players within 32 blocks; the game shows particles up to 16 blocks away. The packet has no direction, so a particle's motion becomes a random one of the same size.
+- Used for code that runs only on the server: `BlockFluid.triggerLavaMixEffects`, the burn-out smoke in `BlockRedstoneTorch.updateTick`, the golems in `BlockPumpkin.onBlockAdded`, the Wither in `BlockSkull.makeWither`, the birth hearts in `EntityAIMate` and `EntityAnimal`, `EntityEnderman.teleportTo`, and `EntityDragon.destroyBlocksInAABB`.
+- Hearts when an animal is fed were already sent (entity status 18). Other particle code also runs in the game itself, and is unchanged.
+- An enderman in the rain or on fire is now teleported only by the server. The game teleported its own copy to a different random place, with a trail pointing there, until the server put it right.
+
+### Particles and see-through blocks
+
+- Particles don't record their depth. `EntityRenderer.renderWorld` drew them before the see-through blocks (water, ice, Nether portals and tripwire), which then covered every particle.
+- All particles are now drawn after those blocks, so depth decides for each pixel which is in front. Particles that may be behind one are drawn before it as well, so bubbles still show through the surface.
+- `BehindWater` finds those particles by checking the blocks between the camera and each one, once a tick and when the camera has moved 0.1 blocks. When in doubt a particle is drawn both times. That only shows on faint particles, which can look slightly stronger near water. Without see-through blocks in view, nothing is checked.
+- Silver Edition compares whether the camera and the particle are each in water. Checking the blocks between them also covers smoke behind a wall of water, ice and portals.
+- Large explosion clouds and items being picked up record their depth, so they were already right.
+
+### Nether light
+
+- New Nether chunks had no light. The server and the game each checked every block of every chunk, over 512 ticks. Each lava, fire or glowstone block the server sent also re-lit up to 15 blocks around it, all in one frame.
+- **Server:** `WorldServer.finishSkyLight` now also handles worlds without a sky. Once the chunks around a chunk are in place, `NetherLight` spreads the light of all its blocks together, brightest first, for at most about 5 ms a tick (chunks about to be sent come on top).
+- Corrections reach players who already have the chunk. They wait up to 40 ticks for the neighbouring chunks, so a chunk is not sent again for each one. Light from newly generated neighbours is sent too (`WorldServer.startRecordingNewLand`).
+- Sections of only air were never sent, so the light above the lava sea was missing in them. In worlds without a sky they are now sent when they are lit.
+- **Game:** `WorldClient` queues the light checks after block changes and does about 2 ms of them a frame, and at least one. A change to a block that shines and blocks light like the old one needs no check. This applies in every dimension.
+- A light update stops 17 blocks from where it began, so it leaves blocks with a check of their own waiting to that check (`World.hasLightCheckQueued`). Without this, several lights placed together left dark spots.
+- `lightByServer` tells the game that it needs no checks of its own. It only exists within one computer. Over a network the game still checks, for about 2 ms a tick, and finds nothing to correct if the server runs this version.
+- Silver Edition also skips the game's checks and queues light updates. The spreading, the corrections and the rule for waiting checks are our own.
+
+### Invisible after a teleport
+
+- `EntityTrackerEntry.updatePlayerEntity` decided who sees an entity by the position last sent to players. Right after a teleport that is still the old one, and the check only runs again once the entity has moved 4 blocks. It now uses the entity's own position, for the distance and for the chunk.
+- This also works the other way: a player who teleports away is removed from the others' games at once. Only the server needs the fix, so older games joining it benefit too.
+
+### Rain sound
+
+- `EntityRenderer.addRainParticles` plays the rain sound at one of the splashes it makes, and Minimal made none. Minimal now looks for as many places as Decreased, without showing anything. The other settings are unchanged.
+
+### Log ends
+
+- The code was right. Mojang's 1.6.4 files hold the same picture, oak's, under all four names (`log_oak_top`, `log_spruce_top`, `log_birch_top`, `log_jungle_top`).
+- `LogTops` runs as a texture loads (`TextureAtlasSprite.loadSprite`). If the picture is exactly the game's own oak top, its wood is coloured by the difference between oak planks and that tree's planks, and its rim by the difference between their barks. Nothing on disk changes and no Mojang picture is shipped. A resource pack's own picture is never touched.
+- Silver Edition ships new pictures instead.
+
+### Slim skins
+
+- A slim skin leaves the fourth column of the arms empty. `ImageBufferDownload` makes the body solid, which turned that column black, and `ModelBiped` always drew it.
+- Mojang's profile answer says whether a skin is slim. `SkinLookup` already asks for it to find the skin, so nothing more is sent. `RenderPlayer.chooseModel` then draws the player with `ModelSlimPlayer`, in the world, in the inventory and for your own hand.
+- Until the skin has arrived the player is Steve with normal arms. Items sit in the middle of the slimmer hand. Armour sleeves keep their size, as in newer versions.
+- Silver Edition's slim arms hang half a pixel lower, as in 1.8. Ours stay level with the shoulders and with armour.
+
+### Leaves
+
+- `BlockLeaves.updateTick` let leaves live 4 steps from a log, through other leaves. Placing the trunk already makes a tree's leaves check themselves, so trees lost leaves without anyone touching them.
+- `LeafSupport.isHeldUp` searches up to 7 steps and stops at the first log. `BlockLog.breakBlock` tells leaves up to 7 blocks away to check again, so felled trees still lose all their leaves.
+- Close to land that isn't loaded, a leaf now waits. Vanilla used the answer of the last leaf it had checked, whichever tree that was on.
+- `WorldGenBigTree` and `WorldGenHugeTrees` note the leaves they place, and `LeafSupport.trimNewTree` removes those out of reach when the tree is done. This covers new land and saplings.
+- Trees in existing worlds keep the leaves they still have, apart from leaves out of reach.
+
+### Tall pine and swamp trees
+
+- `WorldGenTaiga1` and `WorldGenSwamp` had the old world height, 128, in three places each. The other trees already used 256. The same seed makes the same land, apart from these trees above 128.
+
+### Sand and gravel checks
+
+- `BlockSand.onBlockAdded` queued a check for each block. The server does at most 1000 updates a tick, oldest first, so redstone and water waited behind them.
+- While land is made (`fallInstantly`), a check is now queued only if the block can fall. Blocks placed in play are unchanged, and removing the block underneath still makes sand fall.
+
+### Not needed: flapping chickens
+
+- Silver Edition also fixed chickens that flap forever on the ground. This doesn't happen here: smooth single player already works out when a mob stands on something (`EntityLivingBase.updateLegsAndFooting`), and the unchanged movement used in multiplayer does so too.
+
+### Testing v0.0.7
+
+Compared with v0.0.6 in the real game (`work/tests/run_cli5.sh`, `run_cli6.sh`, `run_cli7.sh`, `run_cli8.sh`, `run_cli9.sh`, `run_cli11.sh` and `run_mp8.sh`), and on a server (`run_sim10.sh`).
+
+| Bug | Before | After |
+| --- | --- | --- |
+| Ghasts | Attacking for 10 seconds (4 shots), the attack counter rose to 19 on the server and stayed 0 in the game. The ghast stayed its normal size | The game followed the server and the ghast grew to 5.27 wide (4.50 normally) before each shot. Against a server that doesn't share the counter, it still grew for the last half |
+| Heads | A head turning 1 degree a tick, outside smooth single player: no turn in 82 of 99 ticks, then up to 7 degrees at once. At 3 degrees a tick: up to 9.8 degrees at once | Turned every tick: at most 1.4 degrees a tick at 1 degree a tick, 3.3 at 3. Smooth single player is unchanged |
+| Slimes | The squish was blended between ticks in 0 of 136 ticks | In 121 of 127 (the others are when it is still) |
+| Falling sand | Landing 25 blocks away while other chunks waited to be redrawn: 2 frames of bare ground at every landing (15 of 15) | No gaps (0 of 15), and no dark frames. Close up, neither version showed a gap |
+| Effects | None of these reached the game: lava and water smoke (8), torch burn-out smoke (5), golem and Wither puffs (120 each), birth hearts (7), enderman trails (128 each), dragon blast (1) | All arrived, with exactly the numbers the server made. Feeding hearts are unchanged (14) |
+| Enderman in rain | 64 trails in 10 seconds, none along the path the server teleported it | No trails elsewhere: every trail shown lies along a real teleport |
+| Particles and water | A test particle in front of, behind, above and under water, ice and a portal, in Fancy and Fast graphics: 10 of 24 cases wrong, all of them particles in front that were covered | 0 of 24 wrong |
+| Particle speed | 3000 particles over a pool: 0.45 ms a frame | 0.49 ms. With 200 particles there is no difference |
+| Nether stutters | 25 seconds over 500 blocks of new Nether: 1% low 171 FPS, 19 frames over 33 ms, worst 103 ms. Light took 1.8 s of the game's time, up to 102 ms in one frame | 1% low 288 FPS, no frames over 33 ms, one over 16.7 ms (worst 29 to 32 ms). Light took 1.0 s. Average FPS unchanged |
+| Nether light | Half a minute after landing, within 5 chunks: 77,000 blocks too dark in the game and 55,500 on the server | None on either, also in a world saved by v0.0.6. 147 lights placed or removed at once: all correct, at most 3 ms of light a frame (73 ms before) |
+| Teleports | Two players on a real server. Teleported back in 5 ways (`/tp`, 40 blocks away, ender pearl, from the Nether, away and back at once): invisible to the other player each time | Visible each time, also to a v0.0.6 game on the new server |
+| Rain sound | Minimal: 0 sounds in 10 seconds, in Fancy and Fast. Other settings: 68 to 70 | Minimal: 69, with no splashes shown. Other settings unchanged |
+| Slim skins | Modern and old-format slim skins, seen from behind: about 6,000 black pixels on the arms | None from any side, holding items, in armour or after reloading textures. Your own arm is slim too. Normal skins and Steve look the same, and the same addresses are asked |
+| Log ends | All four the same picture, upright and lying down | Four different ones. With a pack that has its own oak and spruce ends, both show exactly as in the pack |
+| Leaves | 40 to 60 trees of each of 9 kinds, every leaf checked until nothing changed. Lost: huge jungle 26%, big oak 22%, swamp 15%, pine 5%, spruce 3%, others none | None lost, also for trees grown from saplings. All leaves still go when a tree is felled |
+| Leaves out of reach | In 60 big oaks 23 leaves, in 40 huge jungle trees 196 | None |
+| Leaf speed | 8 to 12 millionths of a second for a leaf check, 7 to 8 for a broken log | 0.3 to 0.7 for a leaf check, 25 to 29 for a broken log. Growing a tree: no clear difference |
+| Tall trees | 20 tries at each height: no pine or swamp tree from 125 up | All 20 grow at every height tried up to 240 |
+| Sand checks | 1024 new chunks: 601,826 updates waiting (82 MB), of which about 5,700 had to fall. A redstone lamp due in 4 ticks changed after 603 (30 seconds) | 6,067 waiting (1 MB), the lamp changed after 7 ticks. Chunks took 2.1 ms each instead of 2.4 to 2.5 |
+| Same world | Two seeds, 1024 and 484 chunks, with desert and forest | Every block the same as in v0.0.6. The same amount of sand and gravel hangs in the air after everything has settled |
+| Speed after these | Standard flight: 1377 FPS average, 1% low 257 | 1377 and 254 |
+| Chickens | On 12 kinds of ground, on block edges, after a fall and in multiplayer: no flapping, in either version | |
+| Speed | Standard flight: 1280 FPS average, 1% low 240. Falling avalanche: 2669 FPS, 1% low 1196 | 1257 and 253, within run-to-run variation. Avalanche 2653 and 1096: the slowest 1% of frames is up to 0.1 ms slower while landed blocks are drawn |
+
+All earlier tests give the same results as v0.0.6, apart from random variation. Mixed versions work together in multiplayer, either way round.
+
 ## v0.0.6
 
 Part 2 of 3 of the fixes & optimisation update. The first two finish fixes from v0.0.5.

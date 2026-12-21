@@ -3,7 +3,7 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.6, Fixes & Optimisation Update, Part 2 of 3.** Single player runs much more smoothly, you can measure how well the game runs, and 11 more bugs are fixed. Part 3 is still to come.
+**Current version: v0.0.7, Fixes & Optimisation Update, Part 3 of 3.** Exploring is smoother, living trees keep their leaves, Alex-style skins look right, and many other old bugs are gone (12 fixes in this version). This completes the update.
 
 - [What's different](#whats-different)
 - [Smoother single player](#smoother-single-player)
@@ -20,10 +20,11 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 
 - **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
-- **Fewer bugs:** 51 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Smoother exploring:** new land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
+- **Fewer bugs:** 63 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
-- **Working skins and capes:** they stopped loading in the original 1.6.4.
+- **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
 
 ## Smoother single player
@@ -66,6 +67,8 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Saddling a pig makes a sound. | MC-28405 |
 | Swapping a horse's armour makes a sound. | MC-28625 |
 | Shearing a mooshroom makes a sound. | MC-29088 |
+| Hearts appear when a baby animal is born. | No report |
+| Mobs turn their heads smoothly instead of in small jumps. | MC-165038 |
 | Mobs in single player are shown where they really are, and no longer jitter when you walk past or hit them. | No report |
 
 ### Monsters and villagers
@@ -76,6 +79,8 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Baby zombies drop items and experience, like grown-up ones. | MC-4150 |
 | Zombie pigmen created by lightning carry their gold sword. | MC-10257 |
 | Desert villagers no longer hide indoors because it's raining somewhere else. | MC-1105 |
+| Ghasts puff up before they shoot, so you can see it coming, and slimes wobble smoothly. | MC-165038 |
+| You can see the trail an enderman leaves when it teleports, and the puff when a golem or the Wither is built. | No report |
 | Coloured items held by monsters, such as spawn eggs and dyed armour, show their real colours instead of white. | MC-1865 |
 
 ### Fighting and surviving
@@ -101,6 +106,15 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Spawn eggs work on lava as well as water. | MC-31031 |
 | New fireworks stack with the ones you made earlier. | MC-13565 |
 | Blocks you've mined no longer reappear when the game is busy. | No report |
+| Sand, gravel and anvils no longer vanish for a moment as they land. | No report |
+
+### Trees and new land
+
+| What's better now | Bug |
+| --- | --- |
+| Living trees keep their leaves. Before, big oaks, huge jungle trees, swamp trees, pines and spruces slowly lost some of them. Leaves still fall when you cut a tree down. | No report |
+| Pine and swamp trees can grow high up in the mountains, above height 128. | No report |
+| Exploring no longer uses up memory and holds up redstone and water. The game was checking every block of sand and gravel in new land to see if it should fall. | No report |
 
 ### Getting around
 
@@ -109,6 +123,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Boats glide through lily pads and break them, instead of falling apart themselves. | MC-16435 |
 | Nether portals light even if there's extra obsidian next to the frame. | MC-10077 |
 | After you go through a portal, other players see you where you really are. Before, you could appear about 50 blocks away. | MC-29424 |
+| Players who teleport are visible to others straight away. Before, they could stay invisible until they walked a few blocks. | No report |
 | Riding a minecart round a corner, your view turns with the cart again. | MC-201 |
 | Minecart sounds no longer stutter, or start slow and low. | No report |
 | In single player, you're no longer pulled back while walking when the game is busy. | No report |
@@ -117,6 +132,11 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 
 | What's better now | Bug |
 | --- | --- |
+| Exploring the Nether is much smoother, and there are no more dark patches beside lava and glowstone. Nether worlds you already have are corrected as you visit them. | No report |
+| Spruce, birch and jungle logs show their own wood on the ends, instead of oak. | No report |
+| Slim (Alex-style) skins have slim arms, without black stripes. | No report |
+| Smoke, bubbles and other particles in front of water, ice and portals no longer look as if they're behind them. | No report |
+| Smoke shows when lava meets water, and when a redstone torch burns out. | No report |
 | No more black patches of darkness under overhangs and trees, in lakes and in the distance. | No report |
 | Movement is smooth at high frame rates. Before, the game timed frames only to the nearest thousandth of a second. | No report |
 
@@ -124,6 +144,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 
 | What's better now | Bug |
 | --- | --- |
+| You can hear the rain with **Particles** set to **Minimal**. | No report |
 | Thunderstorms look properly dark, instead of like ordinary rain. | MC-673 |
 | Music discs follow the **Sound** slider all the time. Before, they jumped to the **Music** slider when you changed a volume setting. | MC-29321 |
 
@@ -154,7 +175,7 @@ Want the technical details? See [Vanilla bug fixes](docs/bug-fixes.md). The [cha
 
 - **Your worlds:** worlds from normal 1.6.4 and older versions of Obsidian Edition should open as usual. This is still an early version, so back up any world you care about.
 - **Multiplayer:** you can join normal 1.6.4 servers, and friends with normal 1.6.4 can join you. Many of the fixes run on the computer that hosts the game, so you won't get all of them on a normal 1.6.4 server. Smoother single player is for single player only.
-- **Modern skins:** the game shows them without their outer clothing layers, because 1.6.4 can't draw those.
+- **Modern skins:** the game shows them without their outer clothing layers, because 1.6.4 can't draw those. Hats are shown.
 - **Windows and Mac:** Obsidian Edition has only been tested on Linux so far. It should work on the others too.
 
 ## Installing
@@ -234,7 +255,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.6" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.7" in the bottom left of the main menu.
 
 ## Updating
 

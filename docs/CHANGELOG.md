@@ -2,6 +2,30 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## Unreleased
+
+Nothing yet.
+
+## v0.0.7: Fixes & Optimisation Update, Part 3 of 3 (2026-12-20)
+
+Smoother exploring, living trees that keep their leaves, slim skins, and 12 fixes in all. Each fix was tested against v0.0.6. This completes the update. See [Vanilla bug fixes](bug-fixes.md).
+
+### Fixed
+
+- MC-165038: ghasts swell up before they shoot again. Mob heads turn smoothly instead of in 5-degree jumps, and slimes squish smoothly.
+- Falling sand, gravel and anvils no longer vanish for a moment as they land.
+- Effects the server made but never sent now reach players: smoke when lava meets water or a redstone torch burns out, the puff when a snow golem, iron golem or Wither is built, hearts when a baby animal is born, endermen's teleport trails, and the blast when the ender dragon smashes blocks.
+- Particles in front of water, ice and Nether portals are no longer drawn underneath them.
+- Far fewer stutters while exploring the Nether, and no more dark patches beside lava, fire and glowstone there. Existing Nether worlds are corrected as you visit them.
+- Multiplayer: a player who teleports is visible to others at once, not only after walking a few blocks.
+- Rain can be heard with Particles set to Minimal.
+- Endermen in the rain no longer show a teleport trail to the wrong place.
+- Spruce, birch and jungle logs show their own wood on the ends instead of oak's. Resource packs keep their own pictures.
+- Living trees no longer shed leaves: leaves reach 7 blocks from a log, like 1.14 and later (4 before). Big oak and huge jungle trees no longer grow leaves out of reach of their logs.
+- Slim (Alex-style) skins get 3-pixel arms, without black stripes. See [Skins and capes](skins.md).
+- Pine and swamp trees can grow above height 128.
+- Exploring no longer queues a check for every block of sand and gravel, which used up memory and delayed redstone and water.
+
 ## v0.0.6: Fixes & Optimisation Update, Part 2 of 3 (2026-12-20)
 
 Smooth single player, a benchmark recorder and an FPS display, and 11 more fixes. Each fix was tested against v0.0.5. See [Vanilla bug fixes](bug-fixes.md) and [Benchmarks](benchmarks.md).

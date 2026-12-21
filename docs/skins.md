@@ -18,7 +18,8 @@ Only the player name and public account ID are sent, over https. The session tok
 | Class | Change |
 | --- | --- |
 | `SkinLookup` | New. Turns the old skin or cape address into the current one |
-| `ThreadDownloadImageDataINNER1` | Asks `SkinLookup` for the address before downloading |
+| `ThreadDownloadImageDataINNER1` | Asks `SkinLookup` for the address before downloading, and notes whether the skin is slim |
+| `ModelSlimPlayer`, `RenderPlayer` | From v0.0.7: players with a slim ("Alex") skin get 3-pixel arms |
 
 - Each player is looked up once per game session, shared between skin, cape and player head. A changed skin appears after restarting the game.
 - If the service cannot be reached, or the player has no account, the player looks like Steve. Restart the game to try again.
@@ -30,6 +31,5 @@ Only the player name and public account ID are sent, over https. The session tok
 
 - Jacket, sleeve and trouser layers are not shown. The hat layer is.
 - The left arm and leg mirror the right ones.
-- Slim ("Alex") arms are drawn at normal width, so they may look slightly off.
 
 Fixing these means changing the player model.

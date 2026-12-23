@@ -10,6 +10,11 @@ ivec2 _vert_tex_light_coord;
 // The color of the vertex
 vec4 _vert_color;
 
+#ifdef USE_COLOURED_LIGHT
+// The colour of the block light around the vertex
+vec3 _vert_light_colour;
+#endif
+
 // The index of the draw command which this vertex belongs to
 uint _draw_id;
 
@@ -44,7 +49,13 @@ in ivec2 a_LightCoord;
 void _vert_init() {
     _vert_position = (vec3(a_PosId.xyz) * VERT_POS_SCALE + VERT_POS_OFFSET);
     _vert_tex_diffuse_coord = (a_TexCoord * VERT_TEX_SCALE);
+#ifdef USE_COLOURED_LIGHT
+    // Obsidian Edition: block | sky << 8, and the block light's colour (ColouredChunkVertex)
+    _vert_tex_light_coord = ivec2(a_LightCoord.x & 0xFF, (a_LightCoord.x >> 8) & 0xFF);
+    _vert_light_colour = vec3((a_LightCoord.y >> 11) & 31, (a_LightCoord.y >> 5) & 63, a_LightCoord.y & 31) / vec3(31.0, 63.0, 31.0);
+#else
     _vert_tex_light_coord = a_LightCoord;
+#endif
     _vert_color = a_Color;
 
     _draw_id = (a_PosId.w >> 8u) & 0xFFu;

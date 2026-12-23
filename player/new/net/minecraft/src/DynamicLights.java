@@ -24,7 +24,8 @@ import org.embeddedt.embeddium.impl.util.PositionUtil;
  *
  * Changes from Angelica: the lights are found once a tick from the client world's entities instead of through a hook in
  * every entity; each chunk build gets a copy of the lights near it, so no locks are needed; a far light's slower update
- * is counted from its last update; coloured light, shaders and the per-mob list aren't ported.
+ * is counted from its last update; shaders and the per-mob list aren't ported. The
+ * lights' colours are this project's own (ColouredLight).
  */
 final class DynamicLights {
 	static final String[] MODES = new String[]{"OFF", "Fastest", "Fast", "Fancy", "Realtime"};
@@ -35,6 +36,8 @@ final class DynamicLights {
 	private static final double MAX_RADIUS_SQUARED = MAX_RADIUS * MAX_RADIUS;
 	/** How long a section out of view waits before it is rebuilt anyway, in ticks. */
 	private static final int MAX_WAIT_TICKS = 100;
+	/** Numbers for each light in near(): x, y, z, strength, and its colour (red, green and blue, the brightest of them 1). */
+	static final int STRIDE = 7;
 	private static final Map<Entity, Source> SOURCES = new IdentityHashMap<Entity, Source>();
 	/** Sections whose light changed, and the tick that happened. */
 	private static final Long2IntOpenHashMap PENDING = new Long2IntOpenHashMap();
@@ -47,8 +50,10 @@ final class DynamicLights {
 
 	private static final class Source {
 		final Entity entity;
+		/** What it gives off: red | green << 4 | blue << 8 (ColouredLight.emitted); the luminance is the brightest of them. */
+		int light;
+		int lastLight;
 		int luminance;
-		int lastLuminance;
 		double lastX;
 		double lastY;
 		double lastZ;
@@ -59,6 +64,11 @@ final class DynamicLights {
 
 		Source(Entity entity) {
 			this.entity = entity;
+		}
+
+		/** How much of a channel (0 red, 1 green, 2 blue) there is in its light, from 0 to 1. */
+		float colour(int channel) {
+			return ColouredLight.share(this.light >> channel * 4 & 15, this.luminance);
 		}
 
 		double y() {
@@ -90,15 +100,16 @@ final class DynamicLights {
 
 			for(int index = 0; index < entities.size(); ++index) {
 				Entity entity = (Entity)entities.get(index);
-				int luminance = entity.isDead ? 0 : luminanceOf(entity);
-				if(luminance > 0) {
+				int light = entity.isDead ? 0 : emitted(entity);
+				if(light > 0) {
 					Source source = SOURCES.get(entity);
 					if(source == null) {
 						source = new Source(entity);
 						SOURCES.put(entity, source);
 					}
 
-					source.luminance = luminance;
+					source.light = light;
+					source.luminance = brightest(light);
 					source.seenTick = ticks;
 				}
 			}
@@ -118,37 +129,52 @@ final class DynamicLights {
 		}
 	}
 
-	private static int luminanceOf(ItemStack stack) {
+	private static int brightest(int light) {
+		return Math.max(light & 15, Math.max(light >> 4 & 15, light >> 8 & 15));
+	}
+
+	/** The brighter of two lights. */
+	private static int brighter(int one, int two) {
+		return brightest(two) > brightest(one) ? two : one;
+	}
+
+	private static int white(int level) {
+		return level | level << 4 | level << 8;
+	}
+
+	/** The light an item gives off, which is that of its block in the world: red | green << 4 | blue << 8. */
+	static int emitted(ItemStack stack) {
 		if(stack == null) {
 			return 0;
 		} else if(stack.itemID == Item.bucketLava.itemID) {
-			return Block.lightValue[Block.lavaStill.blockID];
+			return ColouredLight.emitted(Block.lavaStill.blockID);
 		} else {
-			return stack.itemID > 0 && stack.itemID < Block.lightValue.length && Item.itemsList[stack.itemID] instanceof ItemBlock ? Block.lightValue[stack.itemID] : 0;
+			return stack.itemID > 0 && stack.itemID < Block.lightValue.length && Item.itemsList[stack.itemID] instanceof ItemBlock ? ColouredLight.emitted(stack.itemID) : 0;
 		}
 	}
 
-	private static int luminanceOf(Entity entity) {
+	private static int emitted(Entity entity) {
+		int fire = ColouredLight.emitted(Block.fire.blockID);
 		if(entity instanceof EntityItem) {
-			int light = luminanceOf(((EntityItem)entity).getEntityItem());
-			return light <= 0 ? 0 : entity.isBurning() ? 15 : entity.isInsideOfMaterial(Material.water) ? 0 : light;
+			int light = emitted(((EntityItem)entity).getEntityItem());
+			return light == 0 ? 0 : entity.isBurning() ? fire : entity.isInsideOfMaterial(Material.water) ? 0 : light;
 		} else if(entity.isBurning()) {
-			return 15;
+			return fire;
 		} else if(entity instanceof EntityLivingBase) {
 			int light = 0;
 
 			for(int slot = 0; slot < 5; ++slot) {
-				light = Math.max(light, luminanceOf(((EntityLivingBase)entity).getEquipmentInSlot(slot)));
+				light = brighter(light, emitted(((EntityLivingBase)entity).getEquipmentInSlot(slot)));
 			}
 
 			if(entity instanceof EntityCreeper && ((EntityCreeper)entity).getCreeperState() == 1) {
-				light = Math.max(light, (int)(((EntityCreeper)entity).getCreeperFlashIntensity(1.0F) * 7.0F));
+				light = brighter(light, white(Math.min(15, (int)(((EntityCreeper)entity).getCreeperFlashIntensity(1.0F) * 7.0F))));
 			}
 
-			return light > 0 && entity.isInsideOfMaterial(Material.water) ? 0 : Math.min(15, light);
+			return light > 0 && entity.isInsideOfMaterial(Material.water) ? 0 : light;
 		} else if(entity instanceof EntityTNTPrimed) {
 			// 80 is the usual fuse length
-			return Math.max(0, Math.min(7, (int)(7.0F * (1.0F - (float)((EntityTNTPrimed)entity).fuse / 80.0F))));
+			return ColouredLight.warm(Math.max(0, Math.min(7, (int)(7.0F * (1.0F - (float)((EntityTNTPrimed)entity).fuse / 80.0F)))));
 		} else {
 			return 0;
 		}
@@ -208,14 +234,14 @@ final class DynamicLights {
 	private static void update(CeleritasWorldRenderer renderer, Source source) {
 		Entity entity = source.entity;
 		double eyeY = source.y();
-		if(Math.abs(entity.posX - source.lastX) <= 0.1D && Math.abs(eyeY - source.lastY) <= 0.1D && Math.abs(entity.posZ - source.lastZ) <= 0.1D && source.luminance == source.lastLuminance) {
+		if(Math.abs(entity.posX - source.lastX) <= 0.1D && Math.abs(eyeY - source.lastY) <= 0.1D && Math.abs(entity.posZ - source.lastZ) <= 0.1D && source.light == source.lastLight) {
 			return;
 		}
 
 		source.lastX = entity.posX;
 		source.lastY = eyeY;
 		source.lastZ = entity.posZ;
-		source.lastLuminance = source.luminance;
+		source.lastLight = source.light;
 		source.updateTick = ticks;
 		LongOpenHashSet before = source.lit;
 		LongOpenHashSet after = source.spare;
@@ -283,20 +309,25 @@ final class DynamicLights {
 			return null;
 		}
 
-		double[] lights = new double[found.size() * 4];
+		double[] lights = new double[found.size() * STRIDE];
 
 		for(int index = 0; index < found.size(); ++index) {
 			Source source = found.get(index);
-			lights[index * 4] = source.entity.posX;
-			lights[index * 4 + 1] = source.y();
-			lights[index * 4 + 2] = source.entity.posZ;
-			lights[index * 4 + 3] = (double)source.luminance;
+			int at = index * STRIDE;
+			lights[at] = source.entity.posX;
+			lights[at + 1] = source.y();
+			lights[at + 2] = source.entity.posZ;
+			lights[at + 3] = (double)source.luminance;
+
+			for(int channel = 0; channel < 3; ++channel) {
+				lights[at + 4 + channel] = (double)source.colour(channel);
+			}
 		}
 
 		return lights;
 	}
 
-	private static double level(double x, double y, double z, double strength) {
+	static double level(double x, double y, double z, double strength) {
 		double distanceSquared = x * x + y * y + z * z;
 		return distanceSquared > MAX_RADIUS_SQUARED ? 0.0D : (1.0D - Math.sqrt(distanceSquared) / MAX_RADIUS) * strength;
 	}
@@ -305,7 +336,7 @@ final class DynamicLights {
 	static int light(double[] lights, double x, double y, double z, int packed) {
 		double level = 0.0D;
 
-		for(int index = 0; index < lights.length; index += 4) {
+		for(int index = 0; index < lights.length; index += STRIDE) {
 			level = Math.max(level, level(x - lights[index], y - lights[index + 1], z - lights[index + 2], lights[index + 3]));
 		}
 
@@ -315,6 +346,23 @@ final class DynamicLights {
 	private static int raise(int packed, double level) {
 		int block = (int)(Math.min(15.0D, level) * 16.0D);
 		return block > (packed & '\uffff') ? packed & -65536 | block : packed;
+	}
+
+	/** Adds each light's colour here, weighed by its level, to red, green, blue and the levels' total (ColouredLight.findTint). */
+	static void addColours(double x, double y, double z, float[] mix) {
+		if(!SOURCES.isEmpty() && isEnabled()) {
+			for(Source source : SOURCES.values()) {
+				float level = (float)level(x - source.entity.posX, y - source.y(), z - source.entity.posZ, (double)source.luminance);
+				if(level > 0.0F) {
+					for(int channel = 0; channel < 3; ++channel) {
+						float colour = source.colour(channel);
+						mix[channel] += colour * colour * level;
+					}
+
+					mix[3] += level;
+				}
+			}
+		}
 	}
 
 	/** Raises the light entities, items and particles in this block are drawn with. */

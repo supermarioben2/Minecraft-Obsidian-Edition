@@ -21,6 +21,8 @@ final class CeleritasSection {
 	private byte[] metadata;
 	private NibbleArray blockLight;
 	private NibbleArray skyLight;
+	/** The section's coloured light (ColouredLight.sectionLevels), or null. */
+	short[] colouredLight;
 	private final int[] heightMap = new int[256];
 	private final BiomeGenBase[] biomes = new BiomeGenBase[256];
 	private final Short2ObjectOpenHashMap<TileEntity> tileEntities = new Short2ObjectOpenHashMap<TileEntity>();
@@ -40,6 +42,7 @@ final class CeleritasSection {
 				}
 			}
 
+			this.colouredLight = var3 >= 0 && var3 < 16 ? ColouredLight.sectionLevels(var5, var3) : null;
 			ExtendedBlockStorage var8 = var3 >= 0 && var3 < 16 ? var5.getBlockStorageArray()[var3] : null;
 			if(var8 != null) {
 				this.copy(var5, var8);
@@ -89,6 +92,12 @@ final class CeleritasSection {
 	/** True when this section has blocks stored (Celeritas skips building sections without). */
 	boolean hasBlocks() {
 		return this.ids != null;
+	}
+
+	/** The game's own block light and the coloured light of a block, for ColouredLight.vertexLight: colours | block << 12. */
+	int getLightAndColour(int var1) {
+		int var2 = this.colouredLight == null ? 0 : this.colouredLight[var1];
+		return this.blockLight == null ? var2 : var2 | (this.blockLight.data[var1 >> 1] >> ((var1 & 1) << 2) & 15) << 12;
 	}
 
 	int getBlockId(int var1, int var2, int var3) {

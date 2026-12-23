@@ -40,9 +40,15 @@ final class CeleritasBuildContext extends ChunkBuildContext {
 	int localZ;
 	/** The dynamic lights near the section being built (DynamicLights.near), or null. */
 	double[] dynamicLights;
+	/** Whether vertices carry the light's colour (ColouredLight), and what is around each corner of the section, once looked up. */
+	private final boolean coloured;
+	private final int[] lightAround = new int[18 * 18 * 18];
+	private World mainThreadWorld;
+	private boolean anyColour;
 
 	CeleritasBuildContext(RenderPassConfiguration<?> var1, World var2) {
 		super(var1);
+		this.coloured = var1.getVertexTypeForPass(CeleritasPasses.SOLID_MATERIAL.pass) == org.embeddedt.embeddium.impl.render.chunk.vertex.format.impl.ColouredChunkVertex.INSTANCE;
 		this.textureAtlas = (TextureMap)Minecraft.getMinecraft().getTextureManager().getTexture(TextureMap.locationBlocksTexture);
 		this.worldSlice = new CeleritasWorldSlice(var2);
 		this.smoothLightPipeline = new SmoothLightPipeline(this.lightDataCache, CeleritasDiffuse.INSTANCE, false);
@@ -59,6 +65,37 @@ final class CeleritasBuildContext extends ChunkBuildContext {
 		this.smoothLightPipeline.reset();
 		this.flatLightPipeline.reset();
 		this.lightPipelineReady = true;
+		if(this.coloured) {
+			this.mainThreadWorld = var1 == this.worldSlice ? null : Minecraft.getMinecraft().theWorld;
+			this.anyColour = this.mainThreadWorld != null || this.worldSlice.hasColouredLight();
+			if(this.anyColour) {
+				java.util.Arrays.fill(this.lightAround, -1);
+			}
+		}
+	}
+
+	/** ColouredLight.vertexLight for a vertex of this section. */
+	private int colouredLight(ChunkVertexEncoder.Vertex var1, boolean var2) {
+		int var3 = 0;
+		if(this.anyColour && !var2) {
+			int var4 = MathHelper.floor_float(var1.x - 0.5F);
+			int var5 = MathHelper.floor_float(var1.y - 0.5F);
+			int var6 = MathHelper.floor_float(var1.z - 0.5F);
+			boolean var7 = var4 >= -1 && var4 < 17 && var5 >= -1 && var5 < 17 && var6 >= -1 && var6 < 17;
+			int var8 = var7 ? ((var5 + 1) * 18 + var6 + 1) * 18 + var4 + 1 : 0;
+			var3 = var7 ? this.lightAround[var8] : -1;
+			if(var3 < 0) {
+				var4 += this.originX;
+				var5 += this.originY;
+				var6 += this.originZ;
+				var3 = this.mainThreadWorld == null ? this.worldSlice.colouredLightAround(var4, var5, var6) : ColouredLight.around(this.mainThreadWorld, var4, var5, var6);
+				if(var7) {
+					this.lightAround[var8] = var3;
+				}
+			}
+		}
+
+		return ColouredLight.vertexLight(var1.light, var3, var2, this.dynamicLights, (double)this.originX + (double)var1.x, (double)this.originY + (double)var1.y, (double)this.originZ + (double)var1.z);
 	}
 
 	private org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material selectMaterial(org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material var1, TextureAtlasSprite var2) {
@@ -78,7 +115,7 @@ final class CeleritasBuildContext extends ChunkBuildContext {
 
 	/** Turns the quads one block drew into the Tessellator into Celeritas mesh data. */
 	@SuppressWarnings("unchecked")
-	void copyRawBuffer(ChunkBuildBuffers var1, org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material var2, boolean var3) {
+	void copyRawBuffer(ChunkBuildBuffers var1, org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material var2, boolean var3, boolean var34) {
 		Tessellator var4 = this.tessellator;
 		int var5 = var4.getVertexCount();
 		if(var5 != 0) {
@@ -142,7 +179,11 @@ final class CeleritasBuildContext extends ChunkBuildContext {
 					}
 				}
 
-				if(this.dynamicLights != null) {
+				if(this.coloured) {
+					for(int var35 = 0; var35 < 4; ++var35) {
+						this.vertices[var35].light = this.colouredLight(this.vertices[var35], var34);
+					}
+				} else if(this.dynamicLights != null) {
 					// after the smooth lighting, which would replace it
 					for(int var32 = 0; var32 < 4; ++var32) {
 						ChunkVertexEncoder.Vertex var33 = this.vertices[var32];

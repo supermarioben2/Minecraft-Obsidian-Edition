@@ -68,7 +68,7 @@ final class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Cele
 	}
 
 	protected CeleritasSectionManager createRenderSectionManager(CommandList var1) {
-		return CeleritasSectionManager.create(CeleritasOptions.compactVertexFormat() ? ChunkMeshFormats.COMPACT : ChunkMeshFormats.VANILLA_LIKE, this.world, this.renderDistance, var1);
+		return CeleritasSectionManager.create(ColouredLight.isOn() ? org.embeddedt.embeddium.impl.render.chunk.vertex.format.impl.ColouredChunkVertex.INSTANCE : CeleritasOptions.compactVertexFormat() ? ChunkMeshFormats.COMPACT : ChunkMeshFormats.VANILLA_LIKE, this.world, this.renderDistance, var1);
 	}
 
 	public void setupTerrain(org.embeddedt.embeddium.impl.render.viewport.Viewport var1, SimpleWorldRenderer.CameraState var2, int var3, boolean var4, boolean var5) {

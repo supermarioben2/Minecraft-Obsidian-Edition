@@ -7,7 +7,7 @@ package net.minecraft.src;
 public class GuiOptimisationSettings extends GuiScreen {
 	private static final EnumOptions[] OPTIONS = new EnumOptions[]{EnumOptions.FPS_DISPLAY, EnumOptions.FPS_REDUCER, EnumOptions.ANIMATIONS, EnumOptions.ITEM_LIMIT, EnumOptions.SPAWNER_MOBS, EnumOptions.CACHED_CLOUDS, EnumOptions.CACHED_ITEMS, EnumOptions.BATCHED_TEXT, EnumOptions.CELERITAS, EnumOptions.CHUNK_THREADS, EnumOptions.CELERITAS_LIGHTING, EnumOptions.CAVE_CULLING, EnumOptions.ENTITY_CULLING};
 	/** The Extra Features screen, opened from this one: additions that aren't about speed. */
-	private static final EnumOptions[] EXTRAS = new EnumOptions[]{EnumOptions.DYNAMIC_LIGHTS, EnumOptions.ZOOM, EnumOptions.ZOOM_SMOOTH, EnumOptions.ZOOM_CAMERA};
+	private static final EnumOptions[] EXTRAS = new EnumOptions[]{EnumOptions.DYNAMIC_LIGHTS, EnumOptions.COLOURED_LIGHT, EnumOptions.ZOOM, EnumOptions.ZOOM_SMOOTH, EnumOptions.ZOOM_CAMERA};
 	private static final int EXTRAS_BUTTON = 203;
 	private static final int FONT_BUTTON = 204;
 	private final GuiScreen parentScreen;
@@ -31,7 +31,7 @@ public class GuiOptimisationSettings extends GuiScreen {
 		for(int index = 0; index < options.length; ++index) {
 			EnumOptions option = options[index];
 			this.i.add(new GuiSmallButton(option.returnEnumOrdinal(), this.width / 2 - 155 + index % 2 * 160, this.height / 6 + 24 * (index >> 1), option, this.settings.getKeyBinding(option)));
-			if(option == EnumOptions.DYNAMIC_LIGHTS && !(this.settings.celeritas && CeleritasSetup.isSupported())) {
+			if((option == EnumOptions.DYNAMIC_LIGHTS || option == EnumOptions.COLOURED_LIGHT) && !(this.settings.celeritas && CeleritasSetup.isSupported())) {
 				// the land is lit by Celeritas
 				GuiButton button = (GuiButton)this.i.get(this.i.size() - 1);
 				button.enabled = false;

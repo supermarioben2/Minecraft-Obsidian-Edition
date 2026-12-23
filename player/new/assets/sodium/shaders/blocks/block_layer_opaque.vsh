@@ -59,7 +59,13 @@ void main() {
 #ifdef CELERITAS_NO_LIGHTMAP
     v_Color = _vert_color;
 #else
-    v_Color = _vert_color * _sample_lightmap(u_LightTex, _vert_tex_light_coord);
+    vec4 light = _sample_lightmap(u_LightTex, _vert_tex_light_coord);
+#ifdef USE_COLOURED_LIGHT
+    // Obsidian Edition: what block light adds to the light of the sky has the colour of what gives it off (ColouredLight)
+    vec3 skyLight = _sample_lightmap(u_LightTex, ivec2(0, _vert_tex_light_coord.y)).rgb;
+    light.rgb -= max(light.rgb - skyLight, vec3(0.0)) * (1.0 - _vert_light_colour);
+#endif
+    v_Color = _vert_color * light;
 #endif
     v_TexCoord = _vert_tex_diffuse_coord;
 

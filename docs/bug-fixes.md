@@ -4,6 +4,17 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.9
+
+Each fix was tested against v0.0.8.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| No report | Text with a shadow, such as chat, started in the style it ended in: bold, underlined, struck through, slanted or scrambled, up to the first colour code | `FontRenderer.drawString` clears the style between drawing the shadow and the text | Not checked |
+| No report | Water behind a Nether portal or ice was missing, and so was a portal behind water (Fancy graphics) | `EntityRenderer.renderWorld` first recorded the nearest see-through face of each pixel and then drew only that one. Celeritas already sorts these faces, so with it they are drawn once, furthest first. The far sides of water and portals are left out, so on their own they look as before. The Vanilla renderer can't sort them and is unchanged | Not checked |
+| No report | After a far teleport the player sank up to four blocks into the ground, because the game had their new position before it had the land | `NetServerHandler.setPlayerLocation` has the 3 by 3 chunks around the player sent first (`EntityPlayerMP.sendLandAround`); the same goes for joining, respawning and changing dimension | Not checked |
+| No report | After a teleport, the chunk the player had left could be unloaded before their next update, and they were removed from the world with it (20 of 60 teleports in a test) | `PlayerManager.loadAround` moves the player to their new chunk at once | Not checked |
+
 ## v0.0.7
 
 Part 3 of 3 of the fixes & optimisation update. Each fix was tested against v0.0.6.

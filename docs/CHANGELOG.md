@@ -2,6 +2,32 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.9: Coloured Light Update (2026-12-22)
+
+Coloured light, and faster land, with ideas from Minecraft: Silver Edition (MIT licence, see [licences/SILVER.md](licences/SILVER.md)). Building and drawing the land was already covered by the Celeritas renderer, so the land work is about making, loading, saving and sending it. Worlds are the same as before: the same seed gives the same land. In the same 25-second flight (average of three runs each), v0.0.8 ran at 3545 FPS with a 1% low of 1260, and this version at 3789 FPS with a 1% low of 1440.
+
+### Added
+- **Coloured Light** (on by default, needs the Celeritas renderer; on the Extra Features screen): torches, lava, fire, glowstone, jack o'lanterns, redstone, portals, beacons and other glowing blocks light their surroundings in their own colour, with Silver Edition's colours. Where lights meet, the colours mix.
+  - Mobs, items, paintings, chests, particles and the hand are coloured like the land around them.
+  - **Dynamic Lights** have colours too: a glowing block in the hand or on the ground gives the light it gives when placed, a lava bucket that of lava, and a burning mob that of fire.
+  - Redstone torches, repeaters, comparators and ore, nether portals and lit furnaces look brighter than in the vanilla game, as in Silver Edition.
+  - It is only drawn. The world's own light, where mobs spawn, saves and multiplayer are unchanged, and it works on any server.
+
+### Changed
+- New land is made in a little over half the time, and new land's sky light is finished faster.
+- Land coming into view is loaded over several ticks, nearest first, instead of all at once. Teleporting to new land no longer freezes the world for about a second.
+- Autosaves are spread over several ticks. Pausing, quitting and `/save-all` still save everything at once.
+- Chunks are sent as fast as each player's connection takes them. On a slow connection, chat and other news no longer wait behind a long queue of land; on a fast one, the land arrives sooner. The full view can take slightly longer to arrive on a slow connection.
+- Chunks are no longer compressed in single player, where nothing used the compressed copy.
+- The land is no longer redrawn when water or lava only switches between flowing and still, or when light is set to the value it already has.
+- A new chunk is held back for up to 5 seconds until its light is finished, so fewer dark patches appear and then vanish. The land right around a player who joins, respawns or teleports never waits.
+
+### Fixed
+- Text with a shadow, such as chat, no longer starts in the style it ends in. A chat line ending in bold used to be bold from its first letter.
+- Water, ice and Nether portals now show through each other. Water behind a portal used to vanish, and so did a portal behind water. This needs the Celeritas renderer; the Vanilla renderer still hides them with Fancy graphics.
+- After a far teleport the player could sink into the ground, and sometimes take fall damage. The ground is now sent before the player's new position.
+- After teleporting between far places in quick succession, the player could be dropped from the world along with the chunk they had left.
+
 ## v0.0.8: Performance Update (2026-12-22)
 
 Brings over speed-ups and features from the Angelica mod for 1.7.10 (LGPL-3.0, see [licences/ANGELICA.md](licences/ANGELICA.md)). Shaders are not part of it for now. In the same 25-second flight (average of three runs each), v0.0.7 ran at 1505 FPS with a 1% low of 290, and this version at 3643 FPS with a 1% low of 1406. Those runs were made just before the font settings were added; the default font takes the same path as before.

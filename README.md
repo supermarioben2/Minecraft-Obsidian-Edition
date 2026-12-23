@@ -3,9 +3,10 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.8, the Performance Update.** The game runs more than twice as fast in our tests, and there's a zoom key, optional dynamic lights and a choice of fonts.
+**Current version: v0.0.9, the Coloured Light Update.** Torches, lava, redstone and portals now glow in their own colours, and exploring and teleporting to new land is much smoother.
 
 - [What's different](#whats-different)
+- [Coloured light](#coloured-light)
 - [A much faster game](#a-much-faster-game)
 - [Extra features](#extra-features)
 - [Smoother single player](#smoother-single-player)
@@ -16,32 +17,50 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 - [Updating](#updating)
 - [If something goes wrong](#if-something-goes-wrong)
 - [Special thanks](#special-thanks)
+- [AI-generated content](#ai-generated-content)
 
 ## What's different
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
+- **Coloured light:** lava glows orange, portals purple and redstone red. [More below.](#coloured-light)
 - **A much faster game:** the land is drawn in a new, modern way, and it still looks like 1.6.4. [More below.](#a-much-faster-game)
 - **Zoom:** hold **C** to look at something far away. [More below.](#extra-features)
 - **Dynamic lights:** a torch in your hand can light up the cave around you. It's optional. [More below.](#extra-features)
 - **Your choice of font:** keep the Minecraft font, or use any font on your computer. [More below.](#extra-features)
 - **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
-- **Smoother exploring:** new land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
-- **Fewer bugs:** 63 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
+- **Fewer bugs:** 67 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
 
+## Coloured light
+
+Every light source now lights what's around it in its own colour:
+
+- **Torches, glowstone and redstone lamps** are warm, while **lava, fire and jack o'lanterns** are a deeper orange.
+- **Redstone torches and glowing redstone ore** are red, **Nether portals** are purple, and **beacons** are a cool blue-green.
+- Where two lights meet, their colours mix.
+- Mobs, items, paintings, chests and your own hand take on the colour of the light around them.
+
+With **Dynamic Lights** on, what you hold glows in the same colour as when it's placed, and a lava bucket glows like lava.
+
+Redstone torches, portals and lit furnaces also shine brighter than in the original. It's only for show: where monsters appear doesn't change, and it works on any server.
+
+Coloured light is on by default, and in our tests it made no real difference to the frame rate. You can switch it off in **Options > Video Settings > Optimisation > Extra Features**. It needs the Celeritas renderer (see below).
+
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer:
+We flew the same 25-second route over new land three times with each version, on the same computer (v0.0.7 on an earlier day):
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
 | v0.0.7 | 1505 | 290 |
-| **v0.0.8** | **3643** | **1406** |
+| v0.0.8 | 3545 | 1260 |
+| **v0.0.9** | **3789** | **1440** |
 
 "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
 
@@ -66,6 +85,7 @@ Celeritas needs a graphics card with OpenGL 3.3, which most made since about 201
 
 These are in **Options > Video Settings > Optimisation > Extra Features**:
 
+- **Coloured Light:** on by default. [See above.](#coloured-light)
 - **Zoom:** hold **C** to zoom in, and turn the mouse wheel to zoom further. You can choose another key in **Controls**.
 - **Dynamic Lights:** torches, glowstone and lava buckets light up what's around them while you hold them or when they lie on the ground. So do burning mobs, lit TNT and creepers about to explode. It's only for show: monsters still appear as if the light weren't there. It's off by default, and needs the Celeritas renderer.
 - **Font:** use any font installed on your computer for the game's text, and adjust its size, spacing, shadow and smoothing. The Minecraft font is the default, and it looks exactly as it always has.
@@ -169,6 +189,8 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Players who teleport are visible to others straight away. Before, they could stay invisible until they walked a few blocks. | No report |
 | Riding a minecart round a corner, your view turns with the cart again. | MC-201 |
 | Minecart sounds no longer stutter, or start slow and low. | No report |
+| Teleporting far away no longer drops you into the ground. | No report |
+| Teleporting several times in a row no longer makes you drop out of the world. | No report |
 | In single player, you're no longer pulled back while walking when the game is busy. | No report |
 
 ### Light and graphics
@@ -179,6 +201,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Spruce, birch and jungle logs show their own wood on the ends, instead of oak. | No report |
 | Slim (Alex-style) skins have slim arms, without black stripes. | No report |
 | Smoke, bubbles and other particles in front of water, ice and portals no longer look as if they're behind them. | No report |
+| Water behind a Nether portal or ice no longer vanishes, and neither does a portal behind water. This needs the Celeritas renderer. | No report |
 | Smoke shows when lava meets water, and when a redstone torch burns out. | No report |
 | No more black patches of darkness under overhangs and trees, in lakes and in the distance. | No report |
 | Movement is smooth at high frame rates. Before, the game timed frames only to the nearest thousandth of a second. | No report |
@@ -197,6 +220,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | --- | --- |
 | Double-clicking a server joins it, instead of sometimes pressing Cancel by accident. | MC-3575 |
 | The server list no longer crashes the game when you edit or delete someone's LAN world. Those buttons are now switched off for LAN worlds. | MC-12731 |
+| Chat lines that end in bold are no longer bold from the first letter. This goes for other text styles too. | No report |
 | Menus no longer make your computer work hard for nothing. | MC-11037 |
 
 ### Commands and map making
@@ -298,7 +322,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.8" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.9" in the bottom left of the main menu.
 
 ## Updating
 
@@ -337,12 +361,16 @@ The finished game contains Mojang's work, so please don't upload it or send it t
 
 Obsidian Edition builds on the work of two projects that kept old Minecraft versions alive. Please give them a visit!
 
-- **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features in v0.0.8 come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and it inspired our FPS counter, benchmark and smoother single player.
+- **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. It also inspired our FPS counter, benchmark, smoother single player and faster land loading.
 
 Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
 
-The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md).
+The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md) and [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md).
+
+## AI-generated content
+
+Much of this project's code and documentation, including this page, was written with the help of an AI assistant (Claude, by Anthropic). A person directs the project and playtests it.
 
 ---
 

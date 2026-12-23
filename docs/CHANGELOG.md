@@ -2,9 +2,35 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
-## Unreleased
+## v0.0.8: Performance Update (2026-12-22)
 
-Nothing yet.
+Brings over speed-ups and features from the Angelica mod for 1.7.10 (LGPL-3.0, see [licences/ANGELICA.md](licences/ANGELICA.md)). Shaders are not part of it for now. In the same 25-second flight (average of three runs each), v0.0.7 ran at 1505 FPS with a 1% low of 290, and this version at 3643 FPS with a 1% low of 1406. Those runs were made just before the font settings were added; the default font takes the same path as before.
+
+### Added
+- A new **Optimisation** screen, opened from Video Settings. **Show FPS** moved there from Video Settings.
+- **FPS Reducer** (on by default): 10 FPS while the game is in the background, nothing drawn while minimised, and 30 FPS after 5 minutes without mouse or keyboard input. Your own frame limit still applies when it is lower. A benchmark recording is never slowed down.
+- **Animations: Visible Only** (on by default): water, lava, fire and other animated textures are only updated while something shows them. When they come back into view they show the right frame at once.
+- **Item Limit** (256 by default): when more dropped items are in view than the limit, the furthest aren't drawn.
+- **Spawner Mobs** (16 blocks by default): how far away the little spinning mob inside a spawner is drawn.
+- **Cached Clouds** (on by default): clouds are built once and kept on the graphics card, instead of every cloud face being sent again each frame. They look the same.
+- **Cached Items** (on by default): the 3D shape of flat items (swords, apples, tools...) held or dropped, and their enchantment shine, is kept on the graphics card.
+- **Batched Text** (on by default): the letters of a text are sent to the graphics card together instead of one by one, and the F3 screen is drawn in one go. Text looks the same.
+- Chests, signs and other block entities look up their light once a tick instead of every frame.
+- **Celeritas terrain renderer** (on by default, needs OpenGL 3.3): the land is built on background threads and drawn in large batches with shaders, so the game runs much faster and stutters less while new land loads. It looks the same as before. On older graphics cards the game keeps the classic renderer. Five new switches on the Optimisation screen:
+  - **Renderer** (Celeritas or Vanilla);
+  - **Chunk Threads** (build the land on background threads);
+  - **Chunk Lighting** (Celeritas' smooth lighting, or the vanilla one);
+  - **Cave Culling** (skip caves and rooms that can't be seen);
+  - **Entity Culling** (skip mobs and items hidden behind terrain).
+- A new **Extra Features** screen, opened from the Optimisation screen:
+  - **Dynamic Lights** (off by default, needs the Celeritas renderer): torches and other glowing blocks in the hand or on the ground, lava buckets, burning mobs, lit TNT and creepers about to explode light up what is around them. Choose how often it updates: Fastest, Fast, Fancy or Realtime. It is only drawn: mobs still spawn as if the light weren't there.
+  - **Font...**: use any font installed on the computer for the game's text. The Minecraft font stays the default, and nothing changes until another one is chosen. **Text Style** sets the smoothing (custom fonts, all text or off), size, letter width, spacing, shadow and boldness, with a live preview. Letters a font doesn't have are drawn in the Minecraft font.
+  - **Zoom Key** (on by default): hold **C** to zoom in, and turn the mouse wheel to zoom further. The key can be changed in Controls. **Smooth Zoom** glides in and out, and **Zoom Camera** makes the view turn smoothly while zoomed.
+
+### Changed
+- Light updates near unloaded land no longer reach into it (Angelica's backport of a Forge fix).
+- The game is now built as Java 8 (it was Java 6). It already ran on Java 8.
+- The game now uses two open-source libraries, fastutil and JOML, which Prism Launcher downloads by itself.
 
 ## v0.0.7: Fixes & Optimisation Update, Part 3 of 3 (2026-12-20)
 

@@ -40,7 +40,7 @@ The report holds no names, folders or addresses. It does hold the graphics card'
 
 ## The FPS display
 
-**Options > Video Settings > Show FPS**. It is off by default.
+**Options > Video Settings > Optimisation > Show FPS**. It is off by default.
 
 | Setting | Shows |
 | --- | --- |

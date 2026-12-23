@@ -3,9 +3,11 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.7, Fixes & Optimisation Update, Part 3 of 3.** Exploring is smoother, living trees keep their leaves, Alex-style skins look right, and many other old bugs are gone (12 fixes in this version). This completes the update.
+**Current version: v0.0.8, the Performance Update.** The game runs more than twice as fast in our tests, and there's a zoom key, optional dynamic lights and a choice of fonts.
 
 - [What's different](#whats-different)
+- [A much faster game](#a-much-faster-game)
+- [Extra features](#extra-features)
 - [Smoother single player](#smoother-single-player)
 - [Measuring performance](#measuring-performance)
 - [Bugs we've fixed](#bugs-weve-fixed)
@@ -13,11 +15,16 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 - [Installing](#installing)
 - [Updating](#updating)
 - [If something goes wrong](#if-something-goes-wrong)
+- [Special thanks](#special-thanks)
 
 ## What's different
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
+- **A much faster game:** the land is drawn in a new, modern way, and it still looks like 1.6.4. [More below.](#a-much-faster-game)
+- **Zoom:** hold **C** to look at something far away. [More below.](#extra-features)
+- **Dynamic lights:** a torch in your hand can light up the cave around you. It's optional. [More below.](#extra-features)
+- **Your choice of font:** keep the Minecraft font, or use any font on your computer. [More below.](#extra-features)
 - **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
 - **Smoother exploring:** new land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
@@ -26,6 +33,42 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
+
+## A much faster game
+
+We flew the same 25-second route over new land three times with each version, on the same computer:
+
+| Version | Average FPS | FPS in the slowest moments |
+| --- | --- | --- |
+| v0.0.7 | 1505 | 290 |
+| **v0.0.8** | **3643** | **1406** |
+
+"The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
+
+Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated.
+
+You can change all of it in **Options > Video Settings > Optimisation**:
+
+| Setting | What it does |
+| --- | --- |
+| **Renderer** | Celeritas (fast) or Vanilla (the original way). |
+| **Chunk Threads** | Prepares new land in the background. |
+| **Chunk Lighting** | Celeritas' smooth lighting, or the original one. |
+| **Cave Culling**, **Entity Culling** | Skip caves, mobs and items that are hidden from view. |
+| **FPS Reducer** | Slows the game down to save power while it's in the background, or when you've been away for 5 minutes. |
+| **Animations** | Only animate the water, lava and fire you can see. |
+| **Item Limit**, **Spawner Mobs** | How many dropped items are drawn, and from how far away you can see the mob spinning in a spawner. |
+| **Cached Clouds**, **Cached Items**, **Batched Text** | Draw the same picture with less work. |
+
+Celeritas needs a graphics card with OpenGL 3.3, which most made since about 2010 have. On older ones the game uses the original way by itself.
+
+## Extra features
+
+These are in **Options > Video Settings > Optimisation > Extra Features**:
+
+- **Zoom:** hold **C** to zoom in, and turn the mouse wheel to zoom further. You can choose another key in **Controls**.
+- **Dynamic Lights:** torches, glowstone and lava buckets light up what's around them while you hold them or when they lie on the ground. So do burning mobs, lit TNT and creepers about to explode. It's only for show: monsters still appear as if the light weren't there. It's off by default, and needs the Celeritas renderer.
+- **Font:** use any font installed on your computer for the game's text, and adjust its size, spacing, shadow and smoothing. The Minecraft font is the default, and it looks exactly as it always has.
 
 ## Smoother single player
 
@@ -42,7 +85,7 @@ This only applies to single player. Worlds opened to LAN and servers work as in 
 
 ## Measuring performance
 
-**FPS counter and graph:** turn it on in **Options > Video Settings > Show FPS**. Choose a counter, a graph of how long each frame took, or both. It's off by default.
+**FPS counter and graph:** turn it on in **Options > Video Settings > Optimisation > Show FPS**. Choose a counter, a graph of how long each frame took, or both. It's off by default.
 
 **Benchmark:** type `/benchmark` in chat to start recording, play for a while, then type it again. The game saves a report in the `benchmarks` folder of your game folder. It shows your average frame rate, how bad the slowest moments were, any stutters and what caused them, and a line for each second. Leaving the world also saves it.
 
@@ -255,7 +298,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.7" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.8" in the bottom left of the main menu.
 
 ## Updating
 
@@ -289,6 +332,17 @@ The player script normally tells you what's wrong and how to fix it. These are t
 ## Please don't share the finished game
 
 The finished game contains Mojang's work, so please don't upload it or send it to others. Share this project instead, so they can build it from their own copy.
+
+## SPECIAL THANKS
+
+Obsidian Edition builds on the work of two projects that kept old Minecraft versions alive. Please give them a visit!
+
+- **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features in v0.0.8 come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and it inspired our FPS counter, benchmark and smoother single player.
+
+Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
+
+The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md).
 
 ---
 

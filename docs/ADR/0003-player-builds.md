@@ -19,13 +19,15 @@ Instructions for players are in the [main README](../../README.md), with details
 | File | Contents |
 | --- | --- |
 | `player/build_obsidian.py` | The player script. Standard Python only |
-| `player/new/` | Source files written entirely for this project |
+| `player/new/` | Source files written for this project or taken from open-source projects (Celeritas, see [licences](../licences/ANGELICA.md)), and Celeritas' shaders |
 | `player/changes.json` | Edits to existing files |
 
 `changes.json` holds only text we wrote:
 
 - Removed code is stored as a line number, a line count and a checksum.
 - Kept code is stored as character positions in the player's own file. Since v0.0.5 this includes code that moved to another place in the same file.
+- Since v0.0.8, a new file made from one of the game's own (`CeleritasWorldSlice`, from `ChunkCache`) is stored the same way, under `create`.
+  The generator stops if any other new file shares more than 7 lines in a row with the game's source.
 - Each edited file has a checksum for before and after.
 
 `scripts/make_player_files.py` writes `changes.json` and `new/` from the local source tree. **Run it after every game change, before a release.**
@@ -60,6 +62,12 @@ The decompiler must be given the same libraries that Prism uses. Without them, a
 - Every class file matches the development build, except the two that the decompiler writes in different forms (`RConThreadClient` and `ThreadDownloadImageDataINNER1`, both equivalent) and the manifest.
 - The 3 new classes (`SinglePlayerTicks`, `Benchmark`, `FpsDisplay`) are stored whole in `player/new/`.
 
+### v0.0.8
+
+- Built twice from the official jar in throwaway Prism folders: once with live downloads, and once with the network blocked.
+- Every file in the finished jar matches the development build, except the manifest and the two classes that the decompiler writes in different forms.
+- `changes.json` and `player/new/` were compared with the original source, as for the earlier versions. No personal details were found.
+
 ### v0.0.5
 
 - Built twice from the official jar in throwaway Prism folders: once with the live decompiler download, and once with the network blocked.
@@ -79,5 +87,5 @@ The decompiler must be given the same libraries that Prism uses. Without them, a
 ## Consequences
 
 - The build depends on the RetroMCP-Legacy v1.0.0 download staying available. A copy can be supplied with `--decompiler`.
-- The build also needs a Java 8 JDK, because newer versions cannot compile for Java 6.
+- The build also needs a Java 8 JDK. From v0.0.8 our code is compiled as Java 8 (it was Java 6 before), so the game needs Java 8 or newer, which Prism already uses for 1.6.4.
 - `build_jar.sh` and `install_prism.sh` remain the tools for development.

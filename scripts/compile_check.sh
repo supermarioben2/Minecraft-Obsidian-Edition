@@ -12,10 +12,14 @@ JAVAC="/usr/lib/jvm/temurin-8-jdk/bin/javac"
 mkdir -p "$OUT_DIR" "$(dirname "$LOG_FILE")"
 find "$SRC_DIR" -name "*.java" > "$ROOT/work/sources.list"
 
-CP=$(find "$LIBS_DIR" -maxdepth 1 -name "*.jar" | tr '\n' ':')
+source "$ROOT/scripts/prism_env.sh"
+# The game runs on Prism's LWJGL 2.9.4, which has OpenGL 4.4 (Celeritas uses it); MCP's copy is 2.9.0, so Prism's goes first.
+LWJGL_JAR="$PRISM_DIR/libraries/org/lwjgl/lwjgl/lwjgl/$LWJGL_VERSION/lwjgl-$LWJGL_VERSION.jar"
+[ -f "$LWJGL_JAR" ] || die "$LWJGL_JAR is missing; launch a $MC_VERSION instance in Prism once"
+CP="$LWJGL_JAR:"$(find "$LIBS_DIR" -maxdepth 1 -name "*.jar" | tr '\n' ':')$(extra_classpath)
 
 set +e
-"$JAVAC" -source 1.6 -target 1.6 \
+"$JAVAC" -source 1.8 -target 1.8 \
   -sourcepath "$SRC_DIR" \
   -cp "$CP" \
   -d "$OUT_DIR" \

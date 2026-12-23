@@ -1,5 +1,5 @@
 {
- "version": "v0.0.7",
+ "version": "v0.0.8",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -223,7 +223,7 @@
   },
   "net/minecraft/src/Block.java": {
    "before": "7da235515ff0f61ad76a43cf2405834aac7126fb42614156bae9ed1578af6e27",
-   "after": "e86a7b9afa6ea145852ff92576b36be24c422929f47288cc50f0fc9eeaaa9f28",
+   "after": "6816b8182d705bdacfa1a3d1b218efcff2bd44332179c801f5634b4651e6d52f",
    "edits": [
     {
      "line": 35,
@@ -239,6 +239,516 @@
       [
        108,
        203
+      ]
+     ]
+    },
+    {
+     "line": 196,
+     "count": 6,
+     "check": "ea523610c352c1df",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0): a block's bounds (",
+      [
+       18,
+       22
+      ],
+      "..maxZ) are kept per thread, so that chunks can be\n\t// built on several threads at once. Blocks change their bounds while they are drawn or collided with\n\t// (",
+      [
+       39933,
+       39959,
+       "file"
+      ],
+      "), and with one shared copy the threads would see each other's. Angelica removes the six\n\t// fields and points every use at a per-thread copy (ThreadedBlockData); here each use calls bounds().\n\tprivate final ThreadLocal<ThreadedBlockData> threadBounds = new ThreadLocal<ThreadedBlockData>();\n\tprivate volatile ThreadedBlockData initialBounds;\n\t/** The copy last handed out, so the thread that uses this block most skips the ThreadLocal lookup. */\n\tprivate ThreadedBlockData lastBounds;"
+     ]
+    },
+    {
+     "line": 224,
+     "count": 0,
+     "check": "d7dad9de38257426",
+     "write": [
+      "\t}\n\n\t/** This thread's copy of the block's bounds (see threadBounds). */\n\tfinal ThreadedBlockData bounds() {\n\t\tThreadedBlockData var1 = this.lastBounds;\n\t\tif(var1 != null && var1.owner == Thread.currentThread()) {\n\t\t\treturn var1;\n\t\t}\n\n\t\tvar1 = this.threadBounds.get();\n\t\tif(var1 == null) {\n\t\t\t// As in Angelica: the first thread gets the first copy, and every other thread starts from a copy of it.\n\t\t\tsynchronized(this) {\n\t\t\t\tif(this.initialBounds == null) {\n\t\t\t\t\tvar1 = this.initialBounds = new ThreadedBlockData(null);\n\t\t\t\t} else {\n\t\t\t\t\tvar1 = new ThreadedBlockData(this.initialBounds);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tthis.threadBounds.set(var1);\n\t\t}\n\n\t\tthis.lastBounds = var1;\n\t\treturn var1;"
+     ]
+    },
+    {
+     "line": 295,
+     "count": 6,
+     "check": "0ed75ed63283c121",
+     "write": [
+      [
+       0,
+       6
+      ],
+      ".bounds()",
+      [
+       6,
+       35
+      ],
+      "bounds().",
+      [
+       35,
+       62
+      ],
+      ".bounds()",
+      [
+       62,
+       91
+      ],
+      "bounds().",
+      [
+       91,
+       118
+      ],
+      ".bounds()",
+      [
+       118,
+       147
+      ],
+      "bounds().",
+      [
+       147,
+       167
+      ]
+     ]
+    },
+    {
+     "line": 312,
+     "count": 1,
+     "check": "78e09afa1a72b9e1",
+     "write": [
+      [
+       0,
+       26
+      ],
+      ".bounds()",
+      [
+       26,
+       67
+      ],
+      "bounds().",
+      [
+       67,
+       106
+      ],
+      ".bounds()",
+      [
+       106,
+       147
+      ],
+      "bounds().",
+      [
+       147,
+       187
+      ],
+      "bounds().",
+      [
+       187,
+       226
+      ],
+      ".bounds()",
+      [
+       226,
+       295
+      ]
+     ]
+    },
+    {
+     "line": 332,
+     "count": 1,
+     "check": "f2cf37b8efc6d25f",
+     "write": [
+      [
+       0,
+       65
+      ],
+      "bounds().",
+      [
+       65,
+       90
+      ],
+      ".bounds()",
+      [
+       90,
+       117
+      ],
+      "bounds().",
+      [
+       117,
+       142
+      ],
+      ".bounds()",
+      [
+       142,
+       169
+      ],
+      "bounds().",
+      [
+       169,
+       195
+      ],
+      "bounds().",
+      [
+       195,
+       201
+      ]
+     ]
+    },
+    {
+     "line": 344,
+     "count": 1,
+     "check": "f2cf37b8efc6d25f",
+     "write": [
+      [
+       0,
+       65
+      ],
+      "bounds().",
+      [
+       65,
+       90
+      ],
+      ".bounds()",
+      [
+       90,
+       117
+      ],
+      "bounds().",
+      [
+       117,
+       142
+      ],
+      ".bounds()",
+      [
+       142,
+       169
+      ],
+      "bounds().",
+      [
+       169,
+       195
+      ],
+      "bounds().",
+      [
+       195,
+       201
+      ]
+     ]
+    },
+    {
+     "line": 449,
+     "count": 6,
+     "check": "07ee87d7ed886ef0",
+     "write": [
+      [
+       0,
+       55
+      ],
+      ".bounds()",
+      [
+       55,
+       119
+      ],
+      "bounds().",
+      [
+       119,
+       181
+      ],
+      ".bounds()",
+      [
+       181,
+       246
+      ],
+      "bounds().",
+      [
+       246,
+       309
+      ],
+      ".bounds()",
+      [
+       309,
+       374
+      ],
+      "bounds().",
+      [
+       374,
+       380
+      ]
+     ]
+    },
+    {
+     "line": 537,
+     "count": 1,
+     "check": "87d1a2d3280259ca",
+     "write": [
+      [
+       0,
+       52
+      ],
+      "bounds().",
+      [
+       52,
+       79
+      ],
+      ".bounds()",
+      [
+       79,
+       108
+      ],
+      "bounds().",
+      [
+       108,
+       136
+      ],
+      "bounds().",
+      [
+       136,
+       141
+      ]
+     ]
+    },
+    {
+     "line": 541,
+     "count": 1,
+     "check": "6e62204ad1a907f0",
+     "write": [
+      [
+       0,
+       52
+      ],
+      "bounds().",
+      [
+       52,
+       79
+      ],
+      ".bounds()",
+      [
+       79,
+       108
+      ],
+      "bounds().",
+      [
+       108,
+       136
+      ],
+      "bounds().",
+      [
+       136,
+       141
+      ]
+     ]
+    },
+    {
+     "line": 545,
+     "count": 1,
+     "check": "d29bb3bee29371a1",
+     "write": [
+      [
+       0,
+       52
+      ],
+      "bounds().",
+      [
+       52,
+       79
+      ],
+      ".bounds()",
+      [
+       79,
+       108
+      ],
+      "bounds().",
+      [
+       108,
+       136
+      ],
+      "bounds().",
+      [
+       136,
+       141
+      ]
+     ]
+    },
+    {
+     "line": 589,
+     "count": 1,
+     "check": "9807b4fe32b325c7",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "bounds().",
+      [
+       14,
+       19
+      ]
+     ]
+    },
+    {
+     "line": 593,
+     "count": 1,
+     "check": "2e1e1e7bbaf58a7f",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "bounds().",
+      [
+       14,
+       19
+      ]
+     ]
+    },
+    {
+     "line": 597,
+     "count": 1,
+     "check": "68fe591cc4789351",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "bounds().",
+      [
+       14,
+       19
+      ]
+     ]
+    },
+    {
+     "line": 601,
+     "count": 1,
+     "check": "595913906b578dc5",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "bounds().",
+      [
+       14,
+       19
+      ]
+     ]
+    },
+    {
+     "line": 605,
+     "count": 1,
+     "check": "e1af0548135c9d5c",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "bounds().",
+      [
+       14,
+       19
+      ]
+     ]
+    },
+    {
+     "line": 609,
+     "count": 1,
+     "check": "337bc69190b5ac98",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "bounds().",
+      [
+       14,
+       19
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockButton.java": {
+   "before": "f0d89aef1eabd07d2f03a38a96a0789b4f2a35284e68ac78d79a9a738c6c0aeb",
+   "after": "faa58f2e43e0baceec9f94a9bf996816b85d83403cceac15a9ee38df9a264bfa",
+   "edits": [
+    {
+     "line": 214,
+     "count": 1,
+     "check": "a00f00155c525cfe",
+     "write": [
+      [
+       0,
+       116
+      ],
+      "bounds().",
+      [
+       116,
+       141
+      ],
+      ".bounds()",
+      [
+       141,
+       168
+      ],
+      "bounds().",
+      [
+       168,
+       193
+      ],
+      ".bounds()",
+      [
+       193,
+       220
+      ],
+      "bounds().",
+      [
+       220,
+       246
+      ],
+      "bounds().",
+      [
+       246,
+       253
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockCarpet.java": {
+   "before": "f80d583bb7257e29a7eca9bbc88986b67d2dd7cccdb6d9fcd4e936cd61a3d63c",
+   "after": "a8a749ace49758e09e6b17b20cc4c6e61d606c12de0c4b3d7a151ed5ac756600",
+   "edits": [
+    {
+     "line": 20,
+     "count": 1,
+     "check": "c43cbaeaeb7e0a6a",
+     "write": [
+      [
+       0,
+       65
+      ],
+      "bounds().",
+      [
+       65,
+       90
+      ],
+      ".bounds()",
+      [
+       90,
+       117
+      ],
+      "bounds().",
+      [
+       117,
+       142
+      ],
+      ".bounds()",
+      [
+       142,
+       213
+      ],
+      "bounds().",
+      [
+       213,
+       219
       ]
      ]
     }
@@ -315,8 +825,24 @@
   },
   "net/minecraft/src/BlockFluid.java": {
    "before": "bc04d8124179667c275f3c0c9e1fdff2d02e0c8b36e7c17372159eb904e54e24",
-   "after": "f21a736a7c2eb55d5511581ec05ca1b3b67f8728864de406f4375c267000e823",
+   "after": "52c2741948374c618d19e8923046c810967373dc417c5cfcb3c3256d5ab25296",
    "edits": [
+    {
+     "line": 311,
+     "count": 1,
+     "check": "6a6e9efe76f823fe",
+     "write": [
+      [
+       0,
+       32
+      ],
+      "bounds().",
+      [
+       32,
+       37
+      ]
+     ]
+    },
     {
      "line": 399,
      "count": 1,
@@ -407,6 +933,53 @@
     }
    ]
   },
+  "net/minecraft/src/BlockLilyPad.java": {
+   "before": "b21c869ae7b15816f07ecc8e45615f6de4f9ecc513bb55ea5e6bedd492e7e9ce",
+   "after": "2a42088ff6fa2aad81ea1aeb54568ba367490e9b34f001a3c361b4dec200b1d4",
+   "edits": [
+    {
+     "line": 25,
+     "count": 1,
+     "check": "f2cf37b8efc6d25f",
+     "write": [
+      [
+       0,
+       65
+      ],
+      "bounds().",
+      [
+       65,
+       90
+      ],
+      ".bounds()",
+      [
+       90,
+       117
+      ],
+      "bounds().",
+      [
+       117,
+       142
+      ],
+      ".bounds()",
+      [
+       142,
+       169
+      ],
+      "bounds().",
+      [
+       169,
+       195
+      ],
+      "bounds().",
+      [
+       195,
+       201
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/BlockLog.java": {
    "before": "e140df445c9f13e412dbc625b4fdca118450e35f2e22b156a8b9ae0fc347f08a",
    "after": "3a846808d49795739cb8786964b125f0f37f475c9c7d7ed219d058e8a42a3562",
@@ -422,6 +995,146 @@
        14
       ],
       "LeafSupport.REACH; // vanilla 4; every leaf this log may have held up has to check again"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockPistonBase.java": {
+   "before": "5b447d2fb5ae218074008b40dc8cae15aace69c20c05fd5391b7269afb766089",
+   "after": "0587adb3f622a1147d7dc0f79b4325fc0abcb06c70e78a89561970eb6e7b2165",
+   "edits": [
+    {
+     "line": 28,
+     "count": 1,
+     "check": "2bcdacba4e041fcc",
+     "write": [
+      [
+       0,
+       78
+      ],
+      "bounds().",
+      [
+       78,
+       98
+      ],
+      ".bounds()",
+      [
+       98,
+       120
+      ],
+      "bounds().",
+      [
+       120,
+       140
+      ],
+      ".bounds()",
+      [
+       140,
+       162
+      ],
+      "bounds().",
+      [
+       162,
+       182
+      ],
+      ".bounds()",
+      [
+       182,
+       306
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockPistonExtension.java": {
+   "before": "db14cbbc00e2b4a764417b3f404d96b00bd788c8d2a687408949a0cf0511c58f",
+   "after": "ae5a769cbb26e9b76c4eca066986653b8baf268a5ac2009fb6416e345344d084",
+   "edits": [
+    {
+     "line": 7,
+     "count": 0,
+     "check": "5e7c076a740e70ff",
+     "write": [
+      "\t// Obsidian Edition: the moving-piston renderer sets the head texture for a moment on the main thread; a Celeritas\n\t// chunk-building thread drawing a piston head at that moment must not pick it up.\n\tprivate Thread headTextureThread;"
+     ]
+    },
+    {
+     "line": 15,
+     "count": 0,
+     "check": "53530dba3e309a36",
+     "write": [
+      "\t\tthis.headTextureThread = Thread.currentThread();"
+     ]
+    },
+    {
+     "line": 20,
+     "count": 0,
+     "check": "e4ca21eb15e3969f",
+     "write": [
+      "\t\tthis.headTextureThread = null;"
+     ]
+    },
+    {
+     "line": 53,
+     "count": 1,
+     "check": "ed62175682d461b9",
+     "write": [
+      [
+       0,
+       49
+      ],
+      " && this.headTextureThread == Thread.currentThread()",
+      [
+       49,
+       362
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockPistonMoving.java": {
+   "before": "9b4cf7fb286ce94f4bd65d80961164449d7a00c3e38a5206260be152d5be8365",
+   "after": "c6ed0c030542998b303474294bd2a4896e90b28beaa44fa9b23061f158d4c6b9",
+   "edits": [
+    {
+     "line": 109,
+     "count": 6,
+     "check": "c67eba00f501f54d",
+     "write": [
+      [
+       0,
+       7
+      ],
+      ".bounds()",
+      [
+       7,
+       94
+      ],
+      "bounds().",
+      [
+       94,
+       190
+      ],
+      ".bounds()",
+      [
+       190,
+       288
+      ],
+      "bounds().",
+      [
+       288,
+       384
+      ],
+      ".bounds()",
+      [
+       384,
+       482
+      ],
+      "bounds().",
+      [
+       482,
+       570
+      ]
      ]
     }
    ]
@@ -782,6 +1495,155 @@
     }
    ]
   },
+  "net/minecraft/src/BlockSnow.java": {
+   "before": "bb2cb269c37c4dc856bc847034fa35417f6a0ada964905c6b129db096adc04fa",
+   "after": "61c42abf85feb9207ba399d82ad476f22b8d4e539e29cc17687cf56bde28b6b8",
+   "edits": [
+    {
+     "line": 20,
+     "count": 1,
+     "check": "c43cbaeaeb7e0a6a",
+     "write": [
+      [
+       0,
+       65
+      ],
+      "bounds().",
+      [
+       65,
+       90
+      ],
+      ".bounds()",
+      [
+       90,
+       117
+      ],
+      "bounds().",
+      [
+       117,
+       142
+      ],
+      ".bounds()",
+      [
+       142,
+       213
+      ],
+      "bounds().",
+      [
+       213,
+       219
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockStem.java": {
+   "before": "379315f4db2fd33a8874a9146c034dce5cf2ff996bd5966e3585e9599ac82ac6",
+   "after": "312ec0288e18bfae16f3583e98278c17c22c24a37eac252eee541fea310b912a",
+   "edits": [
+    {
+     "line": 142,
+     "count": 1,
+     "check": "20cefea04db2bd57",
+     "write": [
+      [
+       0,
+       6
+      ],
+      ".bounds()",
+      [
+       6,
+       89
+      ]
+     ]
+    },
+    {
+     "line": 144,
+     "count": 1,
+     "check": "fbeebfa5edbe779d",
+     "write": [
+      [
+       0,
+       79
+      ],
+      "bounds().",
+      [
+       79,
+       98
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockTripWire.java": {
+   "before": "a0881e857ac17b14c0483b9b7897d4e2aebc44cea8db713f2ce1d4559cc03a5a",
+   "after": "ba2c2d0967ca332146c4fa5cb2721c3eb92aac45cf19206f3842095f0911740c",
+   "edits": [
+    {
+     "line": 131,
+     "count": 1,
+     "check": "df500de333dea892",
+     "write": [
+      [
+       0,
+       126
+      ],
+      "bounds().",
+      [
+       126,
+       151
+      ],
+      ".bounds()",
+      [
+       151,
+       178
+      ],
+      "bounds().",
+      [
+       178,
+       203
+      ],
+      ".bounds()",
+      [
+       203,
+       230
+      ],
+      "bounds().",
+      [
+       230,
+       256
+      ],
+      "bounds().",
+      [
+       256,
+       263
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockWall.java": {
+   "before": "ee8ed88c5375a5f9706174c8ec22df914d290434576870bd4441c433776a9651",
+   "after": "9564d1be5dac2c30bb36c567164f24776bdd5fa9ea538d283bc169722241a7bd",
+   "edits": [
+    {
+     "line": 76,
+     "count": 1,
+     "check": "4b756a96bb01165d",
+     "write": [
+      [
+       0,
+       6
+      ],
+      ".bounds()",
+      [
+       6,
+       19
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
    "after": "8923a0fe66770bab4b6badcccd058506c45307c2cf0351963411de0d5b9b886d",
@@ -1025,6 +1887,28 @@
        "file"
       ],
       "4096;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ChunkProviderClient.java": {
+   "before": "8c7826515fcb56e1edda7249bdbe48752bc5a48ef30adfef473f7db69480ed69",
+   "after": "8d87b11e24d07c83beabd90343be126cea440ba9870edb839397417e8623e17b",
+   "edits": [
+    {
+     "line": 28,
+     "count": 0,
+     "check": "95d68b7a51c63835",
+     "write": [
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): tells the Celeritas terrain renderer the chunk is gone.\n\t\t((WorldClient)this.worldObj).celeritasTracker.onChunkStatusRemoved(var1, var2, org.embeddedt.embeddium.impl.render.chunk.map.ChunkStatus.FLAG_ALL);"
+     ]
+    },
+    {
+     "line": 34,
+     "count": 0,
+     "check": "95bcb114342e4c63",
+     "write": [
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): tells the Celeritas terrain renderer about the chunk. Its blocks\n\t\t// arrive straight after this, in the same packet; Celeritas reads this at the start of the next frame.\n\t\t((WorldClient)this.worldObj).celeritasTracker.onChunkStatusAdded(var1, var2, org.embeddedt.embeddium.impl.render.chunk.map.ChunkStatus.FLAG_ALL);"
      ]
     }
    ]
@@ -2703,8 +3587,119 @@
   },
   "net/minecraft/src/EntityRenderer.java": {
    "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
-   "after": "c5ea52ea794ee39e0ad77b28f418a79a99f7a52b56398b6293b7a80eab26a01c",
+   "after": "9e4405443eb069a666865fd730740b91317a61f847b576ae8a9e407628f42e99",
    "edits": [
+    {
+     "line": 93,
+     "count": 1,
+     "check": "72d848d3dcaba0db",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "isCameraSmooth()) {"
+     ]
+    },
+    {
+     "line": 232,
+     "count": 1,
+     "check": "864bbd8204b89ecd",
+     "write": [
+      "\t\t\tvar4 =",
+      [
+       9,
+       89
+      ],
+      "\n\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): the zoom key. The held item keeps its size.\n\t\t\treturn var2 ? Zoom.applyToFov(var4) : var4;"
+     ]
+    },
+    {
+     "line": 630,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition, from Angelica (LGPL-3.0): the smooth camera (F8) can also be used while zooming. */\n\tprivate boolean isCameraSmooth() {\n\t\treturn ",
+      [
+       3314,
+       3347,
+       "file"
+      ],
+      " || Zoom.isActive() ",
+      [
+       23525,
+       23549,
+       "file"
+      ],
+      "zoomSmoothCamera;\n\t}\n"
+     ]
+    },
+    {
+     "line": 631,
+     "count": 0,
+     "check": "0300d5a864f9ddf3",
+     "write": [
+      "\t\tif(Zoom.update(this.mc)) {\n\t\t\t",
+      [
+       3478,
+       3500,
+       "file"
+      ],
+      "reset();\n\t\t\t",
+      [
+       3568,
+       3590,
+       "file"
+      ],
+      "reset()",
+      [
+       3669,
+       3694,
+       "file"
+      ],
+      [
+       3703,
+       3733,
+       "file"
+      ],
+      "\t",
+      [
+       3454,
+       3483,
+       "file"
+      ],
+      [
+       3549,
+       3568,
+       "file"
+      ],
+      "0.0F;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 650,
+     "count": 1,
+     "check": "aa4a47a576386a8b",
+     "write": [
+      [
+       0,
+       41
+      ],
+      " * Zoom.mouseSpeed();"
+     ]
+    },
+    {
+     "line": 658,
+     "count": 1,
+     "check": "e5e636050dd7f332",
+     "write": [
+      [
+       0,
+       11
+      ],
+      "isCameraSmooth()) {"
+     ]
+    },
     {
      "line": 783,
      "count": 0,
@@ -3192,7 +4187,7 @@
   },
   "net/minecraft/src/EnumOptions.java": {
    "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
-   "after": "e37610e583654638806c683635d27a2f277a8f62a0e69a1216b4587009084e5c",
+   "after": "c3222f1238bd90691d441ca4c81497c03004585299e788997fde39da5becaf6b",
    "edits": [
     {
      "line": 26,
@@ -3208,7 +4203,13 @@
        0,
        68
       ],
-      ",\n\t// Obsidian Edition: the FPS counter and graph (FpsDisplay).\n\tFPS_DISPLAY(\"Show FPS\", false, false);"
+      ",\n\t// Obsidian Edition: the FPS counter and graph (FpsDisplay).\n\tFPS_DISPLAY(\"Show FPS\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Optimisation screen (GuiOptimisationSettings).\n\tANIMATIONS(\"Animations\", false, false),\n\tFPS_REDUCER(\"FPS Reducer\", false, false),\n\tITEM_LIMIT(\"Item ",
+      [
+       548,
+       572,
+       "file"
+      ],
+      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Extra Features screen.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false);"
      ]
     }
    ]
@@ -3280,9 +4281,679 @@
     }
    ]
   },
+  "net/minecraft/src/FontRenderer.java": {
+   "before": "53b8882ed9ecd4718de8c2373fe34c788a533c0576d7fface4b9c4e8bca73820",
+   "after": "ded862eba81a12f4d474f79de3106c72a87c4c2ff230c6c6fef5aa9e491d2214",
+   "edits": [
+    {
+     "line": 36,
+     "count": 0,
+     "check": "7caf4de37ebc69b5",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0): draws a text's letters together (TextBatcher).\n\tprivate final GameSettings gameSettings;\n\tprivate final TextBatcher batcher;\n\t/** Obsidian Edition: true draws everything in the Minecraft font, so that the font screens can always be read. */\n\tprivate boolean plain;\n\t/** Obsidian Edition: only the main font can be replaced, not the enchanting table's letters. */\n\tprivate final boolean replaceable;\n\t/** Obsidian Edition: ",
+      [
+       9742,
+       9774,
+       "file"
+      ],
+      ") for every character, looked up instead of searched. */\n\t",
+      [
+       375,
+       396,
+       "file"
+      ],
+      "short[] ALLOWED_INDEX = allowedIndex();"
+     ]
+    },
+    {
+     "line": 38,
+     "count": 0,
+     "check": "d8558d1d2b0e14de",
+     "write": [
+      "\t\tthis.gameSettings = var1;\n\t\tthis.batcher = new TextBatcher(var3, var1.font);"
+     ]
+    },
+    {
+     "line": 39,
+     "count": 0,
+     "check": "87033dfed33dc491",
+     "write": [
+      "\t\tthis.replaceable = var2.getResourcePath().equals",
+      [
+       4814,
+       4830,
+       "file"
+      ],
+      "ascii.png\");"
+     ]
+    },
+    {
+     "line": 71,
+     "count": 0,
+     "check": "db2cefb0c4c3024a",
+     "write": [
+      "\t}\n\n\tprivate static short[] allowedIndex() {\n\t\tshort[] var0 = new short[65536];\n\t\tArrays.fill(var0, (short)-1);\n\n\t\tfor(int var1 ",
+      [
+       9740,
+       9766,
+       "file"
+      ],
+      "length() - 1; var1 >= 0; --var1) {\n\t\t\tvar0[",
+      [
+       9742,
+       9766,
+       "file"
+      ],
+      "charAt(var1)] = (short)var1;\n\t\t}\n\n\t\treturn var0;\n\t}\n\n\t/** Obsidian Edition: texts drawn between beginBatch and endBatch are sent together. Nothing else may be drawn, moved or switched in between. */\n\tpublic void beginBatch() {\n\t\tif(this.gameSettings.batchedText || this.batcher.isBatching() || this.customFont() != null || !this.plain && this.gameSettings.font.smooths(false)) {\n\t\t\tthis.batcher.begin();\n\t\t}\n\t}\n\n\tpublic void endBatch() {\n\t\tthis.batcher.end();\n\t}\n\n\t/** Obsidian Edition: call it outside beginBatch and endBatch, and switch it back afterwards. */\n\tpublic void setPlain",
+      [
+       15982,
+       16006,
+       "file"
+      ],
+      "plain = var1;\n\t\tthis.batcher.plain = var1;\n\t}\n\n\tprivate CustomFont customFont() {\n\t\treturn this.replaceable && !this.plain ? this.gameSettings.font.getFont() : null;\n\t}\n\n\t/** Obsidian Edition: getCharWidth, but custom fonts' letters aren't rounded to whole pixels. */\n\tprivate float charWidthFine(char var1) {\n\t\tCustomFont var2 = this.customFont();\n\t\treturn var2 != null && var1 != 167 && var2.has(var1) ? var2.width(var1) : (float)this.vanillaCharWidth(var1);\n\t}\n\n\t/** Obsidian Edition: for obfuscated text, another letter about as wide. */\n\tprivate char randomLetter(CustomFont var1, char ",
+      [
+       8421,
+       8456,
+       "file"
+      ],
+      "32",
+      [
+       8469,
+       8496,
+       "file"
+      ],
+      [
+       9742,
+       9766,
+       "file"
+      ],
+      "charAt(",
+      [
+       9843,
+       9891,
+       "file"
+      ],
+      ");\n\t\t\tif(!CustomFont.isSpace(var4) && var1.has(var4) && Math.abs(var1.width(var4) - var1.width(var2)) < 0.5F) {\n\t\t\t\treturn var4;\n\t\t\t}\n\t\t}\n\n\t\treturn var2;\n\t}\n\n\tprivate void setTextColor(float var1, float var2, float var3, float var4) {\n\t\tif(this.batcher.isBatching()) {\n\t\t\tthis.batcher.colour",
+      [
+       6282,
+       6305,
+       "file"
+      ],
+      ");\n\t\t} else {\n\t\t\tGL11.glColor4f",
+      [
+       6282,
+       6305,
+       "file"
+      ],
+      ");\n\t\t}"
+     ]
+    },
+    {
+     "line": 141,
+     "count": 0,
+     "check": "a435ba46872ea7a5",
+     "write": [
+      "\t\t",
+      [
+       3980,
+       4032,
+       "file"
+      ],
+      "if(this.batcher.isBatching()) {\n\t\t\tthis.batcher.quad",
+      [
+       1326,
+       1351,
+       "file"
+      ],
+      ", this.posX, this.posY, ",
+      [
+       4383,
+       4406,
+       "file"
+      ],
+      [
+       4270,
+       4291,
+       "file"
+      ],
+      "var5, ",
+      [
+       4090,
+       4118,
+       "file"
+      ],
+      ", ",
+      [
+       4453,
+       4512,
+       "file"
+      ],
+      "\t",
+      [
+       4604,
+       4641,
+       "file"
+      ],
+      "\t}\n"
+     ]
+    },
+    {
+     "line": 142,
+     "count": 1,
+     "check": "bf8a0bdf4d78be53"
+    },
+    {
+     "line": 173,
+     "count": 1,
+     "check": "77acce403b26d79b"
+    },
+    {
+     "line": 182,
+     "count": 0,
+     "check": "a21183fd123c8bfb",
+     "write": [
+      "\t\t\tif(this.batcher.isBatching()) {\n\t\t\t\tthis.batcher.quad",
+      [
+       5013,
+       5042,
+       "file"
+      ],
+      "var3), this.posX, this.posY, ",
+      [
+       5912,
+       5936,
+       "file"
+      ],
+      [
+       4270,
+       4291,
+       "file"
+      ],
+      "var11, ",
+      [
+       5617,
+       5645,
+       "file"
+      ],
+      ", ",
+      [
+       5985,
+       6040,
+       "file"
+      ],
+      "\t",
+      [
+       6136,
+       6174,
+       "file"
+      ],
+      "\t}\n\n\t\t\t",
+      [
+       5205,
+       5233,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 212,
+     "count": 2,
+     "check": "28c31b04ecf6f6c3",
+     "write": [
+      "\t\t\tthis.beginBatch();\n\n\t\t\ttry {\n\t",
+      [
+       0,
+       70
+      ],
+      "\t",
+      [
+       70,
+       142
+      ],
+      "\n\t\t\t} finally {\n\t\t\t\tthis.endBatch();\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 288,
+     "count": 1,
+     "check": "e821b26c08cb0b3b",
+     "write": [
+      [
+       0,
+       44
+      ],
+      "Character",
+      [
+       48,
+       61
+      ],
+      "var1",
+      [
+       62,
+       80
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 305,
+     "count": 1,
+     "check": "825bb2389d8f454d",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "this.setTextColor",
+      [
+       19,
+       127
+      ]
+     ]
+    },
+    {
+     "line": 322,
+     "count": 1,
+     "check": "a85183c1816fe839",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "this.setTextColor",
+      [
+       19,
+       65
+      ]
+     ]
+    },
+    {
+     "line": 327,
+     "count": 1,
+     "check": "e22809982c4d309b",
+     "write": [
+      "\t\t\t\tCustomFont var12 = this.customFont();\n\t\t\t\tif(var12 != null && var12.has(var4)) {\n\t\t\t\t\tchar var13 = ",
+      [
+       9788,
+       9808,
+       "file"
+      ],
+      "!CustomFont.isSpace(var4) ? this.randomLetter(var12, var4) : var4;\n\t\t\t\t\tvar12.draw(this.batcher, var13, this.posX, this.posY",
+      [
+       10219,
+       10237,
+       "file"
+      ],
+      ", this.boldStyle, var2);\n\t\t\t\t\tfloat var14 = var12.width(var4) + (this.boldStyle ? 1.0F : 0.0F);\n\t\t\t\t\tthis.drawLines(var14);\n\t\t\t\t\tthis.posX += var14;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\n",
+      [
+       0,
+       11
+      ],
+      "ALLOWED_INDEX[",
+      [
+       43,
+       47
+      ],
+      "];"
+     ]
+    },
+    {
+     "line": 367,
+     "count": 1,
+     "check": "3ffb49dd641e9611",
+     "write": [
+      [
+       0,
+       12
+      ],
+      "batcher.isBatching()) {\n\t\t\t\t\tthis.drawLines(var8);\n\t\t\t\t} else if(this.",
+      [
+       12,
+       33
+      ]
+     ]
+    },
+    {
+     "line": 379,
+     "count": 1,
+     "check": "5cbd1936b13c0c12",
+     "write": [
+      [
+       0,
+       26
+      ],
+      " && !this.batcher.isBatching()) {"
+     ]
+    },
+    {
+     "line": 394,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}\n\n\t}\n\n\t/** Obsidian Edition: strikethrough and underline for one letter of a batch. */\n\tprivate void drawLines(float var1) {\n\t\t",
+      [
+       10642,
+       10675,
+       "file"
+      ],
+      "this.batcher.quad((Object)null, this.posX, ",
+      [
+       11042,
+       11090,
+       "file"
+      ],
+      ", this.posX + var1, ",
+      [
+       10826,
+       10867,
+       "file"
+      ],
+      ", 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);\n\t\t}\n\n\t\t",
+      [
+       11275,
+       11304,
+       "file"
+      ],
+      "this.batcher.quad((Object)null, this.posX - 1.0F, ",
+      [
+       11723,
+       11765,
+       "file"
+      ],
+      ", this.posX + var1, ",
+      [
+       11519,
+       11554,
+       "file"
+      ],
+      ", 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);"
+     ]
+    },
+    {
+     "line": 424,
+     "count": 1,
+     "check": "b799342f906c7c45"
+    },
+    {
+     "line": 427,
+     "count": 2,
+     "check": "5bf7ebbfb425cd6e",
+     "write": [
+      "\t\t\tthis.beginBatch();\n\n\t\t\ttry {\n\t\t\t\tthis.setTextColor",
+      [
+       9653,
+       9701,
+       "file"
+      ],
+      [
+       0,
+       42
+      ],
+      "} finally {\n\t\t\t\tthis.endBatch();\n\t\t\t}\n\n\t\t\t",
+      [
+       42,
+       48
+      ],
+      " this.customFont() != null ? (int)Math.ceil",
+      [
+       10896,
+       10916,
+       "file"
+      ],
+      "- 0.01F)) :",
+      [
+       48,
+       64
+      ]
+     ]
+    },
+    {
+     "line": 436,
+     "count": 1,
+     "check": "56ed1d09ed601c2a",
+     "write": [
+      "\t\t\tfloat",
+      [
+       6,
+       15
+      ],
+      ".0F;"
+     ]
+    },
+    {
+     "line": 441,
+     "count": 2,
+     "check": "e2cafacb5ca3f1c4",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "float",
+      [
+       7,
+       20
+      ],
+      "charWidthFine",
+      [
+       32,
+       55
+      ],
+      ".0F",
+      [
+       55,
+       86
+      ]
+     ]
+    },
+    {
+     "line": 453,
+     "count": 1,
+     "check": "20eaba282159019f",
+     "write": [
+      [
+       0,
+       13
+      ],
+      ".0F;"
+     ]
+    },
+    {
+     "line": 462,
+     "count": 1,
+     "check": "d568de16e845d26b",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "(int)Math.ceil((double)(",
+      [
+       10,
+       14
+      ],
+      " - 0.01F));"
+     ]
+    },
+    {
+     "line": 467,
+     "count": 0,
+     "check": "4015ab823bcf95cc",
+     "write": [
+      "\t\treturn (int)Math.ceil((double)(this.charWidthFine(var1) - 0.01F));\n\t}\n\n\tprivate int vanillaCharWidth(char var1) {"
+     ]
+    },
+    {
+     "line": 472,
+     "count": 1,
+     "check": "b26f303df01d7ad5",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "ALLOWED_INDEX[",
+      [
+       46,
+       50
+      ],
+      "];"
+     ]
+    },
+    {
+     "line": 497,
+     "count": 1,
+     "check": "9c488d4893c85d1e",
+     "write": [
+      "\t\tfloat",
+      [
+       5,
+       14
+      ],
+      ".0F;"
+     ]
+    },
+    {
+     "line": 503,
+     "count": 1,
+     "check": "6629895e8548e375",
+     "write": [
+      [
+       0,
+       70
+      ],
+      "(float)",
+      [
+       70,
+       92
+      ]
+     ]
+    },
+    {
+     "line": 505,
+     "count": 1,
+     "check": "aca475153e5a8b5b",
+     "write": [
+      "\t\t\tfloat",
+      [
+       6,
+       20
+      ],
+      "charWidthFine",
+      [
+       32,
+       40
+      ]
+     ]
+    },
+    {
+     "line": 515,
+     "count": 1,
+     "check": "84bdc656a89ebf12",
+     "write": [
+      [
+       0,
+       22
+      ],
+      ".0F) {"
+     ]
+    },
+    {
+     "line": 524,
+     "count": 1,
+     "check": "cc6efe04c4b00b19",
+     "write": [
+      [
+       0,
+       13
+      ],
+      "(float)",
+      [
+       13,
+       20
+      ]
+     ]
+    },
+    {
+     "line": 598,
+     "count": 1,
+     "check": "bce7ff222f9b6040",
+     "write": [
+      "\t\tfloat",
+      [
+       5,
+       14
+      ],
+      ".0F;"
+     ]
+    },
+    {
+     "line": 611,
+     "count": 1,
+     "check": "1c9c75fa0c64edd4",
+     "write": [
+      [
+       0,
+       17
+      ],
+      "charWidthFine",
+      [
+       29,
+       36
+      ]
+     ]
+    },
+    {
+     "line": 636,
+     "count": 1,
+     "check": "90ad94e72e0f9615",
+     "write": [
+      [
+       0,
+       13
+      ],
+      "(float)",
+      [
+       13,
+       20
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GLAllocation.java": {
+   "before": "9785b1cc5c77c75196fe81535e5b69fb0ff5637b6b0c022ddcd7d76986dc834c",
+   "after": "8e9f0714b90f5cc98cbc59bcb507509099075f5295085e795e55397950273240",
+   "edits": [
+    {
+     "line": 25,
+     "count": 1,
+     "check": "2a5d6c7c33171c15",
+     "write": [
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): freeing a list that isn't (or no longer) known does nothing,\n\t\t// instead of crashing.\n\t\tInteger var1 = ",
+      [
+       28,
+       68
+      ],
+      ";\n\t\tif(var1 != null && var1.intValue() > 0) {\n\t\t\t",
+      [
+       687,
+       712,
+       "file"
+      ],
+      "var1",
+      [
+       69,
+       82
+      ],
+      "\n\t\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "7dac77c919a43fbd6deb3646ec59123d75ad2c267f83c5bffdbb42df7a39543d",
+   "after": "7e9a081a2c0c268aeefe38f01c6cc1dc448ea92ab04c920abf6e8426e600a773",
    "edits": [
     {
      "line": 38,
@@ -3294,7 +4965,91 @@
      "count": 0,
      "check": "7279560bfc714e7c",
      "write": [
-      "\tpublic String menuBackground = MenuBackground.DEFAULT;\n\t/** Obsidian Edition: FpsDisplay.OFF, COUNTER, GRAPH or BOTH. Off by default. */\n\tpublic int fpsDisplay = FpsDisplay.OFF;"
+      "\tpublic String menuBackground = MenuBackground.DEFAULT;\n\t/** Obsidian Edition: FpsDisplay.OFF, COUNTER, GRAPH or BOTH. Off by default. */\n\tpublic int fpsDisplay = FpsDisplay.OFF;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): only animate textures that are on screen. On by default. */\n\tpublic boolean animateVisibleOnly = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): lower the frame rate when the game is in the background (FpsReducer). */\n\tpublic boolean fpsReducer = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): dropped items drawn before the furthest are left out (the last means no limit). */\n\tpublic static final int[] ITEM_LIMITS = new int[]{64, 128, 256, 512, 1024, 2048};\n\tpublic int itemLimit = 256;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): how far the spinning mob in a spawner is drawn, in blocks (0 = never). */\n\tpublic static final int[] SPAWNER_DISTANCES = new int[]{0, 8, 16, 32, 64};\n\tpublic int spawnerMobDistance = 16;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): clouds built once and kept on the graphics card (CloudRenderer). */\n\tpublic boolean cachedClouds = true;\n\t// Obsidian Edition: Celeritas terrain renderer settings (see CeleritasOptions).\n\tpublic boolean celeritas ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "chunkThreads ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "celeritasLighting ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "caveCulling ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "entityCulling = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0, from FalseTweaks): flat items' 3D shapes kept on the graphics card (ItemRenderCache). */\n\tpublic boolean cachedItems = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the letters of a text are drawn together (TextBatcher). */\n\tpublic boolean batchedText = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): custom fonts and text smoothing. The Minecraft font is the default. */\n\tpublic final FontSettings font = new FontSettings();\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): held torches light the land (DynamicLights.MODES). */\n\tpublic int dynamicLights = 0;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the zoom key, gliding in and out, and the smooth camera while zooming (Zoom). */\n\tpublic boolean zoom ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "zoomSmooth ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "zoomSmoothCamera = true;"
+     ]
+    },
+    {
+     "line": 67,
+     "count": 1,
+     "check": "ffbb121ebd4f686e",
+     "write": [
+      "\t",
+      [
+       2452,
+       2470,
+       "file"
+      ],
+      "keyBindZoom ",
+      [
+       2485,
+       2507,
+       "file"
+      ],
+      "zoom\", 46);\n",
+      [
+       0,
+       331
+      ],
+      ", this.keyBindZoom};"
+     ]
+    },
+    {
+     "line": 97,
+     "count": 1,
+     "check": "dfa7a8373a138676",
+     "write": [
+      "\t\t// Obsidian Edition: the zoom key has no line in the language files.\n",
+      [
+       0,
+       8
+      ],
+      " ",
+      [
+       4503,
+       4525,
+       "file"
+      ],
+      " == this.keyBindZoom ? \"Zoom\" :",
+      [
+       8,
+       50
+      ]
      ]
     },
     {
@@ -3308,7 +5063,163 @@
        5224,
        "file"
       ],
-      "FPS_DISPLAY) {\n\t\t\tthis.fpsDisplay = (FpsDisplay.mode(this) + var2) % FpsDisplay.NAMES.length;\n\t\t}\n"
+      "FPS_DISPLAY) {\n\t\t\tthis.fpsDisplay = (FpsDisplay.mode(this) + var2) % FpsDisplay.NAMES.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ANIMATIONS) {\n\t\t\tthis.animateVisibleOnly = !this.animateVisibleOnly",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "FPS_REDUCER) {\n\t\t\tthis.fpsReducer = !this.fpsReducer",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "CACHED_CLOUDS) {\n\t\t\tthis.cachedClouds = !this.cachedClouds",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "CACHED_ITEMS) {\n\t\t\tthis.cachedItems = !this.cachedItems",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "BATCHED_TEXT) {\n\t\t\tthis.batchedText = !this.batchedText",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "DYNAMIC_LIGHTS) {\n\t\t\tthis.dynamicLights = (this.dynamicLights + 1) % DynamicLights.MODES.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ZOOM) {\n\t\t\tthis.zoom = !this.zoom",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ZOOM_SMOOTH) {\n\t\t\tthis.zoomSmooth = !this.zoomSmooth",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ZOOM_CAMERA) {\n\t\t\tthis.zoomSmoothCamera = !this.zoomSmoothCamera;\n\t\t}\n\n\t\t// Celeritas: a new renderer, thread count or lighting needs the terrain rebuilt; cave culling only a new view.\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "CELERITAS || ",
+      [
+       5204,
+       5224,
+       "file"
+      ],
+      "CHUNK_THREADS || ",
+      [
+       5204,
+       5224,
+       "file"
+      ],
+      "CELERITAS_LIGHTING) {\n\t\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "CELERITAS) {\n\t\t\t\tthis.celeritas = !this.celeritas;\n\t\t\t",
+      [
+       11590,
+       11620,
+       "file"
+      ],
+      "CHUNK_THREADS) {\n\t\t\t\tthis.chunkThreads = !this.chunkThreads;\n\t\t\t} else {\n\t\t\t\tthis.celeritasLighting = !this.celeritasLighting;\n\t\t\t}\n\n\t\t\tif(this.mc.theWorld != null && ",
+      [
+       6985,
+       7005,
+       "file"
+      ],
+      " != null && ",
+      [
+       5203,
+       5224,
+       "file"
+      ],
+      "CELERITAS || ",
+      [
+       6985,
+       7006,
+       "file"
+      ],
+      "celeritasOn())) {\n\t\t\t\t",
+      [
+       6985,
+       7025,
+       "file"
+      ],
+      "\t",
+      [
+       8526,
+       8558,
+       "file"
+      ],
+      "CAVE_CULLING) {\n\t\t\tthis.caveCulling = !this.caveCulling;\n\t\t\tif(",
+      [
+       6985,
+       7005,
+       "file"
+      ],
+      " != null && ",
+      [
+       6985,
+       7006,
+       "file"
+      ],
+      "celeritasOn()) {\n\t\t\t\t",
+      [
+       6985,
+       7006,
+       "file"
+      ],
+      "celeritas.scheduleTerrainUpdate",
+      [
+       8519,
+       8558,
+       "file"
+      ],
+      "ENTITY_CULLING) {\n\t\t\tthis.entityCulling = !this.entityCulling",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ITEM_LIMIT) {\n\t\t\tthis.itemLimit = nextValue(ITEM_LIMITS, this.itemLimit, var2",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SPAWNER_MOBS) {\n\t\t\tthis.spawnerMobDistance = nextValue(SPAWNER_DISTANCES, this.spawnerMobDistance, var2);\n\t\t\tTileEntityMobSpawner",
+      [
+       6479,
+       6497,
+       "file"
+      ],
+      "(double)this.spawnerMobDistance;\n\t\t}\n"
      ]
     },
     {
@@ -3322,6 +5233,38 @@
      "check": "55efde7825f04892"
     },
     {
+     "line": 315,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: the value if it is one of the choices, otherwise the default. */\n\tstatic int knownValue(int[] var0, ",
+      [
+       5045,
+       5069,
+       "file"
+      ],
+      "for(int var3 = 0; var3 < var0.length; ++var3) {\n\t\t\tif(var0[var3] == var1) {\n\t\t\t\treturn var1;\n\t\t\t}\n\t\t}\n\n\t\treturn var2;\n\t}\n\n\t/** Obsidian Edition: the value a number of steps after the given one, wrapping round; unknown values start from the first. */\n\tstatic int nextValue(int[] var0, ",
+      [
+       5045,
+       5069,
+       "file"
+      ],
+      "int var3 = 0;\n\n\t\t",
+      [
+       17275,
+       17300,
+       "file"
+      ],
+      "var0",
+      [
+       17316,
+       17338,
+       "file"
+      ],
+      "if(var0[var4] == var1) {\n\t\t\t\tvar3 = var4 + var2;\n\t\t\t}\n\t\t}\n\n\t\treturn var0[(var3 % var0.length + var0.length) % var0.length];\n\t}\n"
+     ]
+    },
+    {
      "line": 316,
      "count": 0,
      "check": "c6a0d75ffe35e860",
@@ -3332,7 +5275,233 @@
        5224,
        "file"
       ],
-      "FPS_DISPLAY) {\n\t\t\treturn \"Show FPS: \" + FpsDisplay.NAMES[FpsDisplay.mode(this)];\n\t\t}\n"
+      "FPS_DISPLAY) {\n\t\t\treturn \"Show FPS: \" + FpsDisplay.NAMES[FpsDisplay.mode(this)]",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ANIMATIONS) {\n\t\t\treturn \"Animations: \" + (this.animateVisibleOnly ? \"Visible Only\" : \"All\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "FPS_REDUCER) {\n\t\t\treturn \"FPS Reducer: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.fpsReducer ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "CACHED_ITEMS) {\n\t\t\treturn \"Cached Items: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.cachedItems ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "BATCHED_TEXT) {\n\t\t\treturn \"Batched Text: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.batchedText ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "DYNAMIC_LIGHTS) {\n\t\t\treturn \"Dynamic Lights: \" + (this.dynamicLights == ",
+      [
+       4739,
+       4757,
+       "file"
+      ],
+      [
+       11346,
+       11364,
+       "file"
+      ],
+      "DynamicLights.MODES[this.dynamicLights]",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "ZOOM) {\n\t\t\treturn \"Zoom Key: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.zoom ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "ZOOM_SMOOTH) {\n\t\t\treturn \"Smooth Zoom: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.zoomSmooth ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "ZOOM_CAMERA) {\n\t\t\treturn \"Zoom Camera: \" + (this.zoomSmoothCamera ? \"Smooth\" : \"Normal\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "CELERITAS) {\n\t\t\treturn \"Renderer: \" + (!this.celeritas ? \"Vanilla\" : CeleritasSetup.isSupported() ? \"Celeritas\" : \"Vanilla (needs GL 3.3)\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "CHUNK_THREADS) {\n\t\t\treturn \"Chunk Threads: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.chunkThreads ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "CELERITAS_LIGHTING) {\n\t\t\treturn \"Chunk Lighting: \" + (this.celeritasLighting ? \"Celeritas\" : \"Vanilla\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "CAVE_CULLING) {\n\t\t\treturn \"Cave Culling: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.caveCulling ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "ENTITY_CULLING) {\n\t\t\treturn \"Entity Culling: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.entityCulling ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "CACHED_CLOUDS) {\n\t\t\treturn \"Cached Clouds: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.cachedClouds ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "ITEM_LIMIT) {\n\t\t\treturn \"Item Limit: \" + (this.itemLimit >= ITEM_LIMITS[ITEM_LIMITS.length - 1] ? \"Unlimited\" : String.valueOf(this.itemLimit)",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SPAWNER_MOBS) {\n\t\t\treturn \"Spawner Mobs: \" + (this.spawnerMobDistance == ",
+      [
+       4739,
+       4757,
+       "file"
+      ],
+      [
+       11346,
+       11364,
+       "file"
+      ],
+      "this.spawnerMobDistance + \" Blocks\");\n\t\t}\n"
      ]
     },
     {
@@ -3357,6 +5526,132 @@
        14915,
        "file"
       ],
+      "animateVisibleOnly\")) {\n\t\t\t\t\t\tthis.animateVisibleOnly ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "fpsReducer\")) {\n\t\t\t\t\t\tthis.fpsReducer ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "cachedItems\")) {\n\t\t\t\t\t\tthis.cachedItems ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "dynamicLights\")) {\n\t\t\t\t\t\tthis.dynamicLights = Math.max(0, Math.min(DynamicLights.MODES.length - 1, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "zoom\")) {\n\t\t\t\t\t\tthis.zoom ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "zoomSmooth\")) {\n\t\t\t\t\t\tthis.zoomSmooth ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "zoomSmoothCamera\")) {\n\t\t\t\t\t\tthis.zoomSmoothCamera ",
+      [
+       13539,
+       13578,
+       "file"
+      ],
+      "this.font.load(var2",
+      [
+       12987,
+       13014,
+       "file"
+      ],
+      "batchedText\")) {\n\t\t\t\t\t\tthis.batchedText ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "cachedClouds\")) {\n\t\t\t\t\t\tthis.cachedClouds ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "celeritas\")) {\n\t\t\t\t\t\tthis.celeritas ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "chunkThreads\")) {\n\t\t\t\t\t\tthis.chunkThreads ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "celeritasLighting\")) {\n\t\t\t\t\t\tthis.celeritasLighting ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "caveCulling\")) {\n\t\t\t\t\t\tthis.caveCulling ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "entityCulling\")) {\n\t\t\t\t\t\tthis.entityCulling ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "itemLimit\")) {\n\t\t\t\t\t\tthis.itemLimit = knownValue(ITEM_LIMITS, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ", 256",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "spawnerMobDistance\")) {\n\t\t\t\t\t\tthis.spawnerMobDistance = knownValue(SPAWNER_DISTANCES, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ", 16);\n\t\t\t\t\t\tTileEntityMobSpawner",
+      [
+       6479,
+       6497,
+       "file"
+      ],
+      "(double)this.spawnerMobDistance",
+      [
+       13074,
+       13108,
+       "file"
+      ],
       "fpsDisplay\")) {\n\t\t\t\t\t\tthis.fpsDisplay ",
       [
        14692,
@@ -3377,7 +5672,103 @@
        17977,
        "file"
       ],
-      "fpsDisplay:\" + this.fpsDisplay);"
+      "fpsDisplay:\" + this.fpsDisplay",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "animateVisibleOnly:\" + this.animateVisibleOnly",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "fpsReducer:\" + this.fpsReducer",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "cachedClouds:\" + this.cachedClouds",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "celeritas:\" + this.celeritas",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "chunkThreads:\" + this.chunkThreads",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "celeritasLighting:\" + this.celeritasLighting",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "caveCulling:\" + this.caveCulling",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "entityCulling:\" + this.entityCulling",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "cachedItems:\" + this.cachedItems",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "batchedText:\" + this.batchedText);\n\t\t\tthis.font.save(var1",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "dynamicLights:\" + this.dynamicLights",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "zoom:\" + this.zoom",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "zoomSmooth:\" + this.zoomSmooth",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "zoomSmoothCamera:\" + this.zoomSmoothCamera",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "itemLimit:\" + this.itemLimit",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "spawnerMobDistance:\" + this.spawnerMobDistance);"
      ]
     },
     {
@@ -3410,9 +5801,55 @@
     }
    ]
   },
+  "net/minecraft/src/GuiControls.java": {
+   "before": "3bb344e6c5cd9ba1ab44e4afab2f5b43b46242e866c23e082c90499596c1164d",
+   "after": "6aecc259df5042ea654c3bfaf4a9e57547fd2dca4a9c3795ae6eadef4921ca83",
+   "edits": [
+    {
+     "line": 13,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t// Obsidian Edition: rows are 21 apart instead of 24, so the eighth (Zoom) stays above Done."
+     ]
+    },
+    {
+     "line": 21,
+     "count": 1,
+     "check": "40fe4fc69ee39710",
+     "write": [
+      [
+       0,
+       80
+      ],
+      "21",
+      [
+       82,
+       150
+      ]
+     ]
+    },
+    {
+     "line": 89,
+     "count": 1,
+     "check": "7362668a42dc2176",
+     "write": [
+      [
+       0,
+       133
+      ],
+      "21",
+      [
+       135,
+       159
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiIngame.java": {
    "before": "168ca9f223274266f722a6437009a5e8880b5d48fa1360a3c78303c310c4e552",
-   "after": "bd9e78118d694663e003f49df7aa1aa6f3eaae2e9e71570a7ed6d1e85f4ee8e3",
+   "after": "c2d7e66af559df6b5fff82174450a47045313b49af1a3b4359a78cb6f0095f72",
    "edits": [
     {
      "line": 209,
@@ -3420,6 +5857,22 @@
      "check": "e3b0c44298fc1c14",
      "write": [
       "\t\tFpsDisplay.draw(this.mc, var8);"
+     ]
+    },
+    {
+     "line": 215,
+     "count": 0,
+     "check": "8a7d034f47a997ab",
+     "write": [
+      "\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): the whole overlay is drawn as one text.\n\t\t\tvar8.beginBatch();"
+     ]
+    },
+    {
+     "line": 243,
+     "count": 0,
+     "check": "b0c9f3c0c8ac1a7d",
+     "write": [
+      "\t\t\tvar8.endBatch();"
      ]
     }
    ]
@@ -3763,26 +6216,14 @@
   },
   "net/minecraft/src/GuiVideoSettings.java": {
    "before": "aa35d93f908b7ba0d53155509dd20b97c96ccbbec2b92f69db025accaa0d5614",
-   "after": "b9f02ef51b165023a9836ccce62853e1ebc11321b0d2fae4b9c6ba2e45444d50",
+   "after": "80cb71a204f3f1bfc7da2899b9478bf7b988e0bb6139055b309a2a814873b8bb",
    "edits": [
-    {
-     "line": 7,
-     "count": 1,
-     "check": "6a09c5f89a69a292",
-     "write": [
-      [
-       0,
-       428
-      ],
-      ", EnumOptions.FPS_DISPLAY};"
-     ]
-    },
     {
      "line": 33,
      "count": 1,
      "check": "afd2335b860db0ba",
      "write": [
-      "\t\t// Obsidian Edition: eight rows (with Show FPS and Menu Background), 22 apart instead of 24, so the last\n\t\t// row stays above Done on the smallest screens.\n",
+      "\t\t// Obsidian Edition: eight rows (with Optimisation and Menu Background), 22 apart instead of 24, so the last\n\t\t// row stays above Done on the smallest screens.\n",
       [
        0,
        9
@@ -3832,9 +6273,21 @@
      "count": 0,
      "check": "3713bbfd76dcaac1",
      "write": [
-      "\n\t\t",
+      "\n\t\t// Obsidian Edition: Show FPS moved to the Optimisation screen, which takes its place here.\n\t\t",
       [
        873,
+       898,
+       "file"
+      ],
+      "202",
+      [
+       1625,
+       1691,
+       "file"
+      ],
+      "22 * (var8 >> 1), 150, 20, \"Optimisation...\"));\n\t\t++var8",
+      [
+       869,
        898,
        "file"
       ],
@@ -3852,7 +6305,24 @@
      "count": 0,
      "check": "874d9ec68d070912",
      "write": [
-      "\t\t\t}\n\n\t\t\tif(var1.id == 201",
+      "\t\t\t}\n\n\t\t\tif(var1.id == 202",
+      [
+       2410,
+       2483,
+       "file"
+      ],
+      "new GuiOptimisationSettings(this",
+      [
+       1713,
+       1735,
+       "file"
+      ],
+      [
+       2380,
+       2407,
+       "file"
+      ],
+      "201",
       [
        2410,
        2483,
@@ -4031,6 +6501,31 @@
     }
    ]
   },
+  "net/minecraft/src/ItemRenderer.java": {
+   "before": "9c02ad35e062c9ed63a825ca2020c7770ed4ab3ca0091065cbb66965ddba32f3",
+   "after": "eb195803781695223fb112506a462707fc5c5c29560eaeed1e81a38ff0226f49",
+   "edits": [
+    {
+     "line": 88,
+     "count": 0,
+     "check": "8c2e53ccef8b360c",
+     "write": [
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0, from FalseTweaks): the shape is kept on the graphics card.\n\t\tif(var0 !",
+      [
+       1622,
+       1644,
+       "file"
+      ],
+      " || !Minecraft.getMinecraft().gameSettings.cachedItems || !ItemRenderCache.render(var1, var2, var3, var4, var5, var6, var7)) {\n\t\t\trenderItemIn2DUncached(var0, var1, var2, var3, var4, var5, var6, var7);\n\t\t}\n\n\t}\n\n\tstatic void renderItemIn2DUncached",
+      [
+       3554,
+       3654,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ItemSaddle.java": {
    "before": "55fd37cc1c4a24f5e9e550ab02de29a2a42ce6a5afcd803d33340d3d93c3efb7",
    "after": "8a3809e7b3cdf7c79a917eee7a8522f88306fb50a4bb3ba0032ab9318834243b",
@@ -4172,7 +6667,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "5c3499d0b51fbc300d8b7bf783a69094a7b232061c642d201289293629bb64af",
+   "after": "1999b09b5f0239d161730e6fcdc27069ed4c735ba186121904e49a742cdff02c",
    "edits": [
     {
      "line": 17,
@@ -4204,7 +6699,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.7\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.8\";"
      ]
     },
     {
@@ -4323,7 +6818,7 @@
      "count": 0,
      "check": "ee2ebe250b779bb0",
      "write": [
-      "\t\tboolean var10 = this.isMenuFrameLimited() && this.waitForMenuFrame();"
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): a lower frame rate in the background (FpsReducer).\n\t\tFpsReducer.evaluateFrame(this);\n\t\tint var11 = FpsReducer.stateCap();\n\t\tboolean var10 = var11 == 0 && this.isMenuFrameLimited() && this.waitForMenuFrame();"
      ]
     },
     {
@@ -4346,6 +6841,18 @@
      ]
     },
     {
+     "line": 591,
+     "count": 1,
+     "check": "8bf7cdfa3f1856b9",
+     "write": [
+      [
+       0,
+       26
+      ],
+      " && !FpsReducer.skipRender()) {"
+     ]
+    },
+    {
      "line": 651,
      "count": 4,
      "check": "1922309e746ad065"
@@ -4359,7 +6866,25 @@
        0,
        5
       ],
-      "!this.isMenuFrameLimited() && ",
+      "var11 ",
+      [
+       22694,
+       22717,
+       "file"
+      ],
+      "FpsReducer.mergeCap",
+      [
+       22668,
+       22697,
+       "file"
+      ],
+      " ? ",
+      [
+       22717,
+       22774,
+       "file"
+      ],
+      " : 0, var11));\n\t\t} else if(!this.isMenuFrameLimited() && ",
       [
        5,
        36
@@ -4469,11 +6994,19 @@
      ]
     },
     {
-     "line": 1172,
+     "line": 1080,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "685bcbc9577c84f0",
      "write": [
-      "\t\t\t\t\t\t\t// MC-9686: the timer is 4 if something was used in this tick. Aim again, so that a block that was just placed isn't left floating.\n\t\t\t\t\t\t\t",
+      "\t\t\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): the wheel changes the zoom while zooming.\n\t\t\t\t\tif(Zoom.isActive()) {\n\t\t\t\t\t\tZoom.scroll(var4);\n\t\t\t\t\t\tvar4 = 0;\n\t\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 1170,
+     "count": 0,
+     "check": "4a3be352d1aa8b5b",
+     "write": [
+      "\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t// MC-9686: the timer is 4 if something was used in this tick. Aim again, so that a block that was just placed isn't left floating.\n\t\t\t\t\t\t\t",
       [
        33658,
        33687,
@@ -4482,10 +7015,9 @@
       "== 4) {\n\t\t\t\t\t\t\t\t",
       [
        33961,
-       34003,
+       34000,
        "file"
-      ],
-      "\t\t\t\t\t}\n"
+      ]
      ]
     },
     {
@@ -4541,6 +7073,38 @@
      "line": 1697,
      "count": 4,
      "check": "f44e786bbf26ba51"
+    }
+   ]
+  },
+  "net/minecraft/src/MouseFilter.java": {
+   "before": "c62d6de6eee8d8512fb42f8b420347dac7158eef0daea371cc1094d269b187a7",
+   "after": "77c5211875484f7f7dc22405223132d40a87c94d154c4d049f76e75110aaadf9",
+   "edits": [
+    {
+     "line": 6,
+     "count": 0,
+     "check": "c7882cab0e6769ae",
+     "write": [
+      "\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): forgets earlier movement (Zoom). */\n\tvoid reset(",
+      [
+       189,
+       214,
+       "file"
+      ],
+      "= 0.0F;\n\t\t",
+      [
+       472,
+       491,
+       "file"
+      ],
+      "= 0.0F",
+      [
+       280,
+       303,
+       "file"
+      ],
+      "= 0.0F;\n\t}"
+     ]
     }
    ]
   },
@@ -5530,6 +8094,738 @@
     }
    ]
   },
+  "net/minecraft/src/RenderBlocks.java": {
+   "before": "8a813bb6aaea744786125397e0d2eb8ef0cc7db118b3850cfa8a1cd9adde15d7",
+   "after": "d539eccd47f7a28b951c5eb60ef12b4d76f1722669c5262f48c82b4a24f00141",
+   "edits": [
+    {
+     "line": 85,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t// Obsidian Edition: the Tessellator this RenderBlocks draws into (",
+      [
+       9707,
+       9727,
+       "file"
+      ],
+      " unless given). A Celeritas\n\t// chunk-building thread gives each of its RenderBlocks a capture Tessellator of its own (see Tessellator.captureOnly).\n\tprivate final Tessellator tessellator;\n\tprivate boolean celeritasAO;\n"
+     ]
+    },
+    {
+     "line": 86,
+     "count": 0,
+     "check": "79af006c33b09f5e",
+     "write": [
+      "\t\tthis(var1, ",
+      [
+       9707,
+       9727,
+       "file"
+      ],
+      [
+       2925,
+       2953,
+       "file"
+      ],
+      [
+       2833,
+       2850,
+       "file"
+      ],
+      ", Tessellator var2) {"
+     ]
+    },
+    {
+     "line": 88,
+     "count": 0,
+     "check": "70005a06c0a861da",
+     "write": [
+      "\t\tthis.tessellator = var2;"
+     ]
+    },
+    {
+     "line": 92,
+     "count": 0,
+     "check": "70005a06c0a861da",
+     "write": [
+      "\t\tthis.tessellator ",
+      [
+       9705,
+       9730,
+       "file"
+      ],
+      "}\n\n\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): with Celeritas smooth lighting on, a block\n\t * built by Celeritas is drawn without vanilla's smooth lighting and side shading, and its vertices are marked so that\n\t * Celeritas lights them itself. Returns false to draw the block the vanilla way. Only capture Tessellators (Celeritas\n\t * chunk building) are affected; everything else is drawn exactly as before.\n\t */\n\tprivate boolean celeritasLighting",
+      [
+       166074,
+       166157,
+       "file"
+      ],
+      "if(!this.tessellator.isCapture() || !CeleritasOptions.smoothLighting()) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.celeritasAO = true;\n\t\tthis.tessellator.setAppliedAo(true);\n\t\ttry {\n\t\t\t",
+      [
+       164727,
+       164795,
+       "file"
+      ],
+      "var5, var6, var7);\n\t\t} finally {\n\t\t\tthis.celeritasAO = false;\n\t\t\tthis.tessellator.setAppliedAo(false);\n\t\t}\n\n\t\treturn true;"
+     ]
+    },
+    {
+     "line": 201,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 335,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 389,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 431,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 526,
+     "count": 1,
+     "check": "66e8a2358b843b10",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 602,
+     "count": 1,
+     "check": "ffd5bf8fd0493d2d",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 636,
+     "count": 1,
+     "check": "66e8a2358b843b10",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 661,
+     "count": 1,
+     "check": "925bccb85415254f",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 730,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 776,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 783,
+     "count": 1,
+     "check": "66e8a2358b843b10",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 948,
+     "count": 1,
+     "check": "3336bcde1c27ccdb",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 966,
+     "count": 1,
+     "check": "3336bcde1c27ccdb",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 984,
+     "count": 1,
+     "check": "3336bcde1c27ccdb",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 1093,
+     "count": 1,
+     "check": "925bccb85415254f",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 1264,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 1570,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 1691,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 1879,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2069,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2152,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2200,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2275,
+     "count": 1,
+     "check": "66e8a2358b843b10",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2655,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2689,
+     "count": 1,
+     "check": "66e8a2358b843b10",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2719,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2727,
+     "count": 1,
+     "check": "97b96aac7755c1cc",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2780,
+     "count": 1,
+     "check": "45631add25ff6a8b",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2814,
+     "count": 1,
+     "check": "c3d366417fd06f1f",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2847,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2880,
+     "count": 1,
+     "check": "ad1e3ec3daf245cc",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2925,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 2978,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 3188,
+     "count": 1,
+     "check": "c3d366417fd06f1f",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 3300,
+     "count": 0,
+     "check": "d5b1e9ef17760f1f",
+     "write": [
+      "\t\tif(this.celeritasLighting",
+      [
+       24453,
+       24484,
+       "file"
+      ],
+      "var6, var7)) {\n\t\t\treturn true;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 3308,
+     "count": 1,
+     "check": "45e77140e4d636c0",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 3947,
+     "count": 0,
+     "check": "dc0aaab3b40e3a57",
+     "write": [
+      "\t\tif(this.celeritasLighting",
+      [
+       24453,
+       24484,
+       "file"
+      ],
+      "var6, var7)) {\n\t\t\treturn true;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 3955,
+     "count": 1,
+     "check": "45e77140e4d636c0",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 4657,
+     "count": 1,
+     "check": "925bccb85415254f",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 4659,
+     "count": 1,
+     "check": "bae1ae11f9559e21",
+     "write": [
+      "\t\t// Obsidian Edition: no side shading when Celeritas lights the block (it shades the sides itself).\n",
+      [
+       0,
+       16
+      ],
+      "this.celeritasAO ? 1.0F : ",
+      [
+       16,
+       21
+      ]
+     ]
+    },
+    {
+     "line": 4661,
+     "count": 2,
+     "check": "b0c3ccbfb466d28a",
+     "write": [
+      [
+       0,
+       15
+      ],
+      " this.celeritasAO ? 1.0F :",
+      [
+       15,
+       38
+      ],
+      "this.celeritasAO ? 1.0F : ",
+      [
+       38,
+       43
+      ]
+     ]
+    },
+    {
+     "line": 4759,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 4932,
+     "count": 1,
+     "check": "925bccb85415254f",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5341,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5362,
+     "count": 1,
+     "check": "63a8ffd3a76bb1a2",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5530,
+     "count": 1,
+     "check": "886f960fe5a85d21",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5582,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5666,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5750,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5841,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 5932,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 6023,
+     "count": 1,
+     "check": "f0e4ccf835635f6c",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    },
+    {
+     "line": 6114,
+     "count": 1,
+     "check": "d18b0684cf4e3469",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "this.tessellator;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/RenderFallingSand.java": {
    "before": "e029cc04338bed75a9751c74458540444bfe4218ba53a24ee711b0dd0e8d3bf8",
    "after": "76a1a1ca4250955216cbc4c3d01bdae797771b08a354120656f0117a17e291eb",
@@ -5590,8 +8886,178 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "6630e56832da37c7d9b132d310a6384a9cfc2106cb1542b69c185de5d6f436bc",
+   "after": "f2f79c4b5415c79676cab0758cde5ebfb1463e5f218ef7647c6b538b2bc8a7dc",
    "edits": [
+    {
+     "line": 50,
+     "count": 0,
+     "check": "8a1e41d67ab6d2cb",
+     "write": [
+      "\tprivate final int[] itemCountByDistance = new int[256];\n\tprivate int itemRenderDistance = 255;"
+     ]
+    },
+    {
+     "line": 66,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): the Celeritas terrain renderer. When it is\n\t// on (setting \"celeritas\", and OpenGL 3.3), terrain is built, culled and drawn by it, and the vanilla WorldRenderers\n\t// are left idle; the methods below hand their terrain work to it first. Off, everything runs as before.\n\tfinal CeleritasWorldRenderer celeritas;\n\tprivate boolean celeritasOn;\n\tprivate int celeritasFrame;\n\tprivate float celeritasLastFovX;\n\tprivate float celeritasLastFovY;\n\tprivate int celeritasLastThirdPerson = -1;\n"
+     ]
+    },
+    {
+     "line": 69,
+     "count": 0,
+     "check": "aedc6ab426cc0e3d",
+     "write": [
+      "\t\tthis.celeritas = new CeleritasWorldRenderer(var1);"
+     ]
+    },
+    {
+     "line": 184,
+     "count": 0,
+     "check": "5627af593473d27f",
+     "write": [
+      "\t\tDynamicLights.clear();"
+     ]
+    },
+    {
+     "line": 188,
+     "count": 0,
+     "check": "0efed1e832211227",
+     "write": [
+      "\t\t} else {\n\t\t\tthis.updateCeleritas();"
+     ]
+    },
+    {
+     "line": 190,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** Celeritas: starts, reloads or stops it, for the current world and setting. */\n\tprivate void updateCeleritas() {\n\t\tboolean var1 = ",
+      [
+       6328,
+       6349,
+       "file"
+      ],
+      " ",
+      [
+       16606,
+       16630,
+       "file"
+      ],
+      "celeritas && CeleritasSetup.isSupported();\n\t\tif(!var1 && this.celeritas.getWorld() == null) {\n\t\t\tthis.celeritasOn = false;\n\t\t\treturn;\n\t\t}\n\n\t\tCeleritasSetup.ensureInitialized();\n\t\torg.embeddedt.embeddium.impl.gl.device.RenderDevice.enterManagedCode();\n\n\t\ttry {\n\t\t\tif(var1) {\n\t\t\t\tif(this.celeritas.getWorld() != this.theWorld) {\n\t\t\t\t\tthis.celeritas.setWorld(this.theWorld);\n\t\t\t\t} else {\n\t\t\t\t\tthis.celeritas.reload();\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tthis.celeritas.setWorld((WorldClient)null);\n\t\t\t}\n\t\t} finally {\n\t\t\torg.embeddedt.embeddium.impl.gl.device.RenderDevice.exitManagedCode();\n\t\t}\n\n\t\tthis.celeritasOn = var1 && this.celeritas.isActive();\n\t}\n\n\t/** Whether the Celeritas terrain renderer is drawing the terrain. */\n\tboolean celeritasOn() {\n\t\treturn this.celeritasOn;"
+     ]
+    },
+    {
+     "line": 259,
+     "count": 0,
+     "check": "0b6f41714aebdc17",
+     "write": [
+      "\t\t\tthis.updateCeleritas();"
+     ]
+    },
+    {
+     "line": 260,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0, its dynamic item render distance): counts last frame's dropped items\n\t * by distance (in steps of the squared distance over 4) and, if there were more than the limit, draws only those\n\t * closer than where the limit was passed.\n\t */\n\tprivate void updateItemRenderDistance() {\n\t\tint var1 ",
+      [
+       6838,
+       6861,
+       "file"
+      ],
+      "itemLimit >= GameSettings.ITEM_LIMITS[GameSettings.ITEM_LIMITS.length - 1] ? ",
+      [
+       13508,
+       13525,
+       "file"
+      ],
+      " : ",
+      [
+       6778,
+       6799,
+       "file"
+      ],
+      "itemLimit;\n\t\tint var2 = 0;\n\t\tboolean var3 = false",
+      [
+       22997,
+       23032,
+       "file"
+      ],
+      "itemCountByDistance",
+      [
+       23046,
+       23068,
+       "file"
+      ],
+      "var2 += this.itemCountByDistance[var4];\n\t\t\tthis.itemCountByDistance[var4] = 0;\n\t\t\tif(!var3 && var2 > var1) {\n\t\t\t\tvar3 = true;\n\t\t\t\tthis.itemRenderDistance = var4 == 0 ? 1 : var4;\n\t\t\t}\n\t\t}\n\n\t\tif(!var3) {\n\t\t\tthis.itemRenderDistance = 255;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 272,
+     "count": 0,
+     "check": "ba4fa7a8ce489369",
+     "write": [
+      "\t\t\tthis.updateItemRenderDistance();"
+     ]
+    },
+    {
+     "line": 299,
+     "count": 0,
+     "check": "0e95059447caab11",
+     "write": [
+      "\t\t\t\tif(var8 && this.celeritasOn && !",
+      [
+       11773,
+       11797,
+       "file"
+      ],
+      "&& ",
+      [
+       11849,
+       11869,
+       "file"
+      ],
+      "!",
+      [
+       11870,
+       11889,
+       "file"
+      ],
+      " && !this.celeritas.isEntityVisible(var7)) {\n\t\t\t\t\t// Celeritas entity culling (from Angelica): no terrain section around the entity can be seen.\n\t\t\t\t\tvar8 = false;\n\t\t\t\t\t++",
+      [
+       10396,
+       10420,
+       "file"
+      ],
+      ";\n\t\t\t\t}\n\n\t\t\t\tif(",
+      [
+       11900,
+       11924,
+       "file"
+      ],
+      "EntityItem) {\n\t\t\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): past the item limit, the furthest dropped items aren't drawn.\n\t\t\t\t\tint var11 = Math.min((int)(var7.getDistanceSq(",
+      [
+       10482,
+       10506,
+       "file"
+      ],
+      ", ",
+      [
+       10580,
+       10604,
+       "file"
+      ],
+      ", ",
+      [
+       10678,
+       10702,
+       "file"
+      ],
+      ") / 4.0D), 255);\n\t\t\t\t\t++this.itemCountByDistance[var11];\n\t\t\t\t\tvar8 = var11 <= this.itemRenderDistance;\n\t\t\t\t}\n"
+     ]
+    },
     {
      "line": 313,
      "count": 0,
@@ -5607,11 +9073,223 @@
      ]
     },
     {
+     "line": 316,
+     "count": 2,
+     "check": "32c7230e69810f70",
+     "write": [
+      "\t\t\tif(this.celeritasOn) {\n\t\t\t\tthis.celeritas.renderBlockEntities(var3);\n\t\t\t} else {\n\t",
+      [
+       0,
+       53
+      ],
+      "\t",
+      [
+       53,
+       134
+      ],
+      "\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 326,
+     "count": 0,
+     "check": "d8d66442abd8ce2b",
+     "write": [
+      "\t\tif(this.celeritasOn) {\n\t\t\treturn this.celeritas.getChunksDebugString();\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 403,
+     "count": 0,
+     "check": "f42aa8648a02e26f",
+     "write": [
+      "\t\tif(this.celeritasOn",
+      [
+       31791,
+       31822,
+       "file"
+      ],
+      [
+       15467,
+       15511,
+       "file"
+      ],
+      "\t",
+      [
+       6653,
+       6677,
+       "file"
+      ],
+      "\t}\n\n\t\t\treturn this.celeritasSortAndRender(var1, var2, var3);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 578,
+     "count": 0,
+     "check": "2cd5c1c17ab8c61a",
+     "write": [
+      "\t\t\t\t\t",
+      [
+       21104,
+       21136,
+       "file"
+      ],
+      "markAnimationsVisible();"
+     ]
+    },
+    {
+     "line": 618,
+     "count": 0,
+     "check": "6d725822e91e4e8a",
+     "write": [
+      "\t\tif(this.celeritasOn) {\n\t\t\tthis.celeritasSortAndRender",
+      [
+       25038,
+       25069,
+       "file"
+      ],
+      ", var2);\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 857,
+     "count": 0,
+     "check": "0256e60538da0983",
+     "write": [
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): clouds built once and kept on the graphics card (CloudRenderer).\n\t\t",
+      [
+       15443,
+       15467,
+       "file"
+      ],
+      "cachedClouds && ",
+      [
+       24913,
+       24955,
+       "file"
+      ],
+      " && CloudRenderer.getCloudRenderer().render",
+      [
+       18311,
+       18333,
+       "file"
+      ],
+      ", var1)) {\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1058,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Celeritas (from Angelica): draws the terrain layers of a pass, 0 solid and cut-out, 1 water and ice (sorted back to\n\t * front). For pass 1 it returns 1, so fancy graphics draw the water a second time as vanilla does (",
+      [
+       22840,
+       22860,
+       "file"
+      ],
+      "):\n\t * the first drawing, with colour off, keeps only the nearest water surface, as faces aren't culled for water.\n\t */\n\tprivate int celeritasSortAndRender",
+      [
+       15033,
+       15123,
+       "file"
+      ],
+      "var2 == 0 ? \"celeritas_solid\" : \"celeritas_translucent\");\n\t\torg.embeddedt.embeddium.impl.gl.device.RenderDevice.enterManagedCode();\n\t\t",
+      [
+       16504,
+       16550,
+       "file"
+      ],
+      "OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit",
+      [
+       35755,
+       35790,
+       "file"
+      ],
+      [
+       47067,
+       47104,
+       "file"
+      ],
+      [
+       19710,
+       19747,
+       "file"
+      ],
+      [
+       19749,
+       19786,
+       "file"
+      ],
+      [
+       19788,
+       19818,
+       "file"
+      ],
+      [
+       11094,
+       11132,
+       "file"
+      ],
+      "var3);\n\t\tdouble var5 ",
+      [
+       15781,
+       15995,
+       "file"
+      ],
+      "\n\t\ttry {\n\t\t\tif(var2 == 0) {\n\t\t\t\tthis.celeritas.drawChunkLayer(CeleritasRenderLayer.SOLID, var5, var7, var9);\n\t\t\t\tthis.celeritas.drawChunkLayer(CeleritasRenderLayer.CUTOUT_MIPPED, var5, var7, var9);\n\t\t\t} else {\n\t\t\t\tthis.celeritas.drawChunkLayer(CeleritasRenderLayer.TRANSLUCENT, var5, var7, var9);\n\t\t\t}\n\t\t} finally {\n\t\t\torg.embeddedt.embeddium.impl.gl.device.RenderDevice.exitManagedCode();\n\t\t",
+      [
+       43778,
+       43825,
+       "file"
+      ],
+      [
+       12777,
+       12816,
+       "file"
+      ],
+      "var3",
+      [
+       45086,
+       45117,
+       "file"
+      ],
+      [
+       20190,
+       20213,
+       "file"
+      ],
+      "var2;\n\t}\n\n\t/** Celeritas (from Angelica): runs main-thread block drawing for the chunk-building threads, for up to 5 ms. */\n\tprivate boolean celeritasUpdateRenderers() {\n\t\tlong var1 = System.nanoTime();\n\t\tint var3 = 0;\n\n\t\twhile(System.nanoTime() - var1 < 5000000L && CeleritasRenderQueue.processTasks(1) != 0) {\n\t\t\t++var3;\n\t\t}\n\n\t\tCeleritasRenderQueue.recordFrameStats(var3, System.nanoTime() - var1);\n\t\tint var4 = CeleritasMeshTask.BUILDS.getAndSet(0);\n\t\tWorldRenderer.chunksUpdated += var4;\n\t\tBenchmark.chunkBuilds += var4;\n\t\treturn true;\n\t}\n"
+     ]
+    },
+    {
+     "line": 1059,
+     "count": 0,
+     "check": "2327b318a61b4c1e",
+     "write": [
+      "\t\tif(this.celeritasOn) {\n\t\t\treturn this.celeritasUpdateRenderers();\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1287,
+     "count": 0,
+     "check": "3b351b6784d4a385",
+     "write": [
+      "\t\tif(this.celeritasOn) {\n\t\t\tthis.celeritas.scheduleRebuildForBlockArea",
+      [
+       71442,
+       71465,
+       "file"
+      ],
+      ", var5, var6, false);\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
      "line": 1324,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t/** Particles and water: whether any chunk in view has water, ice, a portal or another see-through block. */\n\tboolean seesThroughBlocks() {\n\t\tfor(int ",
+      "\t/** Particles and water: whether any chunk in view has water, ice, a portal or another see-through block. */\n\tboolean seesThroughBlocks() {\n\t\tif(this.celeritasOn) {\n\t\t\torg.embeddedt.embeddium.impl.render.chunk.terrain.material.Material var3 = CeleritasPasses.TRANSLUCENT_MATERIAL;\n\t\t\treturn var3 == null || this.celeritas.getRenderSectionManager().getRenderLists().hasPass(var3.pass);\n\t\t}\n\n\t\tfor(int ",
       [
        6935,
        6957,
@@ -5640,7 +9318,61 @@
        21151,
        "file"
       ],
-      "1]) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n\n\t/** Landing blocks: the chunk renderer that draws this block, or null if none is placed there. */\n\tWorldRenderer rendererAt",
+      "1]) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n\n\t/**\n\t * Celeritas (from Angelica): updates the terrain for this frame (loads and unloads sections, starts builds, uploads\n\t * finished ones, and works out which sections can be seen), from the camera and the frustum just set up.\n\t */\n\tprivate void celeritasSetupTerrain(float var1) {\n\t\torg.embeddedt.embeddium.impl.gl.device.RenderDevice.enterManagedCode();\n\n\t\ttry {\n\t\t\t",
+      [
+       9407,
+       9424,
+       "file"
+      ],
+      "var2 ",
+      [
+       9429,
+       9460,
+       "file"
+      ],
+      "double var3 ",
+      [
+       46711,
+       46775,
+       "file"
+      ],
+      "var1;\n\t\t\tdouble var5 ",
+      [
+       46795,
+       46859,
+       "file"
+      ],
+      "var1;\n\t\t\tdouble var7 ",
+      [
+       46879,
+       46943,
+       "file"
+      ],
+      "var1;\n\t\t\tClippingHelper var9 = ClippingHelperImpl.getInstance();\n\t\t\t// A new field of view or camera mode changes what can be seen without the camera moving.\n\t\t\tif(var9.projectionMatrix[0] != this.celeritasLastFovX || var9.projectionMatrix[5] != this.celeritasLastFovY ",
+      [
+       12223,
+       12266,
+       "file"
+      ],
+      "this.celeritasLastThirdPerson) {\n\t\t\t\tthis.celeritasLastFovX = var9.projectionMatrix[0];\n\t\t\t\tthis.celeritasLastFovY = var9.projectionMatrix[5];\n\t\t\t\tthis.celeritasLastThirdPerson ",
+      [
+       6838,
+       6861,
+       "file"
+      ],
+      "thirdPersonView;\n\t\t\t\tthis.celeritas.scheduleTerrainUpdate();\n\t\t\t}\n\n\t\t\torg.joml.Matrix4f var10 = new org.joml.Matrix4f().set(var9.projectionMatrix).mul(new org.joml.Matrix4f().set(var9.modelviewMatrix));\n\t\t\tfinal org.joml.FrustumIntersection var11 = new org.joml.FrustumIntersection(var10);\n\t\t\torg.embeddedt.embeddium.impl.render.viewport.Viewport var12 = new org.embeddedt.embeddium.impl.render.viewport.Viewport(var11::testAab, new org.joml.Vector3d(var3, var5, var7));\n\t\t\tfloat var13 = org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderFogComponent.FOG_SERVICE.getFogCutoff();\n\t\t\torg.embeddedt.embeddium.impl.render.terrain.SimpleWorldRenderer.CameraState var14 = new org.embeddedt.embeddium.impl.render.terrain.SimpleWorldRenderer.CameraState(var3, var5 + (double)var2.getEyeHeight(), var7, (double)var2.rotationPitch, (double)var2.rotationYaw, var13);\n\t\t\tDynamicLights.updateTerrain(this.celeritas, var12, var2);\n\t\t\tthis.celeritas.setupTerrain(var12, var14, this.celeritasFrame++, false, false);\n\t\t} finally {\n\t\t\torg.embeddedt.embeddium.impl.gl.device.RenderDevice.exitManagedCode();\n\t\t}\n\t}\n\n\t/**\n\t * Landing blocks: a number that grows as the chunk holding this block is rebuilt, and the number it reaches once the\n\t * chunk has been rebuilt with what the world holds now, or null when no renderer keeps that chunk.\n\t */\n\tint[] chunkBuildProgress",
+      [
+       13417,
+       13452,
+       "file"
+      ],
+      "if(this.celeritasOn) {\n\t\t\tif(var2 < 0 || var2 >= 256) {\n\t\t\t\treturn null;\n\t\t\t}\n\n\t\t\torg.embeddedt.embeddium.impl.render.chunk.RenderSection var5 = (org.embeddedt.embeddium.impl.render.chunk.RenderSection)this.celeritas.getRenderSectionManager().sectionByPosition().get(org.embeddedt.embeddium.impl.util.PositionUtil.packSection(var1 >> 4, var2 >> 4, var3 >> 4));\n\t\t\tif(var5 == null) {\n\t\t\t\treturn null;\n\t\t\t}\n\n\t\t\t// A build started on or after the current frame includes everything the world holds now.\n\t\t\tboolean var6 = var5.getPendingUpdate() != null || var5.getBuildCancellationToken() != null;\n\t\t\treturn new int[]{var6 ? ",
+      [
+       13622,
+       13639,
+       "file"
+      ],
+      " : var5.getLastBuiltFrame(), var6 ? this.celeritasFrame - 1 : var5.getLastBuiltFrame()};\n\t\t} else {\n\t\t\tWorldRenderer var4 = this.rendererAt(var1, var2, var3);\n\t\t\treturn var4 == null ? null : new int[]{var4.builds, var4.needsUpdate ? var4.builds + 1 : var4.builds};\n\t\t}\n\t}\n\n\t/** Landing blocks: the chunk renderer that draws this block, or null if none is placed there. */\n\tWorldRenderer rendererAt",
       [
        13417,
        13452,
@@ -5712,6 +9444,14 @@
        "file"
       ],
       "return var6 != null && var6.posX == (var1 & -16) && var6.posY == (var2 & -16) && var6.posZ == (var3 & -16) ? var6 : null;\n\t}\n"
+     ]
+    },
+    {
+     "line": 1337,
+     "count": 0,
+     "check": "b12884206b09b378",
+     "write": [
+      "\t\tif(this.celeritasOn) {\n\t\t\tthis.celeritasSetupTerrain(var2);\n\t\t\treturn;\n\t\t}\n"
      ]
     }
    ]
@@ -6350,10 +10090,328 @@
     }
    ]
   },
+  "net/minecraft/src/Tessellator.java": {
+   "before": "9ca3785ceff4393357b2b01019d34fc4220d878c7339d61cbbc9926676a38d37",
+   "after": "db6853a182d538356eaf9a1906a8ce131373109f096332fd0343d38a2ab547ce",
+   "edits": [
+    {
+     "line": 44,
+     "count": 0,
+     "check": "c0fc2c97469fb5dd",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): a capture Tessellator only collects vertices,\n\t// for the Celeritas chunk builder to read after each block, and never draws. It needs no OpenGL, so a chunk-building\n\t// thread can have its own. It also notes, per vertex, whether the vertex came from vanilla smooth lighting\n\t// (Angelica's StateAwareTessellator), so Celeritas can light that vertex itself.\n\t",
+      [
+       989,
+       1009,
+       "file"
+      ],
+      "int RENDERED_WITH_VANILLA_AO = 1;\n\tprivate final boolean captureOnly;\n\tprivate int[] vertexStates;\n\tprivate boolean appliedAo;"
+     ]
+    },
+    {
+     "line": 46,
+     "count": 0,
+     "check": "7a30d9f4bad31d84",
+     "write": [
+      "\t\tthis.captureOnly = false;"
+     ]
+    },
+    {
+     "line": 60,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t",
+      [
+       1211,
+       1231,
+       "file"
+      ],
+      ") {\n\t\tthis.captureOnly = true;\n\t\t",
+      [
+       1245,
+       1263,
+       "file"
+      ],
+      "16384",
+      [
+       1428,
+       1457,
+       "file"
+      ],
+      "this.bufferSize];\n\t\tthis.vertexStates = new int[this.bufferSize / 8];\n\t}\n\n\t/** A new capture Tessellator (see captureOnly). Safe to make and use on any thread. */\n\tpublic static Tessellator createCapture() {\n\t\treturn new Tessellator();\n\t}\n\n\tpublic boolean isCapture() {\n\t\treturn this.captureOnly;\n\t}\n\n\t/** Capture Tessellator: whether the vertices added from now on come from vanilla smooth lighting. */\n\tpublic void setAppliedAo(boolean var1) {\n\t\tthis.appliedAo = var1;\n\t}\n\n\t/** Capture Tessellator: the vertices collected so far, 8 ints each (x, y, z, u, v, colour, normal, brightness). */\n\tpublic int[] getRawBuffer() {\n\t\treturn this.rawBuffer;\n\t}\n\n\tpublic int getVertexCount() {\n\t\treturn ",
+      [
+       7675,
+       7694,
+       "file"
+      ],
+      "}\n\n\t/** Capture Tessellator: one entry per collected vertex (RENDERED_WITH_VANILLA_AO or 0). */\n\tpublic int[] getVertexStates() {\n\t\treturn this.vertexStates;\n\t}\n\n\t/** Capture Tessellator: forgets the collected vertices and stops drawing, ready for the next block. */\n\tpublic void discardCapture() {\n\t\tthis.reset();\n\t\t",
+      [
+       1804,
+       1829,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
+     "line": 61,
+     "count": 0,
+     "check": "ba64b4ac9f286070",
+     "write": [
+      "\t\tif(this.captureOnly",
+      [
+       4855,
+       4896,
+       "file"
+      ],
+      " capture Tessellator cannot draw\");\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 164,
+     "count": 1,
+     "check": "b0c9110b8cf84c01",
+     "write": [
+      "\t\tif(this.d != null) {\n\t",
+      [
+       0,
+       17
+      ],
+      "\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 308,
+     "count": 1,
+     "check": "3199db8801056d80",
+     "write": [
+      "\t\tif(this.captureOnly) {\n\t\t\t// Slots not set for this drawing hold another block's values: give them neutral ones (white, no normal, dark).\n\t\t\tint var7 ",
+      [
+       4544,
+       4566,
+       "file"
+      ],
+      "- 8;\n\t\t\tif(!this.hasColor) {\n\t\t\t\tthis.rawBuffer[var7 + 5] = -1;\n\t\t\t}\n\n\t\t\tif(!",
+      [
+       3253,
+       3276,
+       "file"
+      ],
+      "this.rawBuffer[var7 + 6] = 0;\n\t\t\t}\n\n\t\t\tif(!",
+      [
+       2562,
+       2588,
+       "file"
+      ],
+      "this.rawBuffer[var7 + 7] = 0;\n\t\t\t}\n\n\t\t\tthis.vertexStates[",
+      [
+       1834,
+       1851,
+       "file"
+      ],
+      "- 1] = this.appliedAo ? RENDERED_WITH_VANILLA_AO : 0;\n\t\t\tif",
+      [
+       1974,
+       1995,
+       "file"
+      ],
+      [
+       8612,
+       8642,
+       "file"
+      ],
+      "\tthis.bufferSize *= 2;\n\t\t\t\tthis.rawBuffer = java.util.Arrays.copyOf",
+      [
+       1892,
+       1909,
+       "file"
+      ],
+      "this.bufferSize);\n\t\t\t\tthis.vertexStates = java.util.Arrays.copyOf(this.vertexStates, this.bufferSize / 8);\n\t\t\t}\n\t\t} else ",
+      [
+       2,
+       80
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/TextureAtlasSprite.java": {
    "before": "a61b796faf91c92821fac4cc88f3fda63426ee5f5d2428cfa6a0057aeb7829a3",
-   "after": "15324ef2b1a14a46496bec8ea5cca6c4186abf7a0ae921b911bbe0c0dff9d8e9",
+   "after": "6e7c860649935f33e7249638e19ff82bb88192d1ff067d3c45cfa48ec25e8475",
    "edits": [
+    {
+     "line": 1,
+     "count": 0,
+     "check": "93560e4ddc899cbb",
+     "write": [
+      "\n",
+      [
+       161,
+       178,
+       "file"
+      ],
+      "HashSet",
+      [
+       159,
+       178,
+       "file"
+      ],
+      "Set;"
+     ]
+    },
+    {
+     "line": 26,
+     "count": 0,
+     "check": "97483c3158cc3105",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0): animated textures are only updated after they were drawn.\n\tstatic final ",
+      [
+       283,
+       301,
+       "file"
+      ],
+      "[] NO_SPRITES = new ",
+      [
+       283,
+       301,
+       "file"
+      ],
+      "[0];\n\tprivate static Set capture;\n\tprivate static Thread captureThread;\n\tprivate boolean animationVisible;\n\tprivate boolean animationSkipped;"
+     ]
+    },
+    {
+     "line": 72,
+     "count": 0,
+     "check": "507b7505a3c99e93",
+     "write": [
+      "\t\tthis.markVisible();"
+     ]
+    },
+    {
+     "line": 80,
+     "count": 0,
+     "check": "81a860618d9b072d",
+     "write": [
+      "\t\tthis.markVisible();"
+     ]
+    },
+    {
+     "line": 116,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0): marks the texture as drawn, so its next animation step is uploaded.\n\t * Reading its position on the atlas is what every renderer does to draw it. While a chunk is being built the\n\t * animated textures it uses are also collected, so they can be marked each time that chunk is drawn.\n\t */\n\tpublic final void markVisible() {\n\t\tif(",
+      [
+       5288,
+       5318,
+       "file"
+      ],
+      ") {\n\t\t\tthis.animationVisible = true;\n\t\t\tif(capture != null && Thread.currentThread() == captureThread) {\n\t\t\t\tcapture.add(this);\n\t\t\t}\n\t\t}\n\n\t}\n\n\tstatic void beginCapture() {\n\t\tcapture = new HashSet();\n\t\tcaptureThread = Thread.currentThread();\n\t}\n\n\tstatic ",
+      [
+       283,
+       301,
+       "file"
+      ],
+      "[] endCapture() {\n\t\tSet var0 = capture;\n\t\tcapture = null;\n\t\tcaptureThread = null;\n\t\treturn var0 == null || var0.isEmpty() ? NO_SPRITES : ",
+      [
+       1294,
+       1313,
+       "file"
+      ],
+      "[])var0.toArray(NO_SPRITES);\n\t}\n\n\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0): one animation tick. A texture that wasn't drawn since the last tick\n\t * only counts its frames, without uploading anything, so it is on the right frame when it is seen again. The first\n\t * real update after that always uploads its frame (Angelica waits for the next frame change, showing an old one).\n\t */\n\tvoid tickAnimation(boolean onlyVisible) {\n\t\tif(!onlyVisible || this.animationVisible || this.getClass() != ",
+      [
+       283,
+       301,
+       "file"
+      ],
+      ".class) {\n\t\t\tboolean var2 = this.animationSkipped;\n\t\t\tint var3 = ",
+      [
+       2443,
+       2460,
+       "file"
+      ],
+      ";\n\t\t\tthis.animationVisible = false;\n\t\t\tthis.animationSkipped = false;\n\t\t\tthis.",
+      [
+       2334,
+       2351,
+       "file"
+      ],
+      ";\n\t\t\tif(var2 && this.getClass() == ",
+      [
+       283,
+       301,
+       "file"
+      ],
+      ".class) {\n\t\t\t\tint var4 ",
+      [
+       2477,
+       2516,
+       "file"
+      ],
+      "var3);\n\t\t\t\tint var5 ",
+      [
+       2477,
+       2539,
+       "file"
+      ],
+      "\tif((var3 == ",
+      [
+       2655,
+       2673,
+       "file"
+      ],
+      "|| var4 == var5) && var5 >= 0 && var5 ",
+      [
+       2843,
+       2866,
+       "file"
+      ],
+      "\t",
+      [
+       2866,
+       2913,
+       "file"
+      ],
+      "var5",
+      [
+       2917,
+       2991,
+       "file"
+      ],
+      "\t}\n\t\t\t}\n\t\t} else {\n\t\t\tthis.animationSkipped = true;\n\t\t\t",
+      [
+       2356,
+       2378,
+       "file"
+      ],
+      "\t",
+      [
+       2378,
+       2468,
+       "file"
+      ],
+      "\t",
+      [
+       2539,
+       2655,
+       "file"
+      ],
+      "\t",
+      [
+       2655,
+       2710,
+       "file"
+      ],
+      "\t",
+      [
+       2710,
+       2735,
+       "file"
+      ],
+      "}\n\t\t}\n\n\t}\n"
+     ]
+    },
     {
      "line": 141,
      "count": 0,
@@ -6366,6 +10424,177 @@
        "file"
       ],
       ");"
+     ]
+    },
+    {
+     "line": 200,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): how see-through this texture is, from\n\t * its first frame. The Celeritas chunk builder draws a texture with no see-through pixels in the solid pass, which\n\t * is cheaper than the cut-out pass. Angelica works this out while making mipmaps, which 1.6.4 doesn't have.\n\t */\n\torg.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel transparencyLevel = org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel.TRANSLUCENT;\n\n\tvoid computeTransparencyLevel() {\n\t\tif(this.a.isEmpty() || this.a.get(0) == null) {\n\t\t\tthis.transparencyLevel = org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel.TRANSLUCENT;\n\t\t} else {\n\t\t\tint[] var1 = ",
+      [
+       2895,
+       2913,
+       "file"
+      ],
+      "0);\n\t\t\tint var2 = 0;\n\t\t\tfor(int var3 = 0; var3 < var1.length; ++var3) {\n\t\t\t\tint var4 = var1[var3] >>> 24;\n\t\t\t\tif(var4 == 0) {\n\t\t\t\t\tvar2 = Math.max(var2, 1);\n\t\t\t\t} else if(var4 < 255) {\n\t\t\t\t\tvar2 = 2;\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tthis.transparencyLevel = org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel.values()[var2];\n\t\t}\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/TextureMap.java": {
+   "before": "1cd1e2bffa4874e596740d715ee604a02e08156d97a57d6cbc73c96f01bb2ef1",
+   "after": "96831073f7152a47ac51919abb8c21dab9b65bc020d3ea909ec43f8837a018fc",
+   "edits": [
+    {
+     "line": 20,
+     "count": 0,
+     "check": "b35d606c6c6abc37",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): finds the sprite at a place on the atlas,\n\t// so the Celeritas chunk builder can tell which texture a quad uses from its texture coordinates.\n\tprivate volatile org.embeddedt.embeddium.impl.util.collections.quadtree.QuadTree<",
+      [
+       785,
+       803,
+       "file"
+      ],
+      "> spriteTree;\n\tprivate int atlasWidth;\n\tprivate int atlasHeight;"
+     ]
+    },
+    {
+     "line": 93,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tvar17.computeTransparencyLevel();"
+     ]
+    },
+    {
+     "line": 99,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\n\t\tthis.buildSpriteTree(",
+      [
+       2563,
+       2612,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 107,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\tprivate void buildSpriteTree(int var1, int var2) {\n\t\tint var3 = Integer.MAX_VALUE",
+      [
+       1526,
+       1551,
+       "file"
+      ],
+      "f",
+      [
+       3549,
+       3580,
+       "file"
+      ],
+      [
+       1585,
+       1606,
+       "file"
+      ],
+      [
+       785,
+       804,
+       "file"
+      ],
+      "var5 ",
+      [
+       1738,
+       1760,
+       "file"
+      ],
+      "var4.next();\n\t\t\tvar3 = Math.min(var3, Math.max(var5",
+      [
+       2979,
+       2996,
+       "file"
+      ],
+      "var5",
+      [
+       3001,
+       3017,
+       "file"
+      ],
+      "));\n\t\t}\n\n\t\tthis.atlasWidth = var1;\n\t\tthis.atlasHeight = var2;\n\t\tthis.spriteTree = new org.embeddedt.embeddium.impl.util.collections.quadtree.QuadTree<",
+      [
+       785,
+       803,
+       "file"
+      ],
+      ">(new org.embeddedt.embeddium.impl.util.collections.quadtree.Rect2i(0, 0, var1, var2), var3 == Integer.MAX_VALUE ? 0 : var3, new java.util.ArrayList<",
+      [
+       785,
+       803,
+       "file"
+      ],
+      ">(this.f.values()), var0 -> new org.embeddedt.embeddium.impl.util.collections.quadtree.Rect2i(var0.getOriginX(), var0.getOriginY(), var0",
+      [
+       2979,
+       2996,
+       "file"
+      ],
+      "var0",
+      [
+       3001,
+       3017,
+       "file"
+      ],
+      "));\n\t}\n\n\t/** The sprite at texture coordinates (u, v) of this atlas, or null. Safe to call from any thread. */\n\t",
+      [
+       785,
+       804,
+       "file"
+      ],
+      "findSpriteAt(float var1, float var2) {\n\t\torg.embeddedt.embeddium.impl.util.collections.quadtree.QuadTree<",
+      [
+       785,
+       803,
+       "file"
+      ],
+      "> var3 = this.spriteTree;\n\t\treturn var3 == null ? null : ",
+      [
+       1740,
+       1760,
+       "file"
+      ],
+      "var3.find(Math.round(var1 * (float)this.atlasWidth), Math.round(var2 * (float)this.atlasHeight));"
+     ]
+    },
+    {
+     "line": 153,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): textures that weren't drawn since the last tick aren't uploaded.\n\t\tboolean var3 = ",
+      [
+       2029,
+       2054,
+       "file"
+      ],
+      "gameSettings.animateVisibleOnly;\n"
+     ]
+    },
+    {
+     "line": 155,
+     "count": 1,
+     "check": "f009280d1abbc126",
+     "write": [
+      [
+       0,
+       8
+      ],
+      "tickAnimation(var3);"
      ]
     }
    ]
@@ -6457,6 +10686,62 @@
     }
    ]
   },
+  "net/minecraft/src/TileEntityMobSpawner.java": {
+   "before": "048317bfa2716e5aa926ff661460bbc9c7bab11eee2e473d7baaea9079ad9f0b",
+   "after": "0f7edacd4ca9d365b14ba382092dfb51afb2a65af340f45daee17bf83e4ddebb",
+   "edits": [
+    {
+     "line": 31,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0): how far away the spinning mob inside is drawn, set from the\n\t * Spawner Mobs option (vanilla draws it as far as any block entity, 64 blocks).\n\t */\n\tpublic static double renderDistance = 16.0D;\n\n\tpublic double getMaxRenderDistanceSquared() {\n\t\treturn renderDistance * renderDistance;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/TileEntityRenderer.java": {
+   "before": "0c54e87878342394e8b400b00a03ba5b26aedc3e0f7e098bf41811593bd0378a",
+   "after": "b68ea23d2275adcd38314556fbfb2db09dbe7b52f57086af644dc1a10727c425",
+   "edits": [
+    {
+     "line": 77,
+     "count": 1,
+     "check": "c0252169071c285b",
+     "write": [
+      "\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): the light is looked up once a tick (TesrLightCache).\n",
+      [
+       0,
+       14
+      ],
+      "TesrLightCache",
+      [
+       3037,
+       3069,
+       "file"
+      ],
+      [
+       14,
+       27
+      ],
+      ", ",
+      [
+       59,
+       96
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 104,
+     "count": 0,
+     "check": "1070d309d9c081c9",
+     "write": [
+      "\t\tTesrLightCache.clear();"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Timer.java": {
    "before": "37ab7106cabc0f97a90f93ef5e69b26bc644df3ac504176b9a7d91d95340bc76",
    "after": "ab8a8b4af7020e6d1e0a032a3bd62ff7b6fcc8f29f5a464a41943b39e73002eb",
@@ -6533,7 +10818,7 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "13b56fafcfa582916ffb2a0ed41a25f27e2527edce90f0cdf66d3607cc51cb3a",
+   "after": "f09266db5b9594c74132aac93da6a6941dd47c51cbb2accbb73a034fb8b4ace5",
    "edits": [
     {
      "line": 255,
@@ -6686,6 +10971,41 @@
      ]
     },
     {
+     "line": 2145,
+     "count": 1,
+     "check": "61ffab4a82d08836",
+     "write": [
+      [
+       0,
+       51
+      ],
+      "16",
+      [
+       53,
+       57
+      ],
+      "\n\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0), a backport of Forge pull request 4729: light only spreads 17 blocks when\n\t\t\t// the chunks around are there, otherwise 15, so an update near unloaded land no longer stalls the game.\n\t\t\tint lightRange = ",
+      [
+       63349,
+       63395,
+       "file"
+      ],
+      "18) ? 17 : 15;"
+     ]
+    },
+    {
+     "line": 2189,
+     "count": 1,
+     "check": "a4690a2f94671db0",
+     "write": [
+      [
+       0,
+       38
+      ],
+      "lightRange);"
+     ]
+    },
+    {
      "line": 2214,
      "count": 1,
      "check": "ed9f0ad6f9c87d79",
@@ -6702,13 +11022,47 @@
       ],
       ")) {"
      ]
+    },
+    {
+     "line": 2221,
+     "count": 1,
+     "check": "48cb4121ef9d8116",
+     "write": [
+      [
+       0,
+       33
+      ],
+      "lightRange",
+      [
+       35,
+       47
+      ]
+     ]
     }
    ]
   },
   "net/minecraft/src/WorldClient.java": {
    "before": "3b0e613d0e99f5ca68eba573b01183cb0d47da87cb450c6db19fbb2755c92c5d",
-   "after": "3b8b4ca73878c5898630f04f07e10609f0f0a269d8a15686669a14c7c3654ddf",
+   "after": "f967b93698cd305b412677c2e7d414506a79a2375e016b90c7258e1cfbd81136",
    "edits": [
+    {
+     "line": 7,
+     "count": 1,
+     "check": "068970b74d3a76a6",
+     "write": [
+      [
+       0,
+       39
+      ],
+      "implements org.embeddedt.embeddium.impl.render.chunk.map.ChunkTrackerHolder {\n\t// Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): which chunks are loaded, for the Celeritas\n\t// terrain renderer (",
+      [
+       216,
+       236,
+       "file"
+      ],
+      "keeps it up to date).\n\tfinal CeleritasChunkTracker celeritasTracker = new CeleritasChunkTracker();\n\n\tpublic org.embeddedt.embeddium.impl.render.chunk.map.ChunkTracker sodium$getTracker() {\n\t\treturn this.celeritasTracker;\n\t}\n"
+     ]
+    },
     {
      "line": 15,
      "count": 0,
@@ -6747,6 +11101,40 @@
        "file"
       ],
       "}\n"
+     ]
+    },
+    {
+     "line": 47,
+     "count": 0,
+     "check": "b25f0d70d4e3375d",
+     "write": [
+      "\t\t",
+      [
+       1340,
+       1374,
+       "file"
+      ],
+      "dynamicLights\");\n\t\tDynamicLights.tick(this);"
+     ]
+    },
+    {
+     "line": 48,
+     "count": 0,
+     "check": "452b2c5815f309d7",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): what is drawn in the light of a torch in the hand, and so on (DynamicLights). */\n\tpublic int getLightBrightnessForSkyBlocks",
+      [
+       1681,
+       1720,
+       "file"
+      ],
+      ") {\n\t\treturn DynamicLights.lightBlock(this, var1, var2, var3, super.getLightBrightnessForSkyBlocks",
+      [
+       4419,
+       4442,
+       "file"
+      ],
+      "));"
      ]
     },
     {
@@ -6973,7 +11361,7 @@
   },
   "net/minecraft/src/WorldRenderer.java": {
    "before": "e804430da6da9984779ecaf0db4836f05fa24a5a6dd8d569ba83a050ac25c330",
-   "after": "f9d7e4b9d12e810b72cac754dd23b97e290d0e66957a78dcc5348ea33fdaf1b9",
+   "after": "9775026adc9daab4b8661fc897ade0be62d1310d1a72d6daf2b1512977c669a6",
    "edits": [
     {
      "line": 27,
@@ -6981,6 +11369,14 @@
      "check": "1ada1c4bc3bc2ff7",
      "write": [
       "\t/** Landing blocks: how many times this chunk has been rebuilt. */\n\tint builds;"
+     ]
+    },
+    {
+     "line": 35,
+     "count": 0,
+     "check": "05b2dfea4495f75b",
+     "write": [
+      "\t// Obsidian Edition, from Angelica (LGPL-3.0): the animated textures this chunk uses, marked each time it is drawn.\n\tTextureAtlasSprite[] animatedSprites = TextureAtlasSprite.NO_SPRITES;"
      ]
     },
     {
@@ -6997,6 +11393,30 @@
      "check": "1a8d2020a03d6b9d",
      "write": [
       "\t\t\t\t++Benchmark.chunkBuilds;"
+     ]
+    },
+    {
+     "line": 99,
+     "count": 0,
+     "check": "c5d6d869c43c8f04",
+     "write": [
+      "\t\t\t\tTextureAtlasSprite.beginCapture();"
+     ]
+    },
+    {
+     "line": 161,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\n\t\t\t\tthis.animatedSprites = TextureAtlasSprite.endCapture();"
+     ]
+    },
+    {
+     "line": 195,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tvoid markAnimationsVisible() {\n\t\tTextureAtlasSprite[] var1 = this.animatedSprites;\n\n\t\tfor(int var2 = 0; var2 < var1.length; ++var2) {\n\t\t\tvar1[var2].markVisible();\n\t\t}\n\n\t}\n"
      ]
     }
    ]
@@ -7297,6 +11717,444 @@
       "Packet63WorldParticles(var1, (float)var2, (float)var4, (float)var6, var15));\n\t\t}"
      ]
     }
+   ]
+  }
+ },
+ "create": {
+  "net/minecraft/src/CeleritasWorldSlice.java": {
+   "from": "net/minecraft/src/ChunkCache.java",
+   "before": "37244cec6621963867ce7708bff84b3aaa675bed75bcb76c299c2477739de5ae",
+   "after": "a76140a2f8c372f73269f4810a902a47a3016663c13102b4f552c94283dc4a4d",
+   "write": [
+    [
+     0,
+     28,
+     "file"
+    ],
+    "/**\n * What a chunk-building thread sees of the world: the 3x3x3 sections around the one being built, copied on the main\n * thread (CeleritasSection). Every answer follows the same rules as ChunkCache, which blocks read while the vanilla\n * renderer builds a chunk, so blocks are drawn and lit exactly as before.\n *\n * Obsidian Edition: ported from Angelica's WorldSlice (https://github.com/GTNewHorizons/Angelica), licensed under the GNU\n * Lesser General Public License v3.0. See docs/licences/ANGELICA.md. Changed for 1.6.4: the light rules are ChunkCache's,\n * and each slice has its own Vec3Pool (water's flow is worked out with it, and the world's pool isn't thread-safe).\n */\nfinal class CeleritasWorldSlice ",
+    [
+     52,
+     87,
+     "file"
+    ],
+    "final World world;\n\tprivate final Vec3Pool vec3Pool = new Vec3Pool(300, 2000);\n\tprivate final CeleritasSection[] sections = new CeleritasSection[27];\n\tprivate int minSectionX;\n\tprivate int minSectionY;\n\tprivate int minSectionZ;\n\tprivate boolean hasNoSky;\n\tprivate int ",
+    [
+     3962,
+     3983,
+     "file"
+    ],
+    "private float[] ",
+    [
+     2211,
+     2231,
+     "file"
+    ],
+    ";\n\n\tCeleritasWorldSlice(World var1) {\n\t\tthis.world = var1;\n\t}\n\n\t/**\n\t * On the main thread: the copies needed to build section (x, y, z), or null when it has no blocks to draw.\n\t */\n\tstatic Context prepare(World var0, ",
+    [
+     2045,
+     2075,
+     "file"
+    ],
+    "CeleritasSectionCache var4) {\n\t\tCeleritasSection var5 = var4.acquire",
+    [
+     2118,
+     2143,
+     "file"
+    ],
+    "!var5.hasBlocks()) {\n\t\t\treturn null;\n\t\t} else {\n\t\t\tCeleritasSection[] var6 = new CeleritasSection[27];\n\t\t\tfor(int var7 = 0; var7 < 3; ++var7) {\n\t\t\t\tfor(int var8 = 0; var8 < 3; ++var8) {\n\t\t\t\t\tfor(int var9 = 0; var9 < 3; ++var9) {\n\t\t\t\t\t\tvar6[var9 + var8 * 3 + var7 * 9] = var7 == 1 && var8 == 1 && var9 == 1 ? var5 : var4.acquire(var1 + var9 - 1, var2 + var7 - 1, var3 + var8 - 1);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\n\t\t\treturn new Context",
+    [
+     2819,
+     2838,
+     "file"
+    ],
+    "var6, var0",
+    [
+     6160,
+     6178,
+     "file"
+    ],
+    ", var0",
+    [
+     3961,
+     3980,
+     "file"
+    ],
+    ", DynamicLights.near",
+    [
+     5572,
+     5594,
+     "file"
+    ],
+    "\t}\n\t}\n\n\tvoid copyData(Context var1) {\n\t\tSystem.arraycopy(var1.sections, 0, this.sections, 0, 27);\n\t\tthis.minSectionX = var1.x - 1;\n\t\tthis.minSectionY = var1.y - 1;\n\t\tthis.minSectionZ = var1.z - 1;\n\t\tthis.hasNoSky = var1.hasNoSky;\n\t\tthis",
+    [
+     3961,
+     3980,
+     "file"
+    ],
+    " = var1",
+    [
+     3961,
+     3984,
+     "file"
+    ],
+    "this",
+    [
+     2210,
+     2231,
+     "file"
+    ],
+    " = this.world",
+    [
+     2201,
+     2231,
+     "file"
+    ],
+    ";\n\t\tthis.vec3Pool.clear();\n\t}\n\n\t/** Lets the slice's copies go once a build is done, so the slice doesn't keep them from being freed. */\n\tvoid clear() {\n\t\tjava.util.Arrays.fill(this.sections, null);\n\t}\n\n\tprivate CeleritasSection section",
+    [
+     1810,
+     1875,
+     "file"
+    ],
+    "minSectionX;\n\t\t",
+    [
+     7428,
+     7458,
+     "file"
+    ],
+    "minSectionY;\n\t\tint ",
+    [
+     4094,
+     4120,
+     "file"
+    ],
+    "minSectionZ;\n\t\treturn var4 >= 0 && var4 < 3 ",
+    [
+     1558,
+     1581,
+     "file"
+    ],
+    "3 && var6 >= 0 && var6 < 3 ? this.sections[var4 + var6 * 3 + var5 * 9] : null",
+    [
+     1285,
+     1356,
+     "file"
+    ],
+    ">= 0 && var2 < 256) {\n\t\t\tCeleritasSection var4 = this.section",
+    [
+     3076,
+     3099,
+     "file"
+    ],
+    [
+     5056,
+     5078,
+     "file"
+    ],
+    "0 : var4",
+    [
+     3065,
+     3081,
+     "file"
+    ],
+    " & 15, var2 & 15, var3 ",
+    [
+     7592,
+     7620,
+     "file"
+    ],
+    "0;\n\t\t",
+    [
+     1767,
+     1845,
+     "file"
+    ],
+    "if(var2 >= 0 && var2 < 256) {\n\t\t\tCeleritasSection var4 = this.section",
+    [
+     3076,
+     3099,
+     "file"
+    ],
+    [
+     5056,
+     5078,
+     "file"
+    ],
+    "null : var4.",
+    [
+     1792,
+     1811,
+     "file"
+    ],
+    "var1 & 15, var2 & 15, var3 ",
+    [
+     7592,
+     7620,
+     "file"
+    ],
+    "null;\n\t\t}\n\t",
+    [
+     2014,
+     2193,
+     "file"
+    ],
+    [
+     2211,
+     2649,
+     "file"
+    ],
+    [
+     2667,
+     2732,
+     "file"
+    ],
+    "private ",
+    [
+     2739,
+     2850,
+     "file"
+    ],
+    "private ",
+    [
+     2857,
+     3013,
+     "file"
+    ],
+    "if(var4) {\n\t\t\t\t",
+    [
+     7776,
+     7824,
+     "file"
+    ],
+    "\t\t",
+    [
+     3100,
+     3308,
+     "file"
+    ],
+    "int ",
+    [
+     3308,
+     3936,
+     "file"
+    ],
+    "int var11 = 15 - this",
+    [
+     3961,
+     3986,
+     "file"
+    ],
+    "return var11 < 0 ? 0 : var11;\n\t\t\t} else {\n\t\t\t\tCeleritasSection var12 = this.section",
+    [
+     3076,
+     3100,
+     "file"
+    ],
+    "return var12 == null ? 0 : var12",
+    [
+     4166,
+     4219,
+     "file"
+    ],
+    [
+     3962,
+     3980,
+     "file"
+    ],
+    ", this.hasNoSky",
+    [
+     4246,
+     4358,
+     "file"
+    ],
+    ">= 0 && var2 < 256) {\n\t\t\tCeleritasSection var4 = this.section",
+    [
+     3076,
+     3099,
+     "file"
+    ],
+    [
+     5056,
+     5078,
+     "file"
+    ],
+    "0 : var4",
+    [
+     4548,
+     4581,
+     "file"
+    ],
+    " & 15, var3 ",
+    [
+     7592,
+     7620,
+     "file"
+    ],
+    "0",
+    [
+     4593,
+     4861,
+     "file"
+    ],
+    "CeleritasSection var3 = this.section(var1, (this.minSectionY + 1) << 4, var2);\n\t\tBiomeGenBase var4 = var3 == null ? null : var3.getBiome(var1 & 15, var2 & 15)",
+    [
+     5052,
+     5078,
+     "file"
+    ],
+    "BiomeGenBase.plains : var4",
+    [
+     4914,
+     5512,
+     "file"
+    ],
+    [
+     5515,
+     5649,
+     "file"
+    ],
+    "vec3Pool",
+    [
+     5676,
+     5743,
+     "file"
+    ],
+    "return ",
+    [
+     5001,
+     5052,
+     "file"
+    ],
+    " == null;\n\t}\n\n\tprivate ",
+    [
+     5844,
+     6005,
+     "file"
+    ],
+    [
+     6032,
+     6152,
+     "file"
+    ],
+    [
+     6170,
+     6206,
+     "file"
+    ],
+    [
+     6240,
+     6313,
+     "file"
+    ],
+    "int ",
+    [
+     6314,
+     6385,
+     "file"
+    ],
+    "int ",
+    [
+     6386,
+     6457,
+     "file"
+    ],
+    [
+     6458,
+     6533,
+     "file"
+    ],
+    [
+     6534,
+     6609,
+     "file"
+    ],
+    [
+     6610,
+     6685,
+     "file"
+    ],
+    "if(var6 > var5) {\n\t\t\t\t\tvar5 = var6;\n\t\t\t\t}\n\n\t\t\t\tif(var7 > var5) {\n\t\t\t\t\tvar5 = var7;\n\t\t\t\t}\n\n\t\t\t\tif(var8 > var5) {\n\t\t\t\t\tvar5 = var8;\n\t\t\t\t}\n\n\t\t\t\tif(var9 > var5) {\n\t\t\t\t\tvar5 = var9",
+    [
+     4014,
+     4056,
+     "file"
+    ],
+    "return ",
+    [
+     6545,
+     6598,
+     "file"
+    ],
+    ");\n\t\t\t",
+    [
+     7093,
+     7149,
+     "file"
+    ],
+    "private ",
+    [
+     7156,
+     7317,
+     "file"
+    ],
+    [
+     6032,
+     6116,
+     "file"
+    ],
+    "CeleritasSection var5 = this.section",
+    [
+     6286,
+     6304,
+     "file"
+    ],
+    ";\n\t\t\treturn var5 == null ? ",
+    [
+     7116,
+     7138,
+     "file"
+    ],
+    " : var5",
+    [
+     7029,
+     7081,
+     "file"
+    ],
+    ", this.hasNoSky",
+    [
+     7596,
+     7704,
+     "file"
+    ],
+    [
+     1215,
+     1263,
+     "file"
+    ],
+    "false",
+    [
+     7690,
+     7927,
+     "file"
+    ],
+    "\n\t/** The copies one build needs, collected on the main thread (Angelica's ChunkRenderContext). */\n\tstatic final class Context {\n\t\tfinal int x;\n\t\tfinal int y;\n\t\tfinal int z;\n\t\tfinal CeleritasSection[] sections;\n\t\tfinal boolean hasNoSky;\n\t\tfinal int ",
+    [
+     3962,
+     3984,
+     "file"
+    ],
+    "/** The dynamic lights near the section (DynamicLights.near), or null. */\n\t\tfinal double[] dynamicLights;\n\n\t\tContext",
+    [
+     2044,
+     2075,
+     "file"
+    ],
+    "CeleritasSection[] var4, boolean var5, int var6, double[] var7) {\n\t\t\tthis.x = var1;\n\t\t\tthis.y = var2;\n\t\t\tthis.z = var3;\n\t\t\tthis.sections = var4;\n\t\t\tthis.hasNoSky = var5;\n\t\t\tthis",
+    [
+     3961,
+     3980,
+     "file"
+    ],
+    " = var6;\n\t\t\tthis.dynamicLights = var7;\n\t\t}\n\t}\n}\n"
    ]
   }
  }

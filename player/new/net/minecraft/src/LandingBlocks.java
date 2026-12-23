@@ -34,7 +34,7 @@ final class LandingBlocks {
 			return false;
 		}
 
-		WorldRenderer var5 = Minecraft.getMinecraft().renderGlobal.rendererAt(var2, var3, var4);
+		int[] var5 = Minecraft.getMinecraft().renderGlobal.chunkBuildProgress(var2, var3, var4);
 		if(var5 == null) {
 			return true;
 		}
@@ -42,11 +42,11 @@ final class LandingBlocks {
 		Integer var6 = (Integer)waitFor.get(var0);
 		if(var6 == null) {
 			// The block's arrival marked the chunk for a rebuild; if it is already rebuilt, the block is in it.
-			var6 = Integer.valueOf(var5.needsUpdate ? var5.builds + 1 : var5.builds);
+			var6 = Integer.valueOf(var5[1]);
 			waitFor.put(var0, var6);
 		}
 
-		return var5.builds >= var6.intValue();
+		return var5[0] >= var6.intValue();
 	}
 
 	/** The server removed this falling block: keep drawing it while its block isn't drawn yet. */

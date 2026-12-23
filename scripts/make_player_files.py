@@ -17,10 +17,17 @@ ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "work/retromcp-164/minecraft"
 BEFORE, AFTER = GAME / "src_original", GAME / "src"
 OUT = ROOT / "player"
+# The only files besides code that may be published: Celeritas' own shaders (LGPL-3.0). Everything else is Mojang's.
+OWN_RESOURCES = "assets/sodium/shaders/"
 SHORTEST_COPY = 4  # shorter matches are noise, such as a lone bracket
 SHORTEST_MOVE = 16  # shortest text to look up elsewhere in the original file
 # The decompiler writes this file in one of two ways, so positions in the whole file would not be reliable.
 VARIES = "net/minecraft/src/ThreadDownloadImageDataINNER1.java"
+
+
+# New files made from one of the game's own: only our text is stored, and positions in the player's copy of that file.
+MADE_FROM = {"net/minecraft/src/CeleritasWorldSlice.java": "net/minecraft/src/ChunkCache.java"}
+LONGEST_SHARED = 7  # lines in a row a new file may have in common with the game's source
 
 
 def sha(text):
@@ -90,36 +97,64 @@ def edits(old, new, name):
     return result
 
 
+def check_ours(names):
+    """Stops if a file that would be published whole holds a block of the game's own code."""
+    def lines(path):
+        return [line.strip() for line in read(path).split("\n") if line.strip()]
+
+    size, known = LONGEST_SHARED + 1, set()
+    for path in BEFORE.rglob("*.java"):
+        text = lines(path)
+        known.update(run for i in range(len(text)) if len("".join(run := tuple(text[i:i + size]))) > 120)
+    for name in names:
+        text = lines(AFTER / name)
+        if any(tuple(text[i:i + size]) in known for i in range(len(text) - size + 1)):
+            sys.exit(f"ERROR: {name} holds a block of the game's own code; add it to MADE_FROM")
+
+
 def main():
     before = {p.relative_to(BEFORE).as_posix() for p in BEFORE.rglob("*.java")}
     after = {p.relative_to(AFTER).as_posix() for p in AFTER.rglob("*.java")}
     if not before or not after:
         sys.exit("ERROR: source trees not found under work/")
     originals = {p.relative_to(BEFORE) for p in BEFORE.rglob("*") if p.is_file() and p.suffix != ".java"}
+    resources = set()
     for path in AFTER.rglob("*"):
         if path.is_file() and path.suffix != ".java":
             name = path.relative_to(AFTER)
+            if name.as_posix().startswith(OWN_RESOURCES) and name not in originals:
+                resources.add(name.as_posix())
+                continue
             if name not in originals or path.read_bytes() != (BEFORE / name).read_bytes():
                 sys.exit(f"ERROR: {name} is a changed resource file, which the player script cannot carry yet")
 
     title = re.search(r'OBSIDIAN_EDITION_TITLE = ".* (v[^" ]+)"', read(AFTER / "net/minecraft/src/Minecraft.java"))
     if not title:
         sys.exit("ERROR: version not found in Minecraft.java")
-    changes = {"version": title.group(1), "sourceFiles": len(before), "delete": sorted(before - after), "edit": {}}
+    changes = {"version": title.group(1), "sourceFiles": len(before), "delete": sorted(before - after), "edit": {},
+               "create": {}}
     for name in sorted(before & after):
         old, new = read(BEFORE / name), read(AFTER / name)
         if old != new:
             changes["edit"][name] = {"before": sha(old), "after": sha(new), "edits": edits(old, new, name)}
 
+    for name, source in MADE_FROM.items():
+        old, new = read(BEFORE / source), read(AFTER / name)
+        changes["create"][name] = {"from": source, "before": sha(old), "after": sha(new),
+                                   "write": without_moved_code(new, old)}
+    whole = after - before - set(MADE_FROM)
+    check_ours(whole)
+
     new_files = OUT / "new"
     if new_files.exists():
         shutil.rmtree(new_files)
-    for name in sorted(after - before):
+    for name in sorted(whole | resources):
         target = new_files / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(AFTER / name, target)
     (OUT / "changes.json").write_text(json.dumps(changes, indent=1) + "\n", encoding="utf-8")
     print(f"{changes['version']}: {len(changes['edit'])} files edited, {len(after - before)} added, "
+          f"{len(resources)} shader files, "
           f"{len(changes['delete'])} removed")
 
 

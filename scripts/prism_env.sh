@@ -15,5 +15,21 @@ INSTANCE_DIR="$PRISM_DIR/instances/$INSTANCE_NAME"
 
 MC_VERSION="1.6.4"
 LWJGL_VERSION="2.9.4-nightly-20150209"
+# Libraries the game needs beyond Mojang's (Maven Central): name, version, SHA-1. From v0.0.8, for the Celeritas
+# terrain renderer. Prism downloads them for the installed game; the build scripts read them from work/libs.
+EXTRA_LIBRARIES="it.unimi.dsi:fastutil:7.1.0:9835253257524c1be7ab50c057aa2d418fb72082 org.joml:joml:1.10.5:22566d58af70ad3d72308bab63b8339906deb649"
+EXTRA_LIBS_DIR="$ROOT/work/libs"
+# Prints the extra libraries' jar paths joined by ':' after checking each one's SHA-1.
+extra_classpath() {
+  local out="" lib group name version sha jar
+  for lib in $EXTRA_LIBRARIES; do
+    IFS=: read -r group name version sha <<<"$lib"
+    jar="$EXTRA_LIBS_DIR/$name-$version.jar"
+    [ -f "$jar" ] || die "$jar is missing (from Maven Central: $group:$name:$version)"
+    echo "$sha  $jar" | sha1sum --check --status || die "$jar does not match its expected checksum"
+    out="$out:$jar"
+  done
+  echo "${out#:}"
+}
 
 die() { echo "ERROR: $*" >&2; exit 1; }

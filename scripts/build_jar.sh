@@ -43,12 +43,13 @@ print(":".join(paths))
 PY
 )"
 
+CP="$CP:$(extra_classpath)"
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR/content" "$DIST_DIR"
 find "$SRC_DIR" -name '*.java' | sed 's/.*/"&"/' > "$BUILD_DIR/sources.list"
 
 echo "Compiling..."
-if ! "$JDK_DIR/bin/javac" -nowarn -encoding UTF-8 -source 1.6 -target 1.6 \
+if ! "$JDK_DIR/bin/javac" -nowarn -encoding UTF-8 -source 1.8 -target 1.8 \
     -cp "$CP" -d "$BUILD_DIR/content" @"$BUILD_DIR/sources.list" >"$LOG_FILE" 2>&1; then
   grep 'error:' "$LOG_FILE" | head -n 40 >&2 || true
   die "compile failed; full log: $LOG_FILE"

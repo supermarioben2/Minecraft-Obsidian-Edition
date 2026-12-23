@@ -31,6 +31,14 @@ MAIN_CLASS = "net.minecraft.client.main.Main"
 DECOMPILER_URL = "https://github.com/ReSpouted/RetroMCP-Legacy/releases/download/v1.0.0/RetroMCP-Legacy-GUI.jar"
 DECOMPILER_SHA256 = "3ac54e9797a3f40082712fd490ff5a88aaab62c82580acedbf2ccac3190cfb26"
 
+# Open-source libraries the changed game needs beyond Mojang's, from Maven Central: name, SHA-1, size. Used by the
+# Celeritas terrain renderer (v0.0.8 on). fastutil is under the Apache License 2.0, JOML under the MIT licence.
+MAVEN_URL = "https://repo1.maven.org/maven2/"
+EXTRA_LIBRARIES = [
+    ("it.unimi.dsi:fastutil:7.1.0", "9835253257524c1be7ab50c057aa2d418fb72082", 17655579),
+    ("org.joml:joml:1.10.5", "22566d58af70ad3d72308bab63b8339906deb649", 712082),
+]
+
 INSTANCE_NAME = "Minecraft Obsidian Edition"
 JAR_NAME = "minecraft-obsidian.jar"
 
@@ -114,6 +122,30 @@ def find_libraries(prism):
             if not file.is_file() or checksum(file, "sha1") != artifact["sha1"]:
                 raise Problem(f"The library {library['name']} is missing or damaged. {advice}")
             libraries.append((f"{group}:{name}:{version}", place, file, artifact))
+    return libraries
+
+
+def get_extra_libraries(prism):
+    """Downloads the extra libraries into Prism's own library folder, where Prism looks for them when the game starts."""
+    libraries = []
+    for name, sha1, size in EXTRA_LIBRARIES:
+        group, artifact, version = name.split(":")
+        place = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}.jar"
+        file = prism / "libraries" / place
+        if not file.is_file() or checksum(file, "sha1") != sha1:
+            print(f"  Downloading {name} ({size // 1000000 or 1} MB)")
+            file.parent.mkdir(parents=True, exist_ok=True)
+            part = file.with_name(file.name + ".part")
+            try:
+                with urllib.request.urlopen(MAVEN_URL + place, timeout=60) as source, open(part, "wb") as target:
+                    shutil.copyfileobj(source, target)
+            except OSError as error:
+                raise Problem(f"Downloading {name} failed ({error}). Check your connection and run this again.")
+            if checksum(part, "sha1") != sha1:
+                part.unlink()
+                raise Problem(f"The download of {name} is not the expected file, so it was not used.")
+            os.replace(part, file)
+        libraries.append((name, place, file, {"url": MAVEN_URL + place, "sha1": sha1, "size": size}))
     return libraries
 
 
@@ -243,12 +275,24 @@ def apply_changes(source, changes):
         raise Problem(f"Decompiling gave {count} source files instead of {changes['sourceFiles']}.")
     for name in changes["delete"]:
         (source / name).unlink()
+    # New files based on one of the game's own: text is ours, two numbers are a range of the player's copy of that file.
+    for name, change in changes["create"].items():
+        original = (source / change["from"]).read_bytes().decode("utf-8").replace("\r\n", "\n")
+        if sha256(original) != change["before"]:
+            raise Problem(f"{change['from']} did not decompile as expected, so {name} could not be made from it. "
+                          "Please run this again. If it keeps happening, report it.")
+        text = "".join(part if isinstance(part, str) else original[part[0]:part[1]] for part in change["write"])
+        if sha256(text) != change["after"]:
+            raise Problem(f"{name} did not come out as expected. The download of this project may be damaged.")
+        (source / name).write_bytes(text.encode("utf-8"))
     for name, change in changes["edit"].items():
         file = source / name
         text = file.read_bytes().decode("utf-8").replace("\r\n", "\n")
         file.write_bytes(apply_edits(text, change, name).encode("utf-8"))
     for file in (HERE / "new").rglob("*.java"):
-        shutil.copyfile(file, source / file.relative_to(HERE / "new"))
+        target = source / file.relative_to(HERE / "new")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, target)
 
 
 def build_jar(work, source, game, libraries, jdk):
@@ -257,8 +301,8 @@ def build_jar(work, source, game, libraries, jdk):
     sources = work / "sources.list"
     sources.write_text("".join(f'"{file.as_posix()}"\n' for file in sorted(source.rglob("*.java"))), encoding="utf-8")
     with open(work / "compile.log", "wb") as log:
-        result = subprocess.run([str(jdk / f"bin/javac{EXE}"), "-nowarn", "-encoding", "UTF-8", "-source", "1.6",
-                                 "-target", "1.6", "-cp", os.pathsep.join(str(file) for _, _, file, _ in libraries),
+        result = subprocess.run([str(jdk / f"bin/javac{EXE}"), "-nowarn", "-encoding", "UTF-8", "-source", "1.8",
+                                 "-target", "1.8", "-cp", os.pathsep.join(str(file) for _, _, file, _ in libraries),
                                  "-d", str(classes), f"@{sources}"], stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
         raise Problem("The changed game did not compile.")
@@ -267,6 +311,10 @@ def build_jar(work, source, game, libraries, jdk):
         output.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\r\nMain-Class: {MAIN_CLASS}\r\n\r\n")
         for file in sorted(classes.rglob("*.class")):
             output.write(file, file.relative_to(classes).as_posix())
+        # Our own files that are not code, such as the Celeritas terrain shaders.
+        for file in sorted((HERE / "new").rglob("*")):
+            if file.is_file() and file.suffix != ".java":
+                output.write(file, file.relative_to(HERE / "new").as_posix())
         # Pictures, language files and so on, without Mojang's signatures (they only fit the original classes).
         for item in original.infolist():
             if not item.filename.endswith(("/", ".class")) and not item.filename.startswith("META-INF/"):
@@ -285,7 +333,15 @@ def check_instance(prism):
     return instance
 
 
-def install(prism, instance, jar, version):
+def write_patch(file, version, extra):
+    """Prism's description of our part of the instance: the game jar and the extra libraries Prism should load."""
+    patch = {"formatVersion": 1, "uid": "obsidian", "name": INSTANCE_NAME, "version": version,
+             "libraries": [{"name": name, "downloads": {"artifact": artifact}} for name, _, _, artifact in extra],
+             "mainJar": {"name": "obsidian:minecraft-obsidian:dev", "MMC-hint": "local", "MMC-filename": JAR_NAME}}
+    file.write_text(json.dumps(patch, indent=4), encoding="utf-8")
+
+
+def install(prism, instance, jar, version, extra):
     installed = instance / "libraries" / JAR_NAME
     if instance.exists():
         new = installed.with_name(JAR_NAME + ".new")
@@ -296,6 +352,7 @@ def install(prism, instance, jar, version):
             os.replace(new, installed)
         except PermissionError:
             raise Problem("The installed game is in use. Close Minecraft, then run this again.")
+        write_patch(instance / "patches/obsidian.json", version, extra)
         return "Updated"
 
     # Assemble the instance elsewhere, then move it in, so Prism never sees half of one.
@@ -310,8 +367,6 @@ def install(prism, instance, jar, version):
              "important": True},
             {"uid": "obsidian", "version": version, "cachedName": INSTANCE_NAME, "cachedVersion": version},
         ], "formatVersion": 1}
-        patch = {"formatVersion": 1, "uid": "obsidian", "name": INSTANCE_NAME, "version": version,
-                 "mainJar": {"name": "obsidian:minecraft-obsidian:dev", "MMC-hint": "local", "MMC-filename": JAR_NAME}}
         settings = ["[General]", "ConfigVersion=1.2", "InstanceType=OneSix", f"name={INSTANCE_NAME}",
                     "iconKey=default", "OverrideMemory=true", "MinMemAlloc=1024", "MaxMemAlloc=4096"]
         # Use Prism's own Java 8 if it has one; otherwise Prism picks one itself.
@@ -319,7 +374,7 @@ def install(prism, instance, jar, version):
         if java:
             settings += ["AutomaticJava=false", "OverrideJavaLocation=true", f"JavaPath={java[0].as_posix()}"]
         (stage / "mmc-pack.json").write_text(json.dumps(pack, indent=4), encoding="utf-8")
-        (stage / "patches/obsidian.json").write_text(json.dumps(patch, indent=4), encoding="utf-8")
+        write_patch(stage / "patches/obsidian.json", version, extra)
         (stage / "instance.cfg").write_text("\n".join(settings) + "\n", encoding="utf-8")
         shutil.copyfile(jar, stage / "libraries" / JAR_NAME)
         stage.chmod(0o755)
@@ -345,6 +400,7 @@ def main():
     instance = check_instance(prism)
     game = find_game(options.jar and options.jar.expanduser().resolve(), prism)
     libraries = find_libraries(prism)
+    extra = get_extra_libraries(prism)
     jdk = find_jdk(options.jdk and options.jdk.expanduser().resolve())
     print(f"  Prism Launcher: {prism}\n  Minecraft {MC_VERSION}: {game}\n  Java 8 JDK: {jdk}")
 
@@ -356,9 +412,9 @@ def main():
         step("Applying the Obsidian Edition changes")
         apply_changes(source, changes)
         step("Compiling")
-        jar = build_jar(work, source, game, libraries, jdk)
+        jar = build_jar(work, source, game, libraries + extra, jdk)
         step("Installing")
-        print(f"  {install(prism, instance, jar, changes['version'])} the Prism instance '{INSTANCE_NAME}'.")
+        print(f"  {install(prism, instance, jar, changes['version'], extra)} the Prism instance '{INSTANCE_NAME}'.")
     except Problem as problem:
         if not (work / "decompile.log").is_file():
             shutil.rmtree(work, ignore_errors=True)

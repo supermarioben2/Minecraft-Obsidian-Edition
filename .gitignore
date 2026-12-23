@@ -2,7 +2,12 @@ work/
 *.jar
 jars/
 assets/
+# Celeritas' own open-source shaders (LGPL-3.0), not Mojang's
+!player/new/assets/
+player/new/assets/*
+!player/new/assets/sodium/
 libraries/
 
 # Local project notes: history is kept privately, not on GitHub
 CLAUDE.md
+__pycache__/

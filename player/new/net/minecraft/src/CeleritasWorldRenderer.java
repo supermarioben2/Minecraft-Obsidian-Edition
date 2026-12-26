@@ -1,26 +1,22 @@
 package net.minecraft.src;
 
-import java.nio.FloatBuffer;
 import java.util.List;
 import org.embeddedt.embeddium.impl.gl.device.CommandList;
 import org.embeddedt.embeddium.impl.render.chunk.ChunkRenderMatrices;
 import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshFormats;
 import org.embeddedt.embeddium.impl.render.terrain.SimpleWorldRenderer;
 import org.joml.Matrix4f;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
 
 /**
  * Celeritas' terrain renderer for a 1.6.4 world: what RenderGlobal hands terrain work to when Celeritas is on.
  *
  * Obsidian Edition: ported from Angelica's CeleritasWorldRenderer (https://github.com/GTNewHorizons/Angelica), licensed
  * under the GNU Lesser General Public License v3.0. See docs/licences/ANGELICA.md. Changed for 1.6.4: the matrices are
- * read back from OpenGL (Angelica keeps them in its GL state manager), block entities have no render passes, and
+ * those of SceneState (Angelica keeps them in its GL state manager), block entities have no render passes, and
  * shader-pack and dynamic-light code is left out.
  */
 final class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, CeleritasSectionManager, CeleritasRenderLayer, TileEntity, Float> {
 	private final Minecraft mc;
-	private final FloatBuffer matrixBuffer = BufferUtils.createFloatBuffer(16);
 	private boolean useEntityCulling = true;
 
 	CeleritasWorldRenderer(Minecraft var1) {
@@ -57,14 +53,8 @@ final class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Cele
 		return 256;
 	}
 
-	private Matrix4f readMatrix(int var1) {
-		this.matrixBuffer.clear();
-		GL11.glGetFloat(var1, this.matrixBuffer);
-		return new Matrix4f(this.matrixBuffer);
-	}
-
 	protected ChunkRenderMatrices createChunkRenderMatrices() {
-		return new ChunkRenderMatrices(this.readMatrix(GL11.GL_PROJECTION_MATRIX), this.readMatrix(GL11.GL_MODELVIEW_MATRIX));
+		return new ChunkRenderMatrices(new Matrix4f(SceneState.projection), new Matrix4f(SceneState.modelview));
 	}
 
 	protected CeleritasSectionManager createRenderSectionManager(CommandList var1) {

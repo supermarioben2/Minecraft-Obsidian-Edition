@@ -24,6 +24,11 @@ out float v_FragDistance;
 
 uniform int u_FogShape;
 
+#ifdef USE_FOG_SMOOTH
+uniform float u_CaveFog; // Obsidian Edition: how much fog there is over what gets no light of the sky (Darkness)
+out float v_FogShare;
+#endif
+
 uniform vec3 u_RegionOffset;
 
 #ifndef CELERITAS_NO_LIGHTMAP
@@ -34,6 +39,10 @@ vec4 _sample_lightmap(sampler2D lightMap, ivec2 uv) {
     // middle of its light-map texel; without it full light blends levels 14 and 15, and terrain looks a little darker.
     return texture(lightMap, clamp((uv + 8.0) / 256.0, vec2(0.5 / 16.0), vec2(15.5 / 16.0)));
 }
+#endif
+
+#ifdef USE_COLOURED_LIGHT
+uniform float u_ColourStrength; // Obsidian Edition: 0 white light, 1 the usual colours, 2 the strongest
 #endif
 
 uniform float celeritas_ChunkAges[REGION_SIZE];
@@ -52,6 +61,14 @@ void main() {
     v_FragDistance = getFragDistance(u_FogShape, position);
 #endif
 
+#ifdef USE_FOG_SMOOTH
+#ifdef CELERITAS_NO_LIGHTMAP
+    v_FogShare = 1.0;
+#else
+    v_FogShare = max(u_CaveFog, min(float(_vert_tex_light_coord.y) / 112.0, 1.0));
+#endif
+#endif
+
     // Transform the vertex position into model-view-projection space
     gl_Position = u_ProjectionMatrix * u_ModelViewMatrix * vec4(position, 1.0);
 
@@ -63,7 +80,11 @@ void main() {
 #ifdef USE_COLOURED_LIGHT
     // Obsidian Edition: what block light adds to the light of the sky has the colour of what gives it off (ColouredLight)
     vec3 skyLight = _sample_lightmap(u_LightTex, ivec2(0, _vert_tex_light_coord.y)).rgb;
-    light.rgb -= max(light.rgb - skyLight, vec3(0.0)) * (1.0 - _vert_light_colour);
+    vec3 lightColour = _vert_light_colour;
+    if (u_ColourStrength != 1.0) {
+        lightColour = pow(max(lightColour, vec3(0.0001)), vec3(u_ColourStrength));
+    }
+    light.rgb -= max(light.rgb - skyLight, vec3(0.0)) * (1.0 - lightColour);
 #endif
     v_Color = _vert_color * light;
 #endif

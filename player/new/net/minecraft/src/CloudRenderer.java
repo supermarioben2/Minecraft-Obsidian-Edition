@@ -281,8 +281,8 @@ public class CloudRenderer implements ResourceManagerReloadListener {
 		}
 
 		OpenGlHelper.setActiveTexture(OpenGlHelper.lightmapTexUnit);
-		boolean lightmapWasOn = GL11.glIsEnabled(GL11.GL_TEXTURE_2D);
-		int lightmapTexture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+		// kept by OpenGL itself: asking for it would make the game wait for the graphics driver
+		GL11.glPushAttrib(GL11.GL_TEXTURE_BIT);
 		GL11.glBindTexture(GL11.GL_TEXTURE_2D, this.colorTexture.getGlTextureId());
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
 		OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
@@ -301,12 +301,7 @@ public class CloudRenderer implements ResourceManagerReloadListener {
 
 		GL11.glCallList(this.displayList);
 		// Put the lightmap's unit back.
-		OpenGlHelper.setActiveTexture(OpenGlHelper.lightmapTexUnit);
-		GL11.glBindTexture(GL11.GL_TEXTURE_2D, lightmapTexture);
-		if(!lightmapWasOn) {
-			GL11.glDisable(GL11.GL_TEXTURE_2D);
-		}
-
+		GL11.glPopAttrib();
 		OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
 		// Reset texture matrix.
 		GL11.glMatrixMode(GL11.GL_TEXTURE);

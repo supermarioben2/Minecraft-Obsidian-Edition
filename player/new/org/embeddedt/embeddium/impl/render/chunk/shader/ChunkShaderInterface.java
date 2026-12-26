@@ -11,6 +11,8 @@ public interface ChunkShaderInterface {
     void setProjectionMatrix(Matrix4fc matrix);
     void setModelViewMatrix(Matrix4fc matrix);
     void setRegionOffset(float x, float y, float z);
+    /** Obsidian Edition: how strong coloured light is (ColouredLight), for shaders that draw it. */
+    default void setColourStrength(float strength) {}
     void setTextureSlot(ChunkShaderTextureSlot slot, int val);
 
     default void setSectionAges(long timestamp, long[] loadTimes) {

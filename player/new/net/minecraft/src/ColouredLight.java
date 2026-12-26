@@ -71,6 +71,8 @@ final class ColouredLight {
 		colour(Block.redstoneRepeaterActive, 11, 1.0F, 0.5F, 0.45F);
 		colour(Block.redstoneComparatorActive, 11, 1.0F, 0.5F, 0.45F);
 		colour(Block.portal, 15, 0.68F, 0.15F, 1.0F);
+		// gives no light in the game, or nothing would spawn: just enough to find it by, in a room that stays dark
+		colour(Block.mobSpawner, 6, 1.0F, 0.67F, 0.34F);
 	}
 
 	private static void colour(Block block, float red, float green, float blue) {
@@ -737,7 +739,10 @@ final class ColouredLight {
 		return Math.max(0.0F, 1.0F - (float)(brightest - level) / (float)Math.max(brightest, 10));
 	}
 
-	/** The colour that goes with it. Squared, as in Silver Edition: light is mixed as it is seen, not as it is counted. */
+	/**
+	 * The colour that goes with it. Squared, as in Silver Edition: light is mixed as it is seen, not as it is counted. The
+	 * Colour Strength setting is a power on top of this, put on when things are drawn, so changing it builds nothing again.
+	 */
 	private static float hue(int level, int brightest) {
 		float share = share(level, brightest);
 		return share * share;
@@ -779,11 +784,13 @@ final class ColouredLight {
 			for(int index = 0; index < lights.length; index += DynamicLights.STRIDE) {
 				float level = (float)DynamicLights.level(x - lights[index], y - lights[index + 1], z - lights[index + 2], lights[index + 3]) * 16.0F;
 				if(level > 0.0F) {
+					block = Math.max(block, Math.min(240, (int)level));
+					// lights that stand in the world count for more
+					level *= DynamicLights.COLOUR_SHARE;
 					redLight += (float)(lights[index + 4] * lights[index + 4]) * level;
 					greenLight += (float)(lights[index + 5] * lights[index + 5]) * level;
 					blueLight += (float)(lights[index + 6] * lights[index + 6]) * level;
 					total += level;
-					block = Math.max(block, Math.min(240, (int)level));
 				}
 			}
 
@@ -817,6 +824,11 @@ final class ColouredLight {
 		return current == null ? level | level << 4 | level << 8 : level | Math.round((float)level * 0.93F) << 4 | Math.round((float)level * 0.8F) << 8;
 	}
 
+	/** The glow of a Blaze. */
+	static int ember(int level) {
+		return current == null ? level | level << 4 | level << 8 : level | Math.round((float)level * 0.75F) << 4 | Math.round((float)level * 0.4F) << 8;
+	}
+
 	/** Raises packed light (block | sky << 16) at a block to our level, for the lights that are brighter here than in the game. */
 	static int raise(World world, int x, int y, int z, int packed) {
 		ColouredLight light = current;
@@ -835,7 +847,8 @@ final class ColouredLight {
 	private static boolean findTint(World world, double x, double y, double z, int packed) {
 		ColouredLight light = current;
 		int block = Math.min(240, packed & '\uffff');
-		if(light == null || light.world != world || block == 0) {
+		float strength = Minecraft.getMinecraft().gameSettings.colourStrength;
+		if(light == null || light.world != world || block == 0 || strength <= 0.0F) {
 			return false;
 		}
 
@@ -870,7 +883,12 @@ final class ColouredLight {
 			int shift = 16 - channel * 8;
 			float skyOnly = (float)(lightmap[row] >> shift & 255);
 			float all = (float)(lightmap[row + low] >> shift & 255) * (1.0F - part) + (float)(lightmap[row + high] >> shift & 255) * part;
-			tint[channel] = all <= skyOnly ? 1.0F : 1.0F - (all - skyOnly) / all * (1.0F - mix[channel] / mix[3]);
+			float colour = mix[channel] / mix[3];
+			if(strength != 1.0F) {
+				colour = (float)Math.pow((double)colour, (double)strength);
+			}
+
+			tint[channel] = all <= skyOnly ? 1.0F : 1.0F - (all - skyOnly) / all * (1.0F - colour);
 			changes |= tint[channel] < 0.995F;
 		}
 
@@ -932,7 +950,7 @@ final class ColouredLight {
 
 	/** Before a mob, item or other entity is drawn, unless it shines itself. */
 	static void tintEntity(Entity entity, double x, double y, double z, int packed) {
-		if(current != null && !entity.isBurning() && !(entity instanceof EntityLightningBolt) && !(entity instanceof EntityItem && DynamicLights.emitted(((EntityItem)entity).getEntityItem()) != 0)) {
+		if(current != null && !entity.isBurning() && !(entity instanceof EntityLightningBolt) && !(entity instanceof EntityBlaze) && !(entity instanceof EntityItem && DynamicLights.emitted(((EntityItem)entity).getEntityItem()) != 0)) {
 			if(entity instanceof EntityHanging) {
 				// a painting's light is read above its top edge, which is often inside the ceiling
 				packed = entity.worldObj.getLightBrightnessForSkyBlocks(MathHelper.floor_double(x), MathHelper.floor_double(y), MathHelper.floor_double(z), 0);

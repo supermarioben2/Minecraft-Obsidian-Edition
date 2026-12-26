@@ -31,8 +31,15 @@ final class DynamicLights {
 	static final String[] MODES = new String[]{"OFF", "Fastest", "Fast", "Fancy", "Realtime"};
 	/** Milliseconds between updates for each mode. */
 	private static final int[] DELAYS = new int[]{0, 500, 250, 50, 0};
-	/** Not more, so a light never reaches past the 8 sections nearest to it. */
-	private static final double MAX_RADIUS = 7.75D;
+	/** Not more than 7.75, so a light never reaches past the 8 sections nearest to it. */
+	private static final double MAX_RADIUS = 6.5D;
+	/** How bright a light is next to the same one placed in the world, which it is not to outshine. */
+	private static final double STRENGTH = 0.85D;
+	/** How much its colour counts where it meets the light of placed torches, lava and the like. */
+	static final float COLOUR_SHARE = 0.6F;
+	/** A little more than the radius, as a light may move a little without anything being built again. */
+	private static final double REACH_SQUARED = (MAX_RADIUS + 0.25D) * (MAX_RADIUS + 0.25D);
+	private static final double NEAR_SQUARED = (13.86D + MAX_RADIUS) * (13.86D + MAX_RADIUS);
 	private static final double MAX_RADIUS_SQUARED = MAX_RADIUS * MAX_RADIUS;
 	/** How long a section out of view waits before it is rebuilt anyway, in ticks. */
 	private static final int MAX_WAIT_TICKS = 100;
@@ -158,6 +165,9 @@ final class DynamicLights {
 		if(entity instanceof EntityItem) {
 			int light = emitted(((EntityItem)entity).getEntityItem());
 			return light == 0 ? 0 : entity.isBurning() ? fire : entity.isInsideOfMaterial(Material.water) ? 0 : light;
+		} else if(entity instanceof EntityBlaze) {
+			// too faint to look like a place where mobs can't spawn; it burns brighter before it shoots
+			return ColouredLight.ember(entity.isBurning() ? 10 : 7);
 		} else if(entity.isBurning()) {
 			return fire;
 		} else if(entity instanceof EntityLivingBase) {
@@ -253,8 +263,11 @@ final class DynamicLights {
 
 		for(int corner = 0; corner < 8; ++corner) {
 			int sectionY = y + (corner >> 2);
-			if(sectionY >= 0 && sectionY < 16) {
-				long section = PositionUtil.packBlock(x + (corner & 1), sectionY, z + (corner >> 1 & 1));
+			int sectionX = x + (corner & 1);
+			int sectionZ = z + (corner >> 1 & 1);
+			// those out of its reach have nothing to be built again for
+			if(sectionY >= 0 && sectionY < 16 && away(entity.posX, sectionX) + away(eyeY, sectionY) + away(entity.posZ, sectionZ) <= REACH_SQUARED) {
+				long section = PositionUtil.packBlock(sectionX, sectionY, sectionZ);
 				after.add(section);
 				before.remove(section);
 				if(!PENDING.containsKey(section)) {
@@ -266,6 +279,12 @@ final class DynamicLights {
 		rebuildAll(renderer, before);
 		source.lit = after;
 		source.spare = before;
+	}
+
+	/** How far a place is from a section along one axis, squared. */
+	private static double away(double place, int section) {
+		double beyond = Math.max(0.0D, Math.max((double)(section * 16) - place, place - (double)(section * 16 + 16)));
+		return beyond * beyond;
 	}
 
 	private static void rebuildAll(CeleritasWorldRenderer renderer, LongOpenHashSet sections) {
@@ -296,7 +315,7 @@ final class DynamicLights {
 			double y = source.y() - centreY;
 			double z = source.entity.posZ - centreZ;
 			// from the centre to a corner is 13.86, plus the light's reach
-			if(x * x + y * y + z * z <= 470.0D) {
+			if(x * x + y * y + z * z <= NEAR_SQUARED) {
 				if(found == null) {
 					found = new ArrayList<Source>();
 				}
@@ -329,7 +348,7 @@ final class DynamicLights {
 
 	static double level(double x, double y, double z, double strength) {
 		double distanceSquared = x * x + y * y + z * z;
-		return distanceSquared > MAX_RADIUS_SQUARED ? 0.0D : (1.0D - Math.sqrt(distanceSquared) / MAX_RADIUS) * strength;
+		return distanceSquared > MAX_RADIUS_SQUARED ? 0.0D : (1.0D - Math.sqrt(distanceSquared) / MAX_RADIUS) * strength * STRENGTH;
 	}
 
 	/** Raises a packed light value (sky << 20 | block << 4) to the lights from near(), at an exact place. Any thread. */
@@ -352,7 +371,7 @@ final class DynamicLights {
 	static void addColours(double x, double y, double z, float[] mix) {
 		if(!SOURCES.isEmpty() && isEnabled()) {
 			for(Source source : SOURCES.values()) {
-				float level = (float)level(x - source.entity.posX, y - source.y(), z - source.entity.posZ, (double)source.luminance);
+				float level = (float)level(x - source.entity.posX, y - source.y(), z - source.entity.posZ, (double)source.luminance) * COLOUR_SHARE;
 				if(level > 0.0F) {
 					for(int channel = 0; channel < 3; ++channel) {
 						float colour = source.colour(channel);

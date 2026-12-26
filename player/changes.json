@@ -1,5 +1,5 @@
 {
- "version": "v0.0.9",
+ "version": "v0.0.10",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -292,8 +292,31 @@
   },
   "net/minecraft/src/ActiveRenderInfo.java": {
    "before": "5771079c26dabf57d5494cd2e9a714d2fcc98e4f1e4e531d6e49913364dae283",
-   "after": "027964b5df1fa84a5c271ab976e44725e590af3d744242827767bf2bdcf1ef9f",
+   "after": "a763eca4c404a2e717c8fa11d0335a48d36bb85452cf3368672bfaec917d1743",
    "edits": [
+    {
+     "line": 4,
+     "count": 1,
+     "check": "d952b29df8084822"
+    },
+    {
+     "line": 22,
+     "count": 3,
+     "check": "38ce18d930b2bd6b",
+     "write": [
+      "\t\t// known already, so that OpenGL needn't be asked (SceneState)\n\t\tSceneState.write(SceneState.modelview",
+      [
+       42,
+       50
+      ],
+      "SceneState.write(SceneState.projection",
+      [
+       91,
+       99
+      ],
+      "Minecraft mc = Minecraft.getMinecraft();\n\t\ti.put(0, 0).put(1, 0).put(2, mc.displayWidth).put(3, mc.displayHeight);"
+     ]
+    },
     {
      "line": 51,
      "count": 0,
@@ -2581,6 +2604,44 @@
     }
    ]
   },
+  "net/minecraft/src/ClippingHelperImpl.java": {
+   "before": "f1b6ea642ef15d73e8ff8ae2b922c6bdd605e8156a899d55db6b79e99ff2a860",
+   "after": "c406862fda076d98f7f89657472b94aba9e5b61665719ee1f33b8e5a132b0ec5",
+   "edits": [
+    {
+     "line": 3,
+     "count": 1,
+     "check": "d952b29df8084822"
+    },
+    {
+     "line": 7,
+     "count": 2,
+     "check": "daaf9626327d4425"
+    },
+    {
+     "line": 25,
+     "count": 2,
+     "check": "223fbbcf01eb0230"
+    },
+    {
+     "line": 28,
+     "count": 6,
+     "check": "171ead33813fba64",
+     "write": [
+      "\t\t// known already, so that OpenGL needn't be asked (SceneState)\n\t\tSceneState.projection",
+      [
+       142,
+       173
+      ],
+      "SceneState.modelview",
+      [
+       206,
+       233
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/CommandHelp.java": {
    "before": "bc5c56bd375938748b716fb6f4a4540f969c0005ecac3c9ae794fbe86178d714",
    "after": "5714d14e0f30e1597383353bcf8087c0f3ec2ffd9242f452285f5d628e62893c",
@@ -4413,8 +4474,16 @@
   },
   "net/minecraft/src/EntityRenderer.java": {
    "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
-   "after": "0c318f27de096da65436d4c065e55e2bafbb8d9495c7943d52781bfdebaa22cc",
+   "after": "48f78a83eb5dbd9d7742217bb593f1e395e6416750e8446f5754d5942dcf5614",
    "edits": [
+    {
+     "line": 53,
+     "count": 0,
+     "check": "621f4c23b46639c1",
+     "write": [
+      "\t/** Obsidian Edition: Darkness.caveFog for this frame. */\n\tprivate float caveFog = 1.0F;"
+     ]
+    },
     {
      "line": 93,
      "count": 1,
@@ -4428,6 +4497,36 @@
      ]
     },
     {
+     "line": 111,
+     "count": 0,
+     "check": "627133d988a255c5",
+     "write": [
+      "\t\tNightSky.tick",
+      [
+       8014,
+       8033,
+       "file"
+      ],
+      [
+       3741,
+       3765,
+       "file"
+      ],
+      ");\n\t\tDarkness.tick",
+      [
+       8014,
+       8033,
+       "file"
+      ],
+      [
+       5557,
+       5588,
+       "file"
+      ],
+      "lightmapColors);"
+     ]
+    },
+    {
      "line": 232,
      "count": 1,
      "check": "864bbd8204b89ecd",
@@ -4437,7 +4536,457 @@
        9,
        89
       ],
-      "\n\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): the zoom key. The held item keeps its size.\n\t\t\treturn var2 ? Zoom.applyToFov(var4) : var4;"
+      "\n\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0): the zoom key. The arm is hidden meanwhile (renderHand).\n\t\t\treturn var2 ? Zoom.applyToFov(var4) : var4;"
+     ]
+    },
+    {
+     "line": 242,
+     "count": 1,
+     "check": "759a1fe9d4798646",
+     "write": [
+      "\t\t\tSceneState.rotate",
+      [
+       17,
+       71
+      ]
+     ]
+    },
+    {
+     "line": 249,
+     "count": 3,
+     "check": "0637b542843e4767",
+     "write": [
+      "\t\t\tSceneState.rotate",
+      [
+       17,
+       47
+      ],
+      "SceneState.rotate",
+      [
+       61,
+       99
+      ],
+      "SceneState.rotate",
+      [
+       113,
+       138
+      ]
+     ]
+    },
+    {
+     "line": 262,
+     "count": 4,
+     "check": "8dbf8a88e9504e7a",
+     "write": [
+      "\t\t\tSceneState.translate",
+      [
+       20,
+       141
+      ],
+      "SceneState.rotate",
+      [
+       155,
+       231
+      ],
+      "SceneState.rotate",
+      [
+       245,
+       338
+      ],
+      "SceneState.rotate",
+      [
+       352,
+       377
+      ]
+     ]
+    },
+    {
+     "line": 275,
+     "count": 1,
+     "check": "249e2d968a56d095",
+     "write": [
+      "\t\tSceneState.rotate",
+      [
+       16,
+       96
+      ]
+     ]
+    },
+    {
+     "line": 278,
+     "count": 1,
+     "check": "b4cf62bbc2867668",
+     "write": [
+      "\t\t\tSceneState.translate",
+      [
+       20,
+       39
+      ]
+     ]
+    },
+    {
+     "line": 284,
+     "count": 1,
+     "check": "b67eadbad68363af",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.rotate",
+      [
+       19,
+       59
+      ]
+     ]
+    },
+    {
+     "line": 287,
+     "count": 2,
+     "check": "c89eb3b68930e3c5",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       125
+      ],
+      "SceneState.rotate",
+      [
+       139,
+       238
+      ]
+     ]
+    },
+    {
+     "line": 297,
+     "count": 3,
+     "check": "a2b1209ef1a6d233",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.translate",
+      [
+       21,
+       56
+      ],
+      "SceneState.rotate",
+      [
+       70,
+       101
+      ],
+      "SceneState.rotate",
+      [
+       115,
+       141
+      ]
+     ]
+    },
+    {
+     "line": 328,
+     "count": 1,
+     "check": "4662250a954c9b07",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.rotate",
+      [
+       19,
+       46
+      ]
+     ]
+    },
+    {
+     "line": 331,
+     "count": 5,
+     "check": "66a5c7ebdc76c557",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       70
+      ],
+      "SceneState.rotate",
+      [
+       84,
+       134
+      ],
+      "SceneState.translate",
+      [
+       151,
+       186
+      ],
+      "SceneState.rotate",
+      [
+       200,
+       250
+      ],
+      "SceneState.rotate",
+      [
+       264,
+       311
+      ]
+     ]
+    },
+    {
+     "line": 338,
+     "count": 1,
+     "check": "3f0d466a127e2975",
+     "write": [
+      "\t\t\tSceneState.translate",
+      [
+       20,
+       40
+      ]
+     ]
+    },
+    {
+     "line": 342,
+     "count": 2,
+     "check": "4b0d5b481fa72417",
+     "write": [
+      "\t\t\tSceneState.rotate",
+      [
+       17,
+       119
+      ],
+      "SceneState.rotate",
+      [
+       133,
+       234
+      ]
+     ]
+    },
+    {
+     "line": 346,
+     "count": 1,
+     "check": "3c291f867213fc0b",
+     "write": [
+      "\t\tSceneState.translate",
+      [
+       19,
+       38
+      ]
+     ]
+    },
+    {
+     "line": 355,
+     "count": 2,
+     "check": "d754126adb5c1de9",
+     "write": [
+      "\t\tSceneState.begin();"
+     ]
+    },
+    {
+     "line": 359,
+     "count": 1,
+     "check": "3db6a576e7a83e65",
+     "write": [
+      "\t\t\tSceneState.translate",
+      [
+       20,
+       66
+      ]
+     ]
+    },
+    {
+     "line": 363,
+     "count": 2,
+     "check": "ed5b99c823a37c7a",
+     "write": [
+      "\t\t\tSceneState.translate",
+      [
+       20,
+       82
+      ],
+      "SceneState.scale((float)",
+      [
+       96,
+       113
+      ],
+      "(float)",
+      [
+       113,
+       132
+      ],
+      "0F);"
+     ]
+    },
+    {
+     "line": 367,
+     "count": 1,
+     "check": "dfe73422de1491f0",
+     "write": [
+      "\t\tSceneState.perspective",
+      [
+       24,
+       155
+      ]
+     ]
+    },
+    {
+     "line": 371,
+     "count": 1,
+     "check": "e03414530b8c3cdc",
+     "write": [
+      "\t\t\tSceneState.scale",
+      [
+       16,
+       35
+      ]
+     ]
+    },
+    {
+     "line": 374,
+     "count": 2,
+     "check": "89d914c8554213c3",
+     "write": [
+      "\t\tSceneState.view();"
+     ]
+    },
+    {
+     "line": 377,
+     "count": 1,
+     "check": "830f2e60e26990ab",
+     "write": [
+      "\t\t\tSceneState.translate",
+      [
+       20,
+       63
+      ]
+     ]
+    },
+    {
+     "line": 394,
+     "count": 3,
+     "check": "4f32d147f9e89677",
+     "write": [
+      "\t\t\tSceneState.rotate",
+      [
+       17,
+       96
+      ],
+      "SceneState.scale",
+      [
+       109,
+       139
+      ],
+      "SceneState.rotate",
+      [
+       153,
+       229
+      ]
+     ]
+    },
+    {
+     "line": 403,
+     "count": 1,
+     "check": "04e1760356470026",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       44
+      ]
+     ]
+    },
+    {
+     "line": 407,
+     "count": 1,
+     "check": "fb0fc2943fe8c29b",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       45
+      ]
+     ]
+    },
+    {
+     "line": 411,
+     "count": 1,
+     "check": "b4133452be2cf51d",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       45
+      ]
+     ]
+    },
+    {
+     "line": 415,
+     "count": 1,
+     "check": "fad6524838b52e50",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       44
+      ]
+     ]
+    },
+    {
+     "line": 419,
+     "count": 1,
+     "check": "61074aa99fd25550",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.rotate",
+      [
+       18,
+       45
+      ]
+     ]
+    },
+    {
+     "line": 423,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tSceneState.finish();"
+     ]
+    },
+    {
+     "line": 457,
+     "count": 1,
+     "check": "b3d5a49a8930ced5",
+     "write": [
+      [
+       0,
+       191
+      ],
+      " && !Zoom.isZoomed()) {"
      ]
     },
     {
@@ -4449,6 +4998,19 @@
      ]
     },
     {
+     "line": 465,
+     "count": 1,
+     "check": "b90eb1b1cae61e75",
+     "write": [
+      "\t\t\t\t// flames in front of the eyes are drawn after the eye effects, which would take them for light to get used to\n",
+      [
+       0,
+       41
+      ],
+      ", !EyeEffects.isDrawing());"
+     ]
+    },
+    {
      "line": 510,
      "count": 0,
      "check": "d6293c5eb0d9c399",
@@ -4457,6 +5019,79 @@
       [
        2861,
        2880,
+       "file"
+      ],
+      ";\n\t}\n\n\t/** Obsidian Edition: the fog's colour, for the haze on the horizon (NightSky). */\n\t/** Obsidian Edition: how much fog there is over what gets no light of the sky (Darkness.caveFog), 1 for all of it. */\n\tfloat caveFog() {\n\t\treturn this.caveFog;\n\t}\n\n\t/** Fog for something with this light, in EntityRenderer",
+      [
+       50974,
+       50997,
+       "file"
+      ],
+      "'s form. Only caves need it. */\n\tvoid fogFor(int light) {\n\t\tif(this.caveFog < 0.999F) {\n\t\t\tfloat share = Math.max(this.caveFog, Math.min(1.0F, (float)(light >> 20 & 15) / 7",
+      [
+       48856,
+       48876,
+       "file"
+      ],
+      [
+       49208,
+       49267,
+       "file"
+      ],
+      " * share",
+      [
+       48484,
+       48504,
+       "file"
+      ],
+      " * share",
+      [
+       48504,
+       48523,
+       "file"
+      ],
+      " * share, 1.0F));\n\t\t}\n\t}\n\n\tvoid hazeColour(float alpha) {\n\t\tGL11.glColor4f",
+      [
+       48467,
+       48525,
+       "file"
+      ],
+      "alpha);"
+     ]
+    },
+    {
+     "line": 620,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t// Obsidian Edition: real darkness, but not with night vision or lightning\n\t\t\tDarkness.apply(",
+      [
+       2861,
+       2880,
+       "file"
+      ],
+      ", var2, ",
+      [
+       19570,
+       19588,
+       "file"
+      ],
+      ", ",
+      [
+       20766,
+       20835,
+       "file"
+      ],
+      ", ",
+      [
+       20145,
+       20171,
+       "file"
+      ],
+      " || ",
+      [
+       21233,
+       21286,
        "file"
       ],
       ";"
@@ -4546,6 +5181,34 @@
        11
       ],
       "isCameraSmooth()) {"
+     ]
+    },
+    {
+     "line": 692,
+     "count": 0,
+     "check": "86e369a9e682dd1f",
+     "write": [
+      "\t\t\t\t} else ",
+      [
+       10318,
+       10343,
+       "file"
+      ],
+      "hideDarknessWithHud",
+      [
+       25602,
+       25629,
+       "file"
+      ],
+      "renderVignetteAlone(var1);"
+     ]
+    },
+    {
+     "line": 756,
+     "count": 0,
+     "check": "bb8e08dc77fbfc0c",
+     "write": [
+      "\t\t\tEyeEffects.start();"
      ]
     },
     {
@@ -4715,6 +5378,89 @@
      ]
     },
     {
+     "line": 887,
+     "count": 1,
+     "check": "dfc472c35f98b421",
+     "write": [
+      "\t\t\t\t// the eye effects need to know how far away the land is, so the hand is drawn in front of it without clearing it\n\t\t\t\tboolean keepsDepth = EyeEffects.isDrawing();\n\t\t\t\tif(keepsDepth) {\n\t\t\t\t\tGL11.glDepthRange(0.0D, (double)EyeEffects.HAND_DEPTH);\n\t\t\t\t} else {\n\t",
+      [
+       0,
+       43
+      ],
+      "\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 889,
+     "count": 0,
+     "check": "0b2e016a2af3a8e6",
+     "write": [
+      "\t\t\t\tif(keepsDepth) {\n\t\t\t\t\tGL11.glDepthRange(0.0D, 1.0D);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tboolean flames = EyeEffects.isDrawing() && ",
+      [
+       31797,
+       31824,
+       "file"
+      ],
+      [
+       16232,
+       16260,
+       "file"
+      ],
+      " && ",
+      [
+       15165,
+       15183,
+       "file"
+      ],
+      "isBurning() ",
+      [
+       23525,
+       23549,
+       "file"
+      ],
+      [
+       17286,
+       17354,
+       "file"
+      ],
+      ";\n\t\t\tEyeEffects.draw",
+      [
+       14598,
+       14632,
+       "file"
+      ],
+      [
+       14699,
+       14727,
+       "file"
+      ],
+      ", ",
+      [
+       48468,
+       48523,
+       "file"
+      ],
+      ");\n\t\t\tif(flames) {\n\t\t\t\t// with the projection renderHand has left\n\t\t\t\t",
+      [
+       17125,
+       17149,
+       "file"
+      ],
+      "\t",
+      [
+       25943,
+       25975,
+       "file"
+      ],
+      "itemRenderer.renderFlames(var1);\n\t\t\t\t",
+      [
+       17595,
+       17614,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 937,
      "count": 1,
      "check": "2e3b4c2923edc4b1",
@@ -4765,6 +5511,396 @@
        206
       ],
       "\n\t\t\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 1206,
+     "count": 1,
+     "check": "1b4e4f4d11ef2d7f",
+     "write": [
+      "\t\tboolean inWater = ",
+      [
+       45769,
+       45838,
+       "file"
+      ],
+      ";\n\t\tthis.caveFog = Darkness.caveFog(var2, inWater, var1);\n",
+      [
+       0,
+       9
+      ],
+      " Darkness.ownsFog(var2, inWater) ? 1.0F :",
+      [
+       9,
+       68
+      ]
+     ]
+    },
+    {
+     "line": 1229,
+     "count": 0,
+     "check": "9953866cbdc6e32f",
+     "write": [
+      "\t\t}\n\n\t\tfloat darkness = Darkness.fogLevel(var2, inWater, var1);\n\t\tif(!inWater) {\n\t\t\t// void fog is black where it is deepest, not the colour of a sky that isn't there\n\t\t\tdarkness *= 1.0F - 0.97F * Darkness.voidFog(var2, var1);\n\t\t}\n\n\t\tif(var21 == 0 || ",
+      [
+       45783,
+       45821,
+       "file"
+      ],
+      "!",
+      [
+       46085,
+       46124,
+       "file"
+      ],
+      "*= darkness",
+      [
+       45185,
+       45212,
+       "file"
+      ],
+      "darkness",
+      [
+       45217,
+       45243,
+       "file"
+      ],
+      "darkness;"
+     ]
+    },
+    {
+     "line": 1277,
+     "count": 3,
+     "check": "67a5c41c8ab64ad8",
+     "write": [
+      "\t\t\tSceneState.setFogMode(",
+      [
+       33,
+       53
+      ],
+      "SceneState.setFog",
+      [
+       64,
+       94
+      ],
+      "SceneState.setFog",
+      [
+       105,
+       129
+      ]
+     ]
+    },
+    {
+     "line": 1284,
+     "count": 1,
+     "check": "79fd4a5a4931085d",
+     "write": [
+      "\t\t\tSceneState.setFog",
+      [
+       14,
+       40
+      ]
+     ]
+    },
+    {
+     "line": 1298,
+     "count": 1,
+     "check": "d997386c55c7ba5d",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.setFogMode(",
+      [
+       34,
+       50
+      ]
+     ]
+    },
+    {
+     "line": 1300,
+     "count": 2,
+     "check": "2ad9e25794b3f1f7",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       48
+      ],
+      "SceneState.setFog",
+      [
+       59,
+       90
+      ]
+     ]
+    },
+    {
+     "line": 1303,
+     "count": 2,
+     "check": "f932f1df324fbc2d",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       56
+      ],
+      "SceneState.setFog",
+      [
+       67,
+       91
+      ]
+     ]
+    },
+    {
+     "line": 1311,
+     "count": 2,
+     "check": "97b006c2784944c8",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.setFogMode(",
+      [
+       34,
+       52
+      ],
+      "SceneState.setFog",
+      [
+       63,
+       91
+      ],
+      "\n\t\t\t",
+      [
+       50301,
+       50377,
+       "file"
+      ],
+      " && Darkness.waterEnd",
+      [
+       8014,
+       8033,
+       "file"
+      ],
+      "var2) > 0.0F) {\n\t\t\t\tSceneState.setFogMode(",
+      [
+       49785,
+       49806,
+       "file"
+      ],
+      "SceneState.setFog",
+      [
+       49837,
+       49868,
+       "file"
+      ],
+      "SceneState.setFog",
+      [
+       48968,
+       48986,
+       "file"
+      ],
+      "Darkness.waterEnd",
+      [
+       8014,
+       8033,
+       "file"
+      ],
+      "var2));"
+     ]
+    },
+    {
+     "line": 1314,
+     "count": 1,
+     "check": "1fecfe5f3b515c5b",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.setFogMode(",
+      [
+       34,
+       47
+      ]
+     ]
+    },
+    {
+     "line": 1316,
+     "count": 1,
+     "check": "2f0d9eda1d48c5c1",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       45
+      ]
+     ]
+    },
+    {
+     "line": 1318,
+     "count": 1,
+     "check": "b64235307a1d5cfd",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       100
+      ]
+     ]
+    },
+    {
+     "line": 1321,
+     "count": 2,
+     "check": "0f60b5078cfaa092",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "SceneState.setFogMode(",
+      [
+       34,
+       52
+      ],
+      "SceneState.setFog",
+      [
+       63,
+       91
+      ]
+     ]
+    },
+    {
+     "line": 1338,
+     "count": 1,
+     "check": "95ce1313cac54e53",
+     "write": [
+      "\t\t\t\t\t\t// Obsidian Edition: with Realistic Darkness it closes in slowly instead of in steps\n",
+      [
+       0,
+       9
+      ],
+      "!Darkness.isOn",
+      [
+       4693,
+       4710,
+       "file"
+      ],
+      ") && ",
+      [
+       9,
+       23
+      ]
+     ]
+    },
+    {
+     "line": 1344,
+     "count": 1,
+     "check": "d997386c55c7ba5d",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "var6 = Darkness.voidEnd",
+      [
+       8014,
+       8033,
+       "file"
+      ],
+      "var6, var2);\n\t\t\t\tSceneState.setFogMode(",
+      [
+       34,
+       50
+      ]
+     ]
+    },
+    {
+     "line": 1346,
+     "count": 2,
+     "check": "2ad9e25794b3f1f7",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       48
+      ],
+      "SceneState.setFog",
+      [
+       59,
+       90
+      ]
+     ]
+    },
+    {
+     "line": 1349,
+     "count": 2,
+     "check": "f932f1df324fbc2d",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       56
+      ],
+      "SceneState.setFog",
+      [
+       67,
+       91
+      ]
+     ]
+    },
+    {
+     "line": 1358,
+     "count": 2,
+     "check": "87a1263ad9e67b8c",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SceneState.setFog",
+      [
+       16,
+       56
+      ],
+      "SceneState.setFog",
+      [
+       67,
+       116
+      ]
+     ]
+    },
+    {
+     "line": 1370,
+     "count": 0,
+     "check": "3e0ea237a51076e9",
+     "write": [
+      "\t\tSceneState.fogColour[0] = var1;\n\t\tSceneState.fogColour[1] = var2;\n\t\tSceneState.fogColour[2] = var3;\n\t\tSceneState.fogColour[3] = var4;"
      ]
     }
    ]
@@ -5137,7 +6273,7 @@
   },
   "net/minecraft/src/EnumOptions.java": {
    "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
-   "after": "edbe24e9f542b4b7eca4ea574ac3e03d2bf6fe7713de2c8c9489a96d98c4aafb",
+   "after": "6778d0db2bc105867f3d06278cf1a104c1314aba62eb5ffe72a7c1696fe9fc57",
    "edits": [
     {
      "line": 26,
@@ -5159,7 +6295,7 @@
        572,
        "file"
       ],
-      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Extra Features screen.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false);"
+      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Extra Features screen.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Night and Darkness screen (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false);"
      ]
     }
    ]
@@ -5909,7 +7045,7 @@
   },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "30b504a9f70487c6bf9daff4ea6021e499fd41c5863873e713399c48469ddfad",
+   "after": "f8414304656aa1ddc23f75c70f68785c1878020b9a845da06dc81d9d75faee84",
    "edits": [
     {
      "line": 38,
@@ -5945,7 +7081,43 @@
        1505,
        "file"
       ],
-      "entityCulling = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0, from FalseTweaks): flat items' 3D shapes kept on the graphics card (ItemRenderCache). */\n\tpublic boolean cachedItems = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the letters of a text are drawn together (TextBatcher). */\n\tpublic boolean batchedText = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): custom fonts and text smoothing. The Minecraft font is the default. */\n\tpublic final FontSettings font = new FontSettings();\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): held torches light the land (DynamicLights.MODES). */\n\tpublic int dynamicLights = 0;\n\t/** Obsidian Edition: light in the colour of what gives it off (ColouredLight). */\n\tpublic boolean colouredLight = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the zoom key, gliding in and out, and the smooth camera while zooming (Zoom). */\n\tpublic boolean zoom ",
+      "entityCulling = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0, from FalseTweaks): flat items' 3D shapes kept on the graphics card (ItemRenderCache). */\n\tpublic boolean cachedItems = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the letters of a text are drawn together (TextBatcher). */\n\tpublic boolean batchedText = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): custom fonts and text smoothing. The Minecraft font is the default. */\n\tpublic final FontSettings font = new FontSettings();\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): held torches light the land (DynamicLights.MODES). */\n\tpublic int dynamicLights = 3;\n\t/** Obsidian Edition: light in the colour of what gives it off (ColouredLight). */\n\tpublic boolean colouredLight = true;\n\t/** Obsidian Edition: the Night and Darkness screen. */\n\tpublic boolean realisticDarkness ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "nightSky ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "eyeAdaptation ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "eerieMist = true;\n\t/** What the darkest dark looks like (EyeEffects.DARKEST_NAMES). */\n\tpublic int darkestColour = 0;\n\t/** The Debugging Settings screen: F1 takes away the dark edges of the view too, as in 1.6.4. */\n\tpublic boolean hideDarknessWithHud = false;\n\tpublic boolean murkyWater ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "darkNether ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "darkEnd ",
+      [
+       1842,
+       1864,
+       "file"
+      ],
+      "darkNoise = 0.5F;\n\tpublic float nightBrightness = 0.05F;\n\tpublic float caveBrightness = 0.0F;\n\t/** Obsidian Edition: how strong those colours are: 0 white light, 1 as Silver Edition has them, 2 the most. */\n\tpublic float colourStrength = 1.0F;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the zoom key, gliding in and out, and the smooth camera while zooming (Zoom). */\n\tpublic boolean zoom ",
       [
        1481,
        1505,
@@ -6009,14 +7181,46 @@
      ]
     },
     {
-     "line": 185,
+     "line": 139,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "7b6fde74065246de",
      "write": [
       "\t\t",
       [
-       5201,
-       5224,
+       5310,
+       5338,
+       "file"
+      ],
+      "DARK_NOISE) {\n\t\t\tthis.darkNoise = (float)Math.round(var2 * 100.0F) / 100.0F",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "NIGHT_BRIGHTNESS) {\n\t\t\tthis.nightBrightness = (float)Math.round(var2 * 100.0F) / 100.0F",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "CAVE_BRIGHTNESS) {\n\t\t\tthis.caveBrightness = (float)Math.round(var2 * 100.0F) / 100.0F",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "COLOUR_STRENGTH) {\n\t\t\t// steps of 10%\n\t\t\tthis.colourStrength = (float)Math.round(var2 * 20.0F) / 10.0F;"
+     ]
+    },
+    {
+     "line": 183,
+     "count": 0,
+     "check": "6d81cc3d382e1ae2",
+     "write": [
+      "\t\t",
+      [
+       5310,
+       5338,
        "file"
       ],
       "FPS_DISPLAY) {\n\t\t\tthis.fpsDisplay = (FpsDisplay.mode(this) + var2) % FpsDisplay.NAMES.length",
@@ -6056,6 +7260,60 @@
        "file"
       ],
       "DYNAMIC_LIGHTS) {\n\t\t\tthis.dynamicLights = (this.dynamicLights + 1) % DynamicLights.MODES.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "REALISTIC_DARKNESS) {\n\t\t\tthis.realisticDarkness = !this.realisticDarkness",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "NIGHT_SKY) {\n\t\t\tthis.nightSky = !this.nightSky",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "EERIE_MIST) {\n\t\t\tthis.eerieMist = !this.eerieMist",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "EYE_ADAPTATION) {\n\t\t\tthis.eyeAdaptation = !this.eyeAdaptation",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "DARKEST_COLOUR) {\n\t\t\tthis.darkestColour = (this.darkestColour + 1) % EyeEffects.DARKEST_NAMES.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "HUD_HIDES_DARKNESS) {\n\t\t\tthis.hideDarknessWithHud = !this.hideDarknessWithHud",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "MURKY_WATER) {\n\t\t\tthis.murkyWater = !this.murkyWater",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "DARK_NETHER) {\n\t\t\tthis.darkNether = !this.darkNether",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "DARK_END) {\n\t\t\tthis.darkEnd = !this.darkEnd",
       [
        5306,
        5338,
@@ -6181,13 +7439,45 @@
        6497,
        "file"
       ],
-      "(double)this.spawnerMobDistance;\n\t\t}\n"
+      "(double)this.spawnerMobDistance;"
      ]
     },
     {
      "line": 241,
      "count": 4,
      "check": "fd52ec36372fcc59"
+    },
+    {
+     "line": 269,
+     "count": 0,
+     "check": "5134956f006bf556",
+     "write": [
+      "\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "DARK_NOISE) {\n\t\t\treturn this.darkNoise",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "NIGHT_BRIGHTNESS) {\n\t\t\treturn this.nightBrightness",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "CAVE_BRIGHTNESS) {\n\t\t\treturn this.caveBrightness",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "COLOUR_STRENGTH) {\n\t\t\treturn this.colourStrength / 2.0F;\n\t\t}\n"
+     ]
     },
     {
      "line": 292,
@@ -6336,6 +7626,198 @@
       [
        5201,
        5224,
+       "file"
+      ],
+      "REALISTIC_DARKNESS) {\n\t\t\treturn \"Realistic Darkness: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.realisticDarkness ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "NIGHT_SKY) {\n\t\t\treturn \"Night Sky: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.nightSky ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "EERIE_MIST) {\n\t\t\treturn \"Eerie Mist: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.eerieMist ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "EYE_ADAPTATION) {\n\t\t\treturn \"Eye Adaptation: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.eyeAdaptation ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "DARKEST_COLOUR) {\n\t\t\treturn \"Darkest Colour: \" + EyeEffects.DARKEST_NAMES[this.darkestColour]",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "HUD_HIDES_DARKNESS) {\n\t\t\treturn \"F1 Hides Darkness: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.hideDarknessWithHud ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "MURKY_WATER) {\n\t\t\treturn \"Murky Water: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.murkyWater ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "DARK_NETHER) {\n\t\t\treturn \"Dark Nether: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.darkNether ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "DARK_END) {\n\t\t\treturn \"Dark End: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.darkEnd ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "DARK_NOISE) {\n\t\t\treturn \"Dark Noise: \" + (this.darkNoise <= 0.0F ? ",
+      [
+       11332,
+       11364,
+       "file"
+      ],
+      "Math.round(this.darkNoise * 100.0F) + \"%\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "NIGHT_BRIGHTNESS) {\n\t\t\treturn \"Starlight: \" + (this.nightBrightness <= 0.0F ? ",
+      [
+       11332,
+       11364,
+       "file"
+      ],
+      "Math.round(this.nightBrightness * 100.0F) + \"%\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "CAVE_BRIGHTNESS) {\n\t\t\treturn \"Cave Light: \" + (this.caveBrightness <= 0.0F ? ",
+      [
+       11332,
+       11364,
+       "file"
+      ],
+      "Math.round(this.caveBrightness * 100.0F) + \"%\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "COLOUR_STRENGTH) {\n\t\t\treturn \"Colour Strength: \" + Math.round(this.colourStrength * 100.0F) + \"%\"",
+      [
+       5306,
+       5338,
        "file"
       ],
       "ZOOM) {\n\t\t\treturn \"Zoom Key: \" ",
@@ -6542,6 +8024,114 @@
        13597,
        "file"
       ],
+      "realisticDarkness\")) {\n\t\t\t\t\t\tthis.realisticDarkness ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "nightSky\")) {\n\t\t\t\t\t\tthis.nightSky ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "eerieMist\")) {\n\t\t\t\t\t\tthis.eerieMist ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "eyeAdaptation\")) {\n\t\t\t\t\t\tthis.eyeAdaptation ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "darkestColour\")) {\n\t\t\t\t\t\tthis.darkestColour = Math.max(0, Math.min(EyeEffects.DARKEST_NAMES.length - 1, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "hideDarknessWithHud\")) {\n\t\t\t\t\t\tthis.hideDarknessWithHud ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "murkyWater\")) {\n\t\t\t\t\t\tthis.murkyWater ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "darkNether\")) {\n\t\t\t\t\t\tthis.darkNether ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "darkEnd\")) {\n\t\t\t\t\t\tthis.darkEnd ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "darkNoise\")) {\n\t\t\t\t\t\tthis.darkNoise = Math.max(0.0F, Math.min(1.0F, ",
+      [
+       17830,
+       17847,
+       "file"
+      ],
+      "var3[1]))",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "nightBrightness\")) {\n\t\t\t\t\t\tthis.nightBrightness = Math.max(0.0F, Math.min(1.0F, ",
+      [
+       17830,
+       17847,
+       "file"
+      ],
+      "var3[1]))",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "caveBrightness\")) {\n\t\t\t\t\t\tthis.caveBrightness = Math.max(0.0F, Math.min(1.0F, ",
+      [
+       17830,
+       17847,
+       "file"
+      ],
+      "var3[1]))",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "colourStrength\")) {\n\t\t\t\t\t\tthis.colourStrength = Math.max(0.0F, Math.min(2.0F, ",
+      [
+       17830,
+       17847,
+       "file"
+      ],
+      "var3[1]))",
+      [
+       13073,
+       13108,
+       "file"
+      ],
       "zoom\")) {\n\t\t\t\t\t\tthis.zoom ",
       [
        13539,
@@ -6736,6 +8326,84 @@
        17977,
        "file"
       ],
+      "realisticDarkness:\" + this.realisticDarkness",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "nightSky:\" + this.nightSky",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "eerieMist:\" + this.eerieMist",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "eyeAdaptation:\" + this.eyeAdaptation",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "darkestColour:\" + this.darkestColour",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "hideDarknessWithHud:\" + this.hideDarknessWithHud",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "murkyWater:\" + this.murkyWater",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "darkNether:\" + this.darkNether",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "darkEnd:\" + this.darkEnd",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "darkNoise:\" + this.darkNoise",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "nightBrightness:\" + this.nightBrightness",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "caveBrightness:\" + this.caveBrightness",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "colourStrength:\" + this.colourStrength",
+      [
+       17957,
+       17977,
+       "file"
+      ],
       "zoom:\" + this.zoom",
       [
        17957,
@@ -6841,8 +8509,27 @@
   },
   "net/minecraft/src/GuiIngame.java": {
    "before": "168ca9f223274266f722a6437009a5e8880b5d48fa1360a3c78303c310c4e552",
-   "after": "c2d7e66af559df6b5fff82174450a47045313b49af1a3b4359a78cb6f0095f72",
+   "after": "dd2f858c47c592af6efada67899fcdf5ed34d4da5651d9c3b941a93558307f34",
    "edits": [
+    {
+     "line": 69,
+     "count": 1,
+     "check": "e116351b135da925",
+     "write": [
+      "\t\t\t// Obsidian Edition: the crosshair is only for aiming from the player's own eyes\n\t\t\t",
+      [
+       1780,
+       1828,
+       "file"
+      ],
+      "!Zoom.isZoomed()) {\n\t",
+      [
+       0,
+       72
+      ],
+      "\n\t\t\t}\n"
+     ]
+    },
     {
      "line": 209,
      "count": 0,
@@ -6865,6 +8552,64 @@
      "check": "b0c9f3c0c8ac1a7d",
      "write": [
       "\t\t\tvar8.endBatch();"
+     ]
+    },
+    {
+     "line": 657,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: F1 hides the HUD, but the dark edges of the view aren't part of it. */\n\tvoid renderVignetteAlone(float partialTicks) {\n\t\t",
+      [
+       1510,
+       1554,
+       "file"
+      ],
+      [
+       1196,
+       1213,
+       "file"
+      ],
+      "size ",
+      [
+       22394,
+       22488,
+       "file"
+      ],
+      [
+       1428,
+       1478,
+       "file"
+      ],
+      "\t",
+      [
+       2717,
+       2750,
+       "file"
+      ],
+      [
+       1554,
+       1606,
+       "file"
+      ],
+      "partialTicks), size",
+      [
+       1326,
+       1343,
+       "file"
+      ],
+      ", size",
+      [
+       1362,
+       1380,
+       "file"
+      ],
+      [
+       2896,
+       2935,
+       "file"
+      ],
+      "}\n\t}\n"
      ]
     }
    ]
@@ -7495,7 +9240,7 @@
   },
   "net/minecraft/src/ItemRenderer.java": {
    "before": "9c02ad35e062c9ed63a825ca2020c7770ed4ab3ca0091065cbb66965ddba32f3",
-   "after": "f427a840dcbf994fbe4496dc58b3de0d3f52874d823d2651c7d492a7c13bbdd3",
+   "after": "c0cf672b14bda76132a076a269ed061aa5744e7ec655d3035e17c6cc21c37781",
    "edits": [
     {
      "line": 88,
@@ -7528,6 +9273,68 @@
        "file"
       ],
       ", var3.posX, var3.posY, var3.posZ, var10);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 398,
+     "count": 1,
+     "check": "56ef6f0196d095b8",
+     "write": [
+      "\t/** Obsidian Edition: only the flames in front of a burning player's eyes. */\n\t",
+      [
+       8,
+       13
+      ],
+      "renderFlames",
+      [
+       27,
+       34
+      ],
+      "partialTicks) {"
+     ]
+    },
+    {
+     "line": 400,
+     "count": 1,
+     "check": "2b5b69fc00d3c265",
+     "write": [
+      "\t\t",
+      [
+       17151,
+       17180,
+       "file"
+      ],
+      "partialTicks",
+      [
+       19830,
+       19854,
+       "file"
+      ],
+      [
+       18556,
+       18577,
+       "file"
+      ],
+      [
+       17031,
+       17068,
+       "file"
+      ],
+      ", boolean flames",
+      [
+       17068,
+       17110,
+       "file"
+      ],
+      [
+       0,
+       5
+      ],
+      "flames && ",
+      [
+       5,
+       37
+      ]
      ]
     }
    ]
@@ -7687,7 +9494,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "06a018aeb6e155ef3c694de30ba934183cb51e41cd717d409b7c97be39160a8b",
+   "after": "8d2b08b7cc02279e35e1cb826d3e16fa791560f11e1711a9efd080639ab4eaac",
    "edits": [
     {
      "line": 17,
@@ -7719,7 +9526,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.9\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.10\";"
      ]
     },
     {
@@ -7733,6 +9540,14 @@
      "check": "f8eb3a6ab8e34a97",
      "write": [
       "\n\t/** Obsidian Edition: frames in the last second, for the FPS display. */\n\tpublic static int getDebugFPS() {\n\t\treturn debugFPS;\n\t}"
+     ]
+    },
+    {
+     "line": 103,
+     "count": 0,
+     "check": "66dbe1c7f5d66cf8",
+     "write": [
+      "\tprivate long lastErrorCheck;"
      ]
     },
     {
@@ -7834,6 +9649,19 @@
      ]
     },
     {
+     "line": 570,
+     "count": 1,
+     "check": "85126e0263d2cc54",
+     "write": [
+      "\t\t// OpenGL keeps an error until it is asked for, and asking makes the game wait for the graphics driver: twice a second is enough\n\t\tboolean askForErrors = var6 - this.lastErrorCheck >= 500000000L;\n\t\tif(askForErrors) {\n\t\t\tthis.lastErrorCheck = var6;\n\t",
+      [
+       0,
+       34
+      ],
+      "\n\t\t}\n"
+     ]
+    },
+    {
      "line": 582,
      "count": 0,
      "check": "ee2ebe250b779bb0",
@@ -7870,6 +9698,19 @@
        26
       ],
       " && !FpsReducer.skipRender()) {"
+     ]
+    },
+    {
+     "line": 637,
+     "count": 1,
+     "check": "a10aabeb74e1d8a2",
+     "write": [
+      "\t\tif(askForErrors) {\n\t",
+      [
+       0,
+       35
+      ],
+      "\n\t\t}\n"
      ]
     },
     {
@@ -10787,7 +12628,7 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "6a1314a723c86b61ba4991272251d199ead09a535e09819b5a44f6541522ebea",
+   "after": "8d07ee2b80a46063d3f8e9780b2d19938a077b124cf682ae9e20acce245a3923",
    "edits": [
     {
      "line": 50,
@@ -11056,6 +12897,67 @@
        "file"
       ],
       ", var2);\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 778,
+     "count": 0,
+     "check": "543d97c9c50c87f6",
+     "write": [
+      "\t\t\tboolean nightSky = NightSky.isOn();\n\t\t\tif(nightSky) {\n\t\t\t\tNightSky.drawStars(this.theWorld, var1, var8);\n\t\t\t\tNightSky.beforeMoon(this.theWorld, var1, var8",
+      [
+       64341,
+       64367,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 795,
+     "count": 1,
+     "check": "37aadc3a01619698",
+     "write": [
+      [
+       0,
+       18
+      ],
+      " && !nightSky) {"
+     ]
+    },
+    {
+     "line": 806,
+     "count": 0,
+     "check": "006b205d7ad6e0a3",
+     "write": [
+      "\t\t\tif(nightSky",
+      [
+       26099,
+       26127,
+       "file"
+      ],
+      "GL_FOG",
+      [
+       17307,
+       17359,
+       "file"
+      ],
+      [
+       32233,
+       32262,
+       "file"
+      ],
+      "NightSky.drawHaze(this.theWorld, var1",
+      [
+       34587,
+       34648,
+       "file"
+      ],
+      [
+       19768,
+       19819,
+       "file"
+      ],
+      "}\n"
      ]
     },
     {
@@ -11365,14 +13267,20 @@
   },
   "net/minecraft/src/RenderManager.java": {
    "before": "ce4109074ee5b0c2de11414e43323c72d4e7c79bcad89225f671c78b124ef1a9",
-   "after": "0abaf7718ab6b273793956fa4f3e1ab60f5047350091a99e31293053d48f23f8",
+   "after": "b0ce74e59d46a65612caba10c8b873f7494353493e2cd1aa320c0c9d0bd2fc3a",
    "edits": [
     {
      "line": 155,
      "count": 0,
      "check": "265876b12ab2bcaf",
      "write": [
-      "\t\tColouredLight.tintEntity(var1, var3, var5, var7, var10);"
+      "\t\tColouredLight.tintEntity(var1, var3, var5, var7, var10);\n\t\tMinecraft.getMinecraft().entityRenderer.fogFor(",
+      [
+       6778,
+       6811,
+       "file"
+      ],
+      ");"
      ]
     },
     {
@@ -12707,7 +14615,7 @@
   },
   "net/minecraft/src/TileEntityRenderer.java": {
    "before": "0c54e87878342394e8b400b00a03ba5b26aedc3e0f7e098bf41811593bd0378a",
-   "after": "5738ddb572c97c2fe583d1d34d2d6a03de8a61f3776fc8b49841791ea939c416",
+   "after": "dd6e294a9af97bfa663fe5f501f6496a251ff63554f60a851aa1675aae750a94",
    "edits": [
     {
      "line": 77,
@@ -12742,7 +14650,7 @@
      "count": 0,
      "check": "9186c84b6c8afb47",
      "write": [
-      "\t\t\tColouredLight.tintBlockEntity(var1, this.worldObj, var3);"
+      "\t\t\tColouredLight.tintBlockEntity(var1, this.worldObj, var3);\n\t\t\tMinecraft.getMinecraft().entityRenderer.fogFor(var3);"
      ]
     },
     {

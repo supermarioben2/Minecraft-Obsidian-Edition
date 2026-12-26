@@ -62,12 +62,15 @@ public abstract class ChunkShaderFogComponent implements ChunkShaderComponent {
         private final GlUniformInt uFogShape;
         private final GlUniformFloat uFogStart;
         private final GlUniformFloat uFogEnd;
+        // Obsidian Edition: null without a light map
+        private final GlUniformFloat uCaveFog;
 
         public Smooth(ShaderBindingContext context) {
             this.uFogColor = context.bindUniform("u_FogColor", GlUniformFloat4v::new);
             this.uFogShape = context.bindUniform("u_FogShape", GlUniformInt::new);
             this.uFogStart = context.bindUniform("u_FogStart", GlUniformFloat::new);
             this.uFogEnd = context.bindUniform("u_FogEnd", GlUniformFloat::new);
+            this.uCaveFog = context.bindUniformIfPresent("u_CaveFog", GlUniformFloat::new);
         }
 
         @Override
@@ -77,6 +80,9 @@ public abstract class ChunkShaderFogComponent implements ChunkShaderComponent {
 
             this.uFogStart.set(FOG_SERVICE.getFogStart());
             this.uFogEnd.set(FOG_SERVICE.getFogEnd());
+            if (this.uCaveFog != null) {
+                this.uCaveFog.set(FOG_SERVICE.getCaveFog());
+            }
         }
     }
 

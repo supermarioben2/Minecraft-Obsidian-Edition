@@ -5,7 +5,7 @@ package net.minecraft.src;
  *
  * Ported from Angelica's Zoom (https://github.com/GTNewHorizons/Angelica, LGPL-3.0, see docs/licences/ANGELICA.md).
  * Changes: the key is read once a frame instead of through Forge events, the key is C by default (Angelica leaves it
- * unset), and the held item keeps its size.
+ * unset), and the arm, what it holds and the crosshair are hidden while zooming.
  */
 final class Zoom {
 	private static final float MIN = 1.0F;
@@ -25,6 +25,11 @@ final class Zoom {
 
 	static boolean isActive() {
 		return active;
+	}
+
+	/** From the press of the key until the view has glided back: the arm and the crosshair aren't drawn meanwhile. */
+	static boolean isZoomed() {
+		return active || current > 1.0001F;
 	}
 
 	/** Once a frame, before the camera is moved. Returns true when a zoom has just ended. */

@@ -26,6 +26,7 @@ uniform vec4 u_FogColor; // The color of the shader fog
 #ifdef USE_FOG_SMOOTH
 uniform float u_FogStart; // The starting position of the shader fog
 uniform float u_FogEnd; // The ending position of the shader fog
+in float v_FogShare; // Obsidian Edition: less than 1 in caves
 #endif
 
 #ifdef USE_FOG_POSTMODERN
@@ -81,7 +82,7 @@ void main() {
 #elif defined(USE_FOG_EXP2)
     fragColor = _exp2Fog(diffuseColor, v_FragDistance, u_FogColor, u_FogDensity);
 #elif defined(USE_FOG_SMOOTH)
-    fragColor = _linearFog(diffuseColor, v_FragDistance, u_FogColor, u_FogStart, u_FogEnd);
+    fragColor = _linearFog(diffuseColor, v_FragDistance, vec4(u_FogColor.rgb * v_FogShare, u_FogColor.a), u_FogStart, u_FogEnd);
 #endif
 #else
     fragColor = diffuseColor;

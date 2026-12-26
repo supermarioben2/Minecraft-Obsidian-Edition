@@ -20,5 +20,7 @@ final class CeleritasChunkRenderer extends DefaultChunkRenderer {
 	protected void configureShaderInterface(ChunkShaderInterface var1) {
 		var1.setTextureSlot(ChunkShaderTextureSlot.BLOCK, 0);
 		var1.setTextureSlot(ChunkShaderTextureSlot.LIGHT, 1);
+		// Obsidian Edition: how strong coloured light is (ColouredLight)
+		var1.setColourStrength(Minecraft.getMinecraft().gameSettings.colourStrength);
 	}
 }

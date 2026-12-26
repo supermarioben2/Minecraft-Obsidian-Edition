@@ -4,6 +4,7 @@ import static com.mitchej123.lwjgl.LWJGLServiceProvider.LWJGL;
 
 import com.mitchej123.lwjgl.MemoryStack;
 import org.embeddedt.embeddium.impl.gl.shader.ShaderBindingContext;
+import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformFloat;
 import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformFloat3v;
 import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformFloatArray;
 import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformInt;
@@ -31,6 +32,8 @@ public class DefaultChunkShaderInterface implements ChunkShaderInterface {
     private final GlUniformMatrix4f uniformProjectionMatrix;
     private final GlUniformFloat3v uniformRegionOffset;
     private final GlUniformFloatArray uniformChunkAges;
+    // Obsidian Edition: null without coloured light
+    private final GlUniformFloat uniformColourStrength;
 
     // The additional shader components used by this program in order to setup the appropriate GL state
     private final List<? extends ChunkShaderComponent> components;
@@ -42,6 +45,7 @@ public class DefaultChunkShaderInterface implements ChunkShaderInterface {
         this.uniformProjectionMatrix = context.bindUniform("u_ProjectionMatrix", GlUniformMatrix4f::new);
         this.uniformRegionOffset = context.bindUniform("u_RegionOffset", GlUniformFloat3v::new);
         this.uniformChunkAges = context.bindUniformIfPresent("celeritas_ChunkAges", GlUniformFloatArray::new);
+        this.uniformColourStrength = context.bindUniformIfPresent("u_ColourStrength", GlUniformFloat::new);
 
         this.uniformTextures = new EnumMap<>(ChunkShaderTextureSlot.class);
         this.uniformTextures.put(ChunkShaderTextureSlot.BLOCK, context.bindUniform("u_BlockTex", GlUniformInt::new));
@@ -89,6 +93,13 @@ public class DefaultChunkShaderInterface implements ChunkShaderInterface {
 
         if (uniform != null) {
             uniform.setInt(val);
+        }
+    }
+
+    @Override
+    public void setColourStrength(float strength) {
+        if (this.uniformColourStrength != null) {
+            this.uniformColourStrength.setFloat(strength);
         }
     }
 

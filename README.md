@@ -3,9 +3,10 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.9, the Coloured Light Update.** Torches, lava, redstone and portals now glow in their own colours, and exploring and teleporting to new land is much smoother.
+**Current version: v0.0.10, the Realistic Darkness Update.** Caves are really dark, nights follow the moon, your eyes slowly get used to the dark, and there's a new night sky. Days are as clear and colourful as ever.
 
 - [What's different](#whats-different)
+- [Night and darkness](#night-and-darkness)
 - [Coloured light](#coloured-light)
 - [A much faster game](#a-much-faster-game)
 - [Extra features](#extra-features)
@@ -23,10 +24,12 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
+- **Real darkness:** a cave without a torch is pitch black, and a night is as bright as its moon. [More below.](#night-and-darkness)
+- **A new night sky:** coloured stars, the Milky Way, and a moon that travels around the world. [More below.](#the-night-sky)
 - **Coloured light:** lava glows orange, portals purple and redstone red. [More below.](#coloured-light)
 - **A much faster game:** the land is drawn in a new, modern way, and it still looks like 1.6.4. [More below.](#a-much-faster-game)
 - **Zoom:** hold **C** to look at something far away. [More below.](#extra-features)
-- **Dynamic lights:** a torch in your hand can light up the cave around you. It's optional. [More below.](#extra-features)
+- **Dynamic lights:** a torch in your hand lights up the cave around you. [More below.](#extra-features)
 - **Your choice of font:** keep the Minecraft font, or use any font on your computer. [More below.](#extra-features)
 - **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
@@ -37,6 +40,52 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
 
+## Night and darkness
+
+In the original game, even the deepest cave is only dim. Here, light is something you plan for and carry with you.
+
+It only changes what you see. Light levels, monsters, crops and your saved world work exactly as before, and you can use it on any server.
+
+### In the dark
+
+- **Caves are pitch black** without a light. This goes for every unlit place: mineshafts, temples, dungeons and your own cellar.
+- **Nights follow the moon.** A full moon high in the sky lights the land in silver blue. On a night without a moon, you only have starlight.
+- **Your eyes get used to the dark.** Wait a little, and what's within about eight blocks slowly appears, faint and without colour. Step back into bright light and it dazzles you for a moment.
+- **The dark looks the way eyes see it:** soft, almost without colour, and with a faint grain. It fades in gradually as the light fades, so there's no visible edge.
+- **A thin mist drifts through dark places.** It glows warm around a torch and bluish under the moon, and can't be seen at all in a black cave.
+- **Water is murky.** You can't see far at first, but your eyes adjust. You see less in swamps, and further with Respiration or a water breathing potion.
+
+### In the light
+
+- **Days stay clear and colourful.** Only spots that get next to no light are dark, such as a cave you see from outside.
+- **Torches and lamps** keep their warm colour up close and fade out softly at the edge.
+- **Night vision potions, lightning and void fog** work together with the darkness.
+- **Brightness** makes lit places lighter, but it no longer lights up the dark.
+
+### The night sky
+
+- The moon goes around the world once every eight days, so when it rises depends on its phase. It's amber near the horizon and silver blue high up.
+- There are thousands of stars in different colours, and a Milky Way.
+
+### Make it your own
+
+It's all on by default. You can change it in **Options > Video Settings > Optimisation > Extra Features > Night and Darkness**:
+
+| Setting | What it does |
+| --- | --- |
+| **Realistic Darkness** | Turns all of the darkness on or off. |
+| **Night Sky** | The new moon, stars and Milky Way, or the original sky. |
+| **Eye Adaptation** | Whether your eyes get used to the dark. |
+| **Darkest Colour** | What complete darkness looks like: **Black**, **Eigengrau** (the dark grey you see with your eyes closed) or **End Void** (the dark purple of the End's sky). |
+| **Dark Noise** | How strong the grain in the dark is, or none at all. |
+| **Eerie Mist**, **Murky Water** | Turn these on or off. |
+| **Starlight**, **Cave Light** | How light moonless nights and caves are at least. Turn these up if it's too dark for you. |
+| **Dark Nether**, **Dark End** | Whether the Nether and the End are darker too. |
+
+Pressing **F1** hides the hearts and hotbar, but keeps the darker edges of the view. If you'd like F1 to hide those too, as in the original, turn on **F1 Hides Darkness** in **Extra Features > Debugging Settings**.
+
+Eye adaptation, the grain, the mist and **Darkest Colour** need a graphics card with OpenGL 3.0, which most made since about 2008 have. Without it, you still get dark caves and nights.
+
 ## Coloured light
 
 Every light source now lights what's around it in its own colour:
@@ -45,26 +94,28 @@ Every light source now lights what's around it in its own colour:
 - **Redstone torches and glowing redstone ore** are red, **Nether portals** are purple, and **beacons** are a cool blue-green.
 - Where two lights meet, their colours mix.
 - Mobs, items, paintings, chests and your own hand take on the colour of the light around them.
+- **Monster spawners** have a faint glow, so they're easier to find in a dark dungeon. It's only for show: monsters still appear, and the glow doesn't shine through walls.
 
-With **Dynamic Lights** on, what you hold glows in the same colour as when it's placed, and a lava bucket glows like lava.
+With **Dynamic Lights** on, what you hold glows in the same colour as when it's placed, and a lava bucket glows like lava. Where a held light meets a placed one, the placed one counts for more.
 
 Redstone torches, portals and lit furnaces also shine brighter than in the original. It's only for show: where monsters appear doesn't change, and it works on any server.
 
-Coloured light is on by default, and in our tests it made no real difference to the frame rate. You can switch it off in **Options > Video Settings > Optimisation > Extra Features**. It needs the Celeritas renderer (see below).
+Coloured light is on by default, and in our tests it made no real difference to the frame rate. In **Options > Video Settings > Optimisation > Extra Features** you can switch it off, or choose how strong the colours are with **Colour Strength**. It needs the Celeritas renderer (see below).
 
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer (v0.0.7 on an earlier day):
+We flew the same 25-second route over new land three times with each version, on the same computer (v0.0.7 and v0.0.8 on earlier days):
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
 | v0.0.7 | 1505 | 290 |
 | v0.0.8 | 3545 | 1260 |
-| **v0.0.9** | **3789** | **1440** |
+| v0.0.9 | 3840 | 1428 |
+| **v0.0.10** | **5721** | **1607** |
 
-"The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
+That is with all of the new lighting on. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
 
-Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated.
+Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. New in v0.0.10, the game no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
 
 You can change all of it in **Options > Video Settings > Optimisation**:
 
@@ -85,9 +136,10 @@ Celeritas needs a graphics card with OpenGL 3.3, which most made since about 201
 
 These are in **Options > Video Settings > Optimisation > Extra Features**:
 
-- **Coloured Light:** on by default. [See above.](#coloured-light)
-- **Zoom:** hold **C** to zoom in, and turn the mouse wheel to zoom further. You can choose another key in **Controls**.
-- **Dynamic Lights:** torches, glowstone and lava buckets light up what's around them while you hold them or when they lie on the ground. So do burning mobs, lit TNT and creepers about to explode. It's only for show: monsters still appear as if the light weren't there. It's off by default, and needs the Celeritas renderer.
+- **Coloured Light** and **Colour Strength:** [see above.](#coloured-light)
+- **Night and Darkness:** [see above.](#night-and-darkness)
+- **Zoom:** hold **C** to zoom in, and turn the mouse wheel to zoom further. Your hand and the crosshair are hidden while you zoom. You can choose another key in **Controls**.
+- **Dynamic Lights:** torches, glowstone and lava buckets light up what's around them while you hold them or when they lie on the ground. So do burning mobs, lit TNT and creepers about to explode, and Blazes glow faintly. A light you carry is a little weaker than one you place. It's only for show: monsters still appear as if the light weren't there. It's on by default in new installations, and needs the Celeritas renderer. If you're updating, your own setting is kept.
 - **Font:** use any font installed on your computer for the game's text, and adjust its size, spacing, shadow and smoothing. The Minecraft font is the default, and it looks exactly as it always has.
 
 ## Smoother single player
@@ -322,7 +374,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.9" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.10" in the bottom left of the main menu.
 
 ## Updating
 
@@ -359,14 +411,22 @@ The finished game contains Mojang's work, so please don't upload it or send it t
 
 ## SPECIAL THANKS
 
-Obsidian Edition builds on the work of two projects that kept old Minecraft versions alive. Please give them a visit!
+Obsidian Edition builds on the work of others. Please give their projects a visit!
+
+Two projects that keep old Minecraft versions alive:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
 - **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. It also inspired our FPS counter, benchmark, smoother single player and faster land loading.
 
+And three projects that make the dark worth looking at, which our [night and darkness](#night-and-darkness) are based on:
+
+- **[Realistic Dark](https://modrinth.com/shader/realistic-dark)** by dairycultist. This shader shows darkness the way real eyes see it. The blur, the grain and the colour eigengrau come from its ideas.
+- **[More Darkness](https://github.com/payangar-dev/more-darkness)** by Payangar. This mod is where the pitch black caves, nights that follow the moon, murky water and eyes that adapt come from.
+- **[Stellar View](https://github.com/Povstalec/StellarView)** by Povstalec. The moon's journey around the world, the coloured stars and the Milky Way are based on this mod.
+
 Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
 
-The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md) and [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md).
+The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md) and [Night sky, darkness and eyes](docs/licences/NIGHT.md).
 
 ## AI-generated content
 

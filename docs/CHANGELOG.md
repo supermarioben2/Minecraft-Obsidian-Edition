@@ -2,6 +2,38 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.10: Realistic Darkness Update (2026-12-25)
+
+Real darkness, a new night sky and lights that work together. In the same 25-second flight (average of three runs each), v0.0.9 ran at 3840 FPS with a 1% low of 1428, and this version, with all of it on, at 5721 FPS with a 1% low of 1607.
+
+### Added
+- **Colour Strength** (on the Extra Features screen, next to Coloured Light): a slider for how strong the colours of light are, from 0% (white light) to 200%, in steps of 10%. 100% is the default and looks as v0.0.9 did. It works on land, mobs, items, the hand and particles, and changes at once while sliding, without building the land again. The idea and range come from Silver Edition's Colour Intensity. Frame rate (average of two runs each): v0.0.9 3766 FPS, 100% 3927, 200% 3908, which is within the usual difference between runs.
+- **Realistic Darkness** (on by default; on the new Night and Darkness screen, opened from Extra Features): places without light are really dark, so light is something to plan for and carry. Based on More Darkness and Realistic Dark (see [licences/NIGHT.md](licences/NIGHT.md)).
+  - Caves without a lamp are pitch black. Nights follow the moon: a full moon high in the sky lights the land in silver blue, and a night without a moon has only starlight.
+  - **Eye Adaptation**: in the dark, what is within about eight blocks slowly appears, faint and without colour. Eyes adapt gently both ways, like the auto exposure of newer games, and coming back into the light dazzles a little.
+  - Whatever is dark in view, even a cave seen from the surface by day, is blurred, noisy, and nearly without colour. As in Realistic Dark, each spot is judged by its own brightness and that right around it, wherever the player stands. Blur, noise and loss of colour grow evenly as it gets darker, so there is no visible edge between light and dark.
+  - Lamplight is tone-mapped: it keeps its colour next to the lamp instead of ending in a flat yellow patch, and fades out softly at its far end.
+  - **Darkest Colour** is what the darkest dark looks like: Black (the default), Eigengrau (22, 22, 29), the dark grey eyes see without light, or End Void (18, 14, 24), the colour of the End's sky. **Dark Noise**, a fine grain that shimmers in place, goes down to off. Water, lamps and moonlit land keep their colour. In daylight only spots with next to no light are affected, so the land, forests and shade stay in full colour while caves in the distance are still dark and noisy. Haze in front of a dark place is taken into account, so an overhang far away has the same darkness as one near by. The sky seen from inside a cave looks as it does outside.
+  - **Eerie Mist** (on by default): a thin mist that drifts slowly through dark places. It has no light of its own and only shows what hangs in the air around it: warm around a torch, bluish under the moon, and nothing at all in a black cave. Daylight and well lit places stay clear.
+  - Lamps, lava and flames in front of the eyes no longer make the dark around them darker: eyes get used to daylight, not to a lamp in a cave.
+  - Void fog works together with all of this: deep down it closes in slowly, is black, and swallows noise, mist and the glow of lamps instead of lying behind them. As in 1.6.4, there is none in Creative mode.
+  - **Murky Water**: sight under water is short and grows as the eyes get used to it. It is shorter in swamps, and longer with Respiration or a water breathing potion.
+  - **Starlight** and **Cave Light** set how light moonless nights and caves are at least. The End has a faint glow of its own, so that the dragon can be fought. **Dark Nether** and **Dark End** leave those two as they were when off.
+  - The game's Brightness setting makes lit places lighter, but never lights up the dark. Night vision and lightning work as before.
+  - Only what is seen changes: light levels, mob spawning, saves and multiplayer are the same.
+  - Eye Adaptation, noise, blur and eigengrau need OpenGL 3.0 and are left out without it.
+- Monster Spawners have a faint glow (part of Coloured Light) and Blazes light what is right around them (part of Dynamic Lights). Both are only drawn: the light level stays 0, so mobs spawn as before, and the glow is too faint to look like a safe place. A spawner's glow doesn't shine through walls.
+- **Debugging Settings** (opened from Extra Features), with **F1 Hides Darkness** (off by default): on, F1 also takes away the dark edges of the view, as in 1.6.4.
+- **Night Sky** (on by default, same screen): the moon goes round the world once every eight days, so its phase and the time it rises belong together. It is amber near the horizon and silver blue high up. There are thousands of coloured stars and a Milky Way, which dim slightly near bright lamps. Based on StellarView.
+
+### Changed
+- Dynamic Lights are now on (Fancy) for new installations. An existing setting is kept.
+- The arm, the held item and the crosshair are hidden while zooming, and there is no crosshair in third person.
+- F1 hides the HUD but no longer the dark edges of the view.
+- Dynamic Lights are 15% dimmer and reach 6.5 blocks instead of 7.75, so a held torch doesn't outshine a placed one. Where the two meet, the colour of the light that stands in the world counts for more. Fewer sections are built again when a light moves.
+- The game no longer asks the graphics driver for the camera, the fog and errors many times a frame, which made it wait for most of each frame. It remembers the first two itself (`SceneState`) and asks for errors twice a second, so an error can't flood the log any more. Nothing looks different.
+- On the Extra Features screen, Coloured Light and Colour Strength now come first, followed by Dynamic Lights.
+
 ## v0.0.9: Coloured Light Update (2026-12-22)
 
 Coloured light, and faster land, with ideas from Minecraft: Silver Edition (MIT licence, see [licences/SILVER.md](licences/SILVER.md)). Building and drawing the land was already covered by the Celeritas renderer, so the land work is about making, loading, saving and sending it. Worlds are the same as before: the same seed gives the same land. In the same 25-second flight (average of three runs each), v0.0.8 ran at 3545 FPS with a 1% low of 1260, and this version at 3789 FPS with a 1% low of 1440.

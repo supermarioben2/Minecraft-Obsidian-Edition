@@ -4,6 +4,21 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.11
+
+Each fix was tested against the build before it.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-7508, MC-51752 | `Chunk.generateHeightMap` and `generateSkylightMap` began one block too low and missed the top layer of the highest section (height 15, 31, 47, 63 and so on). Sky light came through a roof there | Both begin at the top layer. Land that is still being generated keeps the old start, so worlds come out the same from their seed: 1,024 chunks were compared | Later versions |
+| MC-6932, MC-41825, MC-105248 | Lit TNT, blocks in minecarts and wet wolves were black in the dark: the light map darkened them, and their own brightness did so again | They are drawn at full brightness, and only the light map darkens them (from VintageFix) | Later versions for MC-6932, not checked for the others |
+| MC-10135 | Arrows stuck in a player set the lights up again while the view was turned, so everything drawn after them was shaded from another side. The dragon's healing beam and the dying dragon did the same | Lighting is only switched off and on (from VintageFix) | 1.15 for arrows, not checked for the dragon |
+| MC-14946 | Horses, boats and pigs only moved once the server had answered | The rider's game moves them, and the server checks each move (`Riding`, from Silver Edition). Both sides need this version | Not checked |
+| MC-669 | In Creative, the hand moved when a block couldn't be placed | It only moves when something happened | 1.9 |
+| No report | Water running down into a big cave froze the game for 141 to 557 ms | The sky light it changes is worked out a little each frame | Not checked |
+| No report | Landing from a jump played two step sounds on top of each other | One sound for each landing | Not checked |
+| No report | Completing a name in chat listed every match. 5,000 names froze the game for 63 ms | At most 100 are listed (from VintageFix) | Not checked |
+
 ## v0.0.9
 
 Each fix was tested against v0.0.8.
@@ -45,8 +60,9 @@ The ideas for these fixes come from Minecraft Silver Edition (MIT licence). The 
 ### Falling blocks landing
 
 - `RenderFallingSand` stopped drawing a falling block as soon as its block arrived. The chunk is only redrawn with the block later: in the same frame within 16 blocks, otherwise two chunks a frame, nearest first. The server may also remove the falling block before its block arrives.
-- `LandingBlocks` keeps drawing the falling block until its chunk has been rebuilt after the block arrived. `WorldRenderer.builds` counts rebuilds, so a chunk that keeps changing doesn't keep it drawn. It gives up after a second, or after half a second if the block never arrives. If the block would break into an item (on a torch, say), it lets go at once. A removed falling block is drawn with the other entities (`RenderGlobal.renderEntities`).
-- While the landed block fills its space, the falling block is lit from the space above. That space has no light inside it.
+- `LandingBlocks` keeps drawing the falling block until its chunk has been rebuilt after the block arrived. `WorldRenderer.builds` (with Celeritas `RenderSection.startRebuild` and `getRebuildShown`) counts rebuilds, so a chunk that keeps changing doesn't keep it drawn. It gives up after a second, or after half a second if the block never arrives. If the block would break into an item (on a torch, say), it lets go at once. A removed falling block is drawn with the other entities (`RenderGlobal.renderEntities`).
+- While the landed block fills its space, the falling block is lit from its brightest side (`LandingBlocks.brightestSide`), as that space has no light inside it. The space above is filled too in a column.
+- With Celeritas, the check first compared frame numbers. Celeritas only changes those when its render lists change, so while the camera stood still the rebuild was never noticed, and the falling block stayed for the full second, flickering over the landed one. Rebuilds now have numbers of their own.
 
 ### Server effects
 

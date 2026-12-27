@@ -2,6 +2,55 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.11: Quality of Life Update (2026-12-26)
+
+Settings that explain themselves, looks and animations of Alpha and Beta, riding without delay in multiplayer, and fewer stutters. In the same 25-second flight (average of three runs each on the same day), v0.0.10 ran at 5730 FPS with a 1% low of 1745, and this version at 5901 FPS with a 1% low of 1884. The 0.1% low rose from 633 to 765.
+
+### Added
+- **A search box in Video Settings.** It finds the settings of every page by name, and they can be changed right in the results. Words can be in any order, and other common names work too ("fps limit", "gamma", "vsync", "color").
+- **A search box in Controls.** It finds a control by its action ("jump") or by its key ("w", "space", "left click"). A key that matches exactly comes first. The idea comes from the mod Controlling (see [licences/MENUS.md](licences/MENUS.md)).
+- **Descriptions in Video Settings.** Rest the mouse on a setting for a moment to read what it changes and what each of its values means. The value chosen now is yellow, and a greyed-out setting also tells what it needs, such as "Needs Realistic Darkness". They work in search results too.
+- **Descriptions of enchantments.** Enchanted books and gear tell below the name of each enchantment what it does, for all 22 of them. With more than three enchantments on one item, hold Shift to read them. The idea comes from the mod Enchantment Descriptions (see [licences/MENUS.md](licences/MENUS.md)). Searching in the Creative inventory works as before.
+- **Animations and looks of Alpha and Beta**, based on the mod OSECA (see [licences/OSECA.md](licences/OSECA.md)). Each has a setting under Video Settings, Visuals. Only what you see changes: mining, fighting and what other players see stay the same.
+  - **Swing Speeds:** the arm swings slower, in 8 ticks instead of 6. The new screen sets the speed for swords, tools, blocks and everything else, for the time with Haste or Mining Fatigue, for everything at once, and for every single item. Higher is slower, and 0 turns the swing off.
+  - **Arm Sway** (off): the hand no longer lags behind when looking around.
+  - **Collision Bobbing** (off): the view no longer shifts while walking without getting anywhere. In 1.6.4 this happens when sneaking at an edge.
+  - **Vertical Bobbing** (on): the view tips when jumping and falling. 1.6.4 already did this; now it can be turned off by itself.
+  - **Old Tooltips** (on): plain see-through boxes instead of the purple border, for items, enchantments and the descriptions in the settings.
+
+### Changed
+- **Video Settings are sorted anew**, so nearly everything is on its first page or one page further:
+  - First page: Render Distance, GUI Scale, Fullscreen and Show FPS, then the sections, Menu Background and Font.
+  - **Visuals:** graphics, clouds, FPS limit (Performance), VSync, particles, view bobbing, zoom, server textures and 3D anaglyph.
+  - **Lighting:** brightness, smooth and chunk lighting, dynamic and coloured lights, and everything from the old Night and Darkness screen. Debugging Settings opens from here.
+  - **Optimisation:** the renderer and everything else about speed, now with Advanced OpenGL.
+  - The Extra Features and Night and Darkness screens are gone. All settings keep their values.
+- Long item tooltips no longer run off the top or left edge of the screen, and the name box of the anvil no longer shows through them.
+- Changes made with a slider in Video Settings are also saved when the screen is closed with Esc.
+- **Far fewer stutters**, based on Silver Edition 1.12 (see [licences/SILVER.md](licences/SILVER.md)). In the same 25-second flight (two runs each), the 1% low rose from about 1795 to 2050 FPS and the 0.1% low from about 656 to 930. The average stayed about the same.
+  - Sounds no longer hold the game up the first time they play (up to 69 ms before, 2 ms now). The sound system runs on a thread of its own (`SoundCalls`).
+  - Pictures of mobs, armour, menus, weather and effects load with the world instead of the first time they are seen (`EarlyPictures`).
+  - Land is handed to the threads that build it much faster (`CeleritasSection`). On a fast flight over new land at Far, frames over 2.5 ms went from 198 to about 35.
+  - Water that runs down into a big cave no longer freezes the game (141 to 557 ms before, about 5 ms now). The sky light it changes is worked out a little each frame.
+- **Riding in multiplayer without the delay.** Horses, boats and pigs answer at once, however far away the server is, and stay closer to where the server has them. Minecarts glide more smoothly. The server checks every move and puts the mount back if it can't be right. Both the game and the server (or the host of a LAN world) need this version; with an older one on either side, riding works as it did before. Adapted from Silver Edition.
+- **Less throwaway memory**, after a study of VintageFix (see [licences/VINTAGEFIX.md](licences/VINTAGEFIX.md)). While flying, the game makes about 70% less of it, so Java stops to clean up less often. With 4 GB, as three flights each, the average rose from about 5710 to 6150 FPS and the 1% low from 1965 to 2095. The 0.1% low fell from about 850 to 805, and the longest frame went from about 10.7 to 8.5 ms.
+  - The terrain renderer no longer works out and sends the age of every piece of land in each frame. Only a fade-in effect that this game leaves out used it.
+  - Pictures use as much memory as they need while loading, not 16 MB each. Loading all resources again takes 55 MB instead of 264 MB.
+  - Names of mobs are no longer looked up and searched for colours in every frame. Dinnerbone and Grumm still work.
+  - The list of chunks around players is only made anew when a player enters another one.
+  - Looking whether a file exists no longer opens it and leaves it open.
+
+### Fixed
+- **Sand, gravel and anvils no longer flicker or turn black for a second after landing.** The falling block was still drawn over the landed one, most of all while the player stood still. It happened with the Celeritas renderer only, since v0.0.8.
+- **Light no longer shines through the corners of walls made of TNT or glowstone.** A torch behind such a corner lit up the floor and walls inside, though the light itself never got in. It happened with the Celeritas chunk lighting only, since v0.0.8. The game's own smooth lighting was always right, and light levels and mob spawning were never affected.
+- **Closed rooms no longer fill with daylight when their roof is at certain heights.** With the roof on the top layer of a 16-block section (height 15, 31, 47, 63 and so on) and nothing higher in the chunk, the game could miss it after many blocks changed at once, or when light reached an empty part of the chunk. The bug is in the original game. New worlds still come out the same from their seed.
+- Landing from a jump makes one step sound, and the next footstep no longer overlaps with it.
+- In Creative, the hand no longer moves when right-clicking where a block can't go.
+- Switching to fullscreen no longer lists all resolutions of the screen first, which could make other programs stall. Only macOS needs that list.
+- **Lit TNT, blocks in minecarts and wet wolves are no longer black in dark places.** They were darkened twice (from VintageFix).
+- Arrows stuck in a player, the healing beam of the Ender Dragon and the dying dragon no longer turn the shading of what is drawn after them (from VintageFix).
+- Completing a name in chat on a big server lists at most 100 names. 5,000 names froze the game for 63 ms (from VintageFix).
+
 ## v0.0.10: Realistic Darkness Update (2026-12-25)
 
 Real darkness, a new night sky and lights that work together. In the same 25-second flight (average of three runs each), v0.0.9 ran at 3840 FPS with a 1% low of 1428, and this version, with all of it on, at 5721 FPS with a 1% low of 1607.

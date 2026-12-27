@@ -30,7 +30,7 @@ Angelica's HUD caching is under a different licence (CC-BY-NC-SA 4.0) and is not
 | Custom fonts and text smoothing (Angelica 2.0.0-alpha25) | `FontProviderCustom`, `FontStrategist`, `FontConfig`, `FontConfigScreen`, `fontFilter.vsh`/`.fsh` | `CustomFont`, `FontSettings`, `TextSmoother`, `GuiFontSettings`, `GuiFontStyle`, `TextBatcher`, `FontRenderer` |
 | Dynamic lights | `DynamicLights`, `ChunkRebuildManager`, `AdaptiveTickCalculator`, mixins on `Entity`, `EntityCreeper`, `EntityTNTPrimed`, `World`, `EntityRenderer` | `DynamicLights`, `WorldClient`, `RenderGlobal`, `CeleritasWorldSlice`, `CeleritasMeshTask`, `CeleritasBuildContext` |
 | Zoom key | `Zoom`, `MixinEntityRenderer_Zoom`, `MixinMinecraft_Zoom`, `MixinMouseFilter` | `Zoom`, `EntityRenderer`, `Minecraft`, `MouseFilter`, `GuiControls` |
-| Options for the above | `SodiumGameOptions`, `SodiumGameOptionPages` | `GameSettings`, `EnumOptions`, `GuiOptimisationSettings`, `GuiVideoSettings` |
+| Options for the above | `SodiumGameOptions`, `SodiumGameOptionPages` | `GameSettings`, `EnumOptions`, `GuiVideoSettings` |
 
 Most features come from the newest Angelica. Where the newest version needs Angelica's own OpenGL layer (GLSM, from
 Angelica 2.1.0 on), the port follows Angelica 2.0.0-alpha25, the last release before it. The cloud renderer also

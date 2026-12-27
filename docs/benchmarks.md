@@ -40,7 +40,7 @@ The report holds no names, folders or addresses. It does hold the graphics card'
 
 ## The FPS display
 
-**Options > Video Settings > Optimisation > Show FPS**. It is off by default.
+**Options > Video Settings > Show FPS**. It is off by default.
 
 | Setting | Shows |
 | --- | --- |
@@ -64,7 +64,7 @@ The display hides itself while the debug screen (F3) is open, which shows its ow
 | `NetClientHandler`, `MemoryConnection`, `TcpConnection` | Time the server's messages (only on the game's own thread) |
 | `EntityRenderer`, `WorldRenderer` | Time and count chunk rebuilds |
 | `GuiIngame` | Draws the FPS display |
-| `GameSettings`, `EnumOptions`, `GuiVideoSettings` | The Show FPS setting, saved as `fpsDisplay` in `options.txt`. Video Settings now has eight rows, 22 pixels apart instead of 24, so the last row stays above Done on the smallest screens |
+| `GameSettings`, `EnumOptions`, `GuiVideoSettings` | The Show FPS setting, saved as `fpsDisplay` in `options.txt`. |
 
 When no benchmark records, the timing calls do nothing. In tests, the frame rate with the recorder and the display off was the same as without them.
 

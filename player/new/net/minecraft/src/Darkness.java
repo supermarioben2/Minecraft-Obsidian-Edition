@@ -9,7 +9,6 @@ package net.minecraft.src;
  * by themselves. Only what is seen changes: light levels, mobs and the server are as they were.
  */
 final class Darkness {
-	private static final float TORCH_BOOST = 1.5F;
 	private static float open = 1.0F, openBefore = 1.0F;
 	private static float daylight = 1.0F;
 	private static float waterLight = 1.0F, waterLightBefore = 1.0F;
@@ -60,16 +59,16 @@ final class Darkness {
 		float moon = NightSky.moonlight(world, 1.0F);
 		float dimSky = world.provider.hasNoSky ? 0.0F : 1.0F + (nightLight(world, 1.0F) - 1.0F) * night;
 		float sun = world.getSunBrightness(1.0F);
-		float gain = 1.0F + 0.45F * EyeEffects.rods();
-		float floor = Math.max(settings.caveBrightness * 0.15F, EyeEffects.darkSight());
+		float gain = 1.0F + LightTuning.EYE_GAIN * EyeEffects.rods();
+		float floor = Math.max(settings.caveBrightness * LightTuning.CAVE_LIGHT, EyeEffects.darkSight());
 		float[] moonColour = NightSky.moonColour(NightSky.moonHeight(world, 1.0F));
 		float moonShare = moon / (moon + 0.05F);
 		float hueRed = 0.7F + (moonColour[0] - 0.7F) * moonShare;
 		float hueGreen = 0.78F + (moonColour[1] - 0.78F) * moonShare;
 		float hueBlue = 1.0F + (moonColour[2] - 1.0F) * moonShare;
 		float hueLight = brightness(hueRed, hueGreen, hueBlue);
-		float hue = night * 0.8F;
-		float stars = world.provider.hasNoSky ? 0.0F : settings.nightBrightness * 0.6F * night * (1.0F - 0.6F * world.getRainStrength(1.0F));
+		float hue = night * LightTuning.MOON_TINT;
+		float stars = world.provider.hasNoSky ? 0.0F : settings.nightBrightness * LightTuning.STARLIGHT * night * (1.0F - 0.6F * world.getRainStrength(1.0F));
 
 		for(int skyLevel = 0; skyLevel < 16; ++skyLevel) {
 			float skyPart = curve(skyLevel) * dimSky;
@@ -86,9 +85,9 @@ final class Darkness {
 			sky[2] += starlight * 1.2F;
 			// the End has no lamps of its own, so a faint glow keeps the dragon's island in sight
 			if(world.provider.dimensionId == 1) {
-				sky[0] += 0.2F;
-				sky[1] += 0.17F;
-				sky[2] += 0.24F;
+				sky[0] += LightTuning.END_GLOW_RED;
+				sky[1] += LightTuning.END_GLOW_GREEN;
+				sky[2] += LightTuning.END_GLOW_BLUE;
 			}
 
 			// at night the light of the sky has the colour of the moon
@@ -101,11 +100,11 @@ final class Darkness {
 				float blockPart = curve(blockLevel);
 				// the last few steps of lamplight are lifted, so that it fades into the dark instead of ending at an edge
 				float faint = 1.0F - (float)blockLevel / 15.0F;
-				float red = blockPart * table[blockLevel] * (1.0F + 0.8F * faint * faint) * (flicker * 0.1F + 1.5F);
+				float red = blockPart * table[blockLevel] * (1.0F + LightTuning.LAMP_FADE * faint * faint) * (flicker * 0.1F + 1.5F);
 				least = 0.4F * blockPart;
 				float green = red * ((red * (1.0F - least) + least) * (1.0F - least) + least);
 				float blue = red * (red * red * (1.0F - least) + least);
-				float scale = TORCH_BOOST * gain * (world.provider.dimensionId == 1 ? 0.75F : 1.0F);
+				float scale = LightTuning.LAMP_BRIGHTNESS * gain * (world.provider.dimensionId == 1 ? 0.75F : 1.0F);
 				// lamps are brighter than the light map can hold: rolled off towards its limit they keep their colour instead of ending in a flat patch
 				scale *= rollOff(red * scale);
 				red = red * scale + sky[0];
@@ -179,15 +178,15 @@ final class Darkness {
 		openBefore = open;
 		waterLightBefore = waterLight;
 		waterEndBefore = waterEnd;
-		open += (sky - open) * (fresh ? 1.0F : 0.08F);
+		open += (sky - open) * (fresh ? 1.0F : LightTuning.CAVE_SPEED);
 		float outside = Math.max(0.0F, Math.min(1.0F, (float)(skyLevel - 7) / 4.0F));
-		daylight += (outside - daylight) * (fresh ? 1.0F : 0.05F);
+		daylight += (outside - daylight) * (fresh ? 1.0F : LightTuning.DAYLIGHT_SPEED);
 		daylight = Math.abs(outside - daylight) < 0.01F ? outside : daylight;
 		waterLight += (light - waterLight) * (fresh ? 1.0F : 0.15F);
 		depthBefore = depth;
 		boolean creative = viewer instanceof EntityPlayer && ((EntityPlayer)viewer).capabilities.isCreativeMode;
 		float deep = creative || !world.provider.getWorldHasVoidParticles() ? 1.2F : Math.max(0.0F, Math.min(1.2F, (float)skyLevel / 16.0F + (float)(viewer.posY + 4.0D) / 32.0F));
-		depth += (deep - depth) * (fresh ? 1.0F : 0.05F);
+		depth += (deep - depth) * (fresh ? 1.0F : LightTuning.VOID_FOG_SPEED);
 		if(!viewer.isInsideOfMaterial(Material.water)) {
 			underWater = 0;
 			return;
@@ -196,7 +195,7 @@ final class Darkness {
 		float seconds = (float)underWater++ / 20.0F;
 		float used = seconds < 5.0F ? seconds * 0.12F : Math.min(1.0F, 0.6F + (seconds - 5.0F) * 0.016F);
 		float murk = (murk(world, x, z) + murk(world, x + 4, z + 4) + murk(world, x - 4, z + 4) + murk(world, x + 4, z - 4) + murk(world, x - 4, z - 4)) / 5.0F;
-		float end = 10.0F + 14.0F * used;
+		float end = LightTuning.WATER_SIGHT + LightTuning.WATER_SIGHT_GROWTH * used;
 		end += (3.0F + 2.0F * used - end) * murk;
 		end *= 1.0F + 0.3F * (float)EnchantmentHelper.getRespiration(viewer);
 		if(viewer.isPotionActive(Potion.waterBreathing)) {
@@ -212,7 +211,7 @@ final class Darkness {
 
 	/** How much void fog there is where the player stands, 0 to 1. */
 	static float voidFog(World world, float partialTicks) {
-		return isOn(world) ? Math.max(0.0F, Math.min(1.0F, (1.0F - depthBefore - (depth - depthBefore) * partialTicks) / 0.35F)) : 0.0F;
+		return isOn(world) ? Math.max(0.0F, Math.min(1.0F, (1.0F - depthBefore - (depth - depthBefore) * partialTicks) / LightTuning.VOID_FOG_ONSET)) : 0.0F;
 	}
 
 	/** Where the fog ends, given where it would without void fog. Deep down it ends where it does in 1.6.4. */
@@ -223,7 +222,7 @@ final class Darkness {
 		}
 
 		float light = depthBefore + (depth - depthBefore) * partialTicks;
-		return Math.min(end, end + (Math.max(5.0F, 100.0F * light * light) - end) * share);
+		return Math.min(end, end + (Math.max(LightTuning.VOID_FOG_NEAREST, 100.0F * light * light) - end) * share);
 	}
 
 	private static float murk(World world, int x, int z) {
@@ -249,7 +248,7 @@ final class Darkness {
 			return 1.0F;
 		}
 
-		return 1.0F + (0.3F + 0.7F * nightLight(world, partialTicks) - 1.0F) * night(world, partialTicks);
+		return 1.0F + (LightTuning.NIGHT_FOG + (1.0F - LightTuning.NIGHT_FOG) * nightLight(world, partialTicks) - 1.0F) * night(world, partialTicks);
 	}
 
 	/** Whether the fog over land has the colour it has under the open sky, wherever the player stands: the sky seen from a cave is that of outside. */
@@ -259,6 +258,6 @@ final class Darkness {
 
 	/** How much of that fog there is over what gets no light of the sky, so that the far end of a cave doesn't glow. */
 	static float caveFog(World world, boolean inWater, float partialTicks) {
-		return !ownsFog(world, inWater) || world.lastLightningBolt > 0 ? 1.0F : 0.03F + 0.97F * (openBefore + (open - openBefore) * partialTicks);
+		return !ownsFog(world, inWater) || world.lastLightningBolt > 0 ? 1.0F : LightTuning.CAVE_FOG + (1.0F - LightTuning.CAVE_FOG) * (openBefore + (open - openBefore) * partialTicks);
 	}
 }

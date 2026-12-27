@@ -1,5 +1,5 @@
 {
- "version": "v0.0.10",
+ "version": "v0.0.11",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -1948,7 +1948,7 @@
   },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
-   "after": "25f7bc9798aa61f8aa886d7f0f8cb03ad7b27c8c37b18f576823efbe4deff1db",
+   "after": "6dd59048cf6ef99c6fd5bea4aa82aae73df59621d6a09e4efa8b9a74c1c65c55",
    "edits": [
     {
      "line": 16,
@@ -1967,30 +1967,97 @@
      ]
     },
     {
-     "line": 106,
-     "count": 1,
-     "check": "b00ae8b29c23d52c",
+     "line": 105,
+     "count": 2,
+     "check": "dda5017894c56875",
      "write": [
-      "\t\t\t\t\t// Obsidian Edition: steps over sections of nothing but air at once\n\t\t\t\t\t",
+      "\t\t\t\t// Obsidian Edition: var4 is one above the block looked at. The original began one lower and missed the top layer\n\t\t\t\t// of the highest section, so sky light came through a roof there.\n",
+      [
+       0,
+       28
+      ],
+      [
+       32,
+       59
+      ],
+      "// Obsidian Edition: steps over sections of nothing but air at once\n\t\t\t\t\t",
       [
        3862,
        3909,
        "file"
       ],
-      "var4 - 1 >> 4];\n\t\t\t\t\tif(var6 == null || var6.isEmpty()) {\n\t\t\t\t\t\tvar4 = (var4 - 1 & -16) + 1;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\n",
+      "var4 - 1 >> 4];\n\t\t\t\t\tif(var6 == null || var6.isEmpty()) {\n\t\t\t\t\t\tvar4 = (var4 - 1 & -16) + 1;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\n\t\t\t\t\t",
       [
-       0,
-       16
+       59,
+       70
       ],
       "var6.getExtBlockID",
       [
-       31,
-       46
+       85,
+       100
       ],
       " & 15",
       [
-       46,
-       54
+       100,
+       108
+      ]
+     ]
+    },
+    {
+     "line": 124,
+     "count": 0,
+     "check": "df48572061a8c6c0",
+     "write": [
+      "\t\t// Obsidian Edition: with the top layer of the highest section, as in ",
+      [
+       2631,
+       2648,
+       "file"
+      ],
+      ". New land leaves it out as the\n\t\t// original did, so that worlds still come out the same from their seed.\n\t\t",
+      [
+       5146,
+       5171,
+       "file"
+      ],
+      "isRemote || ",
+      [
+       20924,
+       20948,
+       "file"
+      ],
+      "? var1 + 16 : var1 + 16 - 1;"
+     ]
+    },
+    {
+     "line": 129,
+     "count": 1,
+     "check": "9567cff68ccf1ebd",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "var7",
+      [
+       28,
+       49
+      ]
+     ]
+    },
+    {
+     "line": 228,
+     "count": 1,
+     "check": "bda8cb9a853a0ba1",
+     "write": [
+      [
+       0,
+       18
+      ],
+      "checkSkyLight(",
+      [
+       54,
+       72
       ]
      ]
     },
@@ -2788,6 +2855,47 @@
     }
    ]
   },
+  "net/minecraft/src/DefaultResourcePack.java": {
+   "before": "3b9188ffe33988bd4b739818b56a06f1b86853314c37cd29504f01096880d466",
+   "after": "7267576884cd9a30c0c2c054bf31ae844469d6341309859ab8dc7672ff3c112f",
+   "edits": [
+    {
+     "line": 47,
+     "count": 1,
+     "check": "a0d0ffa06bafa09a",
+     "write": [
+      "\t\t// Obsidian Edition: only looks. The original opened the file each time and never closed it.\n",
+      [
+       0,
+       9
+      ],
+      [
+       1096,
+       1133,
+       "file"
+      ],
+      [
+       1141,
+       1165,
+       "file"
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       989,
+       1007,
+       "file"
+      ],
+      [
+       36,
+       85
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/EffectRenderer.java": {
    "before": "2c2057c400604626e458780be2bf77147f6365a48e737ae6805bbefe21ec6e66",
    "after": "a568438c4210a5d0c7cd96b63cc8db13a79165f562386b64781391b79cd1f53e",
@@ -2946,8 +3054,28 @@
   },
   "net/minecraft/src/Entity.java": {
    "before": "da0a1f3270144351cd5422fbbb037c4578f257e679fe217ecf82d4edd1739e56",
-   "after": "0507dda139b2814e6403a929c51137acfd53625d72ce1c3f6b3072c843972f3a",
+   "after": "fabc367fa347550a7e05dbf9526785a7e997fd88b1ebf4fc12d4e6d866b439bb",
    "edits": [
+    {
+     "line": 46,
+     "count": 0,
+     "check": "6d811cd3343b19c0",
+     "write": [
+      "\t/** Riding: on the server, what it knows of the rider's game moving this, or null until it has (Riding). */\n\tRiding.Reins reins;\n\t/** Landing sounds: how many moves in a row began off the ground. */\n\tprivate int movesInAir;\n\t/** Landing sounds: this landing hurt, which has a louder step sound of its own ",
+      [
+       40091,
+       40108,
+       "file"
+      ],
+      ".fall). */\n\t",
+      [
+       1048,
+       1066,
+       "file"
+      ],
+      "landingHeard;"
+     ]
+    },
     {
      "line": 64,
      "count": 0,
@@ -2962,6 +3090,98 @@
      "check": "94a4ae977c6612fd",
      "write": [
       "\t// Smooth single player: a position from the server, waiting for this entity's update on the client.\n\tprivate boolean serverMoveWaiting;\n\tprivate double serverMoveX;\n\tprivate double serverMoveY;\n\tprivate double serverMoveZ;\n\tprivate float serverMoveYaw;\n\tprivate float serverMovePitch;"
+     ]
+    },
+    {
+     "line": 326,
+     "count": 0,
+     "check": "701afb412f54c380",
+     "write": [
+      "\t\t// Landing sounds: on a server, the player's game says it stands on the ground one move after the move that got it there.\n\t\tboolean justLanded ",
+      [
+       9996,
+       10020,
+       "file"
+      ],
+      "movesInAir >= 5;\n\t\tthis.movesInAir = this.onGround ? 0 : this.movesInAir + 1;\n\t\tif(this.movesInAir == 1) {\n\t\t\tthis.landingHeard = false;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 513,
+     "count": 1,
+     "check": "01b287a08df82d2a",
+     "write": [
+      "\t\t\t// Riding: whether a move made by the rider's game was a landing can only be told afterwards.\n\t\t\tif(this.reins == null || !this.reins.moving) {\n\t",
+      [
+       0,
+       45
+      ],
+      "\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 547,
+     "count": 1,
+     "check": "eded60424f93e597",
+     "write": [
+      "\t\t\t\t// Landing sounds: a player who lands from a jump makes one step sound, then goes a whole stride before the next.\n\t\t\t\t// The ground just below used to count while still in the air, so two or three steps sounded over each other.\n\t\t\t\t// Five moves in the air is a jump; stairs and single blocks take less and keep their ordinary steps.\n\t\t\t\t// (Idea from Minecraft Silver Edition, MIT licence.)\n\t\t\t\tboolean inJump = ",
+      [
+       10036,
+       10064,
+       "file"
+      ],
+      " && this.movesInAir >= 5 ",
+      [
+       7107,
+       7127,
+       "file"
+      ],
+      " && ",
+      [
+       15691,
+       15720,
+       "file"
+      ],
+      ";\n\t\t\t\tjustLanded = ",
+      [
+       10036,
+       10064,
+       "file"
+      ],
+      " && justLanded || inJump && this.onGround;\n",
+      [
+       0,
+       7
+      ],
+      "justLanded ",
+      [
+       16152,
+       16178,
+       "file"
+      ],
+      "movesInAir = 0;\n\t\t\t\t\t",
+      [
+       15905,
+       15950,
+       "file"
+      ],
+      [
+       16198,
+       16235,
+       "file"
+      ],
+      ");\n\t\t\t\t\t",
+      [
+       16173,
+       16245,
+       "file"
+      ],
+      "}\n\n\t\t\t\tif(var32 > 0 && (justLanded ? !this.landingHeard : !inJump && ",
+      [
+       7,
+       71
+      ],
+      ")) {"
      ]
     },
     {
@@ -3213,6 +3433,81 @@
     }
    ]
   },
+  "net/minecraft/src/EntityAIControlledByPlayer.java": {
+   "before": "2b88ed71b1e07403e4df51dee81507dc3011ae462090d221119abb0f152657c1",
+   "after": "c4fa564046814e48a02b37169111b5dc80ff526edc40501e09416c1cd5141d37",
+   "edits": [
+    {
+     "line": 108,
+     "count": 1,
+     "check": "940d45d1848030a1",
+     "write": [
+      [
+       0,
+       306
+      ],
+      " && !Riding.isMovedByRider",
+      [
+       1222,
+       1238,
+       "file"
+      ],
+      ")) {"
+     ]
+    },
+    {
+     "line": 113,
+     "count": 1,
+     "check": "8128f2d1ac6a011f",
+     "write": [
+      "\t\t// Riding: in the rider's game this only steers. The carrot wears off on the server.\n",
+      [
+       0,
+       5
+      ],
+      "!",
+      [
+       2026,
+       2051,
+       "file"
+      ],
+      "isRemote && ",
+      [
+       5,
+       157
+      ]
+     ]
+    },
+    {
+     "line": 139,
+     "count": 1,
+     "check": "5a91c37a1b10b9df",
+     "write": [
+      "\t\t// Riding: the rider's game and the server must come to the same boost, so it is drawn from what both know.\n\t\tItemStack var1 = (",
+      [
+       869,
+       913,
+       "file"
+      ],
+      ").getHeldItem();\n",
+      [
+       0,
+       27
+      ],
+      "(new java.util.Random((long)",
+      [
+       27,
+       43
+      ],
+      "entityId * 31L + (long)(var1 == null ? 0 : var1.getItemDamage()))",
+      [
+       50,
+       71
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/EntityAICreeperSwell.java": {
    "before": "9d8f1b3110df2fa626f60465a2b1934d6ec9d1cb96dc4e75e267876d71858343",
    "after": "2cce5384e3d9cfaa200d5a7c6efc7ff0791c22a9644e268a08c51e2921699abb",
@@ -3359,8 +3654,16 @@
   },
   "net/minecraft/src/EntityBoat.java": {
    "before": "2b05d7fe01c9bf3867d9ada3fd593c3c8ee3a2850dac146acf08cafaee6b550e",
-   "after": "44ae884a3af5eb7b0ba05fa69d9a616257333561c20ad7a87f7e3ef78a0b4980",
+   "after": "ea1e5fd95849eb71086f7d59136c3f49dea6128297607c71b714f310cebb4bfd",
    "edits": [
+    {
+     "line": 16,
+     "count": 0,
+     "check": "372eada6fd0c86a3",
+     "write": [
+      "\t/** Riding: in the rider's game, it has just run into something hard. */\n\tboolean crashedHere;"
+     ]
+    },
     {
      "line": 37,
      "count": 0,
@@ -3374,19 +3677,246 @@
       ],
       "return null;\n\t\t}\n"
      ]
+    },
+    {
+     "line": 209,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t} else if(Riding.isMovedByRider(this)) {\n\t\t\tRiding.passOnPushes(this);\n\t\t\tthis.touchSurroundings();"
+     ]
+    },
+    {
+     "line": 210,
+     "count": 0,
+     "check": "f8d53b5a773eaa29",
+     "write": [
+      "\t\t\t",
+      [
+       2610,
+       2643,
+       "file"
+      ],
+      "0;\n\t\t\tthis.crashedHere = false;"
+     ]
+    },
+    {
+     "line": 259,
+     "count": 12,
+     "check": "702e8a9e90c5addf",
+     "write": [
+      [
+       51,
+       60
+      ],
+      "crash();"
+     ]
+    },
+    {
+     "line": 297,
+     "count": 9,
+     "check": "410afeb66a0995e1",
+     "write": [
+      "\t\t\t\tthis.touchSurroundings();\n\t\t\t}\n\t\t}\n\t}\n\n\t/** On the server, every tick: pushes other boats, clears snow and lily pads out of the way, and lets go of a dead rider. */\n\tprivate void touchSurroundings() {\n",
+      [
+       2,
+       136
+      ],
+      [
+       138,
+       149
+      ],
+      [
+       151,
+       193
+      ],
+      [
+       195,
+       250
+      ],
+      [
+       252,
+       293
+      ],
+      [
+       295,
+       393
+      ],
+      [
+       395,
+       428
+      ]
+     ]
+    },
+    {
+     "line": 307,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\t\t\t}\n\t\t}"
+     ]
+    },
+    {
+     "line": 308,
+     "count": 3,
+     "check": "1b60ade8b1a3b22d",
+     "write": [
+      [
+       2,
+       41
+      ],
+      [
+       43,
+       135
+      ],
+      [
+       137,
+       222
+      ]
+     ]
+    },
+    {
+     "line": 312,
+     "count": 9,
+     "check": "2fdb3c948793b522",
+     "write": [
+      [
+       2,
+       50
+      ],
+      [
+       52,
+       108
+      ],
+      [
+       110,
+       177
+      ],
+      [
+       179,
+       218
+      ],
+      [
+       220,
+       270
+      ],
+      [
+       272,
+       327
+      ],
+      [
+       329,
+       383
+      ]
+     ]
+    },
+    {
+     "line": 322,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\t\t\t}\n\t\t}"
+     ]
+    },
+    {
+     "line": 323,
+     "count": 3,
+     "check": "e0f7337e471ca08c",
+     "write": [
+      [
+       2,
+       71
+      ],
+      [
+       73,
+       103
+      ],
+      "}\n\t}"
+     ]
+    },
+    {
+     "line": 327,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** It ran into something hard and breaks. In the game of a rider who moves it, that is only noted for the server (Riding). */\n\tvoid crash() {\n\t\t",
+      [
+       5370,
+       5395,
+       "file"
+      ],
+      ") {\n\t\t\tthis.crashedHere = true;\n\t\t} else if(",
+      [
+       1613,
+       1637,
+       "file"
+      ],
+      "setDead();\n\n\t\t\tint var1;\n\t\t\tfor(var1 = 0; var1 < 3; ++var1) {\n\t\t\t\t",
+      [
+       8271,
+       8330,
+       "file"
+      ],
+      "}\n\n\t\t\tfor(var1 = 0; var1 < 2; ++var1) {\n\t\t\t\t",
+      [
+       8383,
+       8435,
+       "file"
+      ]
+     ]
     }
    ]
   },
   "net/minecraft/src/EntityClientPlayerMP.java": {
    "before": "90bafab0bab599118bcf09f2eef7750599c24980913ea5f312b35f35a8cffe3b",
-   "after": "93d4efcb9e22be897b84196e6d8c1a05ef422edfd8c55b9c17892fed106f4416",
+   "after": "195d82e83a669aba6d5fa1c6317579359ca584d9df89afa72f606e76439be178",
    "edits": [
+    {
+     "line": 33,
+     "count": 0,
+     "check": "cf54b23a32ba1d73",
+     "write": [
+      "\t\t\t\tRiding.sendPlace(this);"
+     ]
+    },
     {
      "line": 112,
      "count": 0,
      "check": "2dbaad75911e1654",
      "write": [
       "\t\t// Obsidian Edition: /benchmark is the game's own command, so it works on any server and is never sent.\n\t\tif(Benchmark.command(this.mc, var1)) {\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 173,
+     "count": 0,
+     "check": "9f9262152245dde1",
+     "write": [
+      "\t\t// Riding: the horse jumps here at once.\n\t\t",
+      [
+       2261,
+       2282,
+       "file"
+      ],
+      "instanceof EntityHorse && Riding.isMovedHere",
+      [
+       2263,
+       2281,
+       "file"
+      ],
+      ")) {\n\t\t\t((EntityHorse)",
+      [
+       2264,
+       2281,
+       "file"
+      ],
+      ").setJumpPower(",
+      [
+       5035,
+       5076,
+       "file"
+      ],
+      ";\n\t\t}\n"
      ]
     }
    ]
@@ -3664,7 +4194,7 @@
   },
   "net/minecraft/src/EntityHorse.java": {
    "before": "fe66ab6677d92d20df707fe558145c7ed8754f4c8120482f3a3faf1870360f43",
-   "after": "f0a668f533070f79c388b1163cabbea8a634bc5eaf5542c7ca28e77fbb58bbc7",
+   "after": "e00c6d8dd5010d9ffbd771309c14d51a01d2f71cabfb7dfd55c079b3ca144fd4",
    "edits": [
     {
      "line": 330,
@@ -3680,6 +4210,38 @@
        51
       ],
       " // MC-28625: was only for a horse without armour"
+     ]
+    },
+    {
+     "line": 894,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tboolean movedByRider = Riding.isMovedByRider(this);\n\t\t\tif(movedByRider) {\n\t\t\t\tRiding.passOnPushes(this);\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 915,
+     "count": 1,
+     "check": "585c074ffee7685e",
+     "write": [
+      "\t\t\tif(movedByRider) {\n\t\t\t\t// Riding: the push of a hit stays until it has been sent to everybody.\n\t",
+      [
+       0,
+       12
+      ],
+      "velocityChanged) {\n\t\t\t\t\tthis.motionX = ",
+      [
+       25422,
+       25442,
+       "file"
+      ],
+      "motionZ = 0.0D;\n\t\t\t\t}\n\t\t\t} else if(!this.",
+      [
+       12,
+       29
+      ],
+      " || Riding.isMovedHere(this)) {"
      ]
     },
     {
@@ -3750,7 +4312,7 @@
   },
   "net/minecraft/src/EntityLivingBase.java": {
    "before": "4a2b59545dfd9ec75e91c012bae5a8289ab65f8639b0836050f10c5685e86bd4",
-   "after": "ecd723276baa0647dce500336bab55900a8a6644ebc580d10a985cda65b41580",
+   "after": "ba3727878a3838cf650e6a679a143d64f52a977ba788df7530c683ff5b412d2b",
    "edits": [
     {
      "line": 13,
@@ -3884,6 +4446,14 @@
      ]
     },
     {
+     "line": 739,
+     "count": 0,
+     "check": "058abfc5c5fcd2ae",
+     "write": [
+      "\t\t\t\tthis.landingHeard = true;"
+     ]
+    },
+    {
      "line": 787,
      "count": 1,
      "check": "8d031031fe73a04f",
@@ -3900,6 +4470,34 @@
        "file"
       ],
       "starve) {"
+     ]
+    },
+    {
+     "line": 848,
+     "count": 1,
+     "check": "5a073909ed446b09",
+     "write": [
+      "\tprotected",
+      [
+       8,
+       40
+      ]
+     ]
+    },
+    {
+     "line": 897,
+     "count": 1,
+     "check": "7209c698b7651202",
+     "write": [
+      [
+       0,
+       22
+      ],
+      " var1 == 0 ? 0.0F :",
+      [
+       22,
+       66
+      ]
      ]
     },
     {
@@ -4022,7 +4620,39 @@
        2797,
        "file"
       ],
-      ") / (float)this.serverHeadYawSteps;\n\t\t}\n\n\t\tif(this.serverHeadYawSteps > 0) {\n\t\t\t--this.serverHeadYawSteps;\n\t\t}\n"
+      ") / (float)this.serverHeadYawSteps;\n\t\t}\n\n\t\tif(this.serverHeadYawSteps > 0) {\n\t\t\t--this.serverHeadYawSteps;\n\t\t}\n\n\t\t// Riding: this player's game moves it. Where the server had it is old news, now and when they get off.\n\t\tboolean movedHere = ",
+      [
+       5614,
+       5640,
+       "file"
+      ],
+      "Riding.isMovedHere(this);\n\t\tif(movedHere) {\n\t\t\t",
+      [
+       42010,
+       42042,
+       "file"
+      ],
+      "0;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1279,
+     "count": 1,
+     "check": "5306a8929cb1e3f8",
+     "write": [
+      [
+       0,
+       33
+      ],
+      " && !movedHere) {"
+     ]
+    },
+    {
+     "line": 1314,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t} else if(movedHere) {\n\t\t\tthis.steerHere();"
      ]
     },
     {
@@ -4036,6 +4666,14 @@
        66
       ],
       "\n\t\t}"
+     ]
+    },
+    {
+     "line": 1347,
+     "count": 0,
+     "check": "d623ac059dc5955b",
+     "write": [
+      "\t}\n\n\t/** Riding: in the rider's game, the steering that the server would do (pigs). */\n\tvoid steerHere() {"
      ]
     },
     {
@@ -4118,7 +4756,7 @@
   },
   "net/minecraft/src/EntityMinecart.java": {
    "before": "8569281ecb4181eed5a8edf00479fa797fed0975465cfae1cfdbb67a57320419",
-   "after": "0f32f1b66fd13e228ef11f85648dacc73c214893bf2549f81281a3c06b04791c",
+   "after": "249bad561244a2915d370076b7841e0598ac04c03506c53864a4022d23eb962a",
    "edits": [
     {
      "line": 279,
@@ -4191,6 +4829,28 @@
       ],
       "var10 - 90.0D);"
      ]
+    },
+    {
+     "line": 715,
+     "count": 1,
+     "check": "2ce45d8f8dd1ac98",
+     "write": [
+      "\t\t// Riding: a cart that the player here rides comes every tick from a server with Riding, so it needs no spare steps.\n",
+      [
+       0,
+       22
+      ],
+      [
+       10312,
+       10343,
+       "file"
+      ],
+      "EntityPlayerSP && Riding.serverHasRiding() ? var9 : ",
+      [
+       22,
+       31
+      ]
+     ]
     }
    ]
   },
@@ -4210,8 +4870,91 @@
   },
   "net/minecraft/src/EntityPig.java": {
    "before": "7821bf08040180965af5514b261ea23bab4e0590cd6da2ffdc9609089334d948",
-   "after": "e10c2a45beec5bb122d0333467600f3da70f1b93161bb103200d10f38ae49339",
+   "after": "3d93ab661c7d5beda7a74530dc9e9653007da23e8e2f5ecf4f6fcda42a9fcfce",
    "edits": [
+    {
+     "line": 4,
+     "count": 0,
+     "check": "60ce875ffce6cca2",
+     "write": [
+      "\t/** Riding: on the server, it runs from what hurt it, and its rider can't steer it. */\n\tprivate boolean panicking;\n\t/** Riding: in the rider's game, it was steered here in the last tick. */\n\tprivate boolean steeredHere;"
+     ]
+    },
+    {
+     "line": 10,
+     "count": 1,
+     "check": "7a5edae19520838a",
+     "write": [
+      [
+       0,
+       54
+      ],
+      " {\n\t\t\tpublic void startExecuting() {\n\t\t\t\tsuper.startExecuting();\n\t\t\t\tEntityPig.this.panicking = true;\n\t\t\t}\n\n\t\t\tpublic void resetTask() {\n\t\t\t\tsuper.resetTask();\n\t\t\t\tEntityPig.this.panicking = false;\n\t\t\t}\n\t\t});"
+     ]
+    },
+    {
+     "line": 33,
+     "count": 0,
+     "check": "136a226943c53894",
+     "write": [
+      "\t\tif(",
+      [
+       3671,
+       3721,
+       "file"
+      ],
+      [
+       3131,
+       3161,
+       "file"
+      ],
+      "17, Float.valueOf(this.panicking ? -1.0F : this.getAIMoveSpeed()));\n\t\t}\n\t}\n\n\t/** Riding: a rider with a carrot on a stick decides where it goes, but not in water or while it panics. */\n\tboolean isSteeredByRider",
+      [
+       4080,
+       4119,
+       "file"
+      ],
+      ".shouldExecute() && ",
+      [
+       1545,
+       1562,
+       "file"
+      ],
+      "getWatchableObjectFloat(17) >= 0.0F && !this.isInWater() && !this.handleLavaMovement();\n\t}\n\n\tvoid steerHere() {\n\t\tthis.setAIMoveSpeed",
+      [
+       3015,
+       3033,
+       "file"
+      ],
+      "getWatchableObjectFloat(17));\n\t\tthis.setMoveForward(0.0F);\n\t\t",
+      [
+       392,
+       417,
+       "file"
+      ],
+      ".updateTask();\n\t\tthis.getJumpHelper().doJump();\n\t\tthis.steeredHere = true;\n\t}\n\n\tpublic void onLivingUpdate() {\n\t\tif(this.steeredHere && !Riding.isMovedHere(this)) {\n\t\t\t// As on the server when steering ends: slow again, and no boost.\n\t\t\tthis.steeredHere = false;\n\t\t\t",
+      [
+       392,
+       417,
+       "file"
+      ],
+      ".resetTask();\n\t\t}\n\n\t\tsuper.onLivingUpdate();\n\t}\n\n\tpublic void moveEntityWithHeading(float var1, float var2) {\n\t\tif(Riding.isMovedByRider(this)) {\n\t\t\tRiding.passOnPushes(this);\n\t\t} else {\n\t\t\tsuper.moveEntityWithHeading(var1, var2);\n\t\t}"
+     ]
+    },
+    {
+     "line": 43,
+     "count": 0,
+     "check": "1fa07576d50b27d2",
+     "write": [
+      "\t\t// Riding: its speed while ridden, or -1 while it panics. Games without this ignore it.\n\t\t",
+      [
+       1545,
+       1572,
+       "file"
+      ],
+      "17, Float.valueOf(0.0F));"
+     ]
+    },
     {
      "line": 120,
      "count": 0,
@@ -4224,7 +4967,7 @@
   },
   "net/minecraft/src/EntityPlayer.java": {
    "before": "e73caa3944269873c0b55db9ecf19b255d2cc1953df7702986f3c4caace92d05",
-   "after": "25666d7a0a22674bd212e04bc3ca1990dd646b1bccdacea4536f34d30ebdd6cc",
+   "after": "c0846b311bfc6209cedb7b600b7c59d4b39efbecdac1959f808232fefe08085a",
    "edits": [
     {
      "line": 46,
@@ -4232,6 +4975,32 @@
      "check": "5c9652823787983b",
      "write": [
       "\t\tPrivacyFilter.addPlayerName(var2);"
+     ]
+    },
+    {
+     "line": 319,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: whether the view may shift while the player pushes on without getting anywhere (EntityPlayerSP). */\n\t",
+      [
+       785,
+       803,
+       "file"
+      ],
+      "bobsAgainstBlocks() {\n\t\treturn true;\n\t}\n"
+     ]
+    },
+    {
+     "line": 348,
+     "count": 1,
+     "check": "a9e26634e66fd146",
+     "write": [
+      [
+       0,
+       47
+      ],
+      " || this.distanceWalkedModified == this.prevDistanceWalkedModified && !this.bobsAgainstBlocks()) {"
      ]
     },
     {
@@ -4454,8 +5223,22 @@
   },
   "net/minecraft/src/EntityPlayerSP.java": {
    "before": "f5f784fcdf678457a4e65e88eb9a859965bdf2fe40b0e53c4b87b8997a4648fe",
-   "after": "e8ffd28120424104502a3b576156b1d8525d99b4659d57d3cb5ce8c59b78a8ff",
+   "after": "5f00e46c0eb533f0bbf43f2a8afdb863a712b455831b4e97fff1792947b4e57f",
    "edits": [
+    {
+     "line": 23,
+     "count": 0,
+     "check": "bd62ecdb051d32a6",
+     "write": [
+      "\t}\n\n\t// Obsidian Edition, after OSECA (docs/licences/OSECA.md): Collision Bobbing and Swing Speeds, only for the own player.\n\t",
+      [
+       10742,
+       10760,
+       "file"
+      ],
+      "bobsAgainstBlocks() {\n\t\treturn this.mc.gameSettings.collisionBobbing;\n\t}\n\n\tprotected int getArmSwingAnimationEnd() {\n\t\treturn this.mc.gameSettings.swingSpeeds.get(this);"
+     ]
+    },
     {
      "line": 341,
      "count": 0,
@@ -4474,7 +5257,7 @@
   },
   "net/minecraft/src/EntityRenderer.java": {
    "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
-   "after": "48f78a83eb5dbd9d7742217bb593f1e395e6416750e8446f5754d5942dcf5614",
+   "after": "1f02feaa19d82a7da3f632970211e02a119bfe37c6f40110c98047adb8f91ffb",
    "edits": [
     {
      "line": 53,
@@ -4593,11 +5376,17 @@
        245,
        338
       ],
-      "SceneState.rotate",
+      [
+       3311,
+       3335,
+       "file"
+      ],
+      "verticalBobbing) {\n\t\t\t\tSceneState.rotate",
       [
        352,
        377
-      ]
+      ],
+      "\n\t\t\t}\n"
      ]
     },
     {
@@ -5931,7 +6720,7 @@
   },
   "net/minecraft/src/EntityTrackerEntry.java": {
    "before": "646d748a499847752ebd39e1883400b8a074aac9cb38a02d6d0411c59f1129bd",
-   "after": "7a1886def44bb4a0203df3c866e8d85f1b5f005b671d7b0ae1fa2f9ee85e6f53",
+   "after": "e6c18e135e9a1002850097be1cb0f07377cf904779bc02dc1e25292b659a30b0",
    "edits": [
     {
      "line": 31,
@@ -5964,7 +6753,13 @@
        0,
        149
       ],
-      " || this.inStep()) {"
+      " || this.inStep() || Riding.isSentEveryTick",
+      [
+       8084,
+       8105,
+       "file"
+      ],
+      " {"
      ]
     },
     {
@@ -6273,7 +7068,7 @@
   },
   "net/minecraft/src/EnumOptions.java": {
    "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
-   "after": "6778d0db2bc105867f3d06278cf1a104c1314aba62eb5ffe72a7c1696fe9fc57",
+   "after": "ab97291aa17c5e6b5e9608f0f4b5cf14dbe314ff17ee77f814ae0c973e749b7b",
    "edits": [
     {
      "line": 26,
@@ -6289,13 +7084,13 @@
        0,
        68
       ],
-      ",\n\t// Obsidian Edition: the FPS counter and graph (FpsDisplay).\n\tFPS_DISPLAY(\"Show FPS\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Optimisation screen (GuiOptimisationSettings).\n\tANIMATIONS(\"Animations\", false, false),\n\tFPS_REDUCER(\"FPS Reducer\", false, false),\n\tITEM_LIMIT(\"Item ",
+      ",\n\t// Obsidian Edition: the FPS counter and graph (FpsDisplay).\n\tFPS_DISPLAY(\"Show FPS\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Optimisation section (GuiVideoSettings).\n\tANIMATIONS(\"Animations\", false, false),\n\tFPS_REDUCER(\"FPS Reducer\", false, false),\n\tITEM_LIMIT(\"Item ",
       [
        548,
        572,
        "file"
       ],
-      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Extra Features screen.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Night and Darkness screen (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false);"
+      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Visuals and Lighting sections.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Lighting section (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false),\n\t// Obsidian Edition, after OSECA (docs/licences/OSECA.md): the Visuals section and the Swing Speeds screen.\n\tVERTICAL_BOBBING(\"Vertical Bobbing\", false, false),\n\tCOLLISION_BOBBING(\"Collision Bobbing\", false, false),\n\tARM_SWAY(\"Arm Sway\", false, false),\n\tOLD_TOOLTIPS(\"Old Tooltips\", false, false),\n\tSWING_ALL(\"All Swings\", true, false),\n\tSWING_SWORD(\"Sword Swing\", true, false),\n\tSWING_TOOL(\"Tool Swing\", true, false),\n\tSWING_BLOCK(\"Block Swing\", true, false),\n\tSWING_OTHER(\"Item Swing\", true, false),\n\tSWING_HASTE(\"Haste Swing\", true, false),\n\tSWING_FATIGUE(\"Fatigue Swing\", true, false);"
      ]
     }
    ]
@@ -7045,7 +7840,7 @@
   },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "f8414304656aa1ddc23f75c70f68785c1878020b9a845da06dc81d9d75faee84",
+   "after": "bfad21647196b69c113302b1608b1568d95967822feead24698bc2fa3de0301a",
    "edits": [
     {
      "line": 38,
@@ -7081,7 +7876,7 @@
        1505,
        "file"
       ],
-      "entityCulling = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0, from FalseTweaks): flat items' 3D shapes kept on the graphics card (ItemRenderCache). */\n\tpublic boolean cachedItems = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the letters of a text are drawn together (TextBatcher). */\n\tpublic boolean batchedText = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): custom fonts and text smoothing. The Minecraft font is the default. */\n\tpublic final FontSettings font = new FontSettings();\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): held torches light the land (DynamicLights.MODES). */\n\tpublic int dynamicLights = 3;\n\t/** Obsidian Edition: light in the colour of what gives it off (ColouredLight). */\n\tpublic boolean colouredLight = true;\n\t/** Obsidian Edition: the Night and Darkness screen. */\n\tpublic boolean realisticDarkness ",
+      "entityCulling = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0, from FalseTweaks): flat items' 3D shapes kept on the graphics card (ItemRenderCache). */\n\tpublic boolean cachedItems = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): the letters of a text are drawn together (TextBatcher). */\n\tpublic boolean batchedText = true;\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): custom fonts and text smoothing. The Minecraft font is the default. */\n\tpublic final FontSettings font = new FontSettings();\n\t/** Obsidian Edition, from Angelica (LGPL-3.0): held torches light the land (DynamicLights.MODES). */\n\tpublic int dynamicLights = 3;\n\t/** Obsidian Edition: light in the colour of what gives it off (ColouredLight). */\n\tpublic boolean colouredLight = true;\n\t/** Obsidian Edition: the Lighting section of Video Settings. */\n\tpublic boolean realisticDarkness ",
       [
        1481,
        1505,
@@ -7129,7 +7924,13 @@
        1505,
        "file"
       ],
-      "zoomSmoothCamera = true;"
+      "zoomSmoothCamera = true;\n\t/** Obsidian Edition, after OSECA (docs/licences/OSECA.md): the animations and looks of old versions. */\n\tpublic boolean verticalBobbing ",
+      [
+       1481,
+       1505,
+       "file"
+      ],
+      "collisionBobbing = false;\n\tpublic boolean armSway = false;\n\tpublic boolean oldTooltips = true;\n\tpublic final SwingSpeeds swingSpeeds = new SwingSpeeds();"
      ]
     },
     {
@@ -7209,7 +8010,49 @@
        5338,
        "file"
       ],
-      "COLOUR_STRENGTH) {\n\t\t\t// steps of 10%\n\t\t\tthis.colourStrength = (float)Math.round(var2 * 20.0F) / 10.0F;"
+      "COLOUR_STRENGTH) {\n\t\t\t// steps of 10%\n\t\t\tthis.colourStrength = (float)Math.round(var2 * 20.0F) / 10.0F",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_ALL) {\n\t\t\tthis.swingSpeeds.all = Math.round(var2 * (float)(SwingSpeeds.LONGEST + 1)) - 1",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_SWORD) {\n\t\t\tthis.swingSpeeds.sword = Math.round(var2 * (float)SwingSpeeds.LONGEST",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_TOOL) {\n\t\t\tthis.swingSpeeds.tool = Math.round(var2 * (float)SwingSpeeds.LONGEST",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_BLOCK) {\n\t\t\tthis.swingSpeeds.block = Math.round(var2 * (float)SwingSpeeds.LONGEST",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_OTHER) {\n\t\t\tthis.swingSpeeds.other = Math.round(var2 * (float)SwingSpeeds.LONGEST",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_HASTE) {\n\t\t\tthis.swingSpeeds.haste = Math.round(var2 * (float)(SwingSpeeds.LONGEST + 1)) - 1",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_FATIGUE) {\n\t\t\tthis.swingSpeeds.fatigue = Math.round(var2 * (float)(SwingSpeeds.LONGEST + 1)) - 1;"
      ]
     },
     {
@@ -7326,6 +8169,30 @@
        "file"
       ],
       "ZOOM) {\n\t\t\tthis.zoom = !this.zoom",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "VERTICAL_BOBBING) {\n\t\t\tthis.verticalBobbing = !this.verticalBobbing",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "COLLISION_BOBBING) {\n\t\t\tthis.collisionBobbing = !this.collisionBobbing",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "ARM_SWAY) {\n\t\t\tthis.armSway = !this.armSway",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "OLD_TOOLTIPS) {\n\t\t\tthis.oldTooltips = !this.oldTooltips",
       [
        5306,
        5338,
@@ -7476,7 +8343,49 @@
        5338,
        "file"
       ],
-      "COLOUR_STRENGTH) {\n\t\t\treturn this.colourStrength / 2.0F;\n\t\t}\n"
+      "COLOUR_STRENGTH) {\n\t\t\treturn this.colourStrength / 2.0F",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_ALL) {\n\t\t\treturn (float)(this.swingSpeeds.all + 1) / (float)(SwingSpeeds.LONGEST + 1",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_SWORD) {\n\t\t\treturn (float)this.swingSpeeds.sword / (float)SwingSpeeds.LONGEST",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_TOOL) {\n\t\t\treturn (float)this.swingSpeeds.tool / (float)SwingSpeeds.LONGEST",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_BLOCK) {\n\t\t\treturn (float)this.swingSpeeds.block / (float)SwingSpeeds.LONGEST",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_OTHER) {\n\t\t\treturn (float)this.swingSpeeds.other / (float)SwingSpeeds.LONGEST",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SWING_HASTE) {\n\t\t\treturn (float)(this.swingSpeeds.haste + 1) / (float)(SwingSpeeds.LONGEST + 1",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_FATIGUE) {\n\t\t\treturn (float)(this.swingSpeeds.fatigue + 1) / (float)(SwingSpeeds.LONGEST + 1);\n\t\t}\n"
      ]
     },
     {
@@ -7838,6 +8747,120 @@
        5224,
        "file"
       ],
+      "VERTICAL_BOBBING) {\n\t\t\treturn \"Vertical Bobbing: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.verticalBobbing ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "COLLISION_BOBBING) {\n\t\t\treturn \"Collision Bobbing: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.collisionBobbing ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "ARM_SWAY) {\n\t\t\treturn \"Arm Sway: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.armSway ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "OLD_TOOLTIPS) {\n\t\t\treturn \"Old Tooltips: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.oldTooltips ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "SWING_ALL) {\n\t\t\treturn \"All Swings: \" + describeSwing(this.swingSpeeds.all",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_SWORD) {\n\t\t\treturn \"Sword Swing: \" + describeSwing(this.swingSpeeds.sword",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_TOOL) {\n\t\t\treturn \"Tool Swing: \" + describeSwing(this.swingSpeeds.tool",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_BLOCK) {\n\t\t\treturn \"Block Swing: \" + describeSwing(this.swingSpeeds.block",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_OTHER) {\n\t\t\treturn \"Item Swing: \" + describeSwing(this.swingSpeeds.other",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_HASTE) {\n\t\t\treturn \"Haste Swing: \" + describeSwing(this.swingSpeeds.haste",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SWING_FATIGUE) {\n\t\t\treturn \"Fatigue Swing: \" + describeSwing(this.swingSpeeds.fatigue",
+      [
+       5305,
+       5338,
+       "file"
+      ],
       "ZOOM_SMOOTH) {\n\t\t\treturn \"Smooth Zoom: \" ",
       [
        10440,
@@ -7964,6 +8987,25 @@
        "file"
       ],
       "this.spawnerMobDistance + \" Blocks\");\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 347,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\tstatic String describeSwing(int speed) {\n\t\treturn speed == SwingSpeeds.NOT_SET ? \"Not Set\" : (speed == ",
+      [
+       4739,
+       4757,
+       "file"
+      ],
+      [
+       11346,
+       11364,
+       "file"
+      ],
+      "String.valueOf(speed));"
      ]
     },
     {
@@ -8142,6 +9184,123 @@
       [
        13539,
        13597,
+       "file"
+      ],
+      "verticalBobbing\")) {\n\t\t\t\t\t\tthis.verticalBobbing ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "collisionBobbing\")) {\n\t\t\t\t\t\tthis.collisionBobbing ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "armSway\")) {\n\t\t\t\t\t\tthis.armSway ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "oldTooltips\")) {\n\t\t\t\t\t\tthis.oldTooltips ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "swingAll\")) {\n\t\t\t\t\t\tthis.swingSpeeds.all = SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingSword\")) {\n\t\t\t\t\t\tthis.swingSpeeds.sword = Math.max(0, SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingTool\")) {\n\t\t\t\t\t\tthis.swingSpeeds.tool = Math.max(0, SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingBlock\")) {\n\t\t\t\t\t\tthis.swingSpeeds.block = Math.max(0, SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingOther\")) {\n\t\t\t\t\t\tthis.swingSpeeds.other = Math.max(0, SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingHaste\")) {\n\t\t\t\t\t\tthis.swingSpeeds.haste = SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingFatigue\")) {\n\t\t\t\t\t\tthis.swingSpeeds.fatigue = SwingSpeeds.limit(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "swingItems",
+      [
+       14925,
+       14944,
+       "file"
+      ],
+      " 1) {\n\t\t\t\t\t\tthis.swingSpeeds.loadItems",
+      [
+       13065,
+       13108,
        "file"
       ],
       "zoomSmoothCamera\")) {\n\t\t\t\t\t\tthis.zoomSmoothCamera ",
@@ -8422,6 +9581,78 @@
        17977,
        "file"
       ],
+      "verticalBobbing:\" + this.verticalBobbing",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "collisionBobbing:\" + this.collisionBobbing",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "armSway:\" + this.armSway",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "oldTooltips:\" + this.oldTooltips",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingAll:\" + this.swingSpeeds.all",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingSword:\" + this.swingSpeeds.sword",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingTool:\" + this.swingSpeeds.tool",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingBlock:\" + this.swingSpeeds.block",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingOther:\" + this.swingSpeeds.other",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingHaste:\" + this.swingSpeeds.haste",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingFatigue:\" + this.swingSpeeds.fatigue",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "swingItems:\" + this.swingSpeeds.saveItems(",
+      [
+       17956,
+       17977,
+       "file"
+      ],
       "itemLimit:\" + this.itemLimit",
       [
        17957,
@@ -8443,6 +9674,43 @@
     }
    ]
   },
+  "net/minecraft/src/GuiChat.java": {
+   "before": "367c155c5e604103987217e7c50c7ef9a551a95582a4519141e2b5dc7630e54a",
+   "after": "02f392983399a67f081e988a6c119f9fe2c6f4619eede42abcf15f420029f1ec",
+   "edits": [
+    {
+     "line": 174,
+     "count": 1,
+     "check": "79c1583e5c37b611",
+     "write": [
+      "\t\t\t// Obsidian Edition, from VintageFix: a server can send thousands\n",
+      [
+       0,
+       29
+      ],
+      ".subList(0, Math.min(100, this.q.size()))",
+      [
+       29,
+       78
+      ]
+     ]
+    },
+    {
+     "line": 179,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\t\t\t",
+      [
+       6217,
+       6242,
+       "file"
+      ],
+      "100) {\n\t\t\t\tvar4.append(\" (first 100 of \").append(this.q.size()).append(\")\");"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiConnecting.java": {
    "before": "0bb401e5636ae731d4f06a591f668e68d07efe9260cfe38f251d5e63ab3375f4",
    "after": "f14455b3b311b3ea864344722039b7671c7f757202c5b09e9e1b1c116f405a33",
@@ -8461,32 +9729,423 @@
     }
    ]
   },
-  "net/minecraft/src/GuiControls.java": {
-   "before": "3bb344e6c5cd9ba1ab44e4afab2f5b43b46242e866c23e082c90499596c1164d",
-   "after": "6aecc259df5042ea654c3bfaf4a9e57547fd2dca4a9c3795ae6eadef4921ca83",
+  "net/minecraft/src/GuiContainer.java": {
+   "before": "16f503462c3cb173e1663f6471d96d50f0b0290bf1b012a6436e15bf91f60eb9",
+   "after": "d94d8437232340f17ea61676355bc42556a6a5f5d59e9f77f71cf06a2ac917a7",
    "edits": [
     {
-     "line": 13,
+     "line": 149,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "b8560f100ca1fbb7",
      "write": [
-      "\t// Obsidian Edition: rows are 21 apart instead of 24, so the eighth (Zoom) stays above Done."
+      "\t\tEnchantmentDescriptions.addTo(var4, var1, this);"
      ]
     },
     {
-     "line": 21,
+     "line": 197,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t// Obsidian Edition: long tooltips (EnchantmentDescriptions) stay on small screens; what doesn't fit is at the end.\n\t\t\tvar14 = Math.max(4, var14);\n\t\t\tvar15 = Math.max(4, var15);\n"
+     ]
+    },
+    {
+     "line": 199,
+     "count": 12,
+     "check": "93ea4ac4ad5f5b02",
+     "write": [
+      "\t\t\tTooltipBox.draw(this, ",
+      [
+       51,
+       56
+      ],
+      [
+       60,
+       67
+      ],
+      ", ",
+      [
+       81,
+       85
+      ],
+      ", var8);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiContainerCreative.java": {
+   "before": "13fe1547a33a60bc9f7849f87117782d6634131ad9f62c5163b93aa8bfb11d3e",
+   "after": "16c6372792f95565e850a1d232398a2049cf88c8fda71aa88272dc86179c4fad",
+   "edits": [
+    {
+     "line": 461,
+     "count": 0,
+     "check": "788345c1f989c9b2",
+     "write": [
+      "\t\t\tEnchantmentDescriptions.addTo(var4, var1, this);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiControls.java": {
+   "before": "3bb344e6c5cd9ba1ab44e4afab2f5b43b46242e866c23e082c90499596c1164d",
+   "after": "58d843b44a67be31c6cded4e15eab598135aafc9481259998e555ac8a7cd8ce6",
+   "edits": [
+    {
+     "line": 2,
+     "count": 2,
+     "check": "a39ef17554feea0f",
+     "write": [
+      "import java.util.ArrayList;\nimport java.util.List;\nimport org.lwjgl.input.Keyboard;\n\n/** Obsidian Edition: with a search box for actions and keys, after the mod Controlling (MIT). */\n",
+      [
+       0,
+       33
+      ],
+      "GuiSearchableOptions {"
+     ]
+    },
+    {
+     "line": 9,
      "count": 1,
-     "check": "40fe4fc69ee39710",
+     "check": "53b67142129565b1",
+     "write": [
+      "\t\tsuper(",
+      [
+       22,
+       26
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 13,
+     "count": 2,
+     "check": "81978a17a1d8f366",
+     "write": [
+      "\t",
+      [
+       379,
+       398,
+       "file"
+      ],
+      [
+       26,
+       33
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       779,
+       818,
+       "file"
+      ],
+      "\tthis.updateSearch();"
+     ]
+    },
+    {
+     "line": 17,
+     "count": 2,
+     "check": "c0041d5cf75f544f",
+     "write": [
+      "\tprotected",
+      [
+       7,
+       13
+      ],
+      "updateSearch",
+      [
+       20,
+       27
+      ],
+      "this.startLayout(true);\n\t\tthis.entries.clear();\n\t\tString search = simplify(",
+      [
+       38,
+       43
+      ],
+      "getSearch());\n\t\tList<GuiButton> byName = new ArrayList<GuiButton>();\n\t\tList<GuiButton> byKey = new ArrayList<GuiButton>();"
+     ]
+    },
+    {
+     "line": 20,
+     "count": 2,
+     "check": "b12ff107f154c0a9",
      "write": [
       [
        0,
-       80
+       10
       ],
-      "21",
+      "index",
+      [
+       14,
+       20
+      ],
+      "index",
+      [
+       24,
+       62
+      ],
+      "index",
+      [
+       66,
+       73
+      ],
+      "GuiButton button = ",
+      [
+       84,
+       103
+      ],
+      "index, 0, 0",
+      [
+       166,
+       212
+      ],
+      "index));\n\t\t\tString keyNames ",
+      [
+       976,
+       1014,
+       "file"
+      ],
+      "index) + \"|\" + getOtherNames(",
+      [
+       2335,
+       2360,
+       "file"
+      ],
+      "index].keyCode);\n\t\t\tif(search.length() == 0 || (\"|\" + simplify(keyNames) + \"|\").contains(\"|\" + search + \"|\")) {\n\t\t\t\t// the key itself: always on top\n\t\t\t\tthis.entries.add(button);\n\t\t\t} else if(matches(search",
+      [
+       2900,
+       2940,
+       "file"
+      ],
+      "index))) {\n\t\t\t\tbyName.add(button);\n\t\t\t} else if(search.length() > 1 && matches(search, keyNames)) {\n\t\t\t\tbyKey.add(button);\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 24,
+     "count": 2,
+     "check": "62fb2249bcf4917a",
+     "write": [
+      [
+       0,
+       7
+      ],
+      "entries.addAll(byName",
+      [
+       104,
+       114
+      ],
+      "entries.addAll(byKey);\n\t\tthis.layoutEntries();\n\t}\n\n\t/** What else players call a key. */\n\tprivate static String getOtherNames(int key) {\n\t\tswitch(key) {\n\t\tcase -100: return \"left click|left mouse button|lmb\";\n\t\tcase -99: return \"right click|right mouse button|rmb\";\n\t\tcase -98: return \"middle click|middle mouse button|mouse wheel|mmb\";\n\t\tcase Keyboard.KEY_LCONTROL: return \"left control|left ctrl|control|ctrl\";\n\t\tcase Keyboard.KEY_RCONTROL: return \"right control|right ctrl|control|ctrl\";\n\t\tcase Keyboard.KEY_LSHIFT: return \"left shift|shift\";\n\t\tcase Keyboard.KEY_RSHIFT: return \"right shift|shift\";\n\t\tcase Keyboard.KEY_LMENU: return \"left alt|alt\";\n\t\tcase Keyboard.KEY_RMENU: return \"right alt|alt gr|alt\";\n\t\tcase Keyboard.KEY_RETURN: return \"enter\";\n\t\tcase Keyboard.KEY_NUMPADENTER: return \"enter|numpad enter\";\n\t\tcase Keyboard.KEY_ESCAPE: return \"esc\";\n\t\tcase Keyboard.KEY_SPACE: return \"space bar|spacebar\";\n\t\tcase Keyboard.KEY_BACK: return \"backspace\";\n\t\tcase Keyboard.KEY_CAPITAL: return \"caps lock\";\n\t\tcase Keyboard.KEY_PRIOR: return \"page up\";\n\t\tcase Keyboard.KEY_NEXT: return \"page down\";\n\t\tcase Keyboard.KEY_UP: return \"arrow up|up arrow\";\n\t\tcase Keyboard.KEY_DOWN: return \"arrow down|down arrow\";\n\t\tcase Keyboard.KEY_LEFT: return \"arrow left|left arrow\";\n\t\tcase Keyboard.KEY_RIGHT: return \"arrow right|right arrow\";\n\t\tcase Keyboard.KEY_COMMA: return \",\";\n\t\tcase Keyboard.KEY_PERIOD: return \".\";\n\t\tcase Keyboard.KEY_SLASH: return \"/\";\n\t\tcase Keyboard.KEY_BACKSLASH: return \"\\\\\";\n\t\tcase Keyboard.KEY_SEMICOLON: return \";\";\n\t\tcase Keyboard.KEY_APOSTROPHE: return \"\\'\";\n\t\tcase Keyboard.KEY_LBRACKET: return \"[\";\n\t\tcase Keyboard.KEY_RBRACKET: return \"]\";\n\t\tcase Keyboard.KEY_MINUS: return \"-\";\n\t\tcase Keyboard.KEY_EQUALS: return \"=\";\n\t\tcase Keyboard.KEY_GRAVE: return \"`\";\n\t\tdefault: return \"\";\n\t\t}"
+     ]
+    },
+    {
+     "line": 29,
+     "count": 4,
+     "check": "e435e5604221a9dd"
+    },
+    {
+     "line": 37,
+     "count": 1,
+     "check": "bcfbe6bf1cf4cd98"
+    },
+    {
+     "line": 42,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** What is found stays on screen until something else is typed, even if the key no longer matches. */\n\tprivate void setKey(int key) {\n\t\t",
+      [
+       1308,
+       1350,
+       "file"
+      ],
+      "key);\n\t\t",
+      [
+       1465,
+       1487,
+       "file"
+      ],
+      [
+       1488,
+       1531,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
+     "line": 44,
+     "count": 4,
+     "check": "5e0c9644b43e4319",
+     "write": [
+      [
+       0,
+       8
+      ],
+      "setKey(",
+      [
+       45,
+       58
+      ]
+     ]
+    },
+    {
+     "line": 56,
+     "count": 4,
+     "check": "b0b5d454e1c2f070",
+     "write": [
+      [
+       0,
+       8
+      ],
+      "setKey(",
+      [
+       45,
+       51
+      ]
+     ]
+    },
+    {
+     "line": 68,
+     "count": 2,
+     "check": "b7a6e770ba779881",
+     "write": [
+      [
+       0,
+       69
+      ],
+      "this.titleY",
+      [
+       71,
+       83
+      ]
+     ]
+    },
+    {
+     "line": 71,
+     "count": 2,
+     "check": "f29360e5cbeae9cb",
+     "write": [
+      [
+       0,
+       6
+      ],
+      "GuiButton button :",
+      [
+       26,
+       32
+      ],
+      "entries",
+      [
+       66,
+       81
+      ],
+      "conflict",
+      [
+       85,
+       94
+      ]
+     ]
+    },
+    {
+     "line": 74,
+     "count": 3,
+     "check": "2f6bf13e84d4e35d",
+     "write": [
+      [
+       0,
+       11
+      ],
+      "index",
+      [
+       15,
+       21
+      ],
+      "index",
+      [
+       25,
+       63
+      ],
+      "index",
+      [
+       67,
+       78
+      ],
+      "index",
       [
        82,
-       150
+       86
+      ],
+      "button.id",
+      [
+       90,
+       119
+      ],
+      "button.id",
+      [
+       123,
+       161
+      ],
+      "index",
+      [
+       165,
+       183
+      ],
+      "conflict",
+      [
+       187,
+       195
       ]
+     ]
+    },
+    {
+     "line": 81,
+     "count": 4,
+     "check": "c19086a2ada35942",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "button.id",
+      [
+       27,
+       35
+      ],
+      "button",
+      [
+       64,
+       190
+      ],
+      "conflict",
+      [
+       194,
+       202
+      ],
+      "button",
+      [
+       231,
+       297
+      ],
+      "button.id);"
+     ]
+    },
+    {
+     "line": 86,
+     "count": 1,
+     "check": "1c3336a32c6fdd08",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "button",
+      [
+       33,
+       74
+      ],
+      "button.id);"
      ]
     },
     {
@@ -8494,15 +10153,30 @@
      "count": 1,
      "check": "7362668a42dc2176",
      "write": [
+      "\t\t\tif(button.drawButton) {\n\t",
       [
        0,
-       133
+       76
       ],
-      "21",
+      "button.id), button.xPosition",
       [
-       135,
+       104,
+       115
+      ],
+      "button.yPosition",
+      [
+       149,
        159
-      ]
+      ],
+      "\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 92,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tthis.drawSearch(\"Search actions or keys...\", \"No controls match your search\");"
      ]
     }
    ]
@@ -8777,6 +10451,30 @@
     }
    ]
   },
+  "net/minecraft/src/GuiRepair.java": {
+   "before": "e4aea7b1ed51ac35429187cdf18c10aa9fe6dbccd838b5e673fe22887d4b5e93",
+   "after": "3007b7fd63f321d327033828e7a05c1d6733e7d5bc85a367832066aef2acb34f",
+   "edits": [
+    {
+     "line": 102,
+     "count": 1,
+     "check": "0a9b02886e7218df"
+    },
+    {
+     "line": 116,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t// Obsidian Edition: drawn here instead of in drawScreen, so that it is behind the tooltips.\n\t\t",
+      [
+       3732,
+       3801,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiScreen.java": {
    "before": "9258144cd22a62749a59d519de59144f81df910f6bcb229b4da20d0702c0c074",
    "after": "358e8b3b7d38cb73c2ce266a4ed11aaf6bd3dbc3098da0304c19f7f64f2ba33f",
@@ -8953,119 +10651,528 @@
   },
   "net/minecraft/src/GuiVideoSettings.java": {
    "before": "aa35d93f908b7ba0d53155509dd20b97c96ccbbec2b92f69db025accaa0d5614",
-   "after": "80cb71a204f3f1bfc7da2899b9478bf7b988e0bb6139055b309a2a814873b8bb",
+   "after": "bb7bafc528c659d29e1ad58889fb6b08d5fa19996f89f6345c2f5a2189b9126a",
    "edits": [
     {
-     "line": 33,
-     "count": 1,
-     "check": "afd2335b860db0ba",
+     "line": 2,
+     "count": 4,
+     "check": "30842c9f59ebc09c",
      "write": [
-      "\t\t// Obsidian Edition: eight rows (with Optimisation and Menu Background), 22 apart instead of 24, so the last\n\t\t// row stays above Done on the smallest screens.\n",
+      "import java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Obsidian Edition: Video Settings. What is changed most is on the first page, and everything else is in one of its\n * sections: Visuals, Lighting and Optimisation. The search box on the first page finds the settings of all pages.\n */\n",
+      [
+       0,
+       38
+      ],
+      "GuiSearchableOptions",
+      [
+       47,
+       59
+      ],
+      "static final int VISUALS = 201",
+      [
+       124,
+       135
+      ],
+      "static final int LIGHTING = 202;\n\tprivate static final int OPTIMISATION = 203;\n\tprivate static final int DEBUGGING = 204;\n\tprivate static final int BACKGROUND = 205;\n\tprivate static final int FONT = 206;\n\tprivate static final int SWINGS = 207;\n\tprivate static final EnumOptions[] FIRST_OPTIONS ",
+      [
+       262,
+       294,
+       "file"
+      ],
+      [
+       316,
+       345,
+       "file"
+      ],
+      [
+       453,
+       476,
+       "file"
+      ],
+      [
+       607,
+       635,
+       "file"
+      ],
+      "FPS_DISPLAY};\n\tprivate static final EnumOptions[] VISUALS_OPTIONS ",
+      [
+       262,
+       316,
+       "file"
+      ],
+      [
+       524,
+       551,
+       "file"
+      ],
+      [
+       376,
+       405,
+       "file"
+      ],
+      "ENABLE_VSYNC",
+      [
+       537,
+       574,
+       "file"
+      ],
+      [
+       427,
+       453,
+       "file"
+      ],
+      "VERTICAL_BOBBING, EnumOptions.COLLISION_BOBBING, EnumOptions.ARM_SWAY, EnumOptions.OLD_TOOLTIPS, EnumOptions.ZOOM, EnumOptions.ZOOM_SMOOTH, EnumOptions.ZOOM_CAMERA",
+      [
+       560,
+       607,
+       "file"
+      ],
+      "ANAGLYPH};\n\tprivate static final EnumOptions[] LIGHTING_OPTIONS ",
+      [
+       262,
+       294,
+       "file"
+      ],
+      [
+       505,
+       524,
+       "file"
+      ],
+      [
+       345,
+       376,
+       "file"
+      ],
+      "DYNAMIC_LIGHTS, EnumOptions.CELERITAS_LIGHTING, EnumOptions.COLOURED_LIGHT, EnumOptions.COLOUR_STRENGTH, EnumOptions.NIGHT_SKY, EnumOptions.REALISTIC_DARKNESS, EnumOptions.EYE_ADAPTATION, EnumOptions.EERIE_MIST, EnumOptions.NIGHT_BRIGHTNESS, EnumOptions.CAVE_BRIGHTNESS, EnumOptions.DARKEST_COLOUR, EnumOptions.DARK_NOISE, EnumOptions.DARK_NETHER, EnumOptions.DARK_END, EnumOptions.MURKY_WATER};\n\tprivate static final EnumOptions[] OPTIMISATION_OPTIONS ",
+      [
+       262,
+       294,
+       "file"
+      ],
+      "CELERITAS, EnumOptions.CHUNK_THREADS, EnumOptions.CAVE_CULLING, EnumOptions.ENTITY_CULLING, EnumOptions.FPS_REDUCER, EnumOptions.ANIMATIONS, EnumOptions.ITEM_LIMIT, EnumOptions.SPAWNER_MOBS, EnumOptions.CACHED_CLOUDS, EnumOptions.CACHED_ITEMS, EnumOptions.BATCHED_TEXT",
+      [
+       462,
+       491,
+       "file"
+      ],
+      "};\n\tprivate static final EnumOptions[] DEBUGGING_OPTIONS ",
+      [
+       262,
+       294,
+       "file"
+      ],
+      "HUD_HIDES_DARKNESS};\n\tprivate final ",
+      [
+       135,
+       164
+      ],
+      "\n\t/** 0 for the first page, or the number of the button that opens this page. */\n\tprivate final int page;"
+     ]
+    },
+    {
+     "line": 7,
+     "count": 1,
+     "check": "6a09c5f89a69a292",
+     "write": [
       [
        0,
        9
       ],
-      "(",
-      [
-       9,
-       31
-      ],
-      ") - 2;"
+      "boolean resized;"
      ]
     },
     {
-     "line": 40,
-     "count": 1,
-     "check": "98c32ee8df1c5c8c",
+     "line": 10,
+     "count": 2,
+     "check": "defa80ae1fa4f395",
      "write": [
       [
        0,
-       119
+       6
       ],
-      "22",
+      "(var1, var2, 0);\n\t}\n\n\tprivate ",
+      [
+       659,
+       686,
+       "file"
+      ],
+      "parentScreen, GameSettings settings, int page) {\n\t\tsuper(parentScreen)",
+      [
+       29,
+       56
+      ],
+      "settings;\n\t\tthis.page = page;\n\t}\n\n\t",
+      [
+       220,
+       249,
+       "file"
+      ],
+      "getOptions(int page) {\n\t\treturn page == VISUALS ? VISUALS_OPTIONS : (page == LIGHTING ? LIGHTING_OPTIONS : (page == OPTIMISATION ? OPTIMISATION_OPTIONS : (page == DEBUGGING ? DEBUGGING_OPTIONS : (page == SWINGS ? GuiSwingSpeeds.OPTIONS : FIRST_OPTIONS))));\n\t}\n\n\tprivate static String getTitle(int page) {\n\t\treturn page == VISUALS ? \"Visuals\" : (page == LIGHTING ? \"Lighting\" : (page == OPTIMISATION ? \"Optimisation\" : (page == DEBUGGING ? \"Debugging Settings\" : (page == BACKGROUND ? \"Menu Background\" : (page == FONT ? \"Font\" : (page == SWINGS ? \"Swing Speeds\" : ",
+      [
+       815,
+       851,
+       "file"
+      ],
+      "))))));\n\t}\n\n\t/** Other names under which the search finds a setting. */\n\tprivate static String getOtherNames(EnumOptions option) {\n\t\tswitch(option) {\n\t\tcase RENDER_DISTANCE: return \"view distance\";\n\t\tcase GUI_SCALE: return \"interface size\";\n\t\tcase USE_FULLSCREEN: return \"full screen window\";\n\t\tcase FPS_DISPLAY: return \"frame rate framerate counter graph\";\n\t\tcase GRAPHICS: return \"fancy fast leaves\";\n\t\tcase FRAMERATE_LIMIT: return \"max fps limit frame rate framerate\";\n\t\tcase ENABLE_VSYNC: return \"vertical sync\";\n\t\tcase ",
+      [
+       574,
+       593,
+       "file"
+      ],
+      ": return \"resource pack\";\n\t\tcase ZOOM_CAMERA: return \"smooth\";\n\t\tcase GAMMA: return \"gamma light\";\n\t\tcase ",
+      [
+       345,
+       362,
+       "file"
+      ],
+      ": return \"ambient occlusion\";\n\t\tcase DYNAMIC_LIGHTS: return \"lighting held torch\";\n\t\tcase COLOURED_LIGHT: return \"lighting\";\n\t\tcase COLOUR_STRENGTH: return \"coloured light\";\n\t\tcase NIGHT_SKY: return \"stars moon milky way\";\n\t\tcase REALISTIC_DARKNESS: return \"night caves\";\n\t\tcase EYE_ADAPTATION: return \"auto exposure\";\n\t\tcase EERIE_MIST: return \"fog\";\n\t\tcase NIGHT_BRIGHTNESS: return \"night brightness moonlight\";\n\t\tcase CAVE_BRIGHTNESS: return \"brightness\";\n\t\tcase DARKEST_COLOUR: return \"black eigengrau\";\n\t\tcase DARK_NOISE: return \"grain\";\n\t\tcase MURKY_WATER: return \"underwater\";\n\t\tcase CELERITAS: return \"rendering engine angelica celeritas vanilla\";\n\t\tcase FPS_REDUCER: return \"background idle\";\n\t\tcase ANIMATIONS: return \"textures\";\n\t\tcase ITEM_LIMIT: return \"dropped items\";\n\t\tcase VERTICAL_BOBBING: return \"camera view jump fall motion sickness old beta\";\n\t\tcase COLLISION_BOBBING: return \"camera view wall edge motion sickness old beta\";\n\t\tcase ARM_SWAY: return \"hand look item motion sickness old beta\";\n\t\tcase OLD_TOOLTIPS: return \"beta boxes item name\";\n\t\tcase SWING_ALL: return \"global speed hand arm photosensitive\";\n\t\tcase SWING_SWORD:\n\t\tcase SWING_TOOL:\n\t\tcase SWING_BLOCK: return \"speed hand arm\";\n\t\tcase SWING_OTHER: return \"speed hand arm other\";\n\t\tcase SWING_HASTE: return \"speed hand arm potion effect\";\n\t\tcase SWING_FATIGUE: return \"speed hand arm mining fatigue potion effect\";\n\t\tdefault: return \"\";\n\t\t}"
+     ]
+    },
+    {
+     "line": 15,
+     "count": 3,
+     "check": "65da8c55a6037146"
+    },
+    {
+     "line": 19,
+     "count": 8,
+     "check": "f111cb6c1726f36d",
+     "write": [
+      "\t\tfor(",
+      [
+       2,
+       8
+      ],
+      " property :",
+      [
+       17,
+       86
+      ],
+      [
+       178,
+       192
+      ],
+      "value",
+      [
+       225,
+       247
+      ],
+      "property",
+      [
+       251,
+       260
+      ],
+      "value",
+      [
+       264,
+       276
+      ],
+      "value",
+      [
+       280,
+       298
+      ]
+     ]
+    },
+    {
+     "line": 32,
+     "count": 4,
+     "check": "8b53d7bb797fead2",
+     "write": [
+      "\t\tthis.updateSearch();\n\t}"
+     ]
+    },
+    {
+     "line": 37,
+     "count": 6,
+     "check": "4b61594171841338",
+     "write": [
+      "\tprotected void updateSearch() {\n\t\tthis.startLayout(this.page == 0);\n\t\tthis.entries.clear();\n\t\tString search = simplify(this.getSearch());\n\t\tif(search.length() > 0",
+      [
+       43,
+       50
+      ],
+      "this.addResults(search)",
+      [
+       80,
+       85
+      ],
+      "this.layoutEntries();\n\t\t} else if(this.page == 0) {\n\t\t\tthis.addFirstPage();\n\t\t} else {\n\t\t\tfor(EnumOptions option : getOptions(this.page",
+      [
+       106,
+       120
+      ],
+      "entries",
       [
        121,
-       234
-      ]
+       126
+      ],
+      [
+       166,
+       171
+      ],
+      "createButton(option));"
      ]
     },
     {
-     "line": 42,
+     "line": 45,
      "count": 1,
-     "check": "9924aa2599ee12a2",
+     "check": "e486dd635ba17a77",
+     "write": [
+      "\t\t\tif(this.page == LIGHTING) {\n\t\t\t\tthis.entries.add(this.createLink(DEBUGGING, 150));\n\t\t\t} else if(this.page == VISUALS) {\n\t\t\t\tthis.entries.add(this.createLink(SWINGS, 150));\n\t\t\t}\n\n\t\t\tthis.layoutEntries();\n\t\t}\n\n\t\tthis.updateButtons();\n\t}\n\n\t/** The settings changed most, the sections, and the two screens with a list of their own. */\n\tprivate void addFirstPage() {\n\t\tint step = this.listBottom - this.listTop >= 190 ? 24 : 22;\n\t\tint y = this.listTop;\n\n\t\tfor(int index = 0; index < FIRST_OPTIONS.length; ++index) {\n\t\t\tthis.place(this.createButton(FIRST_OPTIONS[index]), index % 2 * 160 - 155, y + step * (index >> 1));\n\t\t}\n\n\t\ty += step * 2 + 12;\n\t\tfor(int section = VISUALS; section <= OPTIMISATION; ++section) {\n\t\t\tthis.place(this.createLink(section, 200), -100, y);\n\t\t\ty += step;\n\t\t}\n\n\t\ty += 12;\n\t\tthis.place(this.createLink(BACKGROUND, 150), -155, y);\n\t\tthis.place(this.createLink(FONT, 150), 5, y);\n\t}\n\n\tprivate void place(GuiButton button, int x, int y) {\n\t\tbutton.xPosition = this.width / 2 + x;\n\t\tbutton.yPosition = y;\n\t\tthis.i.add(button);\n\t}\n\n\t/** Settings and screens whose name matches come first, then those that match by another name. */\n\tprivate void addResults(String search) {\n\t\tList<GuiButton> byOtherName = new ArrayList<GuiButton>();\n\n\t\tfor(int section = VISUALS; section <= SWINGS; ++section) {\n\t\t\tif(matches(search, getTitle(section))) {\n\t\t\t\tthis.entries.add(this.createLink(section, 150));\n\t\t\t} else if(section == FONT && matches(search, \"text style smoothing\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == SWINGS && matches(search, \"hand arm animation swinging items photosensitive motion sickness\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t}\n\t\t}\n\n\t\tfor(int page : new int[]{0, VISUALS, LIGHTING, OPTIMISATION, DEBUGGING, SWINGS}) {\n\t\t\tfor(EnumOptions option : getOptions(page)) {\n\t\t\t\tString name = this.getName(option);\n\t\t\t\tif(matches(search, name)) {\n\t\t\t\t\tthis.entries.add(this.createButton(option));\n\t\t\t\t} else if(matches(search, name + \" \" + getOtherNames(option))) {\n\t\t\t\t\tbyOtherName.add(this.createButton(option));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.entries.addAll(byOtherName);\n\t}\n\n\t/** The name of a setting without its value. */\n\tprivate String getName(EnumOptions option) {\n\t\tString text ",
+      [
+       2309,
+       2346,
+       "file"
+      ],
+      "option);\n\t\tint end = text.indexOf(\": \");\n\t\treturn end < 0 ? text : text.substring(0, end);\n\t}\n\n\tprivate GuiButton createLink(int id, int width) {\n\t\treturn new GuiButton(id, 0, 0, width, 20, getTitle(id) + \"...\");\n\t}\n\n\tprivate GuiButton createButton(EnumOptions option) {\n\t\tString text ",
+      [
+       2309,
+       2346,
+       "file"
+      ],
+      "option);\n\t\treturn option.getEnumFloat() ? new GuiSlider(option",
+      [
+       1605,
+       1627,
+       "file"
+      ],
+      "0, 0, option, text",
+      [
+       1755,
+       1798,
+       "file"
+      ],
+      "option)) : ",
+      [
+       1834,
+       1853,
+       "file"
+      ],
+      "option",
+      [
+       1605,
+       1627,
+       "file"
+      ],
+      "0, 0, option, text);\n\t}\n\n\t/** Why a setting can't be changed at the moment, or null if it can. */\n\tprivate String getObstacle(EnumOptions option) {\n\t\tGameSettings settings ",
+      [
+       2120,
+       2142,
+       "file"
+      ],
+      ";\n\t\tswitch(option) {\n\t\tcase DYNAMIC_LIGHTS:\n\t\tcase COLOURED_LIGHT:\n\t\tcase COLOUR_STRENGTH:\n\t\t\t// the land is lit by Celeritas\n\t\t\treturn !(settings.celeritas && CeleritasSetup.isSupported()) ? \"Needs the Celeritas renderer\" : (option == EnumOptions.COLOUR_STRENGTH && !settings.colouredLight ? \"Needs Coloured Light\" : null);\n\t\tcase VERTICAL_BOBBING:\n\t\tcase COLLISION_BOBBING:\n\t\t\treturn settings.viewBobbing ? null : \"Needs View Bobbing\";\n\t\tcase SWING_SWORD:\n\t\tcase SWING_TOOL:\n\t\tcase SWING_BLOCK:\n\t\tcase SWING_OTHER:\n\t\tcase SWING_HASTE:\n\t\tcase SWING_FATIGUE:\n\t\t\treturn settings.swingSpeeds.all == SwingSpeeds.NOT_SET ? null : \"All Swings is set\";\n\t\tcase EYE_ADAPTATION:\n\t\tcase EERIE_MIST:\n\t\tcase NIGHT_BRIGHTNESS:\n\t\tcase CAVE_BRIGHTNESS:\n\t\tcase DARKEST_COLOUR:\n\t\tcase DARK_NOISE:\n\t\tcase DARK_NETHER:\n\t\tcase DARK_END:\n\t\tcase MURKY_WATER:\n\t\t\treturn settings.realisticDarkness ? null : \"Needs Realistic Darkness\";\n\t\tdefault:\n\t\t\treturn null;\n\t\t}\n\t}\n\n\t",
+      [
+       220,
+       246,
+       "file"
+      ],
+      " getOption(GuiButton button) {\n\t\treturn button ",
+      [
+       2181,
+       2206,
+       "file"
+      ],
+      " || button instanceof GuiSlider ? ",
+      [
+       2346,
+       2373,
+       "file"
+      ],
+      "button.id) : null;\n\t}\n\n\t/** One setting can change what others show, or whether they can be used. */\n\tprivate void updateButtons() {\n\t\tfor(Object object : this.i) {\n\t\t\tGuiButton button = (GuiButton)object;\n\t\t\tEnumOptions option = getOption(button);\n\t\t\tif(option != null) {\n\t\t\t\tbutton",
+      [
+       2306,
+       2346,
+       "file"
+      ],
+      "option);\n\t\t\t\tbutton.enabled = this.getObstacle(option) == null;\n\t\t\t}\n\t\t}\n\n\t}\n\n\tprotected void mouseClicked(int x, int y, int button) {\n\t\tsuper.mouseClicked(x, y, button);\n\t\t// Only now, so that the same click can't press a button that moved under the pointer.\n\t\tif(this.resized) {\n\t\t\tthis.resized = false;\n\t\t\t",
+      [
+       2563,
+       2580,
+       "file"
+      ],
+      "resolution ",
+      [
+       2585,
+       2679,
+       "file"
+      ],
+      [
+       2757,
+       2793,
+       "file"
+      ],
+      "resolution",
+      [
+       2695,
+       2712,
+       "file"
+      ],
+      ", resolution",
+      [
+       2733,
+       2751,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 53,
+     "count": 1,
+     "check": "bb1f366a8957256d",
      "write": [
       [
        0,
-       124
+       6
       ],
-      "22",
       [
-       126,
-       191
+       23,
+       56
       ]
      ]
     },
     {
-     "line": 47,
-     "count": 0,
-     "check": "3713bbfd76dcaac1",
+     "line": 55,
+     "count": 6,
+     "check": "cec9d6afb2e73ba1",
      "write": [
-      "\n\t\t// Obsidian Edition: Show FPS moved to the Optimisation screen, which takes its place here.\n\t\t",
       [
-       873,
-       898,
+       0,
+       4
+      ],
+      [
+       13,
+       18
+      ],
+      "updateButtons(",
+      [
+       83,
+       90
+      ],
+      " else ",
+      [
+       95,
+       128
+      ],
+      [
+       2466,
+       2488,
        "file"
       ],
-      "202",
+      "parentScreen);\n\t\t\t} else if(var1.id == BACKGROUND) {",
       [
-       1625,
-       1691,
-       "file"
+       155,
+       185
       ],
-      "22 * (var8 >> 1), 150, 20, \"Optimisation...\"));\n\t\t++var8",
+      "new GuiMenuBackground(this));\n\t\t\t} else if(var1.id == FONT) {\n\t\t\t\t",
       [
-       869,
-       898,
-       "file"
+       185,
+       190
       ],
-      "201",
       [
-       1625,
-       1691,
-       "file"
-      ],
-      "22 * (var8 >> 1), 150, 20, \"Menu Background...\"));"
-     ]
-    },
-    {
-     "line": 56,
-     "count": 0,
-     "check": "874d9ec68d070912",
-     "write": [
-      "\t\t\t}\n\n\t\t\tif(var1.id == 202",
-      [
-       2410,
+       2463,
        2483,
        "file"
       ],
-      "new GuiOptimisationSettings(this",
+      "new GuiFontSettings(this));\n\t\t\t} else if(var1.id == SWINGS) {\n\t\t\t\t",
+      [
+       2458,
+       2483,
+       "file"
+      ],
+      "new GuiSwingSpeeds(this",
       [
        1713,
        1735,
        "file"
       ],
+      "));\n\t\t\t} else if(var1.id >= VISUALS && var1.id <= DEBUGGING) {\n\t\t\t\t",
       [
-       2380,
-       2407,
-       "file"
-      ],
-      "201",
-      [
-       2410,
+       2458,
        2483,
        "file"
       ],
-      "new GuiMenuBackground(this));"
+      "new ",
+      [
+       659,
+       676,
+       "file"
+      ],
+      "this",
+      [
+       1713,
+       1735,
+       "file"
+      ],
+      ", var1.id));"
+     ]
+    },
+    {
+     "line": 64,
+     "count": 4,
+     "check": "dbfd4285bc477ad7",
+     "write": [
+      [
+       194,
+       203
+      ],
+      "resized = true;"
+     ]
+    },
+    {
+     "line": 75,
+     "count": 4,
+     "check": "9a7b46734e11b564",
+     "write": [
+      [
+       103,
+       108
+      ],
+      "this.page == 0 && ",
+      [
+       108,
+       275
+      ],
+      "titleY - 6",
+      [
+       295,
+       414
+      ],
+      "titleY + 4",
+      [
+       435,
+       447
+      ],
+      "\n\t\t} else ",
+      [
+       3077,
+       3125,
+       "file"
+      ],
+      "getTitle(this.page",
+      [
+       3161,
+       3185,
+       "file"
+      ],
+      "titleY, 16777215);"
+     ]
+    },
+    {
+     "line": 81,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tthis.drawSearch(\"Search settings...\", \"No settings match your search\");"
+     ]
+    },
+    {
+     "line": 82,
+     "count": 0,
+     "check": "d698397578797477",
+     "write": [
+      "\n\t\tthis.drawDescription(var1, var2);\n\t}\n\n\tprotected List<String> describe(GuiButton button) {\n\t\tList<String> lines = new ArrayList<String>();\n\t\tEnumOptions option = getOption(button);\n\t\tif(option == null) {\n\t\t\tString text = getPageDescription(button.id);\n\t\t\tif(text != null) {\n\t\t\t\tthis.addLine(lines, EnumChatFormatting.GRAY + text);\n\t\t\t}\n\n\t\t\treturn lines;\n\t\t}\n\n\t\tString obstacle = this.getObstacle(option);\n\t\tif(obstacle != null) {\n\t\t\tthis.addLine(lines, EnumChatFormatting.RED + obstacle);\n\t\t}\n\n\t\tthis.addSetting(lines, SettingDescriptions.get(option), button.f);\n\t\treturn lines;\n\t}\n\n\tprivate static String getPageDescription(int id) {\n\t\tswitch(id) {\n\t\tcase VISUALS: return \"How the world looks: graphics, clouds, particles, zoom, and the frame rate limit.\";\n\t\tcase LIGHTING: return \"Brightness, shadows, coloured and moving lights, the night sky and the dark.\";\n\t\tcase OPTIMISATION: return \"What makes the game faster. The normal settings suit most computers.\";\n\t\tcase DEBUGGING: return \"For developers and for taking pictures. You can safely ignore these.\";\n\t\tcase BACKGROUND: return \"Choose the block that is shown behind the menus.\";\n\t\tcase FONT: return \"Choose the font of all text, and how it is drawn.\";\n\t\tcase SWINGS: return \"How fast your arm swings, for each kind of item or a single one, and with potion effects.\";\n\t\tdefault: return null;\n\t\t}"
      ]
     }
    ]
@@ -9240,7 +11347,7 @@
   },
   "net/minecraft/src/ItemRenderer.java": {
    "before": "9c02ad35e062c9ed63a825ca2020c7770ed4ab3ca0091065cbb66965ddba32f3",
-   "after": "c0cf672b14bda76132a076a269ed061aa5744e7ec655d3035e17c6cc21c37781",
+   "after": "62091b98070ed3c60e7f2e3e01252505ee285388acf685ffa8028d812bd8776f",
    "edits": [
     {
      "line": 88,
@@ -9259,6 +11366,24 @@
        3654,
        "file"
       ]
+     ]
+    },
+    {
+     "line": 176,
+     "count": 2,
+     "check": "242bb9e5293564f9",
+     "write": [
+      "\t\tif(this.mc.gameSettings.armSway) {\n\t",
+      [
+       0,
+       74
+      ],
+      "\t",
+      [
+       74,
+       141
+      ],
+      "\n\t\t}\n\n\t\tif(this.mc.gameSettings.swingSpeeds.isHandStill()) {\n\t\t\tvar2 = 1.0F;\n\t\t}\n"
      ]
     },
     {
@@ -9494,7 +11619,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "8d2b08b7cc02279e35e1cb826d3e16fa791560f11e1711a9efd080639ab4eaac",
+   "after": "5a19daaa7beee14212eddf9a6876a8b435a36c3f15860301ca95fb6658e5764e",
    "edits": [
     {
      "line": 17,
@@ -9526,7 +11651,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.10\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.11\";"
      ]
     },
     {
@@ -9601,11 +11726,11 @@
      ]
     },
     {
-     "line": 296,
+     "line": 298,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t/** The game's own textures and sounds, without any resource pack. */\n\tpublic ",
+      "\t/** The game's own textures and sounds, without any resource pack. */\n\tpublic ",
       [
        3660,
        3680,
@@ -9617,7 +11742,58 @@
        4364,
        "file"
       ],
-      ";"
+      ";\n\t}\n"
+     ]
+    },
+    {
+     "line": 319,
+     "count": 0,
+     "check": "2f4ee3b4e60e3693",
+     "write": [
+      "\t\t",
+      [
+       12528,
+       12579,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 320,
+     "count": 3,
+     "check": "0689a953df13522c",
+     "write": [
+      "\t\t// Obsidian Edition: only a Mac needs the list of the screen's resolutions. Asking for it can make other programs stall.\n\t\t",
+      [
+       6811,
+       6831,
+       "file"
+      ],
+      [
+       12626,
+       12646,
+       "file"
+      ],
+      [
+       0,
+       66
+      ],
+      "}\n",
+      [
+       117,
+       123
+      ],
+      [
+       147,
+       179
+      ],
+      " && ",
+      [
+       12585,
+       12605,
+       "file"
+      ],
+      ") {"
      ]
     },
     {
@@ -9855,6 +12031,18 @@
      ]
     },
     {
+     "line": 932,
+     "count": 1,
+     "check": "833d0ecec0cbb115",
+     "write": [
+      [
+       0,
+       81
+      ],
+      " && !var2) { // the hand stays still when nothing was placed (from Silver Edition, MIT licence)"
+     ]
+    },
+    {
      "line": 1080,
      "count": 0,
      "check": "685bcbc9577c84f0",
@@ -9971,7 +12159,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "6f664a42919fc803fe769fd27823dd8f67c17a2de8ae787d1e7822e825b857cb",
+   "after": "bdc4d91eaddb75983b1a552b2133faa4cc675be94ca103351f331f518d6a54f8",
    "edits": [
     {
      "line": 39,
@@ -10039,6 +12227,19 @@
      ]
     },
     {
+     "line": 121,
+     "count": 0,
+     "check": "9692c142e66ff18f",
+     "write": [
+      "\t\tEarlyPictures.load(this.mc.getTextureManager(), ",
+      [
+       4191,
+       4209,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 134,
      "count": 0,
      "check": "c5d87e96025e8f47",
@@ -10060,6 +12261,25 @@
      "check": "62ee185b962427b1",
      "write": [
       "\t\tSinglePlayerTicks.spawned(var2);"
+     ]
+    },
+    {
+     "line": 261,
+     "count": 1,
+     "check": "00210117aecab91f",
+     "write": [
+      "\t\t// Riding: a hit is all that changes the speed of a mount moved here. A boat is told of its pushes instead.\n",
+      [
+       0,
+       17
+      ],
+      " && (!Riding.isMovedHere(var2) || ",
+      [
+       36098,
+       36130,
+       "file"
+      ],
+      " && (var1.motionX != 0 || var1.motionY != 0 || var1.motionZ != 0))) {"
      ]
     },
     {
@@ -10194,6 +12414,44 @@
      ]
     },
     {
+     "line": 595,
+     "count": 0,
+     "check": "c0559b41dc772821",
+     "write": [
+      "\t\t\t\t// Riding: the boat they get off is the server's to move again.\n\t\t\t\tif(",
+      [
+       4212,
+       4230,
+       "file"
+      ],
+      "ridingEntity ",
+      [
+       22019,
+       22040,
+       "file"
+      ],
+      " ",
+      [
+       30477,
+       30497,
+       "file"
+      ],
+      ".ridingEntity != var3 && Riding.serverHasRiding()) {\n\t\t\t\t\t((EntityBoat)",
+      [
+       4212,
+       4230,
+       "file"
+      ],
+      "ridingEntity",
+      [
+       22224,
+       22249,
+       "file"
+      ],
+      "\t}\n"
+     ]
+    },
+    {
      "line": 907,
      "count": 0,
      "check": "4683b8ceaee0b65b",
@@ -10248,6 +12506,24 @@
       ],
       "THUNDER_STARTED);"
      ]
+    },
+    {
+     "line": 1044,
+     "count": 1,
+     "check": "7e53d1bfd3081dee",
+     "write": [
+      "\t\tif(Riding.CHANNEL",
+      [
+       38185,
+       38207,
+       "file"
+      ],
+      "Riding.fromServer(this, var1.data);\n\t\t} else ",
+      [
+       2,
+       34
+      ]
+     ]
     }
    ]
   },
@@ -10291,7 +12567,7 @@
   },
   "net/minecraft/src/NetServerHandler.java": {
    "before": "b4eb6ef8ef6a6d1c3ac345468e269d5a83e8f10e70f489a280f602ea2fe52de1",
-   "after": "c048edf76740538df2dcc45deb534c02aecfa78c6611e0886e536ad69d824dbd",
+   "after": "1c738256f602d4fa338ee53b7efda3e50660da67e430eb6d986dffa6841d897f",
    "edits": [
     {
      "line": 76,
@@ -10462,6 +12738,30 @@
        58
       ],
       " || this.isWithinReach(var3)) {"
+     ]
+    },
+    {
+     "line": 736,
+     "count": 1,
+     "check": "45b6c092210a428f",
+     "write": [
+      "\t\tif(Riding.CHANNEL",
+      [
+       27752,
+       27774,
+       "file"
+      ],
+      "Riding.fromRider",
+      [
+       23521,
+       23546,
+       "file"
+      ],
+      "data);\n\t\t} else ",
+      [
+       2,
+       33
+      ]
      ]
     }
    ]
@@ -12568,9 +14868,69 @@
     }
    ]
   },
+  "net/minecraft/src/RenderDragon.java": {
+   "before": "dc6e5d9f0e28ced7523dcb47bcff59fcbf12c8eb6010fc2fd193e361bdf04542",
+   "after": "bdb66f13a765ae55ecc7359f83feef025e5eb454b7bf9a0169f76c09233bae2e",
+   "edits": [
+    {
+     "line": 80,
+     "count": 1,
+     "check": "aa2516cc96b1b205",
+     "write": [
+      "\t\t\t",
+      [
+       7801,
+       7834,
+       "file"
+      ],
+      " // Obsidian Edition: as in RendererLivingEntity.renderArrowsStuckInEntity"
+     ]
+    },
+    {
+     "line": 102,
+     "count": 1,
+     "check": "34ef1d124bd76997",
+     "write": [
+      "\t\t\t",
+      [
+       8110,
+       8142,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 116,
+     "count": 1,
+     "check": "aa2516cc96b1b205",
+     "write": [
+      "\t\t\t",
+      [
+       7801,
+       7834,
+       "file"
+      ],
+      " // Obsidian Edition: as in RendererLivingEntity.renderArrowsStuckInEntity"
+     ]
+    },
+    {
+     "line": 162,
+     "count": 1,
+     "check": "34ef1d124bd76997",
+     "write": [
+      "\t\t\t",
+      [
+       8110,
+       8142,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/RenderFallingSand.java": {
    "before": "e029cc04338bed75a9751c74458540444bfe4218ba53a24ee711b0dd0e8d3bf8",
-   "after": "76a1a1ca4250955216cbc4c3d01bdae797771b08a354120656f0117a17e291eb",
+   "after": "a9cc436aee6503c8e0b76c17af91bac6cff59c3b0c823de181f3149c362f5e4d",
    "edits": [
     {
      "line": 14,
@@ -12596,30 +14956,30 @@
      "write": [
       "\t\t\t\tint var13 = ",
       [
+       460,
+       494,
+       "file"
+      ],
+      ";\n\t\t\t\tint var14 = ",
+      [
        496,
        530,
        "file"
       ],
-      ";\n\t\t\t\t// Landing blocks: lit from the space above while the landed block fills its own space (no light inside)\n\t\t\t\tif(var10.isBlockOpaqueCube",
+      ";\n\t\t\t\tint var15 = ",
       [
-       459,
-       496,
+       532,
+       566,
        "file"
       ],
-      "var13",
-      [
-       530,
-       567,
-       "file"
-      ],
-      ") {\n\t\t\t\t\t++var13;\n\t\t\t\t}\n\n",
+      ";\n\t\t\t\t// Landing blocks: lit from its brightest side while the landed block fills its own space (no light inside)\n\t\t\t\tif(var10.isBlockOpaqueCube(var13, var14, var15)) {\n\t\t\t\t\tint var16 = LandingBlocks.brightestSide(var10, var13, var14, var15);\n\t\t\t\t\tvar13 += Facing.offsetsXForSide[var16];\n\t\t\t\t\tvar14 += Facing.offsetsYForSide[var16];\n\t\t\t\t\tvar15 += Facing.offsetsZForSide[var16];\n\t\t\t\t}\n\n",
       [
        0,
-       99
+       63
       ],
-      "var13",
+      "var13, var14, var15",
       [
-       133,
+       169,
        186
       ]
      ]
@@ -12628,7 +14988,7 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "8d07ee2b80a46063d3f8e9780b2d19938a077b124cf682ae9e20acce245a3923",
+   "after": "102f9e144da60d0980857099aa72930b73826adfa80672d06b57cc09751147ac",
    "edits": [
     {
      "line": 50,
@@ -13175,13 +15535,7 @@
        13452,
        "file"
       ],
-      "if(this.celeritasOn) {\n\t\t\tif(var2 < 0 || var2 >= 256) {\n\t\t\t\treturn null;\n\t\t\t}\n\n\t\t\torg.embeddedt.embeddium.impl.render.chunk.RenderSection var5 = (org.embeddedt.embeddium.impl.render.chunk.RenderSection)this.celeritas.getRenderSectionManager().sectionByPosition().get(org.embeddedt.embeddium.impl.util.PositionUtil.packSection(var1 >> 4, var2 >> 4, var3 >> 4));\n\t\t\tif(var5 == null) {\n\t\t\t\treturn null;\n\t\t\t}\n\n\t\t\t// A build started on or after the current frame includes everything the world holds now.\n\t\t\tboolean var6 = var5.getPendingUpdate() != null || var5.getBuildCancellationToken() != null;\n\t\t\treturn new int[]{var6 ? ",
-      [
-       13622,
-       13639,
-       "file"
-      ],
-      " : var5.getLastBuiltFrame(), var6 ? this.celeritasFrame - 1 : var5.getLastBuiltFrame()};\n\t\t} else {\n\t\t\tWorldRenderer var4 = this.rendererAt(var1, var2, var3);\n\t\t\treturn var4 == null ? null : new int[]{var4.builds, var4.needsUpdate ? var4.builds + 1 : var4.builds};\n\t\t}\n\t}\n\n\t/** Landing blocks: the chunk renderer that draws this block, or null if none is placed there. */\n\tWorldRenderer rendererAt",
+      "if(this.celeritasOn) {\n\t\t\tif(var2 < 0 || var2 >= 256) {\n\t\t\t\treturn null;\n\t\t\t}\n\n\t\t\torg.embeddedt.embeddium.impl.render.chunk.RenderSection var5 = (org.embeddedt.embeddium.impl.render.chunk.RenderSection)this.celeritas.getRenderSectionManager().sectionByPosition().get(org.embeddedt.embeddium.impl.util.PositionUtil.packSection(var1 >> 4, var2 >> 4, var3 >> 4));\n\t\t\tif(var5 == null) {\n\t\t\t\treturn null;\n\t\t\t}\n\n\t\t\t// A rebuild that is still to start will have the world as it is now; if none is, the newest one has it.\n\t\t\torg.embeddedt.embeddium.impl.render.chunk.ChunkUpdateType var6 = var5.getPendingUpdate();\n\t\t\treturn new int[]{var5.getRebuildShown(), var5.getRebuildsStarted() + (var6 != null && !var6.isSort() ? 1 : 0)};\n\t\t} else {\n\t\t\tWorldRenderer var4 = this.rendererAt(var1, var2, var3);\n\t\t\treturn var4 == null ? null : new int[]{var4.builds, var4.needsUpdate ? var4.builds + 1 : var4.builds};\n\t\t}\n\t}\n\n\t/** Landing blocks: the chunk renderer that draws this block, or null if none is placed there. */\n\tWorldRenderer rendererAt",
       [
        13417,
        13452,
@@ -13293,6 +15647,30 @@
     }
    ]
   },
+  "net/minecraft/src/RenderMinecart.java": {
+   "before": "06f0d2f34ae74ea474fa5b2b71ca638abb67dc8b29c6985c7f759348d8dcd40f",
+   "after": "de244fdcdbd6df6793e09a908cb45721cb5318eac395a52b139fbfc48f457001",
+   "edits": [
+    {
+     "line": 89,
+     "count": 1,
+     "check": "b679d8ec5f0253bb"
+    },
+    {
+     "line": 91,
+     "count": 1,
+     "check": "f76769b327d93893",
+     "write": [
+      "\t\t// Obsidian Edition: full brightness, as the light map already darkens it. It was darkened twice (VintageFix's dark_entities).\n",
+      [
+       0,
+       51
+      ],
+      "1.0F);"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/RenderPlayer.java": {
    "before": "74c19c845c39e43961e80f5c2abe05d92e7044727c4d46d5b3d59cec47bff954",
    "after": "006a866548507562292defac3b662539e530f34f5482d97bdbf3ef64309c29fe",
@@ -13387,6 +15765,25 @@
     }
    ]
   },
+  "net/minecraft/src/RenderTNTPrimed.java": {
+   "before": "b274d3d1727dd11b5f6311a5733e69dd06748fbe3c67f884314eea086a9927cd",
+   "after": "f2d27edc566a7897cd3714a1ae9bf9233d91e7b25b6f4dedc142afe29590df19",
+   "edits": [
+    {
+     "line": 33,
+     "count": 1,
+     "check": "ef40a351673fec68",
+     "write": [
+      "\t\t// Obsidian Edition: full brightness, as the light map already darkens it. It was darkened twice (VintageFix's dark_entities).\n",
+      [
+       0,
+       53
+      ],
+      "1.0F);"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/RenderWitch.java": {
    "before": "4e52633d6dfe7b32fa0701937f5027f622afd4e35450694589213b0404a80c99",
    "after": "bb44204fb6c89ec4d6e68533461777f138150c7818fdb6dcdfd801192152ef8c",
@@ -13415,6 +15812,90 @@
      "check": "e3b0c44298fc1c14",
      "write": [
       "\t\t\tGL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RenderWolf.java": {
+   "before": "a9d407eee9aaf6ffb5e21e7abd28e24630f877cb3213e6c935a01cd6988e4801",
+   "after": "2151e0dfad19f5d80ccaf8dc0864a58fd77925f5d08a338ea600c71a3e3427f8",
+   "edits": [
+    {
+     "line": 22,
+     "count": 1,
+     "check": "930a368b5658fa22",
+     "write": [
+      "\t\t\t// Obsidian Edition: full brightness, as the light map already darkens it. It was darkened twice (VintageFix's dark_entities).\n",
+      [
+       0,
+       15
+      ],
+      [
+       42,
+       71
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/RendererLivingEntity.java": {
+   "before": "857bdf295ad471e364c65e32d9a7c1eabb30d4ca9133c2f5e532135c85503477",
+   "after": "e705defe0a680a7596da3b271b94a6b3773be2c91394c7259aa08059ba5d4d39",
+   "edits": [
+    {
+     "line": 246,
+     "count": 1,
+     "check": "f2e6fbe2f78bcfc4",
+     "write": [
+      "\t\t\t// Obsidian Edition: looked up in the language file and searched for colours for every mob in every frame\n",
+      [
+       0,
+       17
+      ],
+      "var1 ",
+      [
+       1694,
+       1717,
+       "file"
+      ],
+      " && !((EntityLiving)var1).hasCustomNameTag() ? \"\" : ",
+      [
+       50,
+       70
+      ],
+      ";\n\t\t\tif(var6.indexOf(167) >= 0) {\n\t\t\t\t",
+      [
+       8693,
+       8733,
+       "file"
+      ],
+      "var6);\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 271,
+     "count": 1,
+     "check": "aa2516cc96b1b205",
+     "write": [
+      "\t\t\t// Obsidian Edition: only switched off and on. Setting the lights up again here turned them along with the mob, for\n\t\t\t// everything drawn after it (VintageFix's LayerArrowMixin).\n\t\t\t",
+      [
+       3919,
+       3952,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 302,
+     "count": 1,
+     "check": "34ef1d124bd76997",
+     "write": [
+      "\t\t\t",
+      [
+       4784,
+       4816,
+       "file"
+      ]
      ]
     }
    ]
@@ -13477,7 +15958,7 @@
   },
   "net/minecraft/src/ServerConfigurationManager.java": {
    "before": "b44f602b91cd9967f512b9a86cfc6ddc4b6568183f671b0c4ec70eef02d2cd61",
-   "after": "697a8290973f64302f5d113180bb4c4f141e6bb62c066b8c2347fbb25fdfaf86",
+   "after": "1db4ee79fa90b04217c8634966f51a161f9a5eb5c4e551274d27f459a6ad4db2",
    "edits": [
     {
      "line": 43,
@@ -13493,6 +15974,14 @@
        192,
        303
       ]
+     ]
+    },
+    {
+     "line": 57,
+     "count": 0,
+     "check": "ee6b200125649dc9",
+     "write": [
+      "\t\tRiding.playerJoined(var2);"
      ]
     },
     {
@@ -13602,8 +16091,21 @@
   },
   "net/minecraft/src/SoundManager.java": {
    "before": "03a2a6367112eef05566eee3fe5df4272b867e8dd3d02c008cebeea189aa210e",
-   "after": "55c79aedad2319851231eafc511feb8f1c1e0724ae8218a7feb54385f1a321c0",
+   "after": "7bf91026b2fe7050a53d78a18f3ee2f82cb59a4d4e2329dc4ff57f0f09fe7922",
    "edits": [
+    {
+     "line": 20,
+     "count": 1,
+     "check": "4bb6e7a88b78c1ee",
+     "write": [
+      "\t/** Obsidian Edition: the sound system, called from a thread of its own so the game never waits for it (SoundCalls). */\n",
+      [
+       0,
+       9
+      ],
+      "SoundCalls b;"
+     ]
+    },
     {
      "line": 115,
      "count": 1,
@@ -13629,6 +16131,44 @@
        6413,
        6446,
        "file"
+      ]
+     ]
+    },
+    {
+     "line": 178,
+     "count": 2,
+     "check": "f56534a5dcd0a02a",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "setListener",
+      [
+       29,
+       67
+      ],
+      ", ",
+      [
+       103,
+       145
+      ]
+     ]
+    },
+    {
+     "line": 399,
+     "count": 1,
+     "check": "8163fa0ecd01ce70",
+     "write": [
+      "\t\t",
+      [
+       9,
+       18
+      ],
+      "new SoundCalls(var1);\n\t\treturn ",
+      [
+       18,
+       23
       ]
      ]
     }
@@ -14512,6 +17052,34 @@
     }
    ]
   },
+  "net/minecraft/src/TextureUtil.java": {
+   "before": "411124e9621895eb180ef06c5ce52bd22c6c8f219893fe620326363a076f46be",
+   "after": "d70ef83f36c2c7bf3ebbe14f96683f64fb8fc330acb750f68b82010ea4516377",
+   "edits": [
+    {
+     "line": 63,
+     "count": 1,
+     "check": "f95b0368aab2c122",
+     "write": [
+      "\t\t// Obsidian Edition: as big as the picture. The original took 16 MB for each one, however small.\n",
+      [
+       0,
+       23
+      ],
+      "Math.min(",
+      [
+       23,
+       27
+      ],
+      ", var6)",
+      [
+       27,
+       36
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ThreadDownloadImageData.java": {
    "before": "4f604453011879d06df41f58c4db00b6accf565dd7da0bbca8d9f8a6c4fcf2d6",
    "after": "5184fc8e822ecdcecfce05c33770c9e90c8e832dec9a0b72fa4f17102ba79b4f",
@@ -14747,8 +17315,16 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "f0d13536c62a5cc6bea51b01b39781575265a3f00535c035a23481618e92bfe6",
+   "after": "5f938c818cd5e0e4bde073770fe2f6fe0cdb75149062f941441abc9a2774c334",
    "edits": [
+    {
+     "line": 51,
+     "count": 0,
+     "check": "faaf1f058e6510e4",
+     "write": [
+      "\t/** Obsidian Edition, from VintageFix: the chunks the players were in when G was filled, x and z of each. */\n\tprivate int[] activeAround;"
+     ]
+    },
     {
      "line": 255,
      "count": 0,
@@ -14875,6 +17451,22 @@
      ]
     },
     {
+     "line": 379,
+     "count": 1,
+     "check": "1cb5423de3fcd899",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "checkSkyLight(",
+      [
+       45,
+       63
+      ]
+     ]
+    },
+    {
      "line": 624,
      "count": 0,
      "check": "e3b0c44298fc1c14",
@@ -14915,11 +17507,11 @@
      ]
     },
     {
-     "line": 877,
+     "line": 879,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t// Server effects: for a particle made by code that runs only on the server. Since 1.3 those were made on the\n\t// server, where nobody sees them. A client world shows it itself; WorldServer sends it to the players nearby.\n\tpublic void spawnParticleForAll",
+      "\t// Server effects: for a particle made by code that runs only on the server. Since 1.3 those were made on the\n\t// server, where nobody sees them. A client world shows it itself; WorldServer sends it to the players nearby.\n\tpublic void spawnParticleForAll",
       [
        26021,
        26119,
@@ -14928,9 +17520,18 @@
       "this",
       [
        26208,
-       26267,
+       26269,
        "file"
-      ]
+      ],
+      "}\n"
+     ]
+    },
+    {
+     "line": 984,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}\n\n\t\t// Riding: other boats and mobs are somewhere else on the rider's screen, so only blocks can stop their mount.\n\t\tif(var1.reins != null && var1.reins.moving) {\n\t\t\treturn this.M;"
      ]
     },
     {
@@ -14939,6 +17540,39 @@
      "check": "0812d29fe1d20c13",
      "write": [
       "\t\t\t}\n\n\t\t\t// Smooth single player: items, arrows and the like move by themselves on the client; then they go where the server had them.\n\t\t\tif(this.isRemote) {\n\t\t\t\tvar1.placeAtServerMove();"
+     ]
+    },
+    {
+     "line": 1965,
+     "count": 1,
+     "check": "ebe598641cc8b094"
+    },
+    {
+     "line": 1972,
+     "count": 0,
+     "check": "43dfeb7b521619e5",
+     "write": [
+      "\t\tboolean var9 = this.activeAround != null && this.activeAround.length == this.h.size() * 2;\n\t\tif(!var9) {\n\t\t\tthis.activeAround = new int[this.h.size() * 2];\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1973,
+     "count": 0,
+     "check": "e2a8143726ac74c1",
+     "write": [
+      "\t\t\t",
+      [
+       57919,
+       58069,
+       "file"
+      ],
+      "var9 &= this.activeAround[var1 * 2] == var3 && this.activeAround[var1 * 2 + 1] == var4;\n\t\t\tthis.activeAround[var1 * 2] = var3;\n\t\t\tthis.activeAround[var1 * 2 + 1] = var4;\n\t\t}\n\n\t\tif(!var9) {\n\t\t\tthis.G.clear();\n\t\t",
+      [
+       37442,
+       37473,
+       "file"
+      ],
+      "h.size() && !var9; ++var1) {"
      ]
     },
     {
@@ -14970,6 +17604,25 @@
        "file"
       ],
       "false;\n\t}\n"
+     ]
+    },
+    {
+     "line": 2144,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Falling water: checks the sky light of one block of a column whose height changed. That can be five whole columns at once. */\n\tvoid checkSkyLight",
+      [
+       78134,
+       78174,
+       "file"
+      ],
+      [
+       62179,
+       62235,
+       "file"
+      ],
+      "}\n"
      ]
     },
     {
@@ -15099,7 +17752,7 @@
   },
   "net/minecraft/src/WorldClient.java": {
    "before": "3b0e613d0e99f5ca68eba573b01183cb0d47da87cb450c6db19fbb2755c92c5d",
-   "after": "668eb42106f1f5ce432347b98fca03e2421c3545c48c17729bc598dc0ca79b51",
+   "after": "dabebdef13462a15844d8a6754359a62b2d5eb8b67ae9578efbcfdc8cebf673e",
    "edits": [
     {
      "line": 7,
@@ -15138,7 +17791,13 @@
        5730,
        "file"
       ],
-      "this.lightQueue.add(lightKey(var1, var2, var3));\n\t}\n\n\tprotected boolean hasLightCheckQueued",
+      "this.lightQueue.add(lightKey(var1, var2, var3));\n\t}\n\n\t/** Falling water: water running down a cliff changes whole columns every few ticks, so these wait their turn as well (idea from Minecraft Silver Edition, MIT licence). */\n\tvoid checkSkyLight",
+      [
+       5695,
+       5730,
+       "file"
+      ],
+      "if(var2 >= 0 && var2 < 256) {\n\t\t\tthis.lightQueue.add(lightKey(var1, var2, var3));\n\t\t}\n\t}\n\n\tprotected boolean hasLightCheckQueued",
       [
        5695,
        5730,

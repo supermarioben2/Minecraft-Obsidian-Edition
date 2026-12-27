@@ -14,6 +14,8 @@ import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
 public class ChunkBuildOutput extends ChunkTaskOutput {
     public final BuiltRenderSectionData info;
     public final Reference2ReferenceMap<TerrainRenderPass, BuiltSectionMeshParts> meshes;
+    /** Obsidian Edition: which rebuild of its section this is (RenderSection.startRebuild). */
+    public int rebuildNumber;
 
     public ChunkBuildOutput(RenderSection render, BuiltRenderSectionData info, Reference2ReferenceMap<TerrainRenderPass, BuiltSectionMeshParts> meshes, int buildTime) {
         super(render, buildTime);

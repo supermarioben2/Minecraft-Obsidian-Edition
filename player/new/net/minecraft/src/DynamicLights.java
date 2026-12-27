@@ -31,16 +31,10 @@ final class DynamicLights {
 	static final String[] MODES = new String[]{"OFF", "Fastest", "Fast", "Fancy", "Realtime"};
 	/** Milliseconds between updates for each mode. */
 	private static final int[] DELAYS = new int[]{0, 500, 250, 50, 0};
-	/** Not more than 7.75, so a light never reaches past the 8 sections nearest to it. */
-	private static final double MAX_RADIUS = 6.5D;
-	/** How bright a light is next to the same one placed in the world, which it is not to outshine. */
-	private static final double STRENGTH = 0.85D;
-	/** How much its colour counts where it meets the light of placed torches, lava and the like. */
-	static final float COLOUR_SHARE = 0.6F;
 	/** A little more than the radius, as a light may move a little without anything being built again. */
-	private static final double REACH_SQUARED = (MAX_RADIUS + 0.25D) * (MAX_RADIUS + 0.25D);
-	private static final double NEAR_SQUARED = (13.86D + MAX_RADIUS) * (13.86D + MAX_RADIUS);
-	private static final double MAX_RADIUS_SQUARED = MAX_RADIUS * MAX_RADIUS;
+	private static final double REACH_SQUARED = (LightTuning.HELD_REACH + 0.25D) * (LightTuning.HELD_REACH + 0.25D);
+	private static final double NEAR_SQUARED = (13.86D + LightTuning.HELD_REACH) * (13.86D + LightTuning.HELD_REACH);
+	private static final double MAX_RADIUS_SQUARED = LightTuning.HELD_REACH * LightTuning.HELD_REACH;
 	/** How long a section out of view waits before it is rebuilt anyway, in ticks. */
 	private static final int MAX_WAIT_TICKS = 100;
 	/** Numbers for each light in near(): x, y, z, strength, and its colour (red, green and blue, the brightest of them 1). */
@@ -167,7 +161,7 @@ final class DynamicLights {
 			return light == 0 ? 0 : entity.isBurning() ? fire : entity.isInsideOfMaterial(Material.water) ? 0 : light;
 		} else if(entity instanceof EntityBlaze) {
 			// too faint to look like a place where mobs can't spawn; it burns brighter before it shoots
-			return ColouredLight.ember(entity.isBurning() ? 10 : 7);
+			return ColouredLight.ember(entity.isBurning() ? LightTuning.BLAZE_CHARGED : LightTuning.BLAZE_GLOW);
 		} else if(entity.isBurning()) {
 			return fire;
 		} else if(entity instanceof EntityLivingBase) {
@@ -348,7 +342,7 @@ final class DynamicLights {
 
 	static double level(double x, double y, double z, double strength) {
 		double distanceSquared = x * x + y * y + z * z;
-		return distanceSquared > MAX_RADIUS_SQUARED ? 0.0D : (1.0D - Math.sqrt(distanceSquared) / MAX_RADIUS) * strength * STRENGTH;
+		return distanceSquared > MAX_RADIUS_SQUARED ? 0.0D : (1.0D - Math.sqrt(distanceSquared) / LightTuning.HELD_REACH) * strength * LightTuning.HELD_BRIGHTNESS;
 	}
 
 	/** Raises a packed light value (sky << 20 | block << 4) to the lights from near(), at an exact place. Any thread. */
@@ -371,7 +365,7 @@ final class DynamicLights {
 	static void addColours(double x, double y, double z, float[] mix) {
 		if(!SOURCES.isEmpty() && isEnabled()) {
 			for(Source source : SOURCES.values()) {
-				float level = (float)level(x - source.entity.posX, y - source.y(), z - source.entity.posZ, (double)source.luminance) * COLOUR_SHARE;
+				float level = (float)level(x - source.entity.posX, y - source.y(), z - source.entity.posZ, (double)source.luminance) * LightTuning.HELD_COLOUR;
 				if(level > 0.0F) {
 					for(int channel = 0; channel < 3; ++channel) {
 						float colour = source.colour(channel);

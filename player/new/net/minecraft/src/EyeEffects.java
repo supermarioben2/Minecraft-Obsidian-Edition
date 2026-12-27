@@ -30,18 +30,11 @@ import org.lwjgl.opengl.GLContext;
  * next to nothing, and how light the picture is gets measured on the graphics card and fetched later, so the game never waits for it.
  */
 final class EyeEffects {
-	private static final float DARK_START = -2.74F;
-	private static final float DARK_FULL = -5.0F;
-	/** How much of the light map dark sight gives, at most. */
-	private static final float DARK_SIGHT = 0.13F;
-	private static final float REACH = 8.0F;
 	/** The hand is drawn within this much of the depth, nearer than any land can be. */
 	static final float HAND_DEPTH = 0.125F;
 	/** What the darkest dark looks like: nothing, what eyes make out of nothing, or the sky of the End (its picture's average, as 1.6.4 shows it). */
 	static final String[] DARKEST_NAMES = new String[]{"Black", "Eigengrau", "End Void"};
 	private static final float[][] DARKEST = new float[][]{{0.0F, 0.0F, 0.0F}, {22.0F, 22.0F, 29.0F}, {18.0F, 14.0F, 24.0F}};
-	/** Lamps, lava and fire don't make eyes forget the dark around them: away from daylight they get used to no more light than this. */
-	private static final float LAMP_LIGHT = -3.6F;
 	private static final long METER_NANOS = 50000000L;
 	private static final int[][] SIZES = new int[][]{{320, 180}, {160, 90}, {80, 45}, {40, 23}, {20, 12}};
 
@@ -97,15 +90,15 @@ final class EyeEffects {
 		// what eyes make out of nothing: a fine grain that keeps turning into another one in place, and faint clouds that drift through it
 		+ "float murmur(){vec2 p=(floor(gl_FragCoord.xy/look.z)+0.5)/256.0;float a=texture2D(grains,p+grain.xy).r-0.5;float b=texture2D(grains,p.yx+grain.zw).r-0.5;\n"
 		+ "vec2 q=at*vec2(size.x/size.y,1.0);float cloud=texture2D(grains,q*0.55+drift.xy).g+texture2D(grains,q.yx*0.8+drift.zw).g-1.0;\n"
-		+ "return max(0.0,0.5+0.3*cloud+1.1*mix(a,b,look.w)/sqrt(look.w*look.w+(1.0-look.w)*(1.0-look.w)));}\n"
+		+ "return max(0.0,0.5+" + LightTuning.NOISE_CLOUDS + "*cloud+" + LightTuning.NOISE_GRAIN + "*mix(a,b,look.w)/sqrt(look.w*look.w+(1.0-look.w)*(1.0-look.w)));}\n"
 		+ "float brightness(vec3 c){return max(luma(c),max(c.r,max(c.g,c.b))*0.95);}\n"
 		// c: a spot, b: the same blurred, sight: how much is made out, sun: whether it's in daylight
 		// All of it grows with one share of darkness that has no edge anywhere. A dark spot of something well lit is not dark, so its surroundings count too
-		+ "vec3 seen(vec3 c,vec3 b,vec3 floor0,float sight,float sun){float bright=max(brightness(c),brightness(b));float s=1.0-smoothstep(0.0,0.34,bright);\n"
+		+ "vec3 seen(vec3 c,vec3 b,vec3 floor0,float sight,float sun){float bright=max(brightness(c),brightness(b));float s=1.0-smoothstep(0.0," + LightTuning.DARK_BELOW + ",bright);\n"
 		// in daylight only what gets next to no light, and never so much that a darker spot ends up lighter than its surroundings.
 		// Leaves in deep shade keep their colour
-		+ "float most=max(c.r,max(c.g,c.b));float w=max(0.0,1.0-bright/0.12)*(1.0-0.85*smoothstep(0.15,0.6,(most-min(c.r,min(c.g,c.b)))/max(most,0.001))*smoothstep(0.01,0.045,most));\n"
-		+ "float all=s*s;vec3 r=mix(c,b,all);r=mix(r,vec3(luma(r)),all*0.85)*mix(1.0,mix(0.8,1.0,sight),s)+floor0*all;\n"
+		+ "float most=max(c.r,max(c.g,c.b));float w=max(0.0,1.0-bright/" + LightTuning.DARK_BELOW_BY_DAY + ")*(1.0-0.85*smoothstep(0.15,0.6,(most-min(c.r,min(c.g,c.b)))/max(most,0.001))*smoothstep(0.01,0.045,most));\n"
+		+ "float all=s*s;vec3 r=mix(c,b,all);r=mix(r,vec3(luma(r)),all*" + LightTuning.COLOUR_LOSS + ")*mix(1.0,mix(" + LightTuning.UNUSED_EYES + ",1.0,sight),s)+floor0*all;\n"
 		+ "return mix(r,mix(c,vec3(luma(b)),w)+floor0*w,sun);}\n"
 		+ "void main(){vec3 c=texture2D(scene,at).rgb;\n"
 		// Realistic Dark: each spot by its own brightness, wherever the player stands. A clear colour, as of water or moonlit land, counts as light.
@@ -113,13 +106,13 @@ final class EyeEffects {
 		// The sky, and what is behind haze, is outside, wherever the player stands. The hand is nearer than HAND_DEPTH
 		+ "float deep=0.0;if(eye.y>0.0){float d=texture2D(depths,at).r;float sky=step(0.99999,d);float f=0.0;\n"
 		// from a cave, what is empty below the sea is land too far away to be drawn, not the sky
-		+ "bool gone=false;if(sky>0.5&&mist.z>0.0){c*=mix(1.0,min(under.w,0.03),mist.z);gone=mist.z>0.5;sky=gone?0.0:sky;}else if(sky>0.5&&under.w<0.999){vec2 ray=(at*2.0-1.0)*view;float ahead=length(vec2(ray.x,under.y+ray.y*under.x));if(under.z+far.x*0.5*(ray.y*under.y-under.x)/max(ahead,0.001)<0.0){c*=under.w;sky=0.0;gone=true;}}\n"
+		+ "bool gone=false;if(sky>0.5&&mist.z>0.0){c*=mix(1.0,min(under.w," + LightTuning.CAVE_FOG + "),mist.z);gone=mist.z>0.5;sky=gone?0.0:sky;}else if(sky>0.5&&under.w<0.999){vec2 ray=(at*2.0-1.0)*view;float ahead=length(vec2(ray.x,under.y+ray.y*under.x));if(under.z+far.x*0.5*(ray.y*under.y-under.x)/max(ahead,0.001)<0.0){c*=under.w;sky=0.0;gone=true;}}\n"
 		+ "vec2 ray=(at*2.0-1.0)*view;float away=0.0;if(d>0.125&&sky<0.5&&!gone)away=0.1*far.x/(far.x+0.05-(d*2.0-1.0)*(far.x-0.05))*sqrt(1.0+dot(ray,ray));\n"
 		+ "if(haze.a>0.0&&away>0.0){vec3 most=c/max(haze.rgb,vec3(0.004));f=min(clamp((away-far.y)/(haze.a-far.y),0.0,0.98),min(most.r,min(most.g,most.b)));}\n"
 		+ "vec3 thin=haze.rgb*f;vec3 own=max(c-thin,vec3(0.0))/(1.0-f);if(haze.a>0.0)deep=mist.z*(gone?1.0:clamp((away-far.y)/(haze.a-far.y),0.0,1.0));float out0=max(sky,f*(1.0-mist.z));float sight=mix(eye.x,outside.x,out0);float sun=mix(day,outside.y,out0);\n"
-		+ "float limit=sun<1.0?0.34:0.12;bool dark=brightness(own)<limit;bool dim=f>0.0&&brightness(haze.rgb)<limit;\n"
+		+ "float limit=sun<1.0?" + LightTuning.DARK_BELOW + ":" + LightTuning.DARK_BELOW_BY_DAY + ";bool dark=brightness(own)<limit;bool dim=f>0.0&&brightness(haze.rgb)<limit;\n"
 		+ "bool misty=mist.x>0.0&&away>0.0&&sun<1.0;\n"
-		+ "if(dark||dim||misty){vec3 floor0=black+murmur()*look.x*(1.0-0.7*deep);if(dark){vec2 r=vec2(size.y/size.x,1.0)*look.y;vec2 e=r*0.5;\n"
+		+ "if(dark||dim||misty){vec3 floor0=black+murmur()*look.x*(1.0-" + LightTuning.VOID_HIDES_NOISE + "*deep);if(dark){vec2 r=vec2(size.y/size.x,1.0)*look.y;vec2 e=r*0.5;\n"
 		+ "vec3 b=c*9.0;if(sky<0.5&&!gone&&brightness(own)<0.26)b=c+texture2D(scene,at+vec2(r.x,0.0)).rgb+texture2D(scene,at-vec2(r.x,0.0)).rgb+texture2D(scene,at+vec2(0.0,r.y)).rgb+texture2D(scene,at-vec2(0.0,r.y)).rgb\n"
 		+ "+texture2D(scene,at+e).rgb+texture2D(scene,at-e).rgb+texture2D(scene,at+vec2(e.x,-e.y)).rgb+texture2D(scene,at+vec2(-e.x,e.y)).rgb;\n"
 		+ "own=seen(own,max(b/9.0-thin,vec3(0.0))/(1.0-f),floor0,sight,sun);}\n"
@@ -128,10 +121,10 @@ final class EyeEffects {
 		// mist has no light of its own, only what hangs in the air around it: none in a black cave, that of a lamp near a lamp. It drifts in
 		// patches that stay in their place in the world, halfway to what is behind them, and is gone before land meets the sky. What is well lit stays clear
 		+ "if(misty){vec3 way=vec3(ray.x,ray.y*under.y-under.x,under.y+ray.y*under.x);way=vec3(way.z*place.x+way.x*place.y,way.y,way.z*place.y-way.x*place.x)*(min(away,40.0)*0.5/sqrt(1.0+dot(ray,ray))/64.0);\n"
-		+ "float patch0=texture2D(grains,place.zw+way.xz+way.y*vec2(0.37,0.61)+drift.xy).g;vec3 glow=texture2D(air,at).rgb;glow*=glow*1.7;\n"
-		+ "c=mix(c,seen(glow,glow,floor0,sight,sun),mist.x*(1.0-sun)*(1.0-exp(-away/mist.y))*(1.0-smoothstep(45.0,120.0,away))*(1.0-f)*(1.0-0.75*deep)*(1.0-smoothstep(0.3,0.75,brightness(c)))*clamp(patch0*2.4-0.5,0.15,1.0));}}}\n"
+		+ "float patch0=texture2D(grains,place.zw+way.xz+way.y*vec2(0.37,0.61)+drift.xy).g;vec3 glow=texture2D(air,at).rgb;glow*=glow*" + LightTuning.MIST_GLOW + ";\n"
+		+ "c=mix(c,seen(glow,glow,floor0,sight,sun),mist.x*(1.0-sun)*(1.0-exp(-away/mist.y))*(1.0-smoothstep(45.0,120.0,away))*(1.0-f)*(1.0-" + LightTuning.VOID_HIDES_MIST + "*deep)*(1.0-smoothstep(0.3,0.75,brightness(c)))*clamp(patch0*2.4-0.5,0.15,1.0));}}}\n"
 		+ "if(eye.z>0.0)c=mix(c,1.0-exp(-c*exp2(eye.z)),smoothstep(0.0,0.4,eye.z));\n"
-		+ "if(eye.w>0.0)c+=texture2D(halo,at).rgb*8.0*eye.w*(1.0-0.6*deep);\n"
+		+ "if(eye.w>0.0)c+=texture2D(halo,at).rgb*8.0*eye.w*(1.0-" + LightTuning.VOID_HIDES_HALO + "*deep);\n"
 		+ "gl_FragColor=vec4(min(c,1.0),1.0);}";
 
 	private EyeEffects() {
@@ -158,13 +151,13 @@ final class EyeEffects {
 			return 0.0F;
 		}
 
-		float progress = clamp((DARK_START - adapted) / (DARK_START - DARK_FULL), 1.0F);
+		float progress = clamp((LightTuning.DARK_START - adapted) / (LightTuning.DARK_START - LightTuning.DARK_FULL), 1.0F);
 		return progress * progress * (3.0F - 2.0F * progress);
 	}
 
 	/** The light dark sight adds everywhere; drawDarkSight takes it away again further off. Less in the open, under the stars. */
 	static float darkSight() {
-		return DARK_SIGHT * rods() * (1.0F - 0.7F * Darkness.open());
+		return LightTuning.DARK_SIGHT * rods() * (1.0F - LightTuning.DARK_SIGHT_LOST_OUTSIDE * Darkness.open());
 	}
 
 	private static float clamp(float value, float most) {
@@ -192,7 +185,7 @@ final class EyeEffects {
 		GL11.glViewport(0, 0, width, height);
 		sources(picture);
 		GL20.glUseProgram(sightProgram);
-		GL20.glUniform4f(sightSettings, REACH * (1.0F - 0.35F * Darkness.voidFog(lastWorld, 1.0F)), floor, 0.05F, far);
+		GL20.glUniform4f(sightSettings, LightTuning.DARK_SIGHT_REACH * (1.0F - 0.35F * Darkness.voidFog(lastWorld, 1.0F)), floor, 0.05F, far);
 		float tall = (float)Math.tan(Math.toRadians((double)fieldOfView) / 2.0D);
 		GL20.glUniform2f(sightView, tall * (float)width / (float)height, tall);
 		cover();
@@ -243,7 +236,7 @@ final class EyeEffects {
 		boolean sees = nightVision();
 		float rods = sees ? 0.0F : rods();
 		// only eyes used to real darkness are dazzled, not those that look from the shade of a tree to the sky
-		float glare = adapts ? 0.4F * clamp(aim - adapted - 0.7F, 1.4F) * clamp((-1.8F - adapted) / 0.8F, 1.0F) : 0.0F;
+		float glare = adapts ? LightTuning.GLARE * clamp(aim - adapted - 0.7F, 1.4F) * clamp((-1.8F - adapted) / 0.8F, 1.0F) : 0.0F;
 		float gain = adapts && !sees ? clamp((-2.02F - adapted) * 0.6F, 1.8F) : 0.0F;
 		int source = sighted ? sightPicture : picture;
 		// begin keeps which buffer is drawn into, and the window has others than our pictures: so it is bound first
@@ -266,7 +259,7 @@ final class EyeEffects {
 		// a bright moon helps to make out the land under the open sky as much as eyes used to the dark do
 		// and so does the glow of the End
 		boolean end = mc.theWorld.provider.dimensionId == 1;
-		float moon = 0.9F * NightSky.moonlight(mc.theWorld, 1.0F);
+		float moon = LightTuning.MOON_SIGHT * NightSky.moonlight(mc.theWorld, 1.0F);
 		float sight = end ? 1.0F : Math.max(rods, moon * Darkness.open());
 		GL20.glUniform2f(finalOutside, end ? 1.0F : Math.max(rods, moon), Darkness.dayOutside(mc.theWorld));
 		float tall = (float)Math.tan(Math.toRadians((double)fieldOfView) / 2.0D);
@@ -279,21 +272,21 @@ final class EyeEffects {
 		boolean fog = SceneState.fogMode == GL11.GL_LINEAR;
 		GL20.glUniform4f(finalHaze, hazeRed, hazeGreen, hazeBlue, fog ? SceneState.fogEnd : 0.0F);
 		GL20.glUniform3f(finalFar, far, SceneState.fogStart, 0.0F);
-		GL20.glUniform4f(finalEye, sight, sees ? 0.0F : 1.0F, glare < 0.01F ? 0.0F : glare, halo ? 0.08F : 0.0F);
+		GL20.glUniform4f(finalEye, sight, sees ? 0.0F : 1.0F, glare < 0.01F ? 0.0F : glare, halo ? LightTuning.HALO : 0.0F);
 		// two grains take turns, and the second is mirrored, so that one never looks like the other having moved
 		long grain = now / GRAIN_NANOS;
 		boolean odd = (grain & 1L) != 0L;
 		long even = odd ? grain + 1L : grain;
 		long uneven = odd ? grain : grain + 1L;
 		float passed = (float)(now % GRAIN_NANOS) / (float)GRAIN_NANOS;
-		GL20.glUniform4f(finalLook, mc.gameSettings.darkNoise * 0.1F, 0.005F, (float)Math.max(1, (height + 360) / 1080), odd ? 1.0F - passed : passed);
+		GL20.glUniform4f(finalLook, mc.gameSettings.darkNoise * LightTuning.NOISE, LightTuning.BLUR, (float)Math.max(1, (height + 360) / 1080), odd ? 1.0F - passed : passed);
 		GL20.glUniform4f(finalGrain, place(even * 2L), place(even * 2L + 1L), place(uneven * 2L), place(uneven * 2L + 1L));
 		// slow enough not to be seen moving; the times are those of whole turns, so nothing jumps
 		GL20.glUniform4f(finalDrift, turn(now, 61L), turn(now, 83L), -turn(now, 71L), turn(now, 97L));
 		GL20.glUniform2f(finalSize, (float)width, (float)height);
 		// Realistic Dark calls dark what is under 0.2. In daylight that would grey out leaves and shade, so only what gets next to no light counts.
 		GL20.glUniform1f(finalDay, day);
-		GL20.glUniform4f(finalMist, mist ? 0.95F : 0.0F, 22.0F, deep, 0.0F);
+		GL20.glUniform4f(finalMist, mist ? LightTuning.MIST : 0.0F, LightTuning.MIST_BLOCKS, deep, 0.0F);
 		if(mist) {
 			// the patches repeat every 64 blocks
 			float yaw = (float)Math.toRadians((double)mc.renderViewEntity.rotationYaw);
@@ -334,9 +327,9 @@ final class EyeEffects {
 
 	private static void adapt(float seconds) {
 		boolean darker = aim < adapted;
-		aim += (seen - aim) * (1.0F - (float)Math.exp((double)(-seconds / 1.2F)));
-		adapted += (aim - adapted) * (1.0F - (float)Math.exp((double)(-seconds / (darker ? 8.0F : 3.0F))));
-		adapted = Math.max(adapted, DARK_FULL);
+		aim += (seen - aim) * (1.0F - (float)Math.exp((double)(-seconds / LightTuning.NOTICE_SECONDS)));
+		adapted += (aim - adapted) * (1.0F - (float)Math.exp((double)(-seconds / (darker ? LightTuning.TO_DARK_SECONDS : LightTuning.TO_LIGHT_SECONDS))));
+		adapted = Math.max(adapted, LightTuning.DARK_FULL);
 	}
 
 	/** Reads the last measurement, which is long finished, and starts the next. */
@@ -347,7 +340,7 @@ final class EyeEffects {
 			GL15.glGetBufferSubData(GL21.GL_PIXEL_PACK_BUFFER, 0L, pixel);
 			float light = (float)((pixel.get(0) & 255) + (pixel.get(1) & 255) + (pixel.get(2) & 255)) / 765.0F;
 			seen = (float)(Math.log((double)Math.max(light, 0.004F)) / Math.log(2.0D));
-			float most = LAMP_LIGHT * (1.0F - Darkness.sunlit(lastWorld));
+			float most = LightTuning.LAMP_LIGHT * (1.0F - Darkness.sunlit(lastWorld));
 			seen = Math.min(seen, most);
 		}
 

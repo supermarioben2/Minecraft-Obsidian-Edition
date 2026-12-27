@@ -13,10 +13,12 @@ public class ChunkRenderList {
     private final byte[] sectionsWithGeometry = new byte[RenderRegion.REGION_SIZE];
     private int sectionsWithGeometryCount = 0;
 
-    private final byte[] sectionsWithSprites = new byte[RenderRegion.REGION_SIZE];
+    // Obsidian Edition: these two are made when first needed. Few regions have any, and all lists are made anew whenever
+    // the view changes.
+    private byte[] sectionsWithSprites;
     private int sectionsWithSpritesCount = 0;
 
-    private final byte[] sectionsWithEntities = new byte[RenderRegion.REGION_SIZE];
+    private byte[] sectionsWithEntities;
     private int sectionsWithEntitiesCount = 0;
 
     private int size;
@@ -38,11 +40,21 @@ public class ChunkRenderList {
         this.sectionsWithGeometry[this.sectionsWithGeometryCount] = (byte) index;
         this.sectionsWithGeometryCount += (flags >>> RenderVisualsService.HAS_BLOCK_GEOMETRY) & 1;
 
-        this.sectionsWithSprites[this.sectionsWithSpritesCount] = (byte) index;
-        this.sectionsWithSpritesCount += (flags >>> RenderVisualsService.HAS_SPRITES) & 1;
+        if (((flags >>> RenderVisualsService.HAS_SPRITES) & 1) != 0) {
+            if (this.sectionsWithSprites == null) {
+                this.sectionsWithSprites = new byte[RenderRegion.REGION_SIZE];
+            }
 
-        this.sectionsWithEntities[this.sectionsWithEntitiesCount] = (byte) index;
-        this.sectionsWithEntitiesCount += (flags >>> RenderVisualsService.HAS_BLOCK_ENTITIES) & 1;
+            this.sectionsWithSprites[this.sectionsWithSpritesCount++] = (byte) index;
+        }
+
+        if (((flags >>> RenderVisualsService.HAS_BLOCK_ENTITIES) & 1) != 0) {
+            if (this.sectionsWithEntities == null) {
+                this.sectionsWithEntities = new byte[RenderRegion.REGION_SIZE];
+            }
+
+            this.sectionsWithEntities[this.sectionsWithEntitiesCount++] = (byte) index;
+        }
     }
 
     public ByteIterator sectionsWithGeometryIterator(boolean reverse) {

@@ -83,6 +83,21 @@ final class LandingBlocks {
 		}
 	}
 
+	/** The side of this block with the most light in front of it: in a column, the space above is filled as well. */
+	static int brightestSide(World var0, int var1, int var2, int var3) {
+		int var4 = 1;
+		int var5 = -1;
+		for(int var6 = 0; var6 < 6; ++var6) {
+			int var7 = var0.getBlockLightValue_do(var1 + Facing.offsetsXForSide[var6], var2 + Facing.offsetsYForSide[var6], var3 + Facing.offsetsZForSide[var6], false);
+			if(var7 > var5) {
+				var5 = var7;
+				var4 = var6;
+			}
+		}
+
+		return var4;
+	}
+
 	static int count() {
 		return landed.size();
 	}

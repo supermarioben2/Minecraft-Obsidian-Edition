@@ -172,6 +172,10 @@ public final class SinglePlayerTicks {
 	 * a tick ahead on their own guess.
 	 */
 	static void serverMoved(Entity var0, double var1, double var3, double var5, float var7, float var8) {
+		if(Riding.isMovedHere(var0)) {
+			return;
+		}
+
 		if(gameInStep && movesByItself(var0)) {
 			var0.setServerMove(var1, var3, var5, var7, var8);
 		} else {

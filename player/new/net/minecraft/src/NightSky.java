@@ -88,8 +88,8 @@ final class NightSky {
 		starsBefore = starsNow;
 		dustBefore = dustNow;
 		int lamps = world.getSavedLightValue(EnumSkyBlock.Block, MathHelper.floor_double(viewer.posX), MathHelper.floor_double(viewer.posY), MathHelper.floor_double(viewer.posZ));
-		starsNow += limit(2.0F - 0.5F * (float)lamps / 15.0F - starsNow, 0.005F);
-		dustNow += limit(2.0F - 0.6F * (float)lamps / 15.0F - dustNow, 0.005F);
+		starsNow += limit(2.0F - LightTuning.LAMPS_DIM_STARS * (float)lamps / 15.0F - starsNow, 0.005F);
+		dustNow += limit(2.0F - LightTuning.LAMPS_DIM_MILKY_WAY * (float)lamps / 15.0F - dustNow, 0.005F);
 	}
 
 	private static float limit(float change, float most) {
@@ -141,7 +141,7 @@ final class NightSky {
 		}
 
 		float[] tint = moonColour(moonHeight(world, partialTicks));
-		float glow = moonlight(world, partialTicks) * dark * 0.22F;
+		float glow = moonlight(world, partialTicks) * dark * LightTuning.MOON_GLOW;
 		if(glow > 0.0F) {
 			GL11.glBindTexture(GL11.GL_TEXTURE_2D, glowPicture);
 			GL11.glColor4f(tint[0], tint[1], tint[2], Math.min(1.0F, glow) * clear);

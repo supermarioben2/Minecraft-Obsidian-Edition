@@ -479,6 +479,7 @@ public abstract class RenderSectionManager {
 
                 // We only change the translucency info on full rebuilds, as sorts can keep using the same data
                 this.updateTranslucencyInfo(result.render, buildResult.meshes);
+                result.render.setRebuildShown(buildResult.rebuildNumber);
             }
 
             org.embeddedt.embeddium.impl.util.task.CancellationToken job = result.render.getBuildCancellationToken();
@@ -580,6 +581,10 @@ public abstract class RenderSectionManager {
                 continue;
             }
 
+            if (!type.isSort()) {
+                section.startRebuild();
+            }
+
             ChunkBuilderTask<? extends ChunkTaskOutput> task = type.isSort() ? this.createSortTask(section, frame) : this.createRebuildTask(section, frame);
 
             if (task == null && type.isSort()) {
@@ -600,6 +605,7 @@ public abstract class RenderSectionManager {
                 }
             } else {
                 ChunkJobResult.Success<ChunkBuildOutput> result = new ChunkJobResult.Success<>(new ChunkBuildOutput(section, RenderSection.EMPTY_DATA, Reference2ReferenceMaps.emptyMap(), frame), -1);
+                result.output().rebuildNumber = section.getRebuildsStarted();
                 this.buildResults.add(result);
 
                 section.setBuildCancellationToken(null);

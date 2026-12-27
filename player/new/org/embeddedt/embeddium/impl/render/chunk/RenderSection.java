@@ -54,6 +54,11 @@ public class RenderSection extends AbstractSection {
     private int lastBuiltFrame = -1;
     private int lastSubmittedFrame = -1;
 
+    // Obsidian Edition: rebuilds counted one by one. The frames above can't tell them apart: they only change when the
+    // render lists do, so all rebuilds while the camera stands still share one.
+    private int rebuildsStarted;
+    private int rebuildShown;
+
     // Lifetime state
     private boolean disposed;
 
@@ -172,6 +177,23 @@ public class RenderSection extends AbstractSection {
         } else {
             return false;
         }
+    }
+
+    public int startRebuild() {
+        return ++this.rebuildsStarted;
+    }
+
+    public int getRebuildsStarted() {
+        return this.rebuildsStarted;
+    }
+
+    /** {@return the number of the newest rebuild whose mesh is drawn} */
+    public int getRebuildShown() {
+        return this.rebuildShown;
+    }
+
+    public void setRebuildShown(int number) {
+        this.rebuildShown = number;
     }
 
     public int getLastBuiltFrame() {

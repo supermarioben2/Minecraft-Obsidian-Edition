@@ -35,7 +35,9 @@ final class CeleritasLightCache extends LightDataAccess {
 		}
 
 		float var13 = var9 == 0 && var6 != null ? var6.getAmbientOcclusionLightValue(var4, var1, var2, var3) : 1.0F;
-		boolean var14 = var6 != null && var6.blockMaterial.isOpaque() && Block.lightOpacity[var5] > 0;
+		// Obsidian Edition: TNT and glowstone let no light through, but their material says they do. Light from behind them shone
+		// through the corners of a room. As in the game's own smooth lighting, a block that stops all light always counts as solid.
+		boolean var14 = var6 != null && (Block.lightOpacity[var5] == 255 || var6.blockMaterial.isOpaque() && Block.lightOpacity[var5] > 0);
 		return packFC(var8) | packFO(var7) | packOP(var14) | packAO(var13) | packLU(var9) | packSL(var11) | packBL(var10);
 	}
 }

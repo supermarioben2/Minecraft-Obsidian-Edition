@@ -37,6 +37,7 @@ final class CeleritasMeshTask extends ChunkBuilderTask<ChunkBuildOutput> {
 	static final java.util.concurrent.atomic.AtomicInteger BUILDS = new java.util.concurrent.atomic.AtomicInteger();
 	private final RenderSection render;
 	private final int buildTime;
+	private final int rebuildNumber;
 	private final Vector3d camera;
 	private final CeleritasWorldSlice.Context context;
 
@@ -44,6 +45,7 @@ final class CeleritasMeshTask extends ChunkBuilderTask<ChunkBuildOutput> {
 		this.render = var1;
 		this.context = var2;
 		this.buildTime = var3;
+		this.rebuildNumber = var1.getRebuildsStarted();
 		this.camera = var4;
 	}
 
@@ -142,7 +144,9 @@ final class CeleritasMeshTask extends ChunkBuilderTask<ChunkBuildOutput> {
 
 			var9.visibilityData = var10.computeVisibilityEncoding();
 			BUILDS.incrementAndGet();
-			return new ChunkBuildOutput(this.render, var9, var24, this.buildTime);
+			ChunkBuildOutput var25 = new ChunkBuildOutput(this.render, var9, var24, this.buildTime);
+			var25.rebuildNumber = this.rebuildNumber;
+			return var25;
 		} catch (ReportedException var22) {
 			throw this.fillCrashInfo(var22.getCrashReport(), var7, var13, var14, var15);
 		} catch (Throwable var23) {

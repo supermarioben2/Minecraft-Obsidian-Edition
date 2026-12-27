@@ -8,7 +8,10 @@
 out vec4 v_Color;
 out vec2 v_TexCoord;
 
+// Obsidian Edition: only with the fade-in, which this game leaves out. The ages were sent for every region each frame.
+#if defined(CHUNK_FADE_IN_DURATION_MS) && CHUNK_FADE_IN_DURATION_MS > 0
 out float v_ChunkAgeMs;
+#endif
 
 out float v_MaterialMipBias;
 #ifdef USE_FRAGMENT_DISCARD
@@ -45,7 +48,9 @@ vec4 _sample_lightmap(sampler2D lightMap, ivec2 uv) {
 uniform float u_ColourStrength; // Obsidian Edition: 0 white light, 1 the usual colours, 2 the strongest
 #endif
 
+#if defined(CHUNK_FADE_IN_DURATION_MS) && CHUNK_FADE_IN_DURATION_MS > 0
 uniform float celeritas_ChunkAges[REGION_SIZE];
+#endif
 
 void main() {
     _vert_init();
@@ -94,5 +99,7 @@ void main() {
 #ifdef USE_FRAGMENT_DISCARD
     v_MaterialAlphaCutoff = _material_alpha_cutoff(_material_params);
 #endif
+#if defined(CHUNK_FADE_IN_DURATION_MS) && CHUNK_FADE_IN_DURATION_MS > 0
     v_ChunkAgeMs = celeritas_ChunkAges[_draw_id];
+#endif
 }

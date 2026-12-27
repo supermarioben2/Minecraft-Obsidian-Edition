@@ -11,21 +11,24 @@ import it.unimi.dsi.fastutil.shorts.Short2ObjectOpenHashMap;
  * light in a section with nothing stored follows Chunk.getSavedLightValue (the height map decides the sky light).
  */
 final class CeleritasSection {
+	private static final boolean[] HAS_TILE_ENTITY = blocksWithTileEntities();
 	final int x;
 	final int y;
 	final int z;
 	/** Whether the chunk was missing (an EmptyChunk): then everything reads as air and dark, as EmptyChunk does. */
 	private boolean missingChunk;
-	/** Block ids and metadata, or null when the section has nothing stored (all air). */
-	private int[] ids;
-	private byte[] metadata;
+	/** Block ids (the low eight bits, and the high four if any block needs them) and metadata, or null when the section has nothing stored (all air). */
+	private byte[] ids;
+	private NibbleArray highIds;
+	private NibbleArray metadata;
 	private NibbleArray blockLight;
 	private NibbleArray skyLight;
 	/** The section's coloured light (ColouredLight.sectionLevels), or null. */
 	short[] colouredLight;
 	private final int[] heightMap = new int[256];
-	private final BiomeGenBase[] biomes = new BiomeGenBase[256];
-	private final Short2ObjectOpenHashMap<TileEntity> tileEntities = new Short2ObjectOpenHashMap<TileEntity>();
+	private byte[] biomes;
+	/** Made only for a section that has any: most have none. */
+	private Short2ObjectOpenHashMap<TileEntity> tileEntities;
 	long lastUsed;
 
 	CeleritasSection(World var1, int var2, int var3, int var4) {
@@ -36,11 +39,15 @@ final class CeleritasSection {
 		this.missingChunk = var5 == null || var5 instanceof EmptyChunk;
 		if(!this.missingChunk) {
 			System.arraycopy(var5.heightMap, 0, this.heightMap, 0, 256);
-			for(int var6 = 0; var6 < 16; ++var6) {
-				for(int var7 = 0; var7 < 16; ++var7) {
-					this.biomes[var6 << 4 | var7] = var1.getBiomeGenForCoords((var2 << 4) + var7, (var4 << 4) + var6);
+			byte[] var9 = var5.getBiomeArray();
+			for(int var6 = 0; var6 < 256; ++var6) {
+				if(var9[var6] == -1) {
+					// Not known yet: asking for it stores it.
+					var5.getBiomeGenForWorldCoords(var6 & 15, var6 >> 4, var1.provider.worldChunkMgr);
 				}
 			}
+
+			this.biomes = (byte[])var5.getBiomeArray().clone();
 
 			this.colouredLight = var3 >= 0 && var3 < 16 ? ColouredLight.sectionLevels(var5, var3) : null;
 			ExtendedBlockStorage var8 = var3 >= 0 && var3 < 16 ? var5.getBlockStorageArray()[var3] : null;
@@ -51,38 +58,48 @@ final class CeleritasSection {
 	}
 
 	private void copy(Chunk var1, ExtendedBlockStorage var2) {
-		byte[] var3 = var2.getBlockLSBArray();
-		NibbleArray var4 = var2.getBlockMSBArray();
-		NibbleArray var5 = var2.getMetadataArray();
-		this.ids = new int[4096];
-		this.metadata = new byte[4096];
+		// Obsidian Edition: this runs on the main thread, and taking every block apart here made up most of the long frames
+		// while flying over new land. The arrays are copied whole, and the builder's thread takes them apart as it reads.
+		byte[] var3 = (byte[])var2.getBlockLSBArray().clone();
+		NibbleArray var4 = copyOf(var2.getBlockMSBArray());
+		this.ids = var3;
+		this.highIds = var4;
+		this.metadata = copyOf(var2.getMetadataArray());
 		this.blockLight = copyOf(var2.getBlocklightArray());
 		this.skyLight = copyOf(var2.getSkylightArray());
 		for(int var6 = 0; var6 < 4096; ++var6) {
-			int var7 = var6 & 15;
-			int var8 = var6 >> 8;
-			int var9 = var6 >> 4 & 15;
 			int var10 = var3[var6] & 255;
 			if(var4 != null) {
-				var10 |= var4.get(var7, var8, var9) << 8;
+				var10 |= nibble(var4, var6) << 8;
 			}
 
-			this.ids[var6] = var10;
-			this.metadata[var6] = (byte)var5.get(var7, var8, var9);
-			if(var10 > 0) {
-				Block var11 = Block.blocksList[var10];
-				if(var11 != null && var11.hasTileEntity()) {
-					// As WorldRenderer does through ChunkCache: this also makes a block entity the client hasn't made yet
-					// (a chest's, for example), so it must happen here, on the main thread.
-					TileEntity var12 = var1.getChunkBlockTileEntity(var7, (this.y << 4) + var8, var9);
-					if(var12 != null) {
-						this.tileEntities.put((short)var6, var12);
+			if(HAS_TILE_ENTITY[var10]) {
+				// As WorldRenderer does through ChunkCache: this also makes a block entity the client hasn't made yet
+				// (a chest's, for example), so it must happen here, on the main thread.
+				TileEntity var12 = var1.getChunkBlockTileEntity(var6 & 15, (this.y << 4) + (var6 >> 8), var6 >> 4 & 15);
+				if(var12 != null) {
+					if(this.tileEntities == null) {
+						this.tileEntities = new Short2ObjectOpenHashMap<TileEntity>();
 					}
+
+					this.tileEntities.put((short)var6, var12);
 				}
 			}
 		}
+	}
 
-		this.tileEntities.trim();
+	private static boolean[] blocksWithTileEntities() {
+		boolean[] var0 = new boolean[Block.blocksList.length];
+
+		for(int var1 = 1; var1 < var0.length; ++var1) {
+			var0[var1] = Block.blocksList[var1] != null && Block.blocksList[var1].hasTileEntity();
+		}
+
+		return var0;
+	}
+
+	private static int nibble(NibbleArray var0, int var1) {
+		return var0.data[var1 >> 1] >> ((var1 & 1) << 2) & 15;
 	}
 
 	private static NibbleArray copyOf(NibbleArray var0) {
@@ -101,19 +118,25 @@ final class CeleritasSection {
 	}
 
 	int getBlockId(int var1, int var2, int var3) {
-		return this.ids == null ? 0 : this.ids[var2 << 8 | var3 << 4 | var1];
+		if(this.ids == null) {
+			return 0;
+		} else {
+			int var4 = var2 << 8 | var3 << 4 | var1;
+			return this.highIds == null ? this.ids[var4] & 255 : this.ids[var4] & 255 | nibble(this.highIds, var4) << 8;
+		}
 	}
 
 	int getBlockMetadata(int var1, int var2, int var3) {
-		return this.metadata == null ? 0 : this.metadata[var2 << 8 | var3 << 4 | var1];
+		return this.metadata == null ? 0 : nibble(this.metadata, var2 << 8 | var3 << 4 | var1);
 	}
 
 	TileEntity getBlockTileEntity(int var1, int var2, int var3) {
-		return this.tileEntities.isEmpty() ? null : (TileEntity)this.tileEntities.get((short)(var2 << 8 | var3 << 4 | var1));
+		return this.tileEntities == null ? null : (TileEntity)this.tileEntities.get((short)(var2 << 8 | var3 << 4 | var1));
 	}
 
 	BiomeGenBase getBiome(int var1, int var2) {
-		return this.biomes[var2 << 4 | var1];
+		BiomeGenBase var3 = this.biomes == null ? null : BiomeGenBase.biomeList[this.biomes[var2 << 4 | var1] & 255];
+		return var3 == null && !this.missingChunk ? BiomeGenBase.plains : var3;
 	}
 
 	/** Chunk.getSavedLightValue, for x and z in 0..15 and y the world height (0..255). */

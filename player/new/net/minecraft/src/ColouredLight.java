@@ -72,7 +72,7 @@ final class ColouredLight {
 		colour(Block.redstoneComparatorActive, 11, 1.0F, 0.5F, 0.45F);
 		colour(Block.portal, 15, 0.68F, 0.15F, 1.0F);
 		// gives no light in the game, or nothing would spawn: just enough to find it by, in a room that stays dark
-		colour(Block.mobSpawner, 6, 1.0F, 0.67F, 0.34F);
+		colour(Block.mobSpawner, LightTuning.SPAWNER_GLOW, 1.0F, 0.67F, 0.34F);
 	}
 
 	private static void colour(Block block, float red, float green, float blue) {
@@ -786,7 +786,7 @@ final class ColouredLight {
 				if(level > 0.0F) {
 					block = Math.max(block, Math.min(240, (int)level));
 					// lights that stand in the world count for more
-					level *= DynamicLights.COLOUR_SHARE;
+					level *= LightTuning.HELD_COLOUR;
 					redLight += (float)(lights[index + 4] * lights[index + 4]) * level;
 					greenLight += (float)(lights[index + 5] * lights[index + 5]) * level;
 					blueLight += (float)(lights[index + 6] * lights[index + 6]) * level;

@@ -2,6 +2,25 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.13: Light Engine Update (2026-12-27)
+
+A new light engine after Phosphor and ArchaicFix, worlds that leave the memory when you leave them, and safer saving. In the same 25-second flight (average of three runs each on the same day), v0.0.12 ran at 5977 FPS with a 1% low of 1973, and this version at 5824 FPS with a 1% low of 2032.
+
+### Added
+- **A new light engine**, based on Phosphor as brought to 1.7.10 by ArchaicFix (see [licences/ARCHAICFIX.md](licences/ARCHAICFIX.md)). Light is worked out for all changes together instead of block by block (`LightEngine`). A roof of 48x48 blocks high in the air took about 1.5 seconds and now takes 0.03, and 15,000 changed blocks took 156 ms and now take 25. It has no setting, because it only makes the light right and quicker.
+- **Land from earlier versions gets its light put right** once, when it is loaded.
+
+### Changed
+- **New worlds with the same name are numbered**, "New World (1)", instead of getting one more dash each time. This is the name of the folder; existing worlds keep theirs.
+- **Finding chunks is about two to three times as fast** (`LongHashMap`).
+
+### Fixed
+- **Dark and bright patches of light**: lamps next to land that wasn't loaded yet stayed cut off at its edge, lava in new land didn't shine, and too much light stayed under large roofs.
+- **Light that differed between the player and the server** after many blocks changed at once, such as a roof or an explosion.
+- **Worlds that were left stayed in memory** until the game was closed, and so did the Overworld after going to the Nether. After opening and leaving three worlds the game held 332 MB, and now 45 (`Minecraft.loadWorld` and the places listed in [bug-fixes.md](bug-fixes.md)).
+- **Land that was loaded again while it was being saved could come back as it was before the save, or be generated anew** (MC-107257). It is now taken from what is being saved (`AnvilChunkLoader`).
+- **An older save could end up on top of a newer one** when the game and its saving thread wrote the same piece of land at the same time. Now only one writes at a time, in order.
+
 ## v0.0.12: Clearer View Update (2026-12-27)
 
 Optional antialiasing, mipmaps, gamma and a quicker VSync, more looks of Alpha and Beta, a clearer view out of dark places, and safer saving. With the new options off it is as fast as before: in the same 25-second flight (average of three runs each on the same day), v0.0.11 ran at 5955 FPS with a 1% low of 1955, and this version at 5859 FPS with a 1% low of 1935, which is within the usual variation.

@@ -4,6 +4,20 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.13
+
+Each fix was tested against the build before it.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-107257 | `AnvilChunkLoader.writeNextIO` took a chunk off the list before it was in the file. Loaded in between, it came back older, or was generated anew if it had never been saved. A test that saves and loads all the time got older land 21,160 times in 2.9 million loads and none 43,857 times | The chunk being written is remembered until it is in the file, and `loadChunk` looks there too. The same test: none in 1.6 million loads | Later versions |
+| No report of its own (close to MC-10976) | The server writes too (`saveExtraData`). With the "File IO Thread" busy on an older version of the same chunk, that one could be finished last and stay | `writeNextIO` runs one at a time. When aimed at that moment, the older version won 508 of 508 times before, and never now | Not checked |
+| MC-116690 | Light changed beside land that wasn't loaded stopped at its edge for good: 29,748 blocks too dark in a test with lamps | `Chunk.lightEdges` remembers the sections, is saved, and both sides are checked when the land is loaded (from ArchaicFix's Phosphor) | Later versions |
+| No report | Light was worked out within 17 blocks of each change only, so a large roof high up left 30,310 blocks too bright | `LightEngine` follows light as far as it reaches | Not checked |
+| MC-80966 (the closest report) | World generation puts lava into caves without lighting it: 4,129 to 36,052 dark blocks per seed in 225 chunks | `LightEngine.checkUnlitLamps`, when the light of a new chunk is finished | Later versions |
+| No report | With 64 or more changes in a chunk, only the changed sections are sent. The player's game never learned that the light around them changed | `LightEngine.sectionsReplaced` checks the blocks around them | Not checked |
+| MC-29277 (the connection of a stopped server); no report found for the others | Worlds that were left stayed in memory. They were held by `RenderGlobal`, `RenderManager`, `TileEntityRenderer`, `EffectRenderer`, `Minecraft`, `WorldGenBigTree`, `EnchantmentHelper` and the stopped `IntegratedServer`, and since earlier versions of ours by `EyeEffects`, `Darkness`, `SinglePlayerTicks` and finished chunk-building threads | Each lets go when the world is left. A test that follows references found 11 of 11 old worlds and players still there before, and none now | Not checked |
+
 ## v0.0.12
 
 Each fix was tested against the build before it.

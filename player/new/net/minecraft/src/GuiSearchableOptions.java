@@ -9,7 +9,7 @@ import org.lwjgl.opengl.GL11;
 
 /**
  * Obsidian Edition: what Video Settings and Controls share: a search box and buttons in two columns, laid out like the
- * vanilla option screens. If they don't fit, they scroll by whole rows. After Silver Edition's GuiMcplusOptions.
+ * vanilla option screens. If they don't fit, they scroll, gliding from row to row. After Silver Edition's GuiMcplusOptions.
  */
 public abstract class GuiSearchableOptions extends GuiScreen {
 	/** How long the mouse rests on a button before its description appears, in milliseconds. */
@@ -24,8 +24,10 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 	protected int listTop;
 	protected int listBottom;
 	private int rowHeight;
-	private int visibleRows;
-	private int firstRow;
+	/** How far the list has moved up, in GUI pixels, and where it is gliding to. */
+	private float scroll;
+	private float scrollTarget;
+	private long lastGlide;
 	private boolean draggingBar;
 	/** The button the mouse rests on, since when, and where the mouse was. */
 	private int hoveredId = -1;
@@ -65,26 +67,51 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 		int rows = this.entries.size() + 1 >> 1;
 		int space = this.listBottom - this.listTop;
 		this.rowHeight = rows * 24 - 4 <= space ? 24 : (rows * 22 - 2 <= space ? 22 : (rows * 21 - 1 <= space ? 21 : 22));
-		this.visibleRows = Math.max(1, (space + this.rowHeight - 20) / this.rowHeight);
 		this.i.addAll(this.entries);
-		this.scrollTo(this.firstRow);
+		this.scrollTo(this.scrollTarget);
 	}
 
-	protected void scrollTo(int row) {
-		this.firstRow = Math.max(0, Math.min(row, this.getMaxScroll()));
+	/** Moves the list there at once. */
+	private void scrollTo(float distance) {
+		this.scroll = this.scrollTarget = this.limitScroll(distance);
+		this.placeEntries();
+	}
+
+	private float limitScroll(float distance) {
+		return Math.max(0.0F, Math.min(distance, (float)this.getMaxScroll()));
+	}
+
+	private void placeEntries() {
+		int top = this.listTop - (int)this.scroll;
 
 		for(int index = 0; index < this.entries.size(); ++index) {
 			GuiButton button = this.entries.get(index);
-			int row1 = (index >> 1) - this.firstRow;
 			button.xPosition = this.width / 2 - 155 + index % 2 * 160;
-			button.yPosition = this.listTop + row1 * this.rowHeight;
-			button.drawButton = row1 >= 0 && row1 < this.visibleRows;
+			button.yPosition = top + (index >> 1) * this.rowHeight;
+			button.drawButton = button.yPosition + 20 > this.listTop && button.yPosition < this.listBottom;
 		}
 
 	}
 
+	/** Brings the list closer to where the mouse wheel sent it, equally fast at any frame rate. */
+	private void glide() {
+		long now = Minecraft.getSystemTime();
+		long passed = Math.min(now - this.lastGlide, 100L);
+		this.lastGlide = now;
+		if(this.scroll != this.scrollTarget) {
+			this.scroll += (this.scrollTarget - this.scroll) * (1.0F - (float)Math.exp((double)(-passed) / 60.0D));
+			if(Math.abs(this.scrollTarget - this.scroll) < 0.25F) {
+				this.scroll = this.scrollTarget;
+			}
+
+			this.placeEntries();
+		}
+
+	}
+
+	/** How much of the list doesn't fit, in GUI pixels. */
 	private int getMaxScroll() {
-		return Math.max(0, (this.entries.size() + 1 >> 1) - this.visibleRows);
+		return this.entries.isEmpty() ? 0 : Math.max(0, (this.entries.size() + 1 >> 1) * this.rowHeight - this.rowHeight + 20 - (this.listBottom - this.listTop));
 	}
 
 	protected String getSearch() {
@@ -128,7 +155,7 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 			String before = this.searchField.getText();
 			this.searchField.textboxKeyTyped(character, key);
 			if(!before.equals(this.searchField.getText())) {
-				this.firstRow = 0;
+				this.scrollTarget = 0.0F;
 				this.updateSearch();
 			}
 		} else {
@@ -153,7 +180,18 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 			this.searchField.mouseClicked(x, y, button);
 		}
 
-		super.mouseClicked(x, y, button);
+		if(this.getMaxScroll() > 0 && (y < this.listTop || y >= this.listBottom)) {
+			// what sticks out of the list can't be pressed there
+			for(GuiButton entry : this.entries) {
+				entry.drawButton = false;
+			}
+
+			super.mouseClicked(x, y, button);
+			this.placeEntries();
+		} else {
+			super.mouseClicked(x, y, button);
+		}
+
 	}
 
 	protected void mouseClickMove(int x, int y, int button, long time) {
@@ -173,24 +211,77 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 
 	private void dragBar(int y) {
 		int track = this.listBottom - this.listTop - this.getThumbHeight();
-		this.scrollTo(Math.round((float)((y - this.listTop - this.getThumbHeight() / 2) * this.getMaxScroll()) / (float)Math.max(1, track)));
+		this.scrollTo((float)((y - this.listTop - this.getThumbHeight() / 2) * this.getMaxScroll()) / (float)Math.max(1, track));
 	}
 
 	private int getThumbHeight() {
-		return Math.max(16, (this.listBottom - this.listTop) * this.visibleRows / (this.visibleRows + this.getMaxScroll()));
+		int space = this.listBottom - this.listTop;
+		return Math.max(16, space * space / (space + this.getMaxScroll()));
 	}
 
 	public void handleMouseInput() {
 		super.handleMouseInput();
 		int wheel = Mouse.getEventDWheel();
 		if(wheel != 0) {
-			this.scrollTo(this.firstRow - Integer.signum(wheel));
+			// to the next row, so that the list comes to rest with whole rows at the top
+			float half = (float)this.rowHeight / 2.0F;
+			double row = wheel > 0 ? Math.floor((double)((this.scrollTarget - half) / (float)this.rowHeight)) : Math.ceil((double)((this.scrollTarget + half) / (float)this.rowHeight));
+			float target = this.limitScroll((float)row * (float)this.rowHeight);
+			this.scrollTarget = wheel < 0 && (float)this.getMaxScroll() - target < half ? (float)this.getMaxScroll() : target;
 		}
 
 	}
 
+	/** What doesn't fit is cut off at the edges of the list, with the soft shadow of the vanilla lists. */
+	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+		// the entries come last (layoutEntries)
+		for(int index = 0; index < this.i.size() - this.entries.size(); ++index) {
+			((GuiButton)this.i.get(index)).drawButton(this.mc, mouseX, mouseY);
+		}
+
+		int maxScroll = this.getMaxScroll();
+		if(maxScroll == 0) {
+			this.drawEntries(mouseX, mouseY);
+			return;
+		}
+
+		int scale = new ScaledResolution(this.mc.gameSettings, this.mc.displayWidth, this.mc.displayHeight).getScaleFactor();
+		GL11.glEnable(GL11.GL_SCISSOR_TEST);
+		GL11.glScissor(0, Math.max(0, this.mc.displayHeight - this.listBottom * scale), this.mc.displayWidth, (this.listBottom - this.listTop) * scale);
+		GL11.glPushMatrix();
+		// buttons lie on whole GUI pixels; the rest of the way is in pixels of the screen, so that they stay sharp
+		GL11.glTranslatef(0.0F, (float)(-Math.round((this.scroll - (float)((int)this.scroll)) * (float)scale)) / (float)scale, 0.0F);
+		this.drawEntries(mouseX, mouseY >= this.listTop && mouseY < this.listBottom ? mouseY : -1000);
+		GL11.glPopMatrix();
+		GL11.glDisable(GL11.GL_SCISSOR_TEST);
+		int left = this.width / 2 - 157;
+		int right = this.width / 2 + 157;
+		if(this.scroll > 0.0F) {
+			this.drawGradientRect(left, this.listTop, right, this.listTop + 4, -16777216, 0);
+		}
+
+		if(this.scroll < (float)maxScroll) {
+			this.drawGradientRect(left, this.listBottom - 4, right, this.listBottom, 0, -16777216);
+		}
+
+	}
+
+	private void drawEntries(int mouseX, int mouseY) {
+		for(GuiButton button : this.entries) {
+			if(button.drawButton) {
+				this.drawEntry(button, mouseX, mouseY);
+			}
+		}
+
+	}
+
+	protected void drawEntry(GuiButton button, int mouseX, int mouseY) {
+		button.drawButton(this.mc, mouseX, mouseY);
+	}
+
 	/** The search box with its hint, and a scroll bar that looks like the one of the vanilla lists. */
 	protected void drawSearch(String hint, String nothingFound) {
+		this.glide();
 		if(this.searchField != null) {
 			this.searchField.drawTextBox();
 			if(this.searchField.getText().length() == 0) {
@@ -203,7 +294,7 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 		if(this.getMaxScroll() > 0) {
 			int x = this.getBarX();
 			int thumb = this.getThumbHeight();
-			int y = this.listTop + (this.listBottom - this.listTop - thumb) * this.firstRow / this.getMaxScroll();
+			int y = this.listTop + (int)((float)(this.listBottom - this.listTop - thumb) * this.scroll / (float)this.getMaxScroll());
 			drawRect(x, this.listTop, x + 6, this.listBottom, -16777216);
 			drawRect(x, y, x + 6, y + thumb, -8355712);
 			drawRect(x, y, x + 5, y + thumb - 1, -4144960);

@@ -179,7 +179,7 @@ final class Darkness {
 		waterLightBefore = waterLight;
 		waterEndBefore = waterEnd;
 		open += (sky - open) * (fresh ? 1.0F : LightTuning.CAVE_SPEED);
-		float outside = Math.max(0.0F, Math.min(1.0F, (float)(skyLevel - 7) / 4.0F));
+		float outside = Math.max(0.0F, Math.min(1.0F, ((float)skyLevel - LightTuning.DAYLIGHT_FROM) / (LightTuning.DAYLIGHT_FULL - LightTuning.DAYLIGHT_FROM)));
 		daylight += (outside - daylight) * (fresh ? 1.0F : LightTuning.DAYLIGHT_SPEED);
 		daylight = Math.abs(outside - daylight) < 0.01F ? outside : daylight;
 		waterLight += (light - waterLight) * (fresh ? 1.0F : 0.15F);

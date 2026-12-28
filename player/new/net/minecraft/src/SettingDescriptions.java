@@ -16,17 +16,27 @@ final class SettingDescriptions {
 		case GUI_SCALE: return new String[]{"The size of menus, text and the hotbar.", "options.guiScale.auto", "as large as fits the window", "options.guiScale.small", "normal pixels", "options.guiScale.normal", "twice as large", "options.guiScale.large", "three times as large"};
 		case USE_FULLSCREEN: return new String[]{"Whether the game fills the whole screen. F11 does the same.", ON, "the whole screen", OFF, "a window"};
 		case FPS_DISPLAY: return new String[]{"Shows how fast the game runs, in the top left corner.", "Off", "nothing", "Counter", "frames per second", "Graph", "how long each frame took", "Counter + Graph", "both"};
+		case GAMMA: return new String[]{"How bright dark places look.", "options.gamma.min", "as dark as they should be", "options.gamma.max", "much easier to see, but less spooky"};
+		case SCREEN_GAMMA: return new String[]{"Makes the whole picture lighter or darker, menus too. For screens that are too dark or too bright.", "0%", "the darkest", "Normal", "as it is", "100%", "the lightest, and black turns grey"};
+		case ENABLE_VSYNC: return new String[]{"Draws in step with your screen.", ON, "no torn pictures, but no more FPS than your screen shows", OFF, "faster, but the picture can tear"};
+		case LOW_LATENCY_VSYNC: return new String[]{"Makes the mouse feel quicker. Needs VSync.", ON, "less delay, but slow frames are easier to notice", OFF, "the original VSync"};
 		// Visuals
+		case MIPMAPS: return new String[]{"Smaller textures for blocks further away. Close up nothing changes.", OFF, "sharp, but distant land flickers", "Low", "calmer", "High", "the calmest"};
+		case ANISOTROPIC: return new String[]{"Anisotropic filtering: keeps the ground sharp where it stretches away from you. Needs Mipmaps.", OFF, "distant ground is a little blurry", "2x", "a little sharper", "4x", "sharper", "8x", "much sharper", "16x", "the sharpest, and hardly slower"};
+		case ANTIALIASING: return new String[]{"Smooths jagged edges. Menus stay as they are.", OFF, "hard edges", "FXAA", "fast, but softer", "SMAA", "fast and sharper", "MSAA Low", "slower, and not for leaves", "MSAA Medium", "smoother", "MSAA High", "the slowest"};
 		case GRAPHICS: return new String[]{"How detailed the world looks.", "options.graphics.fancy", "see-through leaves, 3D clouds and shadows", "options.graphics.fast", "simpler, but faster"};
 		case RENDER_CLOUDS: return new String[]{"Whether clouds drift across the sky.", ON, "clouds, in 3D with Fancy graphics", OFF, "no clouds"};
 		case FRAMERATE_LIMIT: return new String[]{"The most frames per second the game may draw. Fewer save power and heat.", "performance.max", "no limit", "performance.balanced", "120 FPS", "performance.powersaver", "35 FPS"};
-		case ENABLE_VSYNC: return new String[]{"Draws in step with your screen.", ON, "no torn pictures, but no more FPS than your screen shows", OFF, "faster, but the picture can tear"};
 		case PARTICLES: return new String[]{"How many particles there are, such as smoke, rain splashes and flames.", "options.particles.all", "every particle", "options.particles.decreased", "fewer", "options.particles.minimal", "as few as possible, and faster"};
 		case VIEW_BOBBING: return new String[]{"Whether the view sways while you walk.", ON, "sways with your steps", OFF, "stays steady"};
 		case VERTICAL_BOBBING: return new String[]{"Whether the view tips when you jump and fall. Needs View Bobbing.", ON, "tips up and down, as in old versions", OFF, "stays level"};
 		case COLLISION_BOBBING: return new String[]{"Whether the view shifts while you walk without getting anywhere, such as sneaking at an edge. Needs View Bobbing.", ON, "shifts anyway, as in the original", OFF, "stays steady"};
 		case ARM_SWAY: return new String[]{"Whether your hand lags behind when you look around.", ON, "lags a little, as in the original", OFF, "stays in place, as in old versions"};
 		case OLD_TOOLTIPS: return new String[]{"The box behind item names and notes like this one.", ON, "plain and see-through, as in Beta", OFF, "dark with a purple border"};
+		case OLD_ITEMS: return new String[]{"How dropped items look. Blocks and items in frames stay as they are.", ON, "flat pictures that always face you, as in old versions", OFF, "thick, and they spin"};
+		case OLD_REEQUIP: return new String[]{"Whether your hand dips when the tool you hold wears down, such as while mining with Unbreaking.", ON, "only dips when you switch items, as in old versions", OFF, "sometimes dips in the middle of a swing, as in the original"};
+		case TOOL_BREAKING: return new String[]{"The sound and the splinters when a tool or armour wears out.", ON, "as in the original", OFF, "it is gone without a sound, as in old versions, so watch its durability bar"};
+		case SHOW_VERSION: return new String[]{"Shows the version of the game in the top left corner, as Alpha and Beta did. Hidden while F3 is open.", ON, "shown", OFF, "hidden"};
 		case ZOOM: return new String[]{"Whether the zoom key works. Hold it to look closer, and turn the mouse wheel to zoom further.", ON, "the key zooms", OFF, "the key does nothing"};
 		case ZOOM_SMOOTH: return new String[]{"How the view moves when you zoom.", ON, "glides in and out", OFF, "jumps at once"};
 		case ZOOM_CAMERA: return new String[]{"How the view follows your mouse while you zoom.", "Smooth", "glides like a film camera", "Normal", "follows at once"};
@@ -41,7 +51,6 @@ final class SettingDescriptions {
 		case SWING_HASTE: return new String[]{"The speed while you have Haste, such as from a beacon. Higher is slower.", "Not Set", "faster with each level", "8", "as in Alpha and Beta", OFF, "no swing at all"};
 		case SWING_FATIGUE: return new String[]{"The speed while you have Mining Fatigue. Higher is slower.", "Not Set", "slower with each level", "8", "as in Alpha and Beta", OFF, "no swing at all"};
 		// Lighting
-		case GAMMA: return new String[]{"How bright dark places look.", "options.gamma.min", "as dark as they should be", "options.gamma.max", "much easier to see, but less spooky"};
 		case AMBIENT_OCCLUSION: return new String[]{"Soft shadows in corners and where blocks meet.", "options.ao.off", "each side of a block has one shade", "options.ao.min", "soft shadows, simpler on slabs and stairs", "options.ao.max", "soft shadows on every block"};
 		case DYNAMIC_LIGHTS: return new String[]{"Torches light up the land while you hold them, and so do burning mobs. This is how often that light moves along.", "options.off", "no such light", "Fastest", "twice a second", "Fast", "4 times a second", "Fancy", "20 times a second", "Realtime", "at once, but the slowest"};
 		case CELERITAS_LIGHTING: return new String[]{"How Smooth Lighting is worked out for the land.", "Celeritas", "finer and more even shading", "Vanilla", "the original shading"};

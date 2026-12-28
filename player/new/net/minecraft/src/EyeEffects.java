@@ -62,7 +62,7 @@ final class EyeEffects {
 	private static final int[] soft = new int[5];
 	private static final int[] frames = new int[5];
 	private static int sightProgram, finalProgram, brightProgram, downProgram, upProgram;
-	private static int sightSettings, sightView, finalEye, finalLook, finalSize, finalDay, finalBlack, finalHaze, finalFar, finalView, finalOutside, finalUnder, finalMist, finalPlace, finalGrain, finalDrift, brightGain, downSize, upSize;
+	private static int sightSettings, sightView, finalEye, finalLook, finalSize, finalDay, finalBlack, finalHaze, finalFar, finalView, finalOutside, finalUnder, finalMist, finalPlace, finalGrain, finalDrift, brightGain, brightView, brightUnder, brightReach, downSize, upSize;
 	private static final ByteBuffer pixel = BufferUtils.createByteBuffer(4);
 
 	private static final String VERTEX = "#version 120\nvarying vec2 at;void main(){gl_Position=vec4(gl_Vertex.xy,0.0,1.0);at=gl_Vertex.xy*0.5+0.5;}";
@@ -80,13 +80,15 @@ final class EyeEffects {
 		+ "vec4 s=texture2D(scene,at+vec2(-h.x*2.0,0.0))+texture2D(scene,at+vec2(h.x*2.0,0.0))+texture2D(scene,at+vec2(0.0,h.y*2.0))+texture2D(scene,at+vec2(0.0,-h.y*2.0));\n"
 		+ "s+=(texture2D(scene,at+vec2(-h.x,h.y))+texture2D(scene,at+h)+texture2D(scene,at+vec2(h.x,-h.y))+texture2D(scene,at-h))*2.0;return s/12.0;}\n"
 		+ "void main(){gl_FragData[0]=more(scene);gl_FragData[1]=more(other);}";
-	private static final String BRIGHT = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform float gain;void main(){vec3 c=texture2D(scene,at).rgb;gl_FragData[0]=vec4(clamp(max(c*gain-1.0,vec3(0.0))/8.0,0.0,1.0),1.0);\n"
-		// lamps are kept from outshining all else in the mist, and dark steps are kept fine
-		+ "gl_FragData[1]=vec4(sqrt(min(c,vec3(0.7))),1.0);}";
+	/** Below 0 is what lies under the end of the sea: land too far away to be drawn, not the sky. */
+	private static final String HORIZON = "uniform vec2 view;uniform vec4 under;float horizon(vec2 at,float far){vec2 ray=(at*2.0-1.0)*view;float ahead=length(vec2(ray.x,under.y+ray.y*under.x));return under.z+far*0.5*(ray.y*under.y-under.x)/max(ahead,0.001);}\n";
+	private static final String BRIGHT = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D depths;uniform float gain;uniform float reach;\n" + HORIZON + "void main(){vec3 c=texture2D(scene,at).rgb;gl_FragData[0]=vec4(clamp(max(c*gain-1.0,vec3(0.0))/8.0,0.0,1.0),1.0);\n"
+		// lamps are kept from outshining all else in the mist, and dark steps are kept fine. The last part is how much sky there is around
+		+ "gl_FragData[1]=vec4(sqrt(min(c,vec3(0.7))),step(0.99999,texture2D(depths,at).r)*(under.w<0.999?step(0.0,horizon(at,reach)):1.0));}";
 	/** Stars and the Milky Way have no edges to blur, and in what is nearly light the blur can't be seen, so there it is left out.
 	 * eye: how much is made out in the dark, whether darkness is shown, glare, halo. look: noise, blur, size of the grain, how much of the second grain there is. */
 	private static final String FINAL = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D halo;uniform vec4 eye;uniform vec4 look;uniform vec2 size;uniform float day;uniform vec3 black;\n"
-		+ "uniform sampler2D depths;uniform vec4 haze;uniform vec3 far;uniform vec2 view;uniform vec2 outside;uniform vec4 under;uniform sampler2D grains;uniform vec4 grain;uniform vec4 drift;uniform sampler2D air;uniform vec4 mist;uniform vec4 place;\n" + LUMA
+		+ "uniform sampler2D depths;uniform vec4 haze;uniform vec3 far;uniform vec3 outside;uniform sampler2D grains;uniform vec4 grain;uniform vec4 drift;uniform sampler2D air;uniform vec4 mist;uniform vec4 place;\n" + HORIZON + LUMA
 		// what eyes make out of nothing: a fine grain that keeps turning into another one in place, and faint clouds that drift through it
 		+ "float murmur(){vec2 p=(floor(gl_FragCoord.xy/look.z)+0.5)/256.0;float a=texture2D(grains,p+grain.xy).r-0.5;float b=texture2D(grains,p.yx+grain.zw).r-0.5;\n"
 		+ "vec2 q=at*vec2(size.x/size.y,1.0);float cloud=texture2D(grains,q*0.55+drift.xy).g+texture2D(grains,q.yx*0.8+drift.zw).g-1.0;\n"
@@ -104,12 +106,15 @@ final class EyeEffects {
 		// Realistic Dark: each spot by its own brightness, wherever the player stands. A clear colour, as of water or moonlit land, counts as light.
 		// It is judged without the haze in front of it, which then goes back on top: darkness far away is the same as near by.
 		// The sky, and what is behind haze, is outside, wherever the player stands. The hand is nearer than HAND_DEPTH
-		+ "float deep=0.0;if(eye.y>0.0){float d=texture2D(depths,at).r;float sky=step(0.99999,d);float f=0.0;\n"
-		// from a cave, what is empty below the sea is land too far away to be drawn, not the sky
-		+ "bool gone=false;if(sky>0.5&&mist.z>0.0){c*=mix(1.0,min(under.w," + LightTuning.CAVE_FOG + "),mist.z);gone=mist.z>0.5;sky=gone?0.0:sky;}else if(sky>0.5&&under.w<0.999){vec2 ray=(at*2.0-1.0)*view;float ahead=length(vec2(ray.x,under.y+ray.y*under.x));if(under.z+far.x*0.5*(ray.y*under.y-under.x)/max(ahead,0.001)<0.0){c*=under.w;sky=0.0;gone=true;}}\n"
+		+ "float deep=0.0;if(eye.y>0.0){float d=texture2D(depths,at).r;float sky=step(0.99999,d);float f=0.0;vec4 wide=outside.z<0.0?vec4(0.0):texture2D(air,at);\n"
+		// from a cave, what is empty below the sea is land too far away to be drawn, not the sky. With the sky right above it, it is the haze on the horizon
+		+ "bool gone=false;if(sky>0.5&&mist.z>0.0){c*=mix(1.0,min(under.w," + LightTuning.CAVE_FOG + "),mist.z);gone=mist.z>0.5;sky=gone?0.0:sky;}else if(sky>0.5&&under.w<0.999){if(horizon(at,far.x)<0.0){float over=smoothstep(0.03,0.2,wide.a);c*=mix(under.w,1.0,over);sky=over;gone=over<0.5;}}\n"
 		+ "vec2 ray=(at*2.0-1.0)*view;float away=0.0;if(d>0.125&&sky<0.5&&!gone)away=0.1*far.x/(far.x+0.05-(d*2.0-1.0)*(far.x-0.05))*sqrt(1.0+dot(ray,ray));\n"
 		+ "if(haze.a>0.0&&away>0.0){vec3 most=c/max(haze.rgb,vec3(0.004));f=min(clamp((away-far.y)/(haze.a-far.y),0.0,0.98),min(most.r,min(most.g,most.b)));}\n"
-		+ "vec3 thin=haze.rgb*f;vec3 own=max(c-thin,vec3(0.0))/(1.0-f);if(haze.a>0.0)deep=mist.z*(gone?1.0:clamp((away-far.y)/(haze.a-far.y),0.0,1.0));float out0=max(sky,f*(1.0-mist.z));float sight=mix(eye.x,outside.x,out0);float sun=mix(day,outside.y,out0);\n"
+		+ "vec3 thin=haze.rgb*f;vec3 own=max(c-thin,vec3(0.0))/(1.0-f);if(haze.a>0.0)deep=mist.z*(gone?1.0:clamp((away-far.y)/(haze.a-far.y),0.0,1.0));float out0=max(sky,f*(1.0-mist.z));\n"
+		// what lies in daylight outside looks the same from a cave: no mist, no darkness. It is outside if the sky is near, be it in view or above the player
+		+ "if(outside.y>0.0&&away>0.0)out0=max(out0,(1.0-mist.z)*smoothstep(0.02,0.25,max(wide.a,outside.z))*max(smoothstep(" + LightTuning.OUTSIDE_FROM + "," + LightTuning.OUTSIDE_FULL + ",brightness(own)),smoothstep(" + LightTuning.OUTSIDE_BLOCKS + "," + LightTuning.OUTSIDE_BLOCKS_FULL + ",away)));\n"
+		+ "float sight=mix(eye.x,outside.x,out0);float sun=mix(day,outside.y,out0);\n"
 		+ "float limit=sun<1.0?" + LightTuning.DARK_BELOW + ":" + LightTuning.DARK_BELOW_BY_DAY + ";bool dark=brightness(own)<limit;bool dim=f>0.0&&brightness(haze.rgb)<limit;\n"
 		+ "bool misty=mist.x>0.0&&away>0.0&&sun<1.0;\n"
 		+ "if(dark||dim||misty){vec3 floor0=black+murmur()*look.x*(1.0-" + LightTuning.VOID_HIDES_NOISE + "*deep);if(dark){vec2 r=vec2(size.y/size.x,1.0)*look.y;vec2 e=r*0.5;\n"
@@ -121,7 +126,7 @@ final class EyeEffects {
 		// mist has no light of its own, only what hangs in the air around it: none in a black cave, that of a lamp near a lamp. It drifts in
 		// patches that stay in their place in the world, halfway to what is behind them, and is gone before land meets the sky. What is well lit stays clear
 		+ "if(misty){vec3 way=vec3(ray.x,ray.y*under.y-under.x,under.y+ray.y*under.x);way=vec3(way.z*place.x+way.x*place.y,way.y,way.z*place.y-way.x*place.x)*(min(away,40.0)*0.5/sqrt(1.0+dot(ray,ray))/64.0);\n"
-		+ "float patch0=texture2D(grains,place.zw+way.xz+way.y*vec2(0.37,0.61)+drift.xy).g;vec3 glow=texture2D(air,at).rgb;glow*=glow*" + LightTuning.MIST_GLOW + ";\n"
+		+ "float patch0=texture2D(grains,place.zw+way.xz+way.y*vec2(0.37,0.61)+drift.xy).g;vec3 glow=wide.rgb;glow*=glow*" + LightTuning.MIST_GLOW + ";\n"
 		+ "c=mix(c,seen(glow,glow,floor0,sight,sun),mist.x*(1.0-sun)*(1.0-exp(-away/mist.y))*(1.0-smoothstep(45.0,120.0,away))*(1.0-f)*(1.0-" + LightTuning.VOID_HIDES_MIST + "*deep)*(1.0-smoothstep(0.3,0.75,brightness(c)))*clamp(patch0*2.4-0.5,0.15,1.0));}}}\n"
 		+ "if(eye.z>0.0)c=mix(c,1.0-exp(-c*exp2(eye.z)),smoothstep(0.0,0.4,eye.z));\n"
 		+ "if(eye.w>0.0)c+=texture2D(halo,at).rgb*8.0*eye.w*(1.0-" + LightTuning.VOID_HIDES_HALO + "*deep);\n"
@@ -169,7 +174,7 @@ final class EyeEffects {
 	}
 
 	/** Draws into sightPicture and returns true if there is something to do. The hand is left as it is. */
-	private static boolean drawDarkSight(float fieldOfView, float far) {
+	private static boolean drawDarkSight(int scene, float fieldOfView, float far) {
 		if(!Minecraft.getMinecraft().gameSettings.eyeAdaptation || nightVision()) {
 			return false;
 		}
@@ -183,7 +188,7 @@ final class EyeEffects {
 		GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, sightFrame);
 		begin();
 		GL11.glViewport(0, 0, width, height);
-		sources(picture);
+		sources(scene);
 		GL20.glUseProgram(sightProgram);
 		GL20.glUniform4f(sightSettings, LightTuning.DARK_SIGHT_REACH * (1.0F - 0.35F * Darkness.voidFog(lastWorld, 1.0F)), floor, 0.05F, far);
 		float tall = (float)Math.tan(Math.toRadians((double)fieldOfView) / 2.0D);
@@ -199,6 +204,11 @@ final class EyeEffects {
 		if(drawing) {
 			GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, worldFrame);
 		}
+
+		// both eyes of a 3D picture are smoothed together
+		if(!EntityRenderer.anaglyphEnable || EntityRenderer.anaglyphField == 0) {
+			Antialiasing.start(drawing ? worldFrame : 0);
+		}
 	}
 
 	/** Whether the world is drawn into a picture of our own, whose depth draw will want. */
@@ -209,11 +219,17 @@ final class EyeEffects {
 	/** After the hand and before the screens: everything else. */
 	static void draw(float fieldOfView, float far, float hazeRed, float hazeGreen, float hazeBlue) {
 		if(!drawing) {
+			if(!EntityRenderer.anaglyphEnable || EntityRenderer.anaglyphField == 1) {
+				Antialiasing.finish(0);
+			}
+
 			lastFrame = 0L;
 			return;
 		}
 
 		drawing = false;
+		// before the noise and the mist, which it would smooth away
+		int scene = Antialiasing.finish(picture);
 
 		Minecraft mc = Minecraft.getMinecraft();
 		long now = System.nanoTime();
@@ -225,7 +241,7 @@ final class EyeEffects {
 			measured = false;
 		}
 
-		boolean sighted = drawDarkSight(fieldOfView, far);
+		boolean sighted = drawDarkSight(scene, fieldOfView, far);
 		if(now - lastMeter >= METER_NANOS) {
 			lastMeter = now;
 			measure(sighted ? sightFrame : worldFrame);
@@ -238,7 +254,7 @@ final class EyeEffects {
 		// only eyes used to real darkness are dazzled, not those that look from the shade of a tree to the sky
 		float glare = adapts ? LightTuning.GLARE * clamp(aim - adapted - 0.7F, 1.4F) * clamp((-1.8F - adapted) / 0.8F, 1.0F) : 0.0F;
 		float gain = adapts && !sees ? clamp((-2.02F - adapted) * 0.6F, 1.8F) : 0.0F;
-		int source = sighted ? sightPicture : picture;
+		int source = sighted ? sightPicture : scene;
 		// begin keeps which buffer is drawn into, and the window has others than our pictures: so it is bound first
 		GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);
 		begin();
@@ -248,7 +264,19 @@ final class EyeEffects {
 		// not in water or lava, which have a murk of their own
 		float deep = Darkness.voidFog(mc.theWorld, 1.0F);
 		boolean mist = mc.gameSettings.eerieMist && !sees && day < 1.0F && !mc.renderViewEntity.isInsideOfMaterial(Material.water) && !mc.renderViewEntity.isInsideOfMaterial(Material.lava);
-		if(halo || mist) {
+		float tall = (float)Math.tan(Math.toRadians((double)fieldOfView) / 2.0D);
+		float wide = tall * (float)width / (float)height;
+		float pitch = (float)Math.toRadians((double)mc.renderViewEntity.rotationPitch);
+		float overSea = (float)(mc.renderViewEntity.posY - mc.theWorld.getHorizon()) + 3.0F;
+		float caveFog = mc.gameSettings.thirdPersonView != 2 ? mc.entityRenderer.caveFog() : 1.0F;
+		float dayOutside = Darkness.dayOutside(mc.theWorld);
+		// from a cave it also tells what is outside
+		boolean around = mist || caveFog < 0.999F || day < 1.0F && dayOutside > 0.0F;
+		if(halo || around) {
+			GL20.glUseProgram(brightProgram);
+			GL20.glUniform2f(brightView, wide, tall);
+			GL20.glUniform4f(brightUnder, MathHelper.sin(pitch), MathHelper.cos(pitch), overSea, caveFog);
+			GL20.glUniform1f(brightReach, far);
 			makeHalo(gain);
 		}
 
@@ -261,13 +289,9 @@ final class EyeEffects {
 		boolean end = mc.theWorld.provider.dimensionId == 1;
 		float moon = LightTuning.MOON_SIGHT * NightSky.moonlight(mc.theWorld, 1.0F);
 		float sight = end ? 1.0F : Math.max(rods, moon * Darkness.open());
-		GL20.glUniform2f(finalOutside, end ? 1.0F : Math.max(rods, moon), Darkness.dayOutside(mc.theWorld));
-		float tall = (float)Math.tan(Math.toRadians((double)fieldOfView) / 2.0D);
-		GL20.glUniform2f(finalView, tall * (float)width / (float)height, tall);
-		float pitch = (float)Math.toRadians((double)mc.renderViewEntity.rotationPitch);
-		boolean ahead = mc.gameSettings.thirdPersonView != 2;
-		float overSea = (float)(mc.renderViewEntity.posY - mc.theWorld.getHorizon()) + 3.0F;
-		GL20.glUniform4f(finalUnder, MathHelper.sin(pitch), MathHelper.cos(pitch), overSea, ahead ? mc.entityRenderer.caveFog() : 1.0F);
+		GL20.glUniform3f(finalOutside, end ? 1.0F : Math.max(rods, moon), dayOutside, around ? Darkness.open() : -1.0F);
+		GL20.glUniform2f(finalView, wide, tall);
+		GL20.glUniform4f(finalUnder, MathHelper.sin(pitch), MathHelper.cos(pitch), overSea, caveFog);
 		// the fog as it was set up for the land; that of lava and clouds doesn't grow evenly and is left as it is
 		boolean fog = SceneState.fogMode == GL11.GL_LINEAR;
 		GL20.glUniform4f(finalHaze, hazeRed, hazeGreen, hazeBlue, fog ? SceneState.fogEnd : 0.0F);
@@ -291,6 +315,9 @@ final class EyeEffects {
 			// the patches repeat every 64 blocks
 			float yaw = (float)Math.toRadians((double)mc.renderViewEntity.rotationYaw);
 			GL20.glUniform4f(finalPlace, -MathHelper.sin(yaw), -MathHelper.cos(yaw), part(mc.renderViewEntity.posX), part(mc.renderViewEntity.posZ));
+		}
+
+		if(around) {
 			GL13.glActiveTexture(GL13.GL_TEXTURE4);
 			GL11.glBindTexture(GL11.GL_TEXTURE_2D, soft[0]);
 		}
@@ -360,6 +387,7 @@ final class EyeEffects {
 	}
 
 	private static void makeHalo(float gain) {
+		GL11.glColorMask(true, true, true, true);
 		GL20.glUseProgram(brightProgram);
 		GL20.glUniform1f(brightGain, (float)Math.pow(2.0D, (double)gain));
 		into(0);
@@ -378,6 +406,8 @@ final class EyeEffects {
 			chain(step + 1);
 			into(step);
 		}
+
+		GL11.glColorMask(true, true, true, false);
 	}
 
 	private static void chain(int step) {
@@ -393,7 +423,7 @@ final class EyeEffects {
 		cover();
 	}
 
-	private static void begin() {
+	static void begin() {
 		GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_VIEWPORT_BIT | GL11.GL_TEXTURE_BIT | GL11.GL_POLYGON_BIT);
 		GL13.glActiveTexture(GL13.GL_TEXTURE0);
 		GL11.glDisable(GL11.GL_BLEND);
@@ -405,7 +435,7 @@ final class EyeEffects {
 		GL11.glColorMask(true, true, true, false);
 	}
 
-	private static void end() {
+	static void end() {
 		GL20.glUseProgram(0);
 		GL11.glPopAttrib();
 	}
@@ -417,7 +447,7 @@ final class EyeEffects {
 		GL11.glBindTexture(GL11.GL_TEXTURE_2D, colours);
 	}
 
-	private static void cover() {
+	static void cover() {
 		GL11.glBegin(GL11.GL_TRIANGLES);
 		GL11.glVertex2f(-1.0F, -1.0F);
 		GL11.glVertex2f(3.0F, -1.0F);
@@ -473,6 +503,10 @@ final class EyeEffects {
 		GL20.glUniform1i(GL20.glGetUniformLocation(sightProgram, "depths"), 1);
 		brightProgram = program(BRIGHT);
 		brightGain = GL20.glGetUniformLocation(brightProgram, "gain");
+		brightView = GL20.glGetUniformLocation(brightProgram, "view");
+		brightUnder = GL20.glGetUniformLocation(brightProgram, "under");
+		brightReach = GL20.glGetUniformLocation(brightProgram, "reach");
+		GL20.glUniform1i(GL20.glGetUniformLocation(brightProgram, "depths"), 1);
 		downProgram = program(DOWN);
 		downSize = GL20.glGetUniformLocation(downProgram, "size");
 		upProgram = program(UP);
@@ -591,7 +625,7 @@ final class EyeEffects {
 		return (byte)(int)(clamp(value, 1.0F) * 255.0F + 0.5F);
 	}
 
-	private static void texture(int texture, int kind, int wide, int tall, int format, int filter) {
+	static void texture(int texture, int kind, int wide, int tall, int format, int filter) {
 		GL11.glBindTexture(GL11.GL_TEXTURE_2D, texture);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, filter);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, filter);
@@ -600,7 +634,7 @@ final class EyeEffects {
 		GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, kind, wide, tall, 0, format, GL11.GL_UNSIGNED_BYTE, (ByteBuffer)null);
 	}
 
-	private static int frame(int texture, int depthTexture) {
+	static int frame(int texture, int depthTexture) {
 		int frame = GL30.glGenFramebuffers();
 		GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, frame);
 		GL30.glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, texture, 0);
@@ -615,7 +649,7 @@ final class EyeEffects {
 		return frame;
 	}
 
-	private static int program(String fragment) {
+	static int program(String fragment) {
 		int made = GL20.glCreateProgram();
 		int[] parts = new int[]{shader(GL20.GL_VERTEX_SHADER, VERTEX), shader(GL20.GL_FRAGMENT_SHADER, fragment)};
 		GL20.glAttachShader(made, parts[0]);

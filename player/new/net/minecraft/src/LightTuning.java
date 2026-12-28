@@ -44,6 +44,11 @@ final class LightTuning {
 	static final float HALO = 0.08F;
 
 	// ---- how the dark looks (EyeEffects)
+	/** From a cave, what lies in daylight outside is seen as from outside. How light it has to be to count, and from how many blocks away anything does. */
+	static final float OUTSIDE_FROM = 0.05F;
+	static final float OUTSIDE_FULL = 0.2F;
+	static final float OUTSIDE_BLOCKS = 16.0F;
+	static final float OUTSIDE_BLOCKS_FULL = 40.0F;
 	/** What is less bright than this starts to look dark: at night and in caves, and in daylight. */
 	static final float DARK_BELOW = 0.34F;
 	static final float DARK_BELOW_BY_DAY = 0.12F;
@@ -82,7 +87,16 @@ final class LightTuning {
 	static final float WATER_SIGHT_GROWTH = 14.0F;
 	/** How fast the view follows the player in and out of caves, and in and out of daylight, 0 to 1. */
 	static final float CAVE_SPEED = 0.08F;
-	static final float DAYLIGHT_SPEED = 0.05F;
+	static final float DAYLIGHT_SPEED = 0.04F;
+	/** Light levels of the sky: up to the first the player stands in a cave, from the second in daylight. */
+	static final float DAYLIGHT_FROM = 3.0F;
+	static final float DAYLIGHT_FULL = 10.0F;
+
+	// ---- the dark edges of the view (GuiIngame)
+	/** How dark it has to be where the player stands before they show (0 to 1; 0.7 is light level 9), how strong they get, and how many seconds they take. */
+	static final float EDGES_FROM = 0.7F;
+	static final float EDGES = 0.55F;
+	static final float EDGES_SECONDS = 1.0F;
 
 	// ---- the night sky (NightSky)
 	/** The glow around the moon, and how much lamps nearby dim the stars and the Milky Way. */

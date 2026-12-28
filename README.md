@@ -3,12 +3,13 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.11, the Quality of Life Update.** Settings are easier to find and explain themselves, enchantments tell you what they do, some looks and animations of Alpha and Beta are back, riding in multiplayer no longer lags behind, and there are fewer stutters.
+**Current version: v0.0.12, the Clearer View Update.** You can smooth jagged edges and keep distant land from flickering, VSync can feel quicker, more looks of Alpha and Beta are back, looking out of a dark cave is clearer, and your world is saved more safely.
 
 - [What's different](#whats-different)
 - [Night and darkness](#night-and-darkness)
 - [Coloured light](#coloured-light)
 - [A much faster game](#a-much-faster-game)
+- [A clearer picture](#a-clearer-picture)
 - [Settings that explain themselves](#settings-that-explain-themselves)
 - [Old looks and animations](#old-looks-and-animations)
 - [Extra features](#extra-features)
@@ -31,9 +32,10 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **A new night sky:** coloured stars, the Milky Way, and a moon that travels around the world. [More below.](#the-night-sky)
 - **Coloured light:** lava glows orange, portals purple and redstone red. [More below.](#coloured-light)
 - **A much faster game:** the land is drawn in a new, modern way, and it still looks like 1.6.4. [More below.](#a-much-faster-game)
+- **A clearer picture:** smooth edges, calm distant land, a gamma slider and a quicker VSync, all optional. [More below.](#a-clearer-picture)
 - **Settings you can search:** find any setting by name, and rest the mouse on it to read what it does. [More below.](#settings-that-explain-themselves)
 - **Enchantments that tell you what they do:** no more looking up what Smite is for. [More below.](#settings-that-explain-themselves)
-- **Looks and animations of Alpha and Beta:** a slower arm swing, a steadier view and plain item name boxes. [More below.](#old-looks-and-animations)
+- **Looks and animations of Alpha and Beta:** a slower arm swing, a steadier view, flat dropped items and plain item name boxes. [More below.](#old-looks-and-animations)
 - **Zoom:** hold **C** to look at something far away. [More below.](#extra-features)
 - **Dynamic lights:** a torch in your hand lights up the cave around you. [More below.](#extra-features)
 - **Your choice of font:** keep the Minecraft font, or use any font on your computer. [More below.](#extra-features)
@@ -41,7 +43,7 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Better riding in multiplayer:** horses, boats and pigs answer at once, even on a server far away. [More below.](#riding-in-multiplayer)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
 - **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
-- **Fewer bugs:** 75 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Fewer bugs:** 77 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
@@ -64,7 +66,7 @@ It only changes what you see. Light levels, monsters, crops and your saved world
 
 ### In the light
 
-- **Days stay clear and colourful.** Only spots that get next to no light are dark, such as a cave you see from outside.
+- **Days stay clear and colourful.** Only spots that get next to no light are dark, such as a cave you see from outside. Looking out of a cave, sunlit land is just as clear.
 - **Torches and lamps** keep their warm colour up close and fade out softly at the edge.
 - **Night vision potions, lightning and void fog** work together with the darkness.
 - **Brightness** makes lit places lighter, but it no longer lights up the dark.
@@ -111,7 +113,7 @@ Coloured light is on by default, and in our tests it made no real difference to 
 
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer (v0.0.7 to v0.0.9 on earlier days):
+We flew the same 25-second route over new land three times with each version, on the same computer (the older ones on earlier days):
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
@@ -119,9 +121,10 @@ We flew the same 25-second route over new land three times with each version, on
 | v0.0.8 | 3545 | 1260 |
 | v0.0.9 | 3840 | 1428 |
 | v0.0.10 | 5730 | 1745 |
-| **v0.0.11** | **5901** | **1884** |
+| v0.0.11 | 5901 | 1884 |
+| **v0.0.12** | **5859** | **1935** |
 
-That is with all of the new lighting on. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
+That is with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. v0.0.12 is as fast as v0.0.11: measured again on the same day, that one reached 5955 and 1955. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
 
 Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. Since v0.0.10, the game also no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
 
@@ -147,6 +150,22 @@ You can change all of it in **Options > Video Settings > Optimisation**:
 
 Celeritas needs a graphics card with OpenGL 3.3, which most made since about 2010 have. On older ones the game uses the original way by itself.
 
+## A clearer picture
+
+These are all off at first, so the game looks as you know it until you turn them on. You can switch them at any time while playing.
+
+| Setting | What it does |
+| --- | --- |
+| **Antialiasing** | Smooths jagged edges. **FXAA** and **SMAA** are fast and smooth leaves and grass too. **MSAA Low**, **Medium** and **High** only smooth the edges of blocks and cost more. |
+| **Mipmaps** | Keeps distant land from flickering. Trees far away look a little fuller. |
+| **Anisotropic** | Keeps the ground sharp where it stretches away from you. Needs Mipmaps. |
+| **Gamma** | Makes the whole picture lighter or darker, menus too, if your screen is too dark or too bright. |
+| **Low Latency VSync** | Makes the mouse feel quicker while VSync is on. |
+
+Gamma and Low Latency VSync are on the first page of **Options > Video Settings**, and the others are on the **Visuals** page. Blocks up close, the hotbar and menus keep their crisp pixels.
+
+On our computer, at 2560x1440, FXAA, SMAA and Gamma each cost about a tenth of a millisecond per frame or less, and Mipmaps with Anisotropic cost next to nothing. MSAA High is the slowest, at a bit over half a millisecond. Low Latency VSync has only been tested on 60 Hz screens and on simulated faster ones, so if it doesn't feel right on yours, leave it off.
+
 ## Settings that explain themselves
 
 **Video Settings** is sorted into three pages, **Visuals**, **Lighting** and **Optimisation**, so nearly everything is one or two clicks away. If you're updating, your settings are kept.
@@ -169,6 +188,10 @@ They're in **Options > Video Settings > Visuals**:
 | **Collision Bobbing** | Whether the view shifts when you walk but don't get anywhere, such as sneaking at an edge. Off by default. |
 | **Vertical Bobbing** | Whether the view tips when you jump and fall. On by default. |
 | **Old Tooltips** | Plain, see-through boxes behind item names, instead of the purple border. On by default. |
+| **2D Items** | Whether dropped items are flat pictures that always face you. Off by default. |
+| **Old Re-equip** | Keeps your hand from dipping when a tool wears down while you mine. Off by default. |
+| **Tool Breaking** | Whether a tool breaks with a sound and splinters. On by default. |
+| **Show Version** | Shows the version in the top left corner, as in Alpha and Beta. Off by default. |
 
 ## Extra features
 
@@ -283,6 +306,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Riding a minecart round a corner, your view turns with the cart again. | MC-201 |
 | Horses no longer lag behind and jump back when you ride them on a server. The server needs Obsidian Edition too. | MC-14946 |
 | Minecart sounds no longer stutter, or start slow and low. | No report |
+| Leaving a world no longer loses changes that were still being saved. | MC-10976 |
 | Teleporting far away no longer drops you into the ground. | No report |
 | Teleporting several times in a row no longer makes you drop out of the world. | No report |
 | In single player, you're no longer pulled back while walking when the game is busy. | No report |
@@ -297,6 +321,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Smoke, bubbles and other particles in front of water, ice and portals no longer look as if they're behind them. | No report |
 | Water behind a Nether portal or ice no longer vanishes, and neither does a portal behind water. This needs the Celeritas renderer. | No report |
 | Lit TNT, blocks in minecarts and wet wolves are no longer black in dark places. | MC-6932, MC-41825, MC-105248 |
+| The dark edges of the view fade in gently in dark places. Before, they appeared at once at high frame rates. | No report |
 | Closed rooms no longer fill with daylight when their roof is at certain heights, such as 63. | MC-7508 |
 | Arrows stuck in a player no longer change the shading of other things. The Ender Dragon had the same problem. | MC-10135 |
 | Water running down into a big cave no longer freezes the game. | No report |
@@ -422,7 +447,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.11" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.12" in the bottom left of the main menu.
 
 ## Updating
 
@@ -464,12 +489,12 @@ Obsidian Edition builds on the work of others. Please give their projects a visi
 These projects keep old Minecraft versions alive and running well:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, and it inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and it inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
 - **[VintageFix](https://github.com/embeddedt/VintageFix)** by embeddedt, who also made Celeritas. This performance mod for Minecraft 1.12.2 showed us how to fix the black TNT, minecarts and wet wolves, the shading around arrows and the dragon, and the chat freeze. Studying it also led us to the memory savings. It's under the LGPL-3.0.
 
 Old looks and clearer menus:
 
-- **[OSECA](https://github.com/Adrenix/OSECA)** (Old Sound, Eye Candy & Animations) by Adrenix. Our [old looks and animations](#old-looks-and-animations) are based on this mod, which brings the feel of Alpha and Beta to newer versions. It's under the Minecraft Mod Public License, so this part must always stay free of charge.
+- **[OSECA](https://github.com/Adrenix/OSECA)** (Old Sound, Eye Candy & Animations) by Adrenix. Our [old looks and animations](#old-looks-and-animations) are based on this mod, which brings the feel of Alpha and Beta to newer versions. New from it this time are the flat items, the steadier hand while mining, the version text and the switch for breaking tools. It's under the Minecraft Mod Public License, so this part must always stay free of charge.
 - **[Controlling](https://github.com/jaredlll08/Controlling)** by Jared. The search in Controls comes from this mod.
 - **[Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions)** by Darkhax. The idea of explaining enchantments right on the item is from this mod. We wrote our own texts.
 

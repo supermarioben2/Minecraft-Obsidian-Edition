@@ -11,6 +11,10 @@ The licence lets anyone share a changed version if it is free of charge, credits
 | Collision Bobbing | `PlayerMixin.onAiBobbing` | `EntityPlayer`, `EntityPlayerSP` |
 | Vertical Bobbing | `GameRendererMixin`, `PlayerMixin.onAiStep` | `EntityRenderer` |
 | Old Tooltips | `ScreenMixin` | `TooltipBox`, `GuiContainer`, `GuiSearchableOptions` |
+| 2D Items | `ItemEntityRendererMixin`, `RenderEntityItemMixin` | `RenderItem.renderFlatItem` |
+| Old Re-equip | `ItemInHandRendererMixin.onTick`, `ItemRendererMixin.onReequipMain` | `ItemRenderer.updateEquippedItem` |
+| Tool Breaking | `LivingEntityMixin.onBreakItem`, `EntityLivingBaseMixin` | `EntityLivingBase.renderBrokenItemStack`, `NetClientHandler.handleLevelSound` |
+| Show Version | `GuiFabricMixin`, `CandyEvents.renderOverlay` | `GuiIngame` |
 
 What 1.6.4 already has, so that nothing had to be added:
 
@@ -18,8 +22,11 @@ What 1.6.4 already has, so that nothing had to be added:
 - **Durability bar colours:** the same formula.
 - **Item holding:** OSECA moves the pose of newer versions closer to the old one. 1.6.4 still has the old one, so moving it would take it further away.
 - **Vertical bobbing:** 1.6.4 has it with the same formula. Only its setting is new.
+- **Item dropping:** newer versions swing the arm when an item is dropped. 1.6.4 doesn't.
+- **Smooth sneaking:** newer versions let the view glide down. In 1.6.4 it drops by 0.08 blocks within one tick, and 60% of the way back up is done after one tick too. OSECA's own 1.12.2 version leaves this feature out as well.
+- **Re-equipping on a slot change:** 1.6.4 already dips the hand every time, even for the same kind of item. Only the dip caused by wear is left out by Old Re-equip.
 
-Different from OSECA: a swing that is turned off stays off with Haste and Mining Fatigue, Haste never makes a swing shorter than one tick, and all speeds are in one screen with a search box. None of OSECA's pictures, sounds or other asset files are included.
+Different from OSECA: flat items are drawn as 1.6.4 does it with Fast graphics, instead of pressing the thick ones flat, which avoids the uneven light and odd shine OSECA names as known problems. a swing that is turned off stays off with Haste and Mining Fatigue, Haste never makes a swing shorter than one tick, and all speeds are in one screen with a search box. None of OSECA's pictures, sounds or other asset files are included.
 
 ## Minecraft Mod Public License
 

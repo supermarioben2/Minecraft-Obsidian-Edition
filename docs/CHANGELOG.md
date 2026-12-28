@@ -2,6 +2,33 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.12: Clearer View Update (2026-12-27)
+
+Optional antialiasing, mipmaps, gamma and a quicker VSync, more looks of Alpha and Beta, a clearer view out of dark places, and safer saving. With the new options off it is as fast as before: in the same 25-second flight (average of three runs each on the same day), v0.0.11 ran at 5955 FPS with a 1% low of 1955, and this version at 5859 FPS with a 1% low of 1935, which is within the usual variation.
+
+### Added
+- **More looks of old versions, after OSECA, in Video Settings > Visuals.** All are off at first, so nothing changes until you want it:
+  - **2D Items:** dropped items are flat pictures that always face you. Blocks and items in frames stay as they are, and enchanted items keep their shine.
+  - **Old Re-equip:** the hand no longer dips when the server counts the wear of a tool differently, such as while mining with Unbreaking.
+  - **Show Version:** the version in the top left corner, as in Alpha and Beta. The FPS display moves below it.
+  - **Tool Breaking** can be turned off: tools and armour then wear out without sound and splinters.
+- **Low Latency VSync** (off), on the first page of Video Settings: each frame starts as late as possible, so the mouse feels quicker with VSync. It measures the screen's refresh rate itself, and steps aside where the computer can't keep up with the screen. On a 60 Hz screen, the time from reading the mouse to the finished frame fell from about 17 ms to 10 ms without a refresh being missed (`LowLatency`).
+- **Gamma**, below Brightness: makes the whole picture lighter or darker, menus too, for screens that are too dark or too bright (`ScreenGamma`).
+- **Antialiasing** (off), in Visuals: FXAA and SMAA smooth jagged edges for little, leaves and grass too. MSAA Low, Medium and High smooth only the edges of blocks and cost more. All can be switched at any time, and menus and the hotbar stay crisp (`Antialiasing`).
+- **Mipmaps** and **Anisotropic** filtering (off), in Visuals: distant land no longer flickers, and the ground stays sharp where it stretches away. Blocks close up, in the hand and in menus stay as they are (`BlockMipmaps`).
+- These are based on Silver Edition (see [licences/SILVER.md](licences/SILVER.md)).
+- **A search box in Visuals.** It shows the settings of that page first, then those of the other pages.
+
+### Changed
+- Brightness and VSync are on the first page of Video Settings now, and its three sections are side by side.
+- Lists of settings that don't fit on the screen (Visuals, search results, Swing Speeds) now glide instead of jumping by a row, and rows at the edge are cut off softly.
+
+### Fixed
+- **Parts of a world could be saved too late and lost when leaving it.** The original game closes a world's files at once, even while the last pieces are still being written. Those changes were dropped, with "Stream Closed" in the log. Files now stay open while in use (`RegionFileCache`, `ThreadedFileIOBase`).
+- **The dark edges of the view came and went at once with many FPS.** The original game fades them a little each frame: about 2 seconds at 60 FPS, but a tenth of a second at 3000. Now they take about 3 seconds at any frame rate, only show where it is really dark, and are about half as strong.
+- **Sunlit land seen from under a cliff or out of a cave** looks as it does from outside, without pale mist over it (Eerie Mist). The mist stays in caves and at night.
+- **No more black line on the horizon** when looking out to sea from a dark place.
+
 ## v0.0.11: Quality of Life Update (2026-12-26)
 
 Settings that explain themselves, looks and animations of Alpha and Beta, riding without delay in multiplayer, and fewer stutters. In the same 25-second flight (average of three runs each on the same day), v0.0.10 ran at 5730 FPS with a 1% low of 1745, and this version at 5901 FPS with a 1% low of 1884. The 0.1% low rose from 633 to 765.

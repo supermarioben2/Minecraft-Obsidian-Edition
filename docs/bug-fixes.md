@@ -4,6 +4,15 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.12
+
+Each fix was tested against the build before it.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-10976 (the closest report) | `Minecraft.loadWorld` closed all region files when leaving a world, while the "File IO Thread" could still be writing: that piece was lost ("Stream Closed" in the log), and a piece loaded just then seemed never to have been made. Also, a piece handed to `ThreadedFileIOBase` just as it finished could stay unwritten | `RegionFileCache` looks a file up and reads or writes it in one go that closing has to wait for. The thread looks once more before it leaves the list. In a test that forces the bad timing, 1,565 of 1,600 pieces lost their last save before, and none now | Later versions |
+| No report | `GuiIngame.renderVignette` moved the dark edges of the view a hundredth of the way each frame: seconds at 60 FPS, a tenth of a second at 3000 | The fade follows time. They also start in deeper darkness and are weaker | Not checked |
+
 ## v0.0.11
 
 Each fix was tested against the build before it.

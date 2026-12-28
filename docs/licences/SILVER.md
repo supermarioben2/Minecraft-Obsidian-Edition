@@ -14,6 +14,17 @@ mix it up.
 `McplusMobPictures`), sky light under running water that is worked out a little at a time (`World.checkSkyLight`), one
 step sound for each landing, and the hand that stays still in Creative. These were written anew for this project.
 
+**Smooth picture and quicker mouse**, from the copy of Silver Edition 1.12 as well:
+
+- `Antialiasing`, after `McplusPostAA` and `McplusMsaa`. The FXAA and SMAA shaders are Silver's own, adapted here. Silver
+  wrote them from the published descriptions of the techniques (FXAA by NVIDIA, SMAA by Jorge Jimenez and others). Here
+  the world is drawn into a picture of its own instead of being copied from the window, and smoothed before the noise and mist.
+- `BlockMipmaps`, after `McplusMipmaps`. Here only the world uses the smaller textures, see-through spots take the
+  colour around them, and a resource pack that doesn't fit with borders is loaded without them.
+- `ScreenGamma`, after `McplusGamma`.
+- `LowLatency`, after Low Latency VSync in Silver's `Minecraft`. Here the time between two refreshes is measured, and
+  missed refreshes are told apart from close ones.
+
 Silver Edition is under the MIT licence:
 
 MIT License

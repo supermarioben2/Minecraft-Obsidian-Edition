@@ -1,5 +1,5 @@
 {
- "version": "v0.0.13",
+ "version": "v0.0.14",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -57,7 +57,7 @@
   },
   "net/minecraft/server/MinecraftServer.java": {
    "before": "e7b64f5de3cc410a8d09299ec40e7093d90e61026927319315d619c05f3ec37c",
-   "after": "1494abfd1779cca94acdfb08f8b42efa8b4c1269da86c9906ae3df241ec37280",
+   "after": "369cd10f9829efb7479c85c99b855ab633b33f97ce8d343fcf8d46a02605c858",
    "edits": [
     {
      "line": 2,
@@ -272,6 +272,26 @@
        54
       ],
       "\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 490,
+     "count": 0,
+     "check": "818b8a8b63352804",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: starts or stops calling something every tick; it may stop itself. */\n\tpublic void everyTick",
+      [
+       15102,
+       15123,
+       "file"
+      ],
+      " ",
+      [
+       25351,
+       25370,
+       "file"
+      ],
+      " {\n\t\tif(var2) {\n\t\t\tthis.p.add(var1);\n\t\t} else {\n\t\t\tthis.p.remove(var1);\n\t\t}"
      ]
     },
     {
@@ -2052,9 +2072,35 @@
     }
    ]
   },
+  "net/minecraft/src/ChatClickData.java": {
+   "before": "c54cc0a37e9850dee4b0e492f71abd2dd2ffde86d69d78cf6a6a4a76e4959c43",
+   "after": "b776b3182474a21ab2abda58a1f7416c240aed615eb016b92309b595263bd0c4",
+   "edits": [
+    {
+     "line": 27,
+     "count": 0,
+     "check": "228a128a625c59b6",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: the command that goes to the clicked place of an answer of /locate, or null. */\n\tString getClickedPlace() {\n\t\treturn CommandLocate.clicked(this.fontR, ",
+      [
+       1441,
+       1470,
+       "file"
+      ],
+      ", ",
+      [
+       593,
+       611,
+       "file"
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
-   "after": "746a4d646c3a7e554e88ba7a2bfd1bbe296a738ff927ecd0ef5abf166fc4ca9b",
+   "after": "a460aa8e64ed760a2f3d748c8ce9781c8cd9aa327e10aa28c4f56b68bc1a8dab",
    "edits": [
     {
      "line": 16,
@@ -2655,6 +2701,31 @@
      ]
     },
     {
+     "line": 366,
+     "count": 1,
+     "check": "1284436d522245cb",
+     "write": [
+      "\t\t\tboolean var15 = this.worldObj.strictPlacing;\n",
+      [
+       0,
+       42
+      ],
+      " && !var15) {"
+     ]
+    },
+    {
+     "line": 372,
+     "count": 1,
+     "check": "c2e136a126baa255",
+     "write": [
+      [
+       0,
+       30
+      ],
+      " && !var15) {"
+     ]
+    },
+    {
      "line": 394,
      "count": 1,
      "check": "aa7770fa03587b77",
@@ -2671,6 +2742,18 @@
        49
       ],
       "\n\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 399,
+     "count": 1,
+     "check": "76f375d8d3e02348",
+     "write": [
+      [
+       0,
+       31
+      ],
+      " && !var15) {"
      ]
     },
     {
@@ -3090,10 +3173,69 @@
     }
    ]
   },
+  "net/minecraft/src/ChunkProviderFlat.java": {
+   "before": "c72debba7ac16abfe1298fff3dd0715a6aed9a86839c947cfd921d71e03f6270",
+   "after": "bcba3d298c1293ec8e735f5bc4d426740654c12a450d632e9d3369f5fcfd84bb",
+   "edits": [
+    {
+     "line": 69,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: for /locate. */\n\tList structures() {\n\t\treturn this.f;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ChunkProviderGenerate.java": {
    "before": "eba5e997b4b4d0a02c726488b2c58e8faf06415118b8ec463cce31494ad35be0",
-   "after": "dbb9d81cb6d1b1839fc6f693c595cd6fd0e20363424491ca75129329f7af673c",
+   "after": "f6c4fe5511f2704092daab4a918f00d7cae7864d5fcc2bd9720c48b710db1936",
    "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "Arrays;"
+     ]
+    },
+    {
+     "line": 179,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: for /locate. */\n\tList structures() {\n\t\treturn Arrays.asList(new MapGenStructure[]{",
+      [
+       6904,
+       6925,
+       "file"
+      ],
+      ", ",
+      [
+       7055,
+       7085,
+       "file"
+      ],
+      ", ",
+      [
+       6828,
+       6851,
+       "file"
+      ],
+      ", ",
+      [
+       6978,
+       7002,
+       "file"
+      ],
+      "});\n\t}\n"
+     ]
+    },
     {
      "line": 205,
      "count": 0,
@@ -3142,8 +3284,35 @@
   },
   "net/minecraft/src/ChunkProviderHell.java": {
    "before": "80c540ec8b35891262eb982ebdb3a2f0952eb5d5d02900d8855e4ae65946afeb",
-   "after": "206c418b114c04692495d72e9c6730988a6f94b5420de9e551d832fef16a0c48",
+   "after": "7f6e0fc61de4ac58505851295b60175f8f15f583d058397046d2044d90c9fb8b",
    "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "Collections;"
+     ]
+    },
+    {
+     "line": 175,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: for /locate. */\n\tList structures() {\n\t\treturn Collections.singletonList",
+      [
+       13147,
+       13168,
+       "file"
+      ],
+      ");\n\t}\n"
+     ]
+    },
     {
      "line": 194,
      "count": 1,
@@ -3212,8 +3381,21 @@
   },
   "net/minecraft/src/ChunkProviderServer.java": {
    "before": "6fe2ed55a2fd2b22d83576b7dd75d8e20d62c0558b99ee5334df6b9451db0cb6",
-   "after": "d3df9f964c5f4a5901509ca0342502e79fc5d8f6a54ff4c469a98c59665c5db3",
+   "after": "908119e7f067b08c8a83a48cafbbd7e0f591a7228dc087d5f7c3bcc6afe015f4",
    "edits": [
+    {
+     "line": 4,
+     "count": 0,
+     "check": "f1ffd4ee5c3a6245",
+     "write": [
+      [
+       56,
+       73,
+       "file"
+      ],
+      "Collections;"
+     ]
+    },
     {
      "line": 18,
      "count": 0,
@@ -3232,6 +3414,50 @@
        "file"
       ],
       "\tif(var4 != null) {\n\t\t\t\tthis.foundChunks[var3] = var4;\n\t\t\t}\n\t\t}\n\n\t\treturn var4;\n\t}"
+     ]
+    },
+    {
+     "line": 26,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: for /locate, the kinds of structures in this land. */\n\tList structures(",
+      [
+       5870,
+       5908,
+       "file"
+      ],
+      " instanceof ChunkProviderGenerate ? ((ChunkProviderGenerate)",
+      [
+       736,
+       761,
+       "file"
+      ],
+      ").structures() : ",
+      [
+       1891,
+       1918,
+       "file"
+      ],
+      "instanceof ChunkProviderFlat ? ((ChunkProviderFlat)",
+      [
+       736,
+       761,
+       "file"
+      ],
+      ").structures() : ",
+      [
+       1891,
+       1918,
+       "file"
+      ],
+      "instanceof ChunkProviderHell ? ((ChunkProviderHell)",
+      [
+       736,
+       761,
+       "file"
+      ],
+      ").structures() : Collections.emptyList()));\n\t}\n"
      ]
     },
     {
@@ -3408,6 +3634,68 @@
     }
    ]
   },
+  "net/minecraft/src/CommandBase.java": {
+   "before": "2d7654bbba72f11fcbe3fae291fb7e514f94a8cb7a6cda090fd60888c7b9b444",
+   "after": "409a118347afb5c5ba686f4d177e60a5f900ff68d77f7cfbb0f9cd6dd76cb0ed",
+   "edits": [
+    {
+     "line": 55,
+     "count": 1,
+     "check": "eba6cfb24c4ba30d",
+     "write": [
+      [
+       0,
+       55
+      ],
+      "num",
+      [
+       61,
+       92
+      ]
+     ]
+    },
+    {
+     "line": 60,
+     "count": 1,
+     "check": "5c65dceaef166b12",
+     "write": [
+      [
+       0,
+       54
+      ],
+      "num",
+      [
+       60,
+       91
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandHandler.java": {
+   "before": "26d3a0c7c5a4731d79d61017b7d514804f13d140f4a85b6c4078447979dd8bc7",
+   "after": "b03f22bdb668a5ef156369f7b4b7e77da59471cd657e2034f8d09210f6e5fc90",
+   "edits": [
+    {
+     "line": 126,
+     "count": 1,
+     "check": "9128aefeb40b0a0e",
+     "write": [
+      "\t\t\t\t// Obsidian Edition: only for those who may use it; /pardon-ip and others gave their lists to everyone\n",
+      [
+       0,
+       19
+      ],
+      " && ",
+      [
+       800,
+       840,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/CommandHelp.java": {
    "before": "bc5c56bd375938748b716fb6f4a4540f969c0005ecac3c9ae794fbe86178d714",
    "after": "5714d14e0f30e1597383353bcf8087c0f3ec2ffd9242f452285f5d628e62893c",
@@ -3422,10 +3710,552 @@
     }
    ]
   },
+  "net/minecraft/src/CommandKill.java": {
+   "before": "034ca2d0f823644aba71b34f9d7757a6fc7334e8ec1c871c77da0748ee2b9873",
+   "after": "9747fb7d70da2be1901dc2dcb51f00d53508c80055e3bb547a92f1715de838e9",
+   "edits": [
+    {
+     "line": 1,
+     "count": 0,
+     "check": "93560e4ddc899cbb",
+     "write": [
+      "\nimport java.util.List;"
+     ]
+    },
+    {
+     "line": 12,
+     "count": 1,
+     "check": "5b311bf3177063c3",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "CommandUsages.ofLater(\"",
+      [
+       19,
+       23
+      ],
+      "\");"
+     ]
+    },
+    {
+     "line": 16,
+     "count": 0,
+     "check": "11a5871bd5593a8e",
+     "write": [
+      "\t\tif(var2.length > 0) {\n\t\t\tthis.killTargets(var1, var2);\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 20,
+     "count": 0,
+     "check": "a32a3bb7121485eb",
+     "write": [
+      "\n\t/** Obsidian Edition: /kill with a target, for those who may use commands; /kill alone stays for everyone. */\n\tprivate void killTargets",
+      [
+       306,
+       347,
+       "file"
+      ],
+      "if(!var1.canCommandSenderUseCommand(2, \"kill\")) {\n\t\t\tthrow new CommandException(\"commands.generic.permission\", new Object[0]);\n\t\t} else if(var2.length != 1) {\n\t\t\tthrow new WrongUsageException(this.",
+      [
+       204,
+       220,
+       "file"
+      ],
+      "var1), new Object[0]);\n\t\t} else {\n\t\t\tList var3 = EntitySelector.entities(var1, var2[0]);\n\t\t\tString var4 = EntitySelector.describe(var3);\n\n\t\t\tfor(Object var6 : var3) {\n\t\t\t\tif(var6 instanceof EntityDragon) {\n\t\t\t\t\t// it only takes damage through its parts\n\t\t\t\t\t((EntityDragon)var6).func_82195_e",
+      [
+       424,
+       470,
+       "file"
+      ],
+      "\t\t} else if(var6 instanceof EntityLivingBase) {\n\t\t\t\t\t((EntityLivingBase)var6)",
+      [
+       407,
+       470,
+       "file"
+      ],
+      "\t\t} else {\n\t\t\t\t\t((Entity)var6).setDead();\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tnotifyAdmins(var1, \"Killed %s\", new Object[]{var4});\n\t\t}\n\t}\n\n\tpublic List addTabCompletionOptions",
+      [
+       306,
+       347,
+       "file"
+      ],
+      "return var2.length == 1 && var1.canCommandSenderUseCommand(2, \"kill\") ? LaterCommand.targets(var2) : null;\n\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandServerBan.java": {
+   "before": "364b746b7f32fb4a653bf15aec488a9ab917f35c49a0d6797f4ae95909cc919a",
+   "after": "5a1d365622bbe5b68b4fc046370d1ba71ba2f713a70696acbe1ef326493c56b7",
+   "edits": [
+    {
+     "line": 23,
+     "count": 0,
+     "check": "11a5871bd5593a8e",
+     "write": [
+      "\t\tif(var2.length > 0) {\n\t\t\tModeration.checkTarget(var1, var2[0]);\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandServerBanIp.java": {
+   "before": "ebecdc9e5c7b15aade5c102629a85b34c431822038ffeeadc85ca5fb6adcce12",
+   "after": "92ed39161ff20fbda848497fd1a691e5d4968af7d1b7e4491790b6513310c335",
+   "edits": [
+    {
+     "line": 43,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\tModeration.checkTarget(var1, var2[0]);"
+     ]
+    },
+    {
+     "line": 56,
+     "count": 0,
+     "check": "cb81c6170c2c7ed8",
+     "write": [
+      "\t\tModeration.checkAddress(var2);"
+     ]
+    },
+    {
+     "line": 73,
+     "count": 1,
+     "check": "f60cbe5bdea53381",
+     "write": [
+      "\t\tif(Moderation.isHosted(",
+      [
+       627,
+       654,
+       "file"
+      ],
+      ")) {\n\t\t\t// the answer goes to every operator, and an address is nobody else's business\n\t\t\t",
+      [
+       2435,
+       2454,
+       "file"
+      ],
+      "var5.isEmpty() ? \"Banned an address\" : \"Banned %s and anyone else with the same address\", new Object[]{",
+      [
+       2587,
+       2614,
+       "file"
+      ],
+      " else ",
+      [
+       2,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandServerBanlist.java": {
+   "before": "ca4bf9ccb71515b4aaf7016b373dc81c9068be2c118f8ea4fb4ee5cff3a700d8",
+   "after": "de0862be56ddccaa71fe1c35c0daf0df73ecd04b43bc32a4c7025980ff4db503",
+   "edits": [
+    {
+     "line": 24,
+     "count": 0,
+     "check": "a395ef19f1c547d4",
+     "write": [
+      "\t\t\tif(!var1",
+      [
+       530,
+       558,
+       "file"
+      ],
+      "3, \"ban-ip\")) {\n\t\t\t\tthrow new CommandException(\"commands.generic.permission\", new Object[0]);\n\t\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandServerKick.java": {
+   "before": "2a5f9a4f2f8697f30887db18f610584bbfe6644dd2cf8ee586aaedb84d8fc38b",
+   "after": "eb81ffd060beaae907183bdce9bc7965c4fa4fcb356d998068af6bb29f0a4f0c",
+   "edits": [
+    {
+     "line": 19,
+     "count": 0,
+     "check": "11a5871bd5593a8e",
+     "write": [
+      "\t\t",
+      [
+       422,
+       440,
+       "file"
+      ],
+      ") {\n\t\t\tModeration.checkTarget(var1, var2[0]);\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandServerPardonIp.java": {
+   "before": "ab4f92771a0ce0a959030102fe185442493a4655fbfe06e1cebc03dd383ac4d2",
+   "after": "b53b8d64173838ef84e811e754dc00dac1189ee55e2f522368a71d28a482882f",
+   "edits": [
+    {
+     "line": 26,
+     "count": 1,
+     "check": "88c4b927a6eb7908",
+     "write": [
+      [
+       0,
+       20
+      ],
+      " || ",
+      [
+       1309,
+       1394,
+       "file"
+      ],
+      "containsKey(var2[0])) {"
+     ]
+    },
+    {
+     "line": 28,
+     "count": 1,
+     "check": "4f8ce080c823bba5",
+     "write": [
+      "\t\t\t\tif(Moderation.isHosted(",
+      [
+       380,
+       407,
+       "file"
+      ],
+      ")) {\n\t\t\t\t\t",
+      [
+       894,
+       914,
+       "file"
+      ],
+      "Unbanned an address",
+      [
+       1037,
+       1059,
+       "file"
+      ],
+      "\t} else {\n\t",
+      [
+       0,
+       74
+      ],
+      "\n\t\t\t\t}"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CommandServerTp.java": {
+   "before": "a0ed9ba5d6040dc141e3ce91e00b1cbb54b24bb7dc9acab4f59c295293f79d2f",
+   "after": "d69e3bc433a0e9f9741477cc3a5a2db088d21b34fe82157bbf0a4bedbf72b086",
+   "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "ArrayList;\n",
+      [
+       28,
+       45,
+       "file"
+      ],
+      "Arrays;\n",
+      [
+       28,
+       45,
+       "file"
+      ],
+      "Collections;"
+     ]
+    },
+    {
+     "line": 3,
+     "count": 1,
+     "check": "dd9222a5f30bcb37"
+    },
+    {
+     "line": 14,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: the name in later versions. */\n\tpublic List getCommandAliases() {\n\t\treturn Arrays.asList(new String[]{\"teleport\"});\n\t}\n"
+     ]
+    },
+    {
+     "line": 15,
+     "count": 1,
+     "check": "d50c09a86cd570d7",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "CommandUsages.ofLater(\"tp\");"
+     ]
+    },
+    {
+     "line": 20,
+     "count": 1,
+     "check": "0fd5840d7d417448",
+     "write": [
+      [
+       0,
+       33
+      ],
+      "this.",
+      [
+       275,
+       291,
+       "file"
+      ],
+      "var1)",
+      [
+       52,
+       69
+      ],
+      "\n\t\t} else if(var2[0].startsWith(\"@e\") ",
+      [
+       828,
+       847,
+       "file"
+      ],
+      " && var2[1].startsWith(\"@e\")) {\n\t\t\tthis.teleportEntities(var1, var2);"
+     ]
+    },
+    {
+     "line": 61,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: teleporting mobs and things, or to them. */\n\tprivate void teleportEntities",
+      [
+       375,
+       431,
+       "file"
+      ],
+      "== 3 || var2.length > 4",
+      [
+       434,
+       471,
+       "file"
+      ],
+      "this.",
+      [
+       275,
+       291,
+       "file"
+      ],
+      "var1)",
+      [
+       490,
+       522,
+       "file"
+      ],
+      "List ",
+      [
+       537,
+       561,
+       "file"
+      ],
+      "== 1) {\n\t\t\t\tvar3 = Collections.singletonList(",
+      [
+       600,
+       630,
+       "file"
+      ],
+      ");\n\t\t\t} else {\n\t\t\t\tvar3 = EntitySelector.entities(var1, var2[0]);\n\t\t\t}\n\n\t\t\tEntity ",
+      [
+       1457,
+       1476,
+       "file"
+      ],
+      "== 4 ? null : EntitySelector.entity",
+      [
+       888,
+       922,
+       "file"
+      ],
+      "ArrayList var5 = new ArrayList();\n\n\t\t\tfor(Object var7 : var3) {\n\t\t\t\tEntity var8 = (Entity)var7;\n\t\t\t\tif(var4 != null) {\n\t\t\t\t\tif(var4 != var8 && var4.worldObj == var8.worldObj) {\n\t\t\t\t\t\tteleport(var8, var4.posX, var4.boundingBox.minY, var4.posZ, var4.rotationYaw, var4",
+      [
+       1281,
+       1303,
+       "file"
+      ],
+      "\tvar5.add(var8);\n\t\t\t\t\t}\n\t\t\t\t} else {\n\t\t\t\t\tteleport(var8, ",
+      [
+       1499,
+       1519,
+       "file"
+      ],
+      "var8.posX, var2[1]), ",
+      [
+       1563,
+       1583,
+       "file"
+      ],
+      "var8.boundingBox.minY, var2[2], 0, 0), ",
+      [
+       1499,
+       1519,
+       "file"
+      ],
+      "var8.posZ, var2[3]), var8.rotationYaw, var8",
+      [
+       1281,
+       1303,
+       "file"
+      ],
+      "var5.add(var8);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tif(var5.isEmpty()) {\n\t\t\t\tthrow new CommandException(\"They are in different dimensions",
+      [
+       1092,
+       1114,
+       "file"
+      ],
+      "} else {\n\t\t\t\t",
+      [
+       1044,
+       1064,
+       "file"
+      ],
+      "Teleported %s\", new Object[]{EntitySelector.describe(var5)});\n\t\t\t}\n\t\t}\n\t}\n\n\tprivate static void teleport(Entity var0, double var1, double var3, double var5, float var7, float var8) {\n\t\tif(var0.ridingEntity != null) {\n\t\t\tvar0",
+      [
+       1142,
+       1172,
+       "file"
+      ],
+      "}\n\n\t\tif(var0.riddenByEntity != null) {\n\t\t\tvar0.riddenByEntity",
+      [
+       1142,
+       1172,
+       "file"
+      ],
+      "}\n\n\t\tif(var0 instanceof EntityPlayerMP) {\n\t\t\t((EntityPlayerMP)var0)",
+      [
+       1179,
+       1225,
+       "file"
+      ],
+      ", var3, var5, var7, var8);\n\t\t} else {\n\t\t\tWorldServer var9 = (WorldServer)var0.worldObj;\n\t\t\tint var10 = MathHelper.floor_double(var1) >> 4;\n\t\t\tint var11 = MathHelper.floor_double(var5) >> 4;\n\t\t\tboolean var12 = var9.theChunkProviderServer.chunkExists(var10, var11);\n\t\t\tif(!var12) {\n\t\t\t\t// the land has to be there to keep it; it is saved and leaves the memory again when nobody is near\n\t\t\t\tvar9.theChunkProviderServer.loadChunk(var10, var11);\n\t\t\t}\n\n\t\t\tvar0.setLocationAndAngles(var1, var3, var5, var7, var8);\n\t\t\tvar9.updateEntityWithOptionalForce(var0, false);\n\t\t\tif(!var12) {\n\t\t\t\tvar9.theChunkProviderServer.dropChunk(var10, var11);\n\t\t\t}\n\t\t}\n\n\t}\n"
+     ]
+    },
+    {
+     "line": 62,
+     "count": 1,
+     "check": "b84e92f7b2eb0cd9",
+     "write": [
+      "\t\tboolean var3 = var2[0].startsWith(\"~\") || var2[0].matches(\"-?[0-9.]+\");\n\t\tList var4 =",
+      [
+       8,
+       21
+      ],
+      "<= 2 && !(var2.length == 2 && var3) ? LaterCommand.targets(var2) : new ArrayList();\n\t\tvar4.addAll(LaterCommand.coordinates(var1, var2, var3 ||",
+      [
+       28,
+       41
+      ],
+      "== 1 ? 0 : 1));\n\t\treturn var4;"
+     ]
+    },
+    {
+     "line": 66,
+     "count": 1,
+     "check": "67d8969a97055c77",
+     "write": [
+      [
+       0,
+       18
+      ],
+      " && !var1[0].startsWith(\"@e\");"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/CommandTime.java": {
    "before": "427947e7b0a9e3ed1a87aa2661e49289b83a17813281c6adf88d582d9cb7ef7c",
-   "after": "1ef27c5b97f6923652175ab9abe9d56816e5aa08ac5f6d2d43cc852cbd730666",
+   "after": "f5a42bdf291027752c72516e719e19cb37fc07f026d80b27d1ff3e7abaab303c",
    "edits": [
+    {
+     "line": 15,
+     "count": 1,
+     "check": "d4c110445d273391",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "CommandUsages.ofLater(\"",
+      [
+       19,
+       23
+      ],
+      "\");"
+     ]
+    },
+    {
+     "line": 19,
+     "count": 0,
+     "check": "11a5871bd5593a8e",
+     "write": [
+      "\t\t// Obsidian Edition: as in later versions, after Minecraft: Silver Edition (docs/licences/SILVER.md)\n\t\tif",
+      [
+       1246,
+       1283,
+       "file"
+      ],
+      "query\")) {\n\t\t\tWorld var4 = var1.getEntityWorld();\n\t\t\t",
+      [
+       486,
+       505,
+       "file"
+      ],
+      "daytime\")) {\n\t\t\t\tLaterCommand.answer(var1, \"The time is \" + ",
+      [
+       1835,
+       1855,
+       "file"
+      ],
+      "% 24000L);\n\t\t\t",
+      [
+       533,
+       559,
+       "file"
+      ],
+      "day\")) {\n\t\t\t\tLaterCommand.answer(var1, \"It is day \" + ",
+      [
+       1835,
+       1855,
+       "file"
+      ],
+      "/ 24000L);\n\t\t\t",
+      [
+       533,
+       559,
+       "file"
+      ],
+      "gametime\")) {\n\t\t\t\tLaterCommand.answer(var1, \"The world is \" + var4.getTotalWorldTime() + \" ticks old\");\n\t\t\t} else {\n\t\t\t\t",
+      [
+       1001,
+       1031,
+       "file"
+      ],
+      "this.",
+      [
+       273,
+       289,
+       "file"
+      ],
+      "var1), new Object[0]);\n\t\t\t}\n\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
     {
      "line": 25,
      "count": 1,
@@ -3436,6 +4266,61 @@
        12
       ],
       "13000;"
+     ]
+    },
+    {
+     "line": 43,
+     "count": 1,
+     "check": "cdbc27e4b6e7f48d",
+     "write": [
+      [
+       0,
+       32
+      ],
+      "this.",
+      [
+       273,
+       289,
+       "file"
+      ],
+      "var1)",
+      [
+       53,
+       70
+      ]
+     ]
+    },
+    {
+     "line": 47,
+     "count": 1,
+     "check": "1d9c7be04f702eec",
+     "write": [
+      [
+       0,
+       91
+      ],
+      "\", \"query",
+      [
+       91,
+       213
+      ],
+      [
+       1246,
+       1283,
+       "file"
+      ],
+      "query",
+      [
+       1286,
+       1344,
+       "file"
+      ],
+      "daytime\", \"day\", \"gametime\"}) : ",
+      [
+       213,
+       218
+      ],
+      ");"
      ]
     }
    ]
@@ -5768,7 +6653,7 @@
   },
   "net/minecraft/src/EntityPlayerMP.java": {
    "before": "9c65f8bcbb1d1e8426df4b000079c0e64e14a7054213755d07a6a85b409bc12e",
-   "after": "694bf39f8ea89b835f7927250ad829317863c21fd02e3e88d1c00fa2554e2124",
+   "after": "123979b1bab0b2ab12dcb7f883c73745ddd2bb144074af3b7da3dfff26c87ded",
    "edits": [
     {
      "line": 20,
@@ -5964,6 +6849,27 @@
        662
       ],
       "sendWaitingChunks();"
+     ]
+    },
+    {
+     "line": 616,
+     "count": 0,
+     "check": "0bea834c9ec67e95",
+     "write": [
+      "\t\tif(Moderation.decides(this.b, var2)) {\n\t\t\treturn Moderation.mayUse(this, var2);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 620,
+     "count": 4,
+     "check": "ac5d5e35ef6de653",
+     "write": [
+      "\t\treturn Moderation.addressOf(",
+      [
+       16,
+       73
+      ],
+      ");"
      ]
     }
    ]
@@ -7853,7 +8759,7 @@
   },
   "net/minecraft/src/EnumOptions.java": {
    "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
-   "after": "72fd62ee8a0b9156886e902732aecc6a7a6555d0a7d454501e42c0487a8dac3e",
+   "after": "88eeb7bd1b113b22ab32fa6aa24cbe3b134a818ca5991cf2477603e8dd229393",
    "edits": [
     {
      "line": 26,
@@ -7875,7 +8781,7 @@
        572,
        "file"
       ],
-      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Visuals and Lighting sections.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Lighting section (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false),\n\t// Obsidian Edition, after OSECA (docs/licences/OSECA.md): the Visuals section and the Swing Speeds screen.\n\tVERTICAL_BOBBING(\"Vertical Bobbing\", false, false),\n\tCOLLISION_BOBBING(\"Collision Bobbing\", false, false),\n\tARM_SWAY(\"Arm Sway\", false, false),\n\tOLD_TOOLTIPS(\"Old Tooltips\", false, false),\n\tOLD_ITEMS(\"2D Items\", false, false),\n\tOLD_REEQUIP(\"Old Re-equip\", false, false),\n\tTOOL_BREAKING(\"Tool Breaking\", false, false),\n\tSHOW_VERSION(\"Show Version\", false, false),\n\t// Obsidian Edition, after Silver Edition (docs/licences/SILVER.md).\n\tSCREEN_GAMMA(\"Gamma\", true, false),\n\tLOW_LATENCY_VSYNC(\"Low Latency VSync\", false, false),\n\tMIPMAPS(\"Mipmaps\", false, false),\n\tANISOTROPIC(\"Anisotropic\", false, false),\n\tANTIALIASING(\"Antialiasing\", false, false),\n\tSWING_ALL(\"All Swings\", true, false),\n\tSWING_SWORD(\"Sword Swing\", true, false),\n\tSWING_TOOL(\"Tool Swing\", true, false),\n\tSWING_BLOCK(\"Block Swing\", true, false),\n\tSWING_OTHER(\"Item Swing\", true, false),\n\tSWING_HASTE(\"Haste Swing\", true, false),\n\tSWING_FATIGUE(\"Fatigue Swing\", true, false);"
+      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Visuals and Lighting sections.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Lighting section (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false),\n\t// Obsidian Edition, after OSECA (docs/licences/OSECA.md): the Visuals section and the Swing Speeds screen.\n\tVERTICAL_BOBBING(\"Vertical Bobbing\", false, false),\n\tCOLLISION_BOBBING(\"Collision Bobbing\", false, false),\n\tARM_SWAY(\"Arm Sway\", false, false),\n\tOLD_TOOLTIPS(\"Old Tooltips\", false, false),\n\tOLD_ITEMS(\"2D Items\", false, false),\n\tOLD_REEQUIP(\"Old Re-equip\", false, false),\n\tTOOL_BREAKING(\"Tool Breaking\", false, false),\n\tSHOW_VERSION(\"Show Version\", false, false),\n\t// Obsidian Edition, after Silver Edition (docs/licences/SILVER.md).\n\tSCREEN_GAMMA(\"Gamma\", true, false),\n\tLOW_LATENCY_VSYNC(\"Low Latency VSync\", false, false),\n\tMIPMAPS(\"Mipmaps\", false, false),\n\tANISOTROPIC(\"Anisotropic\", false, false),\n\tANTIALIASING(\"Antialiasing\", false, false),\n\tSWING_ALL(\"All Swings\", true, false),\n\tSWING_SWORD(\"Sword Swing\", true, false),\n\tSWING_TOOL(\"Tool Swing\", true, false),\n\tSWING_BLOCK(\"Block Swing\", true, false),\n\tSWING_OTHER(\"Item Swing\", true, false),\n\tSWING_HASTE(\"Haste Swing\", true, false),\n\tSWING_FATIGUE(\"Fatigue Swing\", true, false),\n\tCOMMAND_SUGGESTIONS(\"Command Suggestions\", false, false);"
      ]
     }
    ]
@@ -8625,7 +9531,7 @@
   },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "9a66876f08a1ee7fb62af5d571e28e7418de472e2e99e82631f6a8d0fb44792f",
+   "after": "6bbc3eaf33340d50ff08227834739760e6116db71ed9f776e3b7ef170741442c",
    "edits": [
     {
      "line": 38,
@@ -8721,7 +9627,7 @@
        1505,
        "file"
       ],
-      "oldItems = false;\n\t/** The brightness of the finished picture (ScreenGamma), 0.5 for as it is. */\n\tpublic float screenGamma = ScreenGamma.NORMAL;\n\t/** VSync with less delay (LowLatency). */\n\tpublic boolean lowLatencyVsync = false;\n\t/** Smaller versions of block textures (BlockMipmaps.NAMES). */\n\tpublic int mipmaps = 0;\n\t/** An index of BlockMipmaps.ANISOTROPIC. */\n\tpublic int anisotropic = 0;\n\t/** Smooth edges (Antialiasing.NAMES). */\n\tpublic int antialiasing = Antialiasing.OFF;\n\tpublic boolean oldReequip = false;\n\tpublic boolean toolBreaking ",
+      "oldItems = false;\n\t/** The brightness of the finished picture (ScreenGamma), 0.5 for as it is. */\n\tpublic float screenGamma = ScreenGamma.NORMAL;\n\t/** VSync with less delay (LowLatency). */\n\tpublic boolean lowLatencyVsync = false;\n\t/** Smaller versions of block textures (BlockMipmaps.NAMES). */\n\tpublic int mipmaps = 0;\n\t/** An index of BlockMipmaps.ANISOTROPIC. */\n\tpublic int anisotropic = 0;\n\t/** Smooth edges (Antialiasing.NAMES). */\n\tpublic int antialiasing = Antialiasing.OFF;\n\tpublic boolean oldReequip = false;\n\tpublic boolean toolBreaking = true;\n\t/** Obsidian Edition: the list of what can come next while a command is typed. */\n\tpublic boolean commandSuggestions ",
       [
        1481,
        1505,
@@ -9032,6 +9938,12 @@
        "file"
       ],
       "OLD_REEQUIP) {\n\t\t\tthis.oldReequip = !this.oldReequip",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "COMMAND_SUGGESTIONS) {\n\t\t\tthis.commandSuggestions = !this.commandSuggestions",
       [
        5306,
        5338,
@@ -9777,6 +10689,24 @@
        5224,
        "file"
       ],
+      "COMMAND_SUGGESTIONS) {\n\t\t\treturn \"Suggest Commands: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.commandSuggestions ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
       "TOOL_BREAKING) {\n\t\t\treturn \"Tool Breaking: \" ",
       [
        10440,
@@ -10270,6 +11200,12 @@
        13597,
        "file"
       ],
+      "commandSuggestions\")) {\n\t\t\t\t\t\tthis.commandSuggestions ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
       "toolBreaking\")) {\n\t\t\t\t\t\tthis.toolBreaking ",
       [
        13539,
@@ -10719,6 +11655,12 @@
        17977,
        "file"
       ],
+      "commandSuggestions:\" + this.commandSuggestions",
+      [
+       17957,
+       17977,
+       "file"
+      ],
       "toolBreaking:\" + this.toolBreaking",
       [
        17957,
@@ -10800,10 +11742,121 @@
     }
    ]
   },
+  "net/minecraft/src/GenLayerRiverMix.java": {
+   "before": "d9d4a9a338f29bf2f1184ffafe16acf5b67c25367ae23f141d8b4cadf43e4aa9",
+   "after": "8621a5537945a7fb7481c4b8c72fff96fa214c04fd66cddc024070f9e25bb13b",
+   "edits": [
+    {
+     "line": 10,
+     "count": 0,
+     "check": "208d7d52b212c474",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: the biomes before the rivers are added. */\n\tGenLayer withoutRivers() {\n\t\treturn ",
+      [
+       255,
+       286,
+       "file"
+      ],
+      ";"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiChat.java": {
    "before": "367c155c5e604103987217e7c50c7ef9a551a95582a4519141e2b5dc7630e54a",
-   "after": "02f392983399a67f081e988a6c119f9fe2c6f4619eede42abcf15f420029f1ec",
+   "after": "9b3d35e032a611eb45581fbe7c65224a50ed9f09968def7e9177db94680c842b",
    "edits": [
+    {
+     "line": 19,
+     "count": 0,
+     "check": "f2b5cdf860b27d32",
+     "write": [
+      "\tprivate CommandSuggestions suggestions;"
+     ]
+    },
+    {
+     "line": 36,
+     "count": 0,
+     "check": "2fc6035cf12025bf",
+     "write": [
+      "\t\tthis.suggestions = new CommandSuggestions(this.mc",
+      [
+       3827,
+       3844,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 45,
+     "count": 0,
+     "check": "b3c06572b073b718",
+     "write": [
+      "\t\tthis.suggestions.tick();"
+     ]
+    },
+    {
+     "line": 48,
+     "count": 0,
+     "check": "3c38bed5b7bbe185",
+     "write": [
+      "\t\tif(this.suggestions.keyTyped(var2)) {\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 68,
+     "count": 0,
+     "check": "4fcf3a2d65660822",
+     "write": [
+      "\t\t\t\tthis.suggestions.update();"
+     ]
+    },
+    {
+     "line": 99,
+     "count": 1,
+     "check": "e1f483e279d25b02",
+     "write": [
+      "\t\t\tif(!this.suggestions.wheel",
+      [
+       755,
+       775,
+       "file"
+      ],
+      "this.width, this.height, Mouse.getEventX() * this.width / this.mc.displayWidth, this.height - Mouse.getEventY() * this.height / this.mc.displayHeight - 1, var1 > 0 ? 1 : -1)) {\n\t",
+      [
+       0,
+       47
+      ],
+      "\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 105,
+     "count": 0,
+     "check": "d536daaf09a17ced",
+     "write": [
+      "\t\tif(var3 == 0) {\n\t\t\tif(this.suggestions.clicked",
+      [
+       755,
+       775,
+       "file"
+      ],
+      "this.width, this.height, var1, var2)) {\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\t// Obsidian Edition: the place in an answer of /locate; only typed, so nothing happens until it is sent\n\t\t\tChatClickData var6 ",
+      [
+       2662,
+       2740,
+       "file"
+      ],
+      "String var7 = var6 == null ? null : var6.getClickedPlace();\n\t\t\tif(var7 != null) ",
+      [
+       1864,
+       1886,
+       "file"
+      ],
+      "setText(var7);\n\t\t\t\tthis.suggestions.quiet();\n\t\t\t\treturn;\n\t\t\t}\n\t\t}\n"
+     ]
+    },
     {
      "line": 174,
      "count": 1,
@@ -10833,6 +11886,44 @@
        "file"
       ],
       "100) {\n\t\t\t\tvar4.append(\" (first 100 of \").append(this.q.size()).append(\")\");"
+     ]
+    },
+    {
+     "line": 190,
+     "count": 0,
+     "check": "9444ed210d175e5d",
+     "write": [
+      "\t\t\tthis.suggestions.askedByTab();"
+     ]
+    },
+    {
+     "line": 217,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\tthis.suggestions.quiet();"
+     ]
+    },
+    {
+     "line": 223,
+     "count": 0,
+     "check": "41a64be8661140f9",
+     "write": [
+      "\t\tthis.suggestions.draw",
+      [
+       755,
+       775,
+       "file"
+      ],
+      "this.width, this.height, var1, var2);"
+     ]
+    },
+    {
+     "line": 227,
+     "count": 0,
+     "check": "01d1ce9573311fdf",
+     "write": [
+      "\t\tif(this.suggestions.answer(var1)) {\n\t\t\treturn;\n\t\t}\n"
      ]
     }
    ]
@@ -12455,9 +13546,27 @@
     }
    ]
   },
+  "net/minecraft/src/IntegratedPlayerList.java": {
+   "before": "bb9c31da5f160345b145dc91abd31c6b284315b41e6298e6749a9537e164db3a",
+   "after": "74e253aa069dc7e9ef31e2eb2fa5d05e992dfa2686664b7541f1168f93cf43e6",
+   "edits": [
+    {
+     "line": 9,
+     "count": 1,
+     "check": "59087502530904ab",
+     "write": [
+      [
+       0,
+       12
+      ],
+      ", Minecraft.getMinecraft().x);"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/IntegratedServer.java": {
    "before": "8ef673e473352cca636d05b94b037e8ccb60923b2aa859560873aca36eba7d6d",
-   "after": "3ec77bf2d7af07e52ef410b17dd35bf5df9be70af5c97d11401d5e7d09e8ce29",
+   "after": "7bdba5c2486d802968dee64bba2f6448efbaf12c806be6aa2c5ee2d18d7af402",
    "edits": [
     {
      "line": 84,
@@ -12475,6 +13584,14 @@
      "line": 138,
      "count": 9,
      "check": "ff54bc245a3b6bfa"
+    },
+    {
+     "line": 156,
+     "count": 0,
+     "check": "024b9f4518b8136d",
+     "write": [
+      "\t\t\tModeration.opened(this);"
+     ]
     },
     {
      "line": 173,
@@ -13268,6 +14385,297 @@
     }
    ]
   },
+  "net/minecraft/src/MapGenNetherBridge.java": {
+   "before": "f0c9c2688e7d657e7388cc212b8b3347db101fda7078bcc6e32a1e97f67281a5",
+   "after": "d66531b4da87f623f130eb54b3cca4ad287b8972bb62ca7ee8873bdb6345cb82",
+   "edits": [
+    {
+     "line": 31,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprotected int spacing() {\n\t\treturn 16;\n\t}\n\n\t/** Obsidian Edition: as ",
+      [
+       598,
+       623,
+       "file"
+      ],
+      " works it out. */\n\tprotected void place(int[] var1) {\n\t\tint var2 = var1[0];\n\t\tint var3 = var1[1]",
+      [
+       692,
+       718,
+       "file"
+      ],
+      "var2 ^ var3 ",
+      [
+       730,
+       786,
+       "file"
+      ],
+      [
+       793,
+       810,
+       "file"
+      ],
+      ";\n\t\tvar1[0] = (var2 ",
+      [
+       841,
+       870,
+       "file"
+      ],
+      ";\n\t\tvar1[1] ",
+      [
+       833,
+       870,
+       "file"
+      ],
+      ";\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenScatteredFeature.java": {
+   "before": "26cd1eaf5bd072d6a6c2aab5a29fa7e85d3e6495b1b2e7d466be28cccbe818f9",
+   "after": "0088b412aab70cf805c6fa47e0cef3239a93cd8dfbe01e157aa4aa47a6e9a2c0",
+   "edits": [
+    {
+     "line": 73,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprotected int spacing() {\n\t\treturn ",
+      [
+       1556,
+       1599,
+       "file"
+      ],
+      "}\n\n\t/** Obsidian Edition: as ",
+      [
+       1292,
+       1317,
+       "file"
+      ],
+      " works it out. */\n\tprotected void place(int[] var1) {\n\t\tRandom var2 ",
+      [
+       1674,
+       1704,
+       "file"
+      ],
+      "var1[0], var1[1], 14357617);\n\t\tvar1[0] = var1[0] * ",
+      [
+       630,
+       671,
+       "file"
+      ],
+      "+ var2",
+      [
+       1845,
+       1942,
+       "file"
+      ],
+      "var1[1] = var1[1] * ",
+      [
+       630,
+       671,
+       "file"
+      ],
+      "+ var2",
+      [
+       1845,
+       1941,
+       "file"
+      ],
+      "}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenStronghold.java": {
+   "before": "3d84ec076bc2f1c7d5e1f4393e0c0cdf3b05b70699225501bd3121ec97d24aa4",
+   "after": "8216c3c55b8c282cdab3434c8166ed8c2d68348088d73a75e8727a85538d5053",
+   "edits": [
+    {
+     "line": 83,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: there are only a few, whose places are known. */\n\tStructureStart findNearest(World var1, int var2, int var3, int var4, Class var5) {\n\t\tthis.worldObj = var1;\n\t\tthis.",
+      [
+       1600,
+       1626,
+       "file"
+      ],
+      "0, 0",
+      [
+       3063,
+       3085,
+       "file"
+      ],
+      " var6 = null;\n\t\tdouble var7 = Double.MAX_VALUE;\n\n\t\tfor(int var9 = 0; var9 ",
+      [
+       1846,
+       1879,
+       "file"
+      ],
+      "var9) {\n\t\t\tdouble var10 = (double)(",
+      [
+       2419,
+       2440,
+       "file"
+      ],
+      "var9].chunkXPos * 16 + 8 - var2);\n\t\t\tdouble var12 = (double)(",
+      [
+       2419,
+       2440,
+       "file"
+      ],
+      "var9].chunkZPos * 16 + 8 - var3);\n\t\t\tif(var10 * var10 + var12 * var12 < var7) {\n\t\t\t\tvar7 = var10 * var10 + var12 * var12;\n\t\t\t\tvar6 ",
+      [
+       2751,
+       2773,
+       "file"
+      ],
+      "[var9];\n\t\t\t}\n\t\t}\n\n\t\tif(var6 == null) {\n\t\t\treturn null;\n\t\t} else {\n\t\t\tthis.b.setSeed(var1.getSeed());\n\t\t\tlong var14 = this.b.nextLong();\n\t\t\tlong var16 = this.b.nextLong();\n\t\t\tthis.b.setSeed((long)var6.chunkXPos * var14 ^ (long)var6.chunkZPos * var16 ^ var1.getSeed());\n\t\t\tthis.b.nextInt();\n\t\t\treturn this.",
+      [
+       3345,
+       3363,
+       "file"
+      ],
+      "var6.chunkXPos, var6.chunkZPos);\n\t\t}\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenStructure.java": {
+   "before": "5127f34c4cc5d6afb741c77e244935c4e5501bff6a7ee8461ec2851023e52cd2",
+   "after": "53140cbe6d3f70110ae534656f473ff0cc40ade612ae9b115927570b3e67bc55",
+   "edits": [
+    {
+     "line": 166,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: this structure is tried once in each square of so many chunks (1: in every chunk). */\n\tprotected int spacing() {\n\t\treturn 1;\n\t}\n\n\t/** Obsidian Edition: turns a square's number into the only chunk of it where the structure can be. */\n\tprotected void place(int[] var1) {\n\t}\n\n\t/**\n\t * Obsidian Edition, for /locate: the nearest of these structures, worked out from the seed as the land would do it, so\n\t * nothing is loaded or built. Idea from Minecraft: Silver Edition (docs/licences/SILVER.md), but only the one possible\n\t * chunk of each square is looked at instead of every chunk, and places where the land would drop it again are left out.\n\t *\n\t * @param var5 only structures that begin with this part, or null for all\n\t */\n\tStructureStart findNearest",
+      [
+       372,
+       415,
+       "file"
+      ],
+      "Class var5",
+      [
+       3407,
+       3437,
+       "file"
+      ],
+      "Random var6 = this.b;\n\t\tvar6",
+      [
+       3471,
+       3504,
+       "file"
+      ],
+      "var7 = var6",
+      [
+       3550,
+       3577,
+       "file"
+      ],
+      "var6.nextLong();\n\t\tint var11 = this.spacing();\n\t\tint var12 = Math.floorDiv(var2 >> 4, var11);\n\t\tint var13 = Math.floorDiv(var3 >> 4, var11);\n\t\tStructureStart var14 = null;\n\t\tdouble var15 ",
+      [
+       3782,
+       3804,
+       "file"
+      ],
+      "int[] var17 = new int[2];\n\n\t\t// square rings outwards; the squares of ring n are at least n - 1 squares away\n\t\tfor(int var18 = 0; var18 * var11 <= var4 && (double)(var18 - 1) * var11 * 16.0D <= Math.sqrt(var15); ++var18) {\n\t\t\tfor(int var19 = -var18; var19 <= var18; ++var19) {\n\t\t\t\tfor(int var20 = -var18; var20 <= var18; var20 += var19 != -var18 && var19 != var18 && var18 > 0 ? var18 * 2 : 1) {\n\t\t\t\t\tvar17[0] = var12 + var19;\n\t\t\t\t\tvar17[1] = var13 + var20;\n\t\t\t\t\tthis.place(var17);\n\t\t\t\t\tdouble var21 = (double)(var17[0] * 16 + 8 - var2);\n\t\t\t\t\tdouble var23 = (double)(var17[1] * 16 + 8 - var3);\n\t\t\t\t\tdouble var25 = var21 * var21 + var23 * var23;\n\t\t\t\t\tif(var25 < var15) {\n\t\t\t\t\t\tvar6.setSeed((long)var17[0] * var7 ^ (long)var17[1] * var9 ",
+      [
+       3674,
+       3695,
+       "file"
+      ],
+      "\t\t\t\tvar6.nextInt();\n\t\t\t\t\t\t",
+      [
+       588,
+       622,
+       "file"
+      ],
+      "var17[0], var17[1])) {\n\t\t\t\t\t\t\tStructureStart var27 ",
+      [
+       662,
+       687,
+       "file"
+      ],
+      "var17[0], var17[1]);\n\t\t\t\t\t\t\tif(var27",
+      [
+       1836,
+       1862,
+       "file"
+      ],
+      "(var5 == null || var5.isInstance(var27",
+      [
+       4134,
+       4157,
+       "file"
+      ],
+      "))) {\n\t\t\t\t\t\t\t\tvar14 = var27;\n\t\t\t\t\t\t\t\tvar15 = var25;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn var14;\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenVillage.java": {
+   "before": "21dcd7040db400af864f9d41ba2ef98c9abce6204a5ff7ef6cf74ed3a91a2ac8",
+   "after": "d8a5f611edd5209c8784aebc10138066c7b2dbb2bcd794a42e8af30a63a930c8",
+   "edits": [
+    {
+     "line": 67,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprotected int spacing() {\n\t\treturn ",
+      [
+       1314,
+       1335,
+       "file"
+      ],
+      "}\n\n\t/** Obsidian Edition: as ",
+      [
+       1094,
+       1119,
+       "file"
+      ],
+      " works it out. */\n\tprotected void place(int[] var1) {\n\t\tRandom var2 ",
+      [
+       1388,
+       1418,
+       "file"
+      ],
+      "var1[0], var1[1], 10387312);\n\t\tvar1[0] = var1[0] * ",
+      [
+       450,
+       469,
+       "file"
+      ],
+      "+ var2",
+      [
+       1515,
+       1568,
+       "file"
+      ],
+      "var1[1] = var1[1] * ",
+      [
+       450,
+       469,
+       "file"
+      ],
+      "+ var2",
+      [
+       1515,
+       1567,
+       "file"
+      ],
+      "}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/MemoryConnection.java": {
    "before": "a5760112bc4b23f55a1dcc5f743b79ecd2ad92ff6309be3e0061e7a101276a59",
    "after": "86ac1027847ef4b09669f466ed7c34e39d31116ab4550d4226896bf3b0c7f292",
@@ -13383,7 +14791,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "b16b6bf0104b430726ee2f875a6bba425211de3e65f9d4aa4b974b82e66e64fc",
+   "after": "ed517e08331603bfa5e84ec04b450bbe70b38f547c3c45e4e2ac83ed98525272",
    "edits": [
     {
      "line": 17,
@@ -13415,7 +14823,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.13\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.14\";"
      ]
     },
     {
@@ -13994,7 +15402,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "78071b0bbb551dc36e7602cc5e81b405aaabeb5d26d6dcc503dd6d73ab973ec5",
+   "after": "fd6b641fa7ced0d72c91f49a9dee0bdc6448a3bcce5e39043ce4f9f76e0a1eef",
    "edits": [
     {
      "line": 39,
@@ -14203,6 +15611,14 @@
        33
       ],
       "\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 373,
+     "count": 0,
+     "check": "629a2a68c230a82e",
+     "write": [
+      "\t\tif(var2.getDistanceSq(var2.lastTickPosX, var2.lastTickPosY, var2.lastTickPosZ) > 16.0D) {\n\t\t\t// Obsidian Edition: a teleport. The picture went from the old place to the new one within a tick, past land that isn't there.\n\t\t\tvar2.lastTickPosX = var2.posX;\n\t\t\tvar2.lastTickPosY = var2.posY;\n\t\t\tvar2.lastTickPosZ = var2.posZ;\n\t\t}\n"
      ]
     },
     {
@@ -15944,6 +17360,65 @@
     }
    ]
   },
+  "net/minecraft/src/PlayerSelector.java": {
+   "before": "3da13b1bed61689f0e828b66997bb40c9e859a6705117c204777661137d71f77",
+   "after": "29abed5715a67d27f5cc8479c49bd0323f2bb826c9796f700cdc90b42854aaae",
+   "edits": [
+    {
+     "line": 12,
+     "count": 1,
+     "check": "3da8db57b6554481",
+     "write": [
+      [
+       0,
+       55
+      ],
+      "parfes",
+      [
+       59,
+       88
+      ]
+     ]
+    },
+    {
+     "line": 43,
+     "count": 0,
+     "check": "828e2fccc6a774bf",
+     "write": [
+      "\t\t\t// Obsidian Edition: in a command for players, @e and @s mean the players among what they match\n\t\t\tif(var4.equals(\"e\") || var4.equals(\"s\")) {\n\t\t\t\treturn EntitySelector.players(var0, var1);\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 183,
+     "count": 1,
+     "check": "d3b5eb9ece4a83be",
+     "write": [
+      [
+       0,
+       26
+      ],
+      "|| var0.equals(\"e\") ",
+      [
+       26,
+       34
+      ],
+      "\n\t}\n\n\t/** Obsidian Edition: what stands between the brackets of a selector, or null if it isn't one. */\n\tstatic Map argumentsOf",
+      [
+       4433,
+       4485,
+       "file"
+      ],
+      "return var1.matches() ? ",
+      [
+       4520,
+       4549,
+       "file"
+      ],
+      " : null;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/RecipeFireworks.java": {
    "before": "ade4b8947e2c3b9ede3debb14eb711250045b94ba2385bb2dca14a89f70bb78d",
    "after": "e2163694a69e633b1310556df820fd699ba1d594cae4fcd9778790fa5d341d89",
@@ -16984,7 +18459,7 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "b1249969acd3b4e22aa4ec902eedb5b4fd8bb284459d8351844f4dbe934316bc",
+   "after": "07c85c97b0748ab59c8fc4f76c96fa1fce840997ba4013b55a3025151e5adee1",
    "edits": [
     {
      "line": 50,
@@ -17008,6 +18483,59 @@
      "check": "aedc6ab426cc0e3d",
      "write": [
       "\t\tthis.celeritas = new CeleritasWorldRenderer(var1);"
+     ]
+    },
+    {
+     "line": 83,
+     "count": 0,
+     "check": "902fdc54cef33220",
+     "write": [
+      "\t\t// makes its program now: that can't be done inside a list\n\t\tSkyShape.begin();\n\t\tSkyShape.end();"
+     ]
+    },
+    {
+     "line": 129,
+     "count": 2,
+     "check": "0a3f0b238709a6b5",
+     "write": [
+      "\t\tGL11.glBegin(GL11.GL_QUADS);"
+     ]
+    },
+    {
+     "line": 166,
+     "count": 1,
+     "check": "848d34c7f0486a5b",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "SkyShape.vertex",
+      [
+       19,
+       25
+      ],
+      ", var16, var18,",
+      [
+       27,
+       35
+      ],
+      [
+       43,
+       49
+      ],
+      [
+       57,
+       65
+      ]
+     ]
+    },
+    {
+     "line": 171,
+     "count": 1,
+     "check": "8149e518dd7e0b2e",
+     "write": [
+      "\t\tGL11.glEnd();"
      ]
     },
     {
@@ -17308,15 +18836,60 @@
      ]
     },
     {
-     "line": 778,
-     "count": 0,
-     "check": "543d97c9c50c87f6",
+     "line": 772,
+     "count": 6,
+     "check": "c5f634483d9e5dd1",
      "write": [
-      "\t\t\tboolean nightSky = NightSky.isOn();\n\t\t\tif(nightSky) {\n\t\t\t\tNightSky.drawStars(this.theWorld, var1, var8);\n\t\t\t\tNightSky.beforeMoon(this.theWorld, var1, var8",
+      "\t\t\t// Obsidian Edition: with less stretching at the edges of the screen (SkyShape)\n\t\t\tSkyShape.begin",
+      [
+       26,
+       33
+      ],
+      "SkyShape.quad",
+      [
+       136,
+       160
+      ],
+      "0",
+      [
+       179,
+       188
+      ],
+      [
+       252,
+       270
+      ],
+      "boolean nightSky = NightSky.isOn(",
+      [
+       343,
+       349
+      ],
+      "if(nightSky) {\n\t\t\t\tNightSky.drawStars(this.theWorld, var1, var8);\n\t\t\t\tNightSky.beforeMoon(this.theWorld, var1, var8",
       [
        64341,
        64367,
        "file"
+      ]
+     ]
+    },
+    {
+     "line": 787,
+     "count": 6,
+     "check": "df15406525c7b31b",
+     "write": [
+      "\t\t\tSkyShape.quad",
+      [
+       152,
+       185
+      ],
+      "var18",
+      [
+       205,
+       220
+      ],
+      [
+       288,
+       320
       ]
      ]
     },
@@ -17330,6 +18903,22 @@
        18
       ],
       " && !nightSky) {"
+     ]
+    },
+    {
+     "line": 797,
+     "count": 0,
+     "check": "66152d1cb1badbc2",
+     "write": [
+      "\t\t\t\tSkyShape.setPlain(true);\n\t\t\t\tSkyShape.setStretch(LightTuning.SKY_STRETCH_FREE, LightTuning.SKY_STRETCH_MOST);"
+     ]
+    },
+    {
+     "line": 799,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\tSkyShape.end();"
      ]
     },
     {
@@ -18186,6 +19775,24 @@
     }
    ]
   },
+  "net/minecraft/src/ScreenChatOptions.java": {
+   "before": "0ec7acc6b01ea7c43b221ab18804744aa040ade0352901cacff9c976d3bd4800",
+   "after": "70a95c8dd4634577117134b4c3ef5a3e137fa97958c8c14bd115d2ec81db8efd",
+   "edits": [
+    {
+     "line": 3,
+     "count": 1,
+     "check": "ad777081753870d4",
+     "write": [
+      [
+       0,
+       325
+      ],
+      ", EnumOptions.COMMAND_SUGGESTIONS};"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/SelectionListBase.java": {
    "before": "0c1640afeab0a84d18ddaf45d665d69a418fd35a47f46ea04a6070c226b069fa",
    "after": "23884947e1f179bda7201d3280229e0e1785bd106eb8a526ce522d588fdf5800",
@@ -18242,10 +19849,231 @@
     }
    ]
   },
+  "net/minecraft/src/ServerCommandManager.java": {
+   "before": "e0a3d75f9dc1ec44a4ac55c70878440e102afcba6fe110961565ff1f09958ee7",
+   "after": "c315ff1b2b191cc3d1c4938026a75fe4ed624fd393ab2a0db9600a73bdca5b03",
+   "edits": [
+    {
+     "line": 32,
+     "count": 0,
+     "check": "056c3c9b6e5636a7",
+     "write": [
+      "\t\t// Obsidian Edition: from later versions\n\t\t",
+      [
+       220,
+       245,
+       "file"
+      ],
+      "CommandSummon",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandLocate",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandLocateBiome",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandItem",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandDamage",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandRide",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandExperience",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandSetBlock",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandFill",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandClone",
+      [
+       256,
+       288,
+       "file"
+      ],
+      "CommandSetWorldSpawn());"
+     ]
+    },
+    {
+     "line": 50,
+     "count": 0,
+     "check": "527f67c36a41b92e",
+     "write": [
+      "\t\t\t// Obsidian Edition: for worlds that are open to others; Moderation says who may use them, and when\n\t\t\t",
+      [
+       2042,
+       2117,
+       "file"
+      ],
+      [
+       1913,
+       1962,
+       "file"
+      ],
+      [
+       1808,
+       1878,
+       "file"
+      ],
+      [
+       1826,
+       1913,
+       "file"
+      ],
+      [
+       1962,
+       2015,
+       "file"
+      ],
+      [
+       2117,
+       2167,
+       "file"
+      ],
+      [
+       1502,
+       1571,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ServerCommandTestFor.java": {
+   "before": "4c6547cb0592f812c733df7bf7fa1dcf94b4d79a82e7ebcd54be44fdbef0d11a",
+   "after": "c8e0ca544c97674c77ceb09fe781979134b59f98181b85ec10e672098f795c40",
+   "edits": [
+    {
+     "line": 21,
+     "count": 1,
+     "check": "027cd920e4b5b63e",
+     "write": [
+      "\t\t\tif(var2[0].startsWith(\"@e\")) {\n\t\t\t\tEntitySelector.entities(var1, var2[0]);\n\t\t\t} else {\n\t",
+      [
+       0,
+       28
+      ],
+      "\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 26,
+     "count": 1,
+     "check": "67d8969a97055c77",
+     "write": [
+      [
+       0,
+       18
+      ],
+      " && !var1[0].startsWith(\"@e\");"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ServerConfigurationManager.java": {
    "before": "b44f602b91cd9967f512b9a86cfc6ddc4b6568183f671b0c4ec70eef02d2cd61",
-   "after": "1db4ee79fa90b04217c8634966f51a161f9a5eb5c4e551274d27f459a6ad4db2",
+   "after": "75a684edd2378d455398e1a94ba1edb78015e6b9cc772269f188ff65740c66a6",
    "edits": [
+    {
+     "line": 20,
+     "count": 2,
+     "check": "fcef61759e2cb70a",
+     "write": [
+      [
+       0,
+       36
+      ],
+      [
+       82,
+       116
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 33,
+     "count": 0,
+     "check": "075bf9785da9418c",
+     "write": [
+      "\t\tthis(var1, (File)null);\n\t}\n\n\t/** Obsidian Edition: with the folder of the ban lists; null is the one the program runs in. */\n\tprotected ",
+      [
+       1102,
+       1149,
+       "file"
+      ],
+      ", File var2) {"
+     ]
+    },
+    {
+     "line": 34,
+     "count": 0,
+     "check": "2f90baf8cc52b29c",
+     "write": [
+      "\t\t",
+      [
+       1172,
+       1190,
+       "file"
+      ],
+      " ",
+      [
+       666,
+       689,
+       "file"
+      ],
+      "var2, ",
+      [
+       689,
+       714,
+       "file"
+      ],
+      "\tthis.",
+      [
+       736,
+       769,
+       "file"
+      ],
+      "var2, ",
+      [
+       769,
+       788,
+       "file"
+      ]
+     ]
+    },
     {
      "line": 43,
      "count": 6,
@@ -18268,6 +20096,23 @@
      "check": "ee6b200125649dc9",
      "write": [
       "\t\tRiding.playerJoined(var2);"
+     ]
+    },
+    {
+     "line": 195,
+     "count": 3,
+     "check": "77fde47097371fa4",
+     "write": [
+      [
+       0,
+       17
+      ],
+      "Moderation.addressOf(",
+      [
+       17,
+       21
+      ],
+      ");"
      ]
     },
     {
@@ -19947,7 +21792,7 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "b7f3f401627437084ea737db6c946ea86f628dabb03d10d4a5368035f995cece",
+   "after": "e7cc9671e716a1243de1d8de71fb8a3a98ab584294bd4020b87af8058412d66b",
    "edits": [
     {
      "line": 51,
@@ -19962,7 +21807,7 @@
      "count": 1,
      "check": "53e49b442b55e9d7",
      "write": [
-      "\tfinal LightEngine lightEngine = new LightEngine(this);\n\t/** Obsidian Edition: while new land is being decorated, see updateLightOfNewLand. */\n\tboolean makingLand;\n\tprivate ",
+      "\tfinal LightEngine lightEngine = new LightEngine(this);\n\t/** Obsidian Edition: while new land is being decorated, see updateLightOfNewLand. */\n\tboolean makingLand;\n\t/** Obsidian Edition: while /setblock, /fill and /clone place blocks as they are; the blocks themselves aren't told. */\n\tboolean strictPlacing;\n\tprivate ",
       [
        1,
        27
@@ -20415,10 +22260,43 @@
     }
    ]
   },
+  "net/minecraft/src/WorldChunkManager.java": {
+   "before": "92ed018a8f573b1763c40cfd51a3f340e398de375ebbe59042b13d6f3eca10a1",
+   "after": "0bfa2d0c6d82732f4c615b65b6768636a47ad94d4a7d29cdd8cbb95949e435f5",
+   "edits": [
+    {
+     "line": 33,
+     "count": 0,
+     "check": "5ff14cd850eb3b21",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: the biomes by squares of 4x4 blocks, or null if there is one biome everywhere. */\n\tGenLayer biomeSquares() {\n\t\treturn this.genBiomes;\n\t}\n\n\t/** Obsidian Edition: the biomes of each block, or null if there is one biome everywhere. */\n\tGenLayer biomeBlocks() {\n\t\treturn ",
+      [
+       783,
+       803,
+       "file"
+      ],
+      ";"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/WorldClient.java": {
    "before": "3b0e613d0e99f5ca68eba573b01183cb0d47da87cb450c6db19fbb2755c92c5d",
-   "after": "07c74e5b4e2e3a94161661beae15e0b5bfe10c8b3b7faf417c14b4124906d8cc",
+   "after": "0d40234f3b47e9312cc404cb50a047b83bda887f7b7637ae77b60766a60d87c3",
    "edits": [
+    {
+     "line": 4,
+     "count": 0,
+     "check": "a78c6d978d8b8948",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "List;"
+     ]
+    },
     {
      "line": 7,
      "count": 1,
@@ -20506,6 +22384,32 @@
        17
       ],
       " || System.nanoTime() - var7 > LIGHT_NANOS) {"
+     ]
+    },
+    {
+     "line": 85,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/**\n\t * Obsidian Edition: the player at this computer never leaves the world with a chunk. After a teleport the old land goes before the\n\t * new position arrives; they were taken out with it, and stood still for up to 30 ticks until the game put them back.\n\t */\n\tpublic void unloadEntities(List var1) {\n\t\tif(",
+      [
+       3947,
+       3965,
+       "file"
+      ],
+      "!= null && var1.remove(",
+      [
+       4721,
+       4739,
+       "file"
+      ],
+      ") {\n\t\t\t",
+      [
+       3918,
+       3936,
+       "file"
+      ],
+      "addedToChunk = false;\n\t\t}\n\n\t\tsuper.unloadEntities(var1);"
      ]
     },
     {

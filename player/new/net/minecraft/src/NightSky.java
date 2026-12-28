@@ -96,7 +96,7 @@ final class NightSky {
 		return Math.max(-most, Math.min(most, change));
 	}
 
-	/** Called while the sky turns with the sun, before the moon, with additive blending. */
+	/** Called while the sky turns with the sun, before the moon, with additive blending, between SkyShape.begin() and end(). */
 	static void drawStars(World world, float partialTicks, float clear) {
 		float brightness = world.getStarBrightness(partialTicks) * clear;
 		if(brightness <= 0.0F) {
@@ -113,16 +113,20 @@ final class NightSky {
 		GL11.glRotatef(-60.0F, 0.0F, 0.0F, 1.0F);
 		// the lists hold the colours, so how bright they are now is set through the blending (32771: GL_CONSTANT_ALPHA)
 		GL11.glBlendFunc(32771, GL11.GL_ONE);
+		SkyShape.setStretch(LightTuning.SKY_STRETCH_FREE, LightTuning.SKY_STRETCH_MOST);
 		float dust = brightness * (dustBefore + (dustNow - dustBefore) * partialTicks);
 		if(dust > 0.0F) {
 			GL14.glBlendColor(0.0F, 0.0F, 0.0F, Math.min(1.0F, dust));
 			GL11.glBindTexture(GL11.GL_TEXTURE_2D, glowPicture);
+			SkyShape.setBand(true);
 			GL11.glCallList(dustList);
+			SkyShape.setBand(false);
 		}
 
 		GL14.glBlendColor(0.0F, 0.0F, 0.0F, Math.min(1.0F, brightness * (starsBefore + (starsNow - starsBefore) * partialTicks)));
 		GL11.glBindTexture(GL11.GL_TEXTURE_2D, starPicture);
 		GL11.glCallList(starList);
+		SkyShape.setStretch(LightTuning.MOON_STRETCH_FREE, LightTuning.MOON_STRETCH_MOST);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
 		GL11.glPopMatrix();
 	}
@@ -135,7 +139,9 @@ final class NightSky {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 			GL11.glColor4f(skyRed, skyGreen, skyBlue, Math.min(1.0F, dark));
-			quad(4.9D);
+			SkyShape.setPlain(true);
+			SkyShape.quad(4.9D, -100.0D, 0.0D, 0.0D, 1.0D, 1.0D);
+			SkyShape.setPlain(false);
 			GL11.glEnable(GL11.GL_TEXTURE_2D);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
 		}
@@ -145,7 +151,7 @@ final class NightSky {
 		if(glow > 0.0F) {
 			GL11.glBindTexture(GL11.GL_TEXTURE_2D, glowPicture);
 			GL11.glColor4f(tint[0], tint[1], tint[2], Math.min(1.0F, glow) * clear);
-			quad(26.0D);
+			SkyShape.quad(26.0D, -100.0D, 0.0D, 0.0D, 1.0D, 1.0D);
 		}
 
 		GL11.glColor4f(0.35F + 0.65F * tint[0], 0.35F + 0.65F * tint[1], 0.35F + 0.65F * tint[2], clear);
@@ -182,19 +188,6 @@ final class NightSky {
 		GL11.glEnable(GL11.GL_CULL_FACE);
 		GL11.glShadeModel(GL11.GL_FLAT);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
-	}
-
-	private static void quad(double size) {
-		GL11.glBegin(GL11.GL_QUADS);
-		GL11.glTexCoord2f(0.0F, 0.0F);
-		GL11.glVertex3d(-size, -100.0D, size);
-		GL11.glTexCoord2f(1.0F, 0.0F);
-		GL11.glVertex3d(size, -100.0D, size);
-		GL11.glTexCoord2f(1.0F, 1.0F);
-		GL11.glVertex3d(size, -100.0D, -size);
-		GL11.glTexCoord2f(0.0F, 1.0F);
-		GL11.glVertex3d(-size, -100.0D, -size);
-		GL11.glEnd();
 	}
 
 	private static void make() {
@@ -272,7 +265,7 @@ final class NightSky {
 		double bright = (type[5] + random.nextFloat() * (type[6] - type[5])) / 255.0D;
 		bright = Math.max(bright * 0.1D, bright - distance / 100000.0D);
 		// four times as large, as the star is the middle quarter of its picture
-		corners(x / distance, y / distance, z / distance, Math.max(0.08D, size * 4.0D * (1.0D - distance / 1000000.0D)), random.nextDouble() * Math.PI * 2.0D, type[0] / 255.0D * bright, type[1] / 255.0D * bright, type[2] / 255.0D * bright);
+		corners(x / distance, y / distance, z / distance, Math.max(0.08D, size * 4.0D * (1.0D - distance / 1000000.0D)), 1, random.nextDouble() * Math.PI * 2.0D, type[0] / 255.0D * bright, type[1] / 255.0D * bright, type[2] / 255.0D * bright);
 	}
 
 	private static void dust(Random random, double x, double y, double z, double scale, float red, float green, float blue) {
@@ -280,11 +273,11 @@ final class NightSky {
 		double distance = Math.sqrt(x * x + y * y + z * z);
 		double size = Math.min(50.0D, 100000.0D * (2.0D + random.nextDouble() * 4.0D) * scale * 4.0D / distance);
 		double bright = 0.025D;
-		corners(x / distance, y / distance, z / distance, size, random.nextDouble() * Math.PI * 2.0D, red * bright, green * bright, blue * bright);
+		corners(x / distance, y / distance, z / distance, size, 4, random.nextDouble() * Math.PI * 2.0D, red * bright, green * bright, blue * bright);
 	}
 
-	/** A square facing the middle of the sky. */
-	private static void corners(double x, double y, double z, double size, double turn, double red, double green, double blue) {
+	/** A square facing the middle of the sky, in this many rows of this many parts. */
+	private static void corners(double x, double y, double z, double size, int parts, double turn, double red, double green, double blue) {
 		double flat = Math.sqrt(x * x + z * z);
 		double sideX = flat < 1.0E-6D ? 1.0D : z / flat;
 		double sideZ = flat < 1.0E-6D ? 0.0D : -x / flat;
@@ -295,13 +288,13 @@ final class NightSky {
 		double cos = Math.cos(turn) * size;
 		GL11.glColor3d(red, green, blue);
 
-		for(int corner = 0; corner < 4; ++corner) {
-			double a = (double)((corner & 2) - 1);
-			double b = (double)((corner + 1 & 2) - 1);
+		for(int corner = 0; corner < 4 * parts * parts; ++corner) {
+			double a = (double)(2 * (corner / 4 % parts) + (corner & 2)) / (double)parts - 1.0D;
+			double b = (double)(2 * (corner / 4 / parts) + (corner + 1 & 2)) / (double)parts - 1.0D;
 			double side = a * cos - b * sin;
 			double up = b * cos + a * sin;
 			GL11.glTexCoord2d((a + 1.0D) / 2.0D, (b + 1.0D) / 2.0D);
-			GL11.glVertex3d(x * 100.0D + sideX * side + upX * up, y * 100.0D + upY * up, z * 100.0D + sideZ * side + upZ * up);
+			SkyShape.vertex(x * 100.0D, y * 100.0D, z * 100.0D, sideX * side + upX * up, upY * up, sideZ * side + upZ * up);
 		}
 	}
 

@@ -103,6 +103,12 @@ final class LightTuning {
 	static final float MOON_GLOW = 0.22F;
 	static final float LAMPS_DIM_STARS = 0.5F;
 	static final float LAMPS_DIM_MILKY_WAY = 0.6F;
+	/** Away from the middle the screen stretches the sun and the moon up to the first as in the original, and never more than the second (SkyShape). */
+	static final float MOON_STRETCH_FREE = 1.0F;
+	static final float MOON_STRETCH_MOST = 1.0F;
+	/** The same for the stars and the Milky Way. */
+	static final float SKY_STRETCH_FREE = 1.2F;
+	static final float SKY_STRETCH_MOST = 1.4F;
 
 	// ---- lights that move, and glows that are only drawn (DynamicLights, ColouredLight)
 	/** How far a held light reaches in blocks. Not more than 7.75, so it never reaches past the 8 sections nearest to it. */

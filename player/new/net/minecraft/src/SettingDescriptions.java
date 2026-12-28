@@ -35,6 +35,7 @@ final class SettingDescriptions {
 		case OLD_TOOLTIPS: return new String[]{"The box behind item names and notes like this one.", ON, "plain and see-through, as in Beta", OFF, "dark with a purple border"};
 		case OLD_ITEMS: return new String[]{"How dropped items look. Blocks and items in frames stay as they are.", ON, "flat pictures that always face you, as in old versions", OFF, "thick, and they spin"};
 		case OLD_REEQUIP: return new String[]{"Whether your hand dips when the tool you hold wears down, such as while mining with Unbreaking.", ON, "only dips when you switch items, as in old versions", OFF, "sometimes dips in the middle of a swing, as in the original"};
+		case COMMAND_SUGGESTIONS: return new String[]{"A list of what can come next while a command is typed. Tab takes a word, the arrow keys choose, Esc closes it.", ON, "shown for texts that begin with /", OFF, "Tab completes words as in the original"};
 		case TOOL_BREAKING: return new String[]{"The sound and the splinters when a tool or armour wears out.", ON, "as in the original", OFF, "it is gone without a sound, as in old versions, so watch its durability bar"};
 		case SHOW_VERSION: return new String[]{"Shows the version of the game in the top left corner, as Alpha and Beta did. Hidden while F3 is open.", ON, "shown", OFF, "hidden"};
 		case ZOOM: return new String[]{"Whether the zoom key works. Hold it to look closer, and turn the mouse wheel to zoom further.", ON, "the key zooms", OFF, "the key does nothing"};

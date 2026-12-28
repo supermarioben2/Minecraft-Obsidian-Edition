@@ -63,6 +63,8 @@ public abstract class RenderSectionManager {
 
     protected final Long2ReferenceMap<RenderSection> sectionByPosition = new Long2ReferenceOpenHashMap<>();
 
+    private int tasksSubmitted;
+
     private final ConcurrentLinkedDeque<ChunkJobResult<? extends ChunkTaskOutput>> buildResults = new ConcurrentLinkedDeque<>();
     protected final ConcurrentLinkedDeque<Runnable> asyncSubmittedTasks = new ConcurrentLinkedDeque<>();
 
@@ -486,6 +488,12 @@ public abstract class RenderSectionManager {
 
             if (job != null && result.buildTime >= result.render.getLastSubmittedFrame()) {
                 result.render.setBuildCancellationToken(null);
+
+                // Obsidian Edition: the graph passes over sections that are being built. If this one changed again in the
+                // meantime, nothing else would look at it until the camera moves.
+                if (result.render.getPendingUpdate() != null) {
+                    this.markGraphDirty();
+                }
             }
 
             result.render.setLastBuiltFrame(result.buildTime);
@@ -566,8 +574,6 @@ public abstract class RenderSectionManager {
     private void submitRebuildTasks(ChunkJobCollector collector, ChunkUpdateType type) {
         ArrayDeque<RenderSection> queue = this.getCurrentRenderListManager().getRebuildLists().byUpdateType().get(type);
 
-        int frame = this.getCurrentRenderListManager().getLastUpdatedFrame();
-
         while (!queue.isEmpty() && collector.canOffer()) {
             RenderSection section = queue.remove();
 
@@ -580,6 +586,10 @@ public abstract class RenderSectionManager {
             if (section.getPendingUpdate() != type) {
                 continue;
             }
+
+            // Obsidian Edition: a number of its own for every task. The number of the last graph update is the same for
+            // tasks submitted between two of them, so an older result could replace a newer one.
+            int frame = ++this.tasksSubmitted;
 
             if (!type.isSort()) {
                 section.startRebuild();

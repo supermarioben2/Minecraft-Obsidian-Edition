@@ -6,7 +6,7 @@ package net.minecraft.src;
  * World generation only fills in blocks; their light used to be found by asking World.updateLightByType about every
  * block, spread over 512 ticks, on the server and again in the game. This looks for the blocks of a chunk that are
  * darker than their surroundings make them and lets the light of all of them spread together, brightest first, so each
- * block is set about once. The result is the same.
+ * block is set about once. The result is the same. Chunks from before the light engine (LightEngine) use it too.
  */
 final class NetherLight {
 	private final World world;

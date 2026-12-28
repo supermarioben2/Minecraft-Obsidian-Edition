@@ -1,10 +1,11 @@
 {
- "version": "v0.0.12",
+ "version": "v0.0.13",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
   "net/minecraft/src/GuiSnooperList.java",
   "net/minecraft/src/IPlayerUsage.java",
+  "net/minecraft/src/LongHashMapEntry.java",
   "net/minecraft/src/PlayerUsageSnooper.java",
   "net/minecraft/src/PlayerUsageSnooperThread.java",
   "net/minecraft/src/RunnableTitleScreen.java"
@@ -346,8 +347,83 @@
   },
   "net/minecraft/src/AnvilChunkLoader.java": {
    "before": "e202d5f9ab4db9c9ef6f13346cd3697fd9b2ec04371be4b46e71b6f1ebca368a",
-   "after": "e8a5053c73a983b7d0af92a57f88f5104f44da88ee1332451bb7050b2a2fe583",
+   "after": "9ad427e9f2cb939ad565d3d808458e4f7c755629eee878d0be1ffa8dcca1d228",
    "edits": [
+    {
+     "line": 19,
+     "count": 0,
+     "check": "1dfae795d7a313fd",
+     "write": [
+      "\t/** Obsidian Edition: what is just being written. It is in neither the list nor the file yet, so loading has to look here too. */\n\tprivate ",
+      [
+       3288,
+       3312,
+       "file"
+      ],
+      "writing;"
+     ]
+    },
+    {
+     "line": 36,
+     "count": 0,
+     "check": "0812d29fe1d20c13",
+     "write": [
+      "\t\t\t}\n\n\t\t\tif(var4 == null && this.writing != null && this.writing",
+      [
+       931,
+       968,
+       "file"
+      ],
+      "var4 = this.writing.nbtTags;"
+     ]
+    },
+    {
+     "line": 104,
+     "count": 1,
+     "check": "387aa61b80236b34",
+     "write": [
+      "\t// Obsidian Edition: one at a time. The server writes as well (saveExtraData), and an older version could end up on top of a newer one.\n",
+      [
+       0,
+       7
+      ],
+      " synchronized",
+      [
+       7,
+       31
+      ]
+     ]
+    },
+    {
+     "line": 114,
+     "count": 0,
+     "check": "abcf671471c913f7",
+     "write": [
+      "\t\t\tthis.writing = var1;"
+     ]
+    },
+    {
+     "line": 121,
+     "count": 0,
+     "check": "e409215c173a7eb7",
+     "write": [
+      "\t\t\t}\n\n\t\t\t",
+      [
+       3351,
+       3375,
+       "file"
+      ],
+      "\tthis.writing = null;"
+     ]
+    },
+    {
+     "line": 146,
+     "count": 0,
+     "check": "47dc0b861687b8ba",
+     "write": [
+      "\t\tvar2.lightEngine.settle();"
+     ]
+    },
     {
      "line": 151,
      "count": 0,
@@ -359,7 +435,19 @@
        4423,
        "file"
       ],
-      "LightPopulated\", var1.skyLightFinished);"
+      "LightPopulated\", var1.skyLightFinished",
+      [
+       4401,
+       4423,
+       "file"
+      ],
+      "LightEngine\", var1.skyLightFinished);\n\t\tif(var1.lightEdges != null) {\n\t\t\t",
+      [
+       4357,
+       4375,
+       "file"
+      ],
+      "LightEdges\", var1.lightEdges);\n\t\t}\n"
      ]
     },
     {
@@ -373,7 +461,25 @@
        7271,
        "file"
       ],
-      "LightPopulated\");"
+      "LightPopulated\");\n\t\tif(var5.skyLightFinished && !",
+      [
+       7254,
+       7271,
+       "file"
+      ],
+      "LightEngine\") && ",
+      [
+       7493,
+       7516,
+       "file"
+      ],
+      ") {\n\t\t\tvar5.skyLightFinished = false;\n\t\t\tvar5.lightFromBefore = true;\n\t\t}\n\n\t\tint[] lightEdges ",
+      [
+       7193,
+       7213,
+       "file"
+      ],
+      "LightEdges\");\n\t\tif(lightEdges.length == 4) {\n\t\t\tvar5.lightEdges = lightEdges;\n\t\t}\n"
      ]
     }
    ]
@@ -1948,7 +2054,7 @@
   },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
-   "after": "6dd59048cf6ef99c6fd5bea4aa82aae73df59621d6a09e4efa8b9a74c1c65c55",
+   "after": "746a4d646c3a7e554e88ba7a2bfd1bbe296a738ff927ecd0ef5abf166fc4ca9b",
    "edits": [
     {
      "line": 16,
@@ -1963,7 +2069,7 @@
      "count": 0,
      "check": "093c59e70c321730",
      "write": [
-      "\t// Black sky-light patches: true once the sky light has been finished with every chunk it depends on in place. Saved.\n\tpublic boolean skyLightFinished;\n\t/** Obsidian Edition: when a player first had to wait for this chunk's light (world time), or 0. See EntityPlayerMP.isLightComing. */\n\tlong waitedForLightSince;"
+      "\t// Black sky-light patches: true once the sky light has been finished with every chunk it depends on in place. Saved.\n\tpublic boolean skyLightFinished;\n\t/** Obsidian Edition: where light changed next to missing land, for each side: the sections' bits, sky light then block light. Saved. See LightEngine. */\n\tint[] lightEdges;\n\t/** Obsidian Edition: saved before v0.0.13, or by another version: its light may have old faults anywhere, and is checked in full once. */\n\tboolean lightFromBefore;\n\t/** Obsidian Edition: when a player first had to wait for this chunk's light (world time), or 0. See EntityPlayerMP.isLightComing. */\n\tlong waitedForLightSince;"
      ]
     },
     {
@@ -2062,6 +2168,574 @@
      ]
     },
     {
+     "line": 237,
+     "count": 1,
+     "check": "720e4e877f75bc9b",
+     "write": [
+      [
+       0,
+       45
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 248,
+     "count": 1,
+     "check": "8253cd6171dde2a3",
+     "write": [
+      "\t\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "makingLand) {\n\t",
+      [
+       0,
+       8
+      ],
+      "relightNewLand",
+      [
+       40,
+       45
+      ],
+      [
+       67,
+       73
+      ],
+      ", var4",
+      [
+       95,
+       101
+      ],
+      ");\n\t\t\t\treturn;\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 250,
+     "count": 4,
+     "check": "7ef107aab745e936",
+     "write": [
+      "\t\t\tif(var5 ",
+      [
+       8402,
+       8457,
+       "file"
+      ],
+      "var5",
+      [
+       40,
+       45
+      ],
+      "}\n",
+      [
+       83,
+       87
+      ],
+      "// Obsidian Edition: the original set the light of the column here, which left the light around it as it was"
+     ]
+    },
+    {
+     "line": 255,
+     "count": 16,
+     "check": "34d9808af9970604",
+     "write": [
+      "\t\t\t\tthis.worldObj.lightEngine.columnChanged(this, var1, var3, var4, var5",
+      [
+       8849,
+       8894,
+       "file"
+      ],
+      "/** Obsidian Edition: what the original game does when the top of a column moves. See World.updateLightOfNewLand. */\n\tprivate void relightNewLand(int var1",
+      [
+       9631,
+       9667,
+       "file"
+      ],
+      [
+       6863,
+       6972,
+       "file"
+      ],
+      [
+       6973,
+       7016,
+       "file"
+      ],
+      [
+       7017,
+       7058,
+       "file"
+      ],
+      [
+       7059,
+       7100,
+       "file"
+      ],
+      "int var8;\n\t\tint var12;\n\t\t",
+      [
+       3678,
+       3717,
+       "file"
+      ],
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       54,
+       103
+      ],
+      [
+       104,
+       147
+      ],
+      [
+       148,
+       167
+      ],
+      [
+       168,
+       227
+      ],
+      [
+       228,
+       339
+      ]
+     ]
+    },
+    {
+     "line": 273,
+     "count": 18,
+     "check": "3008124dd22071b1",
+     "write": [
+      "\t\t\t} else {",
+      [
+       0,
+       5
+      ],
+      "for(",
+      [
+       5,
+       12
+      ],
+      "var4;",
+      [
+       38,
+       44
+      ],
+      "< var5; ++var8",
+      [
+       47,
+       56
+      ],
+      "var9",
+      [
+       264,
+       286
+      ],
+      "var8",
+      [
+       290,
+       306
+      ],
+      "var9",
+      [
+       311,
+       329
+      ],
+      "var9",
+      [
+       334,
+       361
+      ],
+      "var8",
+      [
+       365,
+       378
+      ],
+      "0);\n\t\t\t\t\t\t",
+      [
+       7401,
+       7506,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 295,
+     "count": 6,
+     "check": "5a8b6f197c994e00",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "15;\n\n\t\t\t",
+      [
+       7863,
+       7897,
+       "file"
+      ],
+      "--var5;\n\t",
+      [
+       44,
+       55
+      ],
+      [
+       7919,
+       7962,
+       "file"
+      ],
+      [
+       59,
+       64
+      ],
+      "\tif(var12 == 0) {\n\t\t\t\t\tvar12 = 1;\n\t\t\t\t}\n\n\t\t\t\tvar8 -= var12;\n\t",
+      [
+       82,
+       95
+      ],
+      "0",
+      [
+       99,
+       107
+      ],
+      "\tvar8 = 0",
+      [
+       119,
+       125
+      ],
+      "}\n\n\t\t\t\t",
+      [
+       8080,
+       8144,
+       "file"
+      ],
+      [
+       8145,
+       8170,
+       "file"
+      ],
+      [
+       8171,
+       8231,
+       "file"
+      ],
+      "}"
+     ]
+    },
+    {
+     "line": 302,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}"
+     ]
+    },
+    {
+     "line": 303,
+     "count": 2,
+     "check": "5b068b3e6a27bb2f",
+     "write": [
+      "\t\t",
+      [
+       8249,
+       8292,
+       "file"
+      ],
+      "var12 = var4;\n\t\tint var13 = var8;\n\t\tif(var8 < var4) {\n\t\t\tvar12 = var8;\n\t\t\tvar13 = var4;\n\t\t}\n\n",
+      [
+       1,
+       41
+      ],
+      [
+       42,
+       71
+      ],
+      "\n\t\t}\n\n\t\t",
+      [
+       3678,
+       3720,
+       "file"
+      ],
+      [
+       8515,
+       8583,
+       "file"
+      ],
+      [
+       8584,
+       8652,
+       "file"
+      ],
+      [
+       8653,
+       8721,
+       "file"
+      ],
+      [
+       8722,
+       8790,
+       "file"
+      ],
+      [
+       8791,
+       8854,
+       "file"
+      ],
+      [
+       3069,
+       3103,
+       "file"
+      ],
+      "/**\n\t * Obsidian Edition: new land leaves out the top layer of its highest section (",
+      [
+       3115,
+       3134,
+       "file"
+      ],
+      "), and what grows on it goes\n\t * by that. As in the original game it counts once the chunk gets a higher section, and at the latest when its light is finished.\n\t */\n\tvoid countTopLayer",
+      [
+       2648,
+       2692,
+       "file"
+      ],
+      " + 15",
+      [
+       2692,
+       2722,
+       "file"
+      ],
+      "256; ++var2) {\n\t\t\tif(",
+      [
+       2266,
+       2285,
+       "file"
+      ],
+      "] <= var1 ",
+      [
+       6764,
+       6793,
+       "file"
+      ],
+      "var2 & 15, var1, var2 >> 4) != 0) {\n\t\t\t\t",
+      [
+       11182,
+       11200,
+       "file"
+      ],
+      "var2 & 15, var1 + 1, var2 >> 4);"
+     ]
+    },
+    {
+     "line": 306,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}"
+     ]
+    },
+    {
+     "line": 307,
+     "count": 6,
+     "check": "fb0e86da16bddc5b",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: a new section of air. The sky lights what is above the ground (LightEngine, from Phosphor). */\n\t",
+      [
+       257,
+       285,
+       "file"
+      ],
+      " addSection(int var1) {\n\t\tif(var1 << 4 > ",
+      [
+       2666,
+       2692,
+       "file"
+      ],
+      ") {\n\t\t\tthis.countTopLayer();\n\t\t}\n\n\t\t",
+      [
+       3862,
+       3883,
+       "file"
+      ],
+      "var2 ",
+      [
+       1917,
+       1948,
+       "file"
+      ],
+      " ",
+      [
+       10239,
+       10280,
+       "file"
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       2739,
+       2764,
+       "file"
+      ],
+      "256; ++var3) {\n\t\t\t\tfor(int var4 = Math.max(0, ",
+      [
+       46,
+       51
+      ],
+      "heightMap[var3] - (var1 << 4)); var4 < 16; ++var4) {\n\t\t\t\t\tvar2",
+      [
+       3959,
+       3980,
+       "file"
+      ],
+      "var3 & 15, var4, var3 >> 4, 15",
+      [
+       108,
+       115
+      ],
+      "}"
+     ]
+    },
+    {
+     "line": 314,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\t\t}"
+     ]
+    },
+    {
+     "line": 315,
+     "count": 2,
+     "check": "323166f71a8420d7",
+     "write": [
+      "\t\treturn ",
+      [
+       3,
+       8
+      ],
+      [
+       2420,
+       2440,
+       "file"
+      ],
+      "= var2;"
+     ]
+    },
+    {
+     "line": 360,
+     "count": 2,
+     "check": "00837b1bfb1620fc",
+     "write": [
+      "\t\t\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "makingLand) {\n\t",
+      [
+       0,
+       124
+      ],
+      "\t",
+      [
+       124,
+       145
+      ],
+      "\n\t\t\t\t} else {\n\t\t\t\t\tvar10 = this.addSection(var2 >> 4);\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 394,
+     "count": 1,
+     "check": "aa7770fa03587b77",
+     "write": [
+      "\t\t\t\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "makingLand) {\n\t",
+      [
+       0,
+       49
+      ],
+      "\n\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 453,
+     "count": 0,
+     "check": "cdea82d37caa6b22",
+     "write": [
+      "\t\t",
+      [
+       10613,
+       10646,
+       "file"
+      ],
+      "this.worldObj.lightEngine.settle(var1);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 460,
+     "count": 2,
+     "check": "5a32f1a8317c0f02",
+     "write": [
+      "\t\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "makingLand) {\n\t",
+      [
+       0,
+       121
+      ],
+      "\t",
+      [
+       121,
+       148
+      ],
+      "\n\t\t\t} else {\n\t\t\t\tvar6 = this.addSection(var3 >> 4);\n\t\t\t}\n\t\t}\n\n\t\t",
+      [
+       4626,
+       4643,
+       "file"
+      ],
+      "makingLand",
+      [
+       6856,
+       6877,
+       "file"
+      ],
+      "lightEngine.checkAroundLater(var1, ",
+      [
+       4057,
+       4087,
+       "file"
+      ],
+      "var3",
+      [
+       4091,
+       4117,
+       "file"
+      ],
+      "var4);"
+     ]
+    },
+    {
      "line": 467,
      "count": 0,
      "check": "07777bdd75ebc993",
@@ -2098,24 +2772,13 @@
      "count": 0,
      "check": "22804678e9bbf2c2",
      "write": [
-      "\t\t\t// Nether light: only worlds without a sky have their block light finished later (WorldServer.finishSkyLight)\n\t\t\t",
+      "\t\t\t",
       [
        4626,
        4643,
        "file"
       ],
-      "skyLightChanges != null ",
-      [
-       6351,
-       6368,
-       "file"
-      ],
-      [
-       14213,
-       14234,
-       "file"
-      ],
-      "var6",
+      "skyLightChanges != null && var6",
       [
        13355,
        13401,
@@ -2134,6 +2797,20 @@
        "file"
       ],
       ", var3 >> 4);\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 476,
+     "count": 0,
+     "check": "43e3f764cdf355d5",
+     "write": [
+      "\t\t",
+      [
+       10613,
+       10646,
+       "file"
+      ],
+      "this.worldObj.lightEngine.settle();\n\t\t}\n"
      ]
     },
     {
@@ -2170,7 +2847,7 @@
        1073,
        "file"
       ],
-      "();\n\t\tthis.relightDarkSpots();\n\t}\n\n\t/**\n\t * Black sky-light patches: sky light that should have come in from the side, under overhangs and trees and into water,\n\t * is skipped while a chunk next to it is missing. This finds blocks darker than a neighbour allows and lights them again.\n\t * Sky light fades out within 15 blocks, so only blocks less than 15 below the lowest open sky nearby are looked at.\n\t */\n\tprivate void relightDarkSpots",
+      "();\n\t\tthis.relightDarkSpots();\n\t}\n\n\t/**\n\t * Black sky-light patches: sky light that should have come in from the side, under overhangs and trees and into water,\n\t * is skipped while a chunk next to it is missing, and some is left behind. This finds blocks whose sky light doesn't fit\n\t * the blocks next to them. Sky light fades out within 15 blocks, so only blocks less than 15 below the lowest open sky\n\t * nearby are looked at. The caller holds back the light engine meanwhile (LightEngine.hold).\n\t */\n\tprivate void relightDarkSpots",
       [
        2648,
        2671,
@@ -2178,106 +2855,109 @@
       ],
       [
        786,
-       804,
+       805,
        "file"
       ],
-      "\n\t\tfor(int var2 = -1; var2 <= 1",
+      "\tChunk[] var2 = new Chunk[4];\n\n\t\t",
       [
-       2724,
-       2754,
+       2739,
+       2764,
        "file"
       ],
-      "-1; var3 <= 1; ++var3) {\n\t\t\t\tvar1 = Math.min(var1, this.worldObj.getChunkFromChunkCoords(this.xPosition + ",
+      "9; ++var3) {\n\t\t\tChunk ",
       [
-       16210,
-       16231,
+       6012,
+       6033,
        "file"
       ],
-      "+ var3)",
+      "getChunkFromChunkCoords(this.xPosition + var3 % 3 - 1, this.zPosition + var3 / 3 - 1);\n\t\t\tvar1 = Math.min(var1, var4",
       [
        3581,
        3599,
        "file"
       ],
-      ";\n\t\t\t}\n\t\t}\n\n\t\tvar1 = Math.max(1, var1 - 15)",
+      ";\n\t\t\tif((var3 & 1) == 1) {\n\t\t\t\tvar2[var3 >> 1] = var4;\n\t\t\t}\n\t\t}\n\n\t\tvar1 = this.lightFromBefore ? 1 : Math.max(1, var1 - 15);\n\n\t\t",
       [
-       1290,
-       1320,
+       19102,
+       19129,
        "file"
       ],
-      "16; ++var4) {\n\t\t\tfor(int var5 = 0; var5 < 16; ++var5) {\n\t\t\t\tint var6 ",
+      "256; ++var12) {\n\t\t\tint var5 = var12 & 15;\n\t\t\tint var6 = var12 >> 4;\n\n\t\t\tfor(",
       [
-       26826,
-       26852,
+       9802,
+       9828,
        "file"
       ],
-      "var4;\n\t\t\t\tint var7 ",
+      "var12] - 1; var7 >= var1; --var7) {\n\t\t\t\t",
       [
-       26870,
-       26896,
+       9837,
+       9864,
        "file"
       ],
-      "var5;\n\n\t\t\t\tfor(int var8 ",
+      "var5, var7, var6);\n\t\t\t\tint var9 = ",
       [
-       4942,
-       4964,
+       2956,
+       2975,
        "file"
       ],
-      "var4, var5) - 1; var8 >= var1; --var8) {\n\t\t\t\t\tint var9 = ",
+      "var8] >= 15 && ",
       [
-       8967,
-       9002,
+       27215,
+       27232,
        "file"
       ],
-      "var4, var8, var5)];\n\t\t\t\t\tif(var9 < 15) {\n\t\t\t\t\t\tvar9 = Math.max(1, var9);\n\t\t\t\t\t\tint var10 = this.",
+      "var8] > 0 ? 1 : Math.max(1, ",
       [
-       12974,
-       13005,
+       2956,
+       2975,
        "file"
       ],
-      ".Sky, var4, var8, var5);\n\t\t\t\t\t\tif(var10 < 15 - var9) {\n\t\t\t\t\t\t\tint var11 = Math.max(Math.max(this.worldObj.",
+      "var8]);\n\t\t\t\tint var10 = this.skyLightAt(var5, var7, var6);\n\t\t\t\tint var11 = 0;\n\t\t\t\tif(var9 < 15) {\n\t\t\t\t\tvar11 = Math.max(this.skyLightAt(var5, var7 - 1, var6), var7 == 255 ? 15 : this.skyLightAt(var5, var7 + 1, var6));\n\t\t\t\t\tvar11 = Math.max(var11, var5 == 15 ? var2[2].skyLightAt(0, var7, var6) : this.skyLightAt(var5 + 1, var7, var6));\n\t\t\t\t\tvar11 = Math.max(var11, var5 == 0 ? var2[1].skyLightAt(15, var7, var6) : this.skyLightAt(var5 - 1, var7, var6));\n\t\t\t\t\tvar11 = Math.max(var11, var6 == 15 ? var2[3].skyLightAt(var5, var7, 0) : this.skyLightAt(var5, var7, var6 + 1));\n\t\t\t\t\tvar11 = Math.max(var11, var6 == 0 ? var2[0].skyLightAt(var5, var7, 15) : this.skyLightAt(var5, var7, var6 - 1));\n\t\t\t\t\tvar11 = Math.max(0, var11 - var9);\n\t\t\t\t}\n\n\t\t\t\tif(var10 != var11",
       [
-       12974,
-       13005,
+       10813,
+       10836,
        "file"
       ],
-      ".Sky, var6 + 1, var8, var7), this.worldObj.",
       [
-       12974,
-       13005,
-       "file"
-      ],
-      ".Sky, var6 - 1, var8, var7)), Math.max(this.worldObj.",
-      [
-       12974,
-       13005,
-       "file"
-      ],
-      ".Sky, var6, var8, var7 + 1), this.worldObj.",
-      [
-       12974,
-       13005,
-       "file"
-      ],
-      ".Sky, var6, var8, var7 - 1)));\n\t\t\t\t\t\t\tvar11 = Math.max(var11, Math.max(this.",
-      [
-       12974,
-       13005,
-       "file"
-      ],
-      ".Sky, var4, var8 + 1, var5), this.",
-      [
-       12974,
-       13005,
-       "file"
-      ],
-      ".Sky, var4, var8 - 1, var5)));\n\t\t\t\t\t\t\tif(var11 - var9 > var10) {\n\t\t\t\t\t\t\t\t",
-      [
-       6464,
+       6478,
        6514,
        "file"
       ],
-      "var6, var8, var7);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n"
+      [
+       4057,
+       4081,
+       "file"
+      ],
+      "var5, var7",
+      [
+       4091,
+       4117,
+       "file"
+      ],
+      "var6);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/** Sky light as it is stored now, in a world that has any. */\n\tprivate int skyLightAt",
+      [
+       5973,
+       6008,
+       "file"
+      ],
+      [
+       9155,
+       9216,
+       "file"
+      ],
+      "return var4 == null ? (",
+      [
+       15644,
+       15684,
+       "file"
+      ],
+      " ? 15 : 0) : var4",
+      [
+       14392,
+       14438,
+       "file"
+      ],
+      "}\n"
      ]
     },
     {
@@ -2532,7 +3212,7 @@
   },
   "net/minecraft/src/ChunkProviderServer.java": {
    "before": "6fe2ed55a2fd2b22d83576b7dd75d8e20d62c0558b99ee5334df6b9451db0cb6",
-   "after": "2ce3ef19d2eacaec5e396ad000d480a639cf809a72b191ba774ba14c9e4881e8",
+   "after": "d3df9f964c5f4a5901509ca0342502e79fc5d8f6a54ff4c469a98c59665c5db3",
    "edits": [
     {
      "line": 18,
@@ -2572,6 +3252,14 @@
      ]
     },
     {
+     "line": 82,
+     "count": 0,
+     "check": "fefeabbc06876142",
+     "write": [
+      "\t\t\t\tthis.worldObj.lightEngine.checkEdges(var5);"
+     ]
+    },
+    {
      "line": 91,
      "count": 1,
      "check": "97ffcd67c522a677",
@@ -2594,18 +3282,21 @@
     },
     {
      "line": 146,
-     "count": 0,
-     "check": "6310ade38ea6bbe5",
-     "write": [
-      "\t\t\t\tboolean var5 = this.worldObj.startRecordingNewLand();"
-     ]
-    },
-    {
-     "line": 147,
-     "count": 0,
+     "count": 1,
      "check": "5df09b19777ee8b5",
      "write": [
-      "\t\t\t\tif(var5) {\n\t\t\t\t\tthis.worldObj.keepRecordedLight();\n\t\t\t\t}\n"
+      "\t\t\t\tboolean var5 = this.worldObj.startRecordingNewLand();\n\t\t\t\t// Obsidian Edition: land may be made while other land is being decorated\n\t\t\t\tboolean var6 = this.worldObj.makingLand;\n\t\t\t\tif(!var6) {\n\t\t\t\t\tthis.worldObj.lightEngine.settle();\n\t\t\t\t\tthis.worldObj.makingLand = !",
+      [
+       961,
+       984,
+       "file"
+      ],
+      "hasNoSky;\n\t\t\t\t}\n\n\t\t\t\ttry {\n\t",
+      [
+       0,
+       57
+      ],
+      "\n\t\t\t\t} finally {\n\t\t\t\t\tthis.worldObj.makingLand = var6;\n\t\t\t\t}\n\n\t\t\t\tif(var5) {\n\t\t\t\t\tthis.worldObj.keepRecordedLight();\n\t\t\t\t}\n"
      ]
     },
     {
@@ -2640,11 +3331,19 @@
      ]
     },
     {
-     "line": 180,
+     "line": 182,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t/** Black sky-light patches: every loaded chunk. */\n\tList getLoadedChunks() {\n\t\treturn this.g;"
+      "\t/** Black sky-light patches: every loaded chunk. */\n\tList getLoadedChunks() {\n\t\treturn this.g;\n\t}\n"
+     ]
+    },
+    {
+     "line": 183,
+     "count": 0,
+     "check": "e1c28b56377647f9",
+     "write": [
+      "\t\tthis.worldObj.lightEngine.settle();"
      ]
     },
     {
@@ -3024,6 +3723,40 @@
      "check": "1070d309d9c081c9",
      "write": [
       "\t\tthis.behindWater = null;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/EnchantmentHelper.java": {
+   "before": "4a0ebe12a8a4c17ea8e5bf87361278d543bab5a119ac25912f85c29d9b67b670",
+   "after": "9a6e9554a97a9b823ec95b6b93a0394208811e4180f9d3571b7ce6022fc13fd9",
+   "edits": [
+    {
+     "line": 126,
+     "count": 0,
+     "check": "a938ee4a5e8813a4",
+     "write": [
+      "\t\t",
+      [
+       3708,
+       3743,
+       "file"
+      ],
+      "null; // Obsidian Edition: it would keep the attacker and its world in memory"
+     ]
+    },
+    {
+     "line": 137,
+     "count": 0,
+     "check": "22897905060112a9",
+     "write": [
+      "\t\t",
+      [
+       4206,
+       4247,
+       "file"
+      ],
+      "null;"
      ]
     }
    ]
@@ -10570,6 +11303,52 @@
     }
    ]
   },
+  "net/minecraft/src/GuiCreateWorld.java": {
+   "before": "b84658613c943cfa9db1bf9f54ff35af83b7e23c9643a147cdfe1e127dfc348a",
+   "after": "64fdf24a70ac7bd168e8e6a371cb847400c71e2751389f79050df70d6888ce51",
+   "edits": [
+    {
+     "line": 128,
+     "count": 2,
+     "check": "38912d3312c21b8d",
+     "write": [
+      "\t\t// Obsidian Edition: numbered like in newer versions, \"New World (1)\", instead of one more dash each time (as ArchaicFix does)\n\t\tString var6 = var1;\n\n\t\tfor(int var7 = 1; ",
+      [
+       8,
+       26
+      ],
+      "var6",
+      [
+       30,
+       39
+      ],
+      "; ++var7",
+      [
+       39,
+       46
+      ],
+      "var6",
+      [
+       50,
+       61
+      ],
+      " (\" + var7 + \")\";"
+     ]
+    },
+    {
+     "line": 132,
+     "count": 1,
+     "check": "600da4126fd3e72a",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "var6;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiIngame.java": {
    "before": "168ca9f223274266f722a6437009a5e8880b5d48fa1360a3c78303c310c4e552",
    "after": "dec86c24e06d4f0237d8c02cbe593aaef169322157e9cb42c9872043e3a5c3ef",
@@ -11678,7 +12457,7 @@
   },
   "net/minecraft/src/IntegratedServer.java": {
    "before": "8ef673e473352cca636d05b94b037e8ccb60923b2aa859560873aca36eba7d6d",
-   "after": "40b33c125b5ebd0d35cfe31cd8cb836a103586af23aaaa730fd13912f6c9da42",
+   "after": "3ec77bf2d7af07e52ef410b17dd35bf5df9be70af5c97d11401d5e7d09e8ce29",
    "edits": [
     {
      "line": 84,
@@ -11693,15 +12472,40 @@
      ]
     },
     {
-     "line": 136,
+     "line": 138,
      "count": 9,
-     "check": "9bc5d5700d10d5d4"
+     "check": "ff54bc245a3b6bfa"
+    },
+    {
+     "line": 173,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: getServer() still names this server in the menus, but its worlds needn't stay in memory. */\n\tprotected void systemExitNow() {\n\t\t",
+      [
+       1363,
+       1399,
+       "file"
+      ],
+      [
+       1445,
+       1470,
+       "file"
+      ],
+      ";\n\t\t",
+      [
+       3232,
+       3262,
+       "file"
+      ],
+      "forgetPlayers();"
+     ]
     }
    ]
   },
   "net/minecraft/src/IntegratedServerListenThread.java": {
    "before": "6274874283f357d4459e868d6e728271e69ee10043a6f51ce346f12242b4bbba",
-   "after": "1341e4b275b5a4d6d0fae58c4f6d60c49e444499028bb8b2b78f2910f8ee8eba",
+   "after": "d9b7ec259f3cc91179b792bc1d6d7d0f11b5bcf0712d30232d00434fa3951c14",
    "edits": [
     {
      "line": 13,
@@ -11717,6 +12521,20 @@
        745,
        "file"
       ]
+     ]
+    },
+    {
+     "line": 78,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tvoid forgetPlayers() {\n\t\tsuper.forgetPlayers(",
+      [
+       479,
+       508,
+       "file"
+      ],
+      ".closeConnections();\n\t}\n"
      ]
     }
    ]
@@ -12051,21 +12869,408 @@
   },
   "net/minecraft/src/LongHashMap.java": {
    "before": "bdcdd446364b7c14c992c1da3ed611c776bd8aea9f952a275d47508a2b4dd463",
-   "after": "c88fa277aa6cd80e160ad59ad1191d2d6dc37af487b0b2a9547e1eb048cb4f0e",
+   "after": "7f5e9aa131c72787c740ce12a0b9e9f8c06ca284ec21c7f7f2e18903cd4d74e5",
    "edits": [
     {
-     "line": 10,
+     "line": 2,
      "count": 0,
-     "check": "91b37772e7b1745a",
+     "check": "e3b0c44298fc1c14",
      "write": [
-      "\t\t// Obsidian Edition: the original combined a chunk's two coordinates so that whole diagonals of chunks shared one slot\n\t\tvar0 *= -7046029254386353131L;"
+      "/**\n * Finds things by a long, above all chunks by their position, which the game does for almost every block it looks at.\n *\n * Obsidian Edition: rewritten. The original kept each entry in an object of its own, in chains, and gave whole diagonals of\n * chunks the same place. Here keys and values lie in two plain arrays: a key that finds its place taken goes to the next free\n * one, so there is nothing to follow through memory and nothing to make for each entry. The idea of improving this map comes\n * from ArchaicFix.\n */"
+     ]
+    },
+    {
+     "line": 3,
+     "count": 5,
+     "check": "a80fe0bd4707e5b3",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "long[] keys",
+      [
+       47,
+       54
+      ],
+      "long[32",
+      [
+       73,
+       77
+      ],
+      "/** null where there is nothing. */\n\t",
+      [
+       77,
+       85
+      ],
+      "Object[] values = new Object[32]",
+      [
+       114,
+       129
+      ],
+      "count;\n\t/** How many bits of a place come from x, and the mask for them. */\n\tprivate int shift = 3",
+      [
+       142,
+       153
+      ],
+      "int wide = 7;"
+     ]
+    },
+    {
+     "line": 9,
+     "count": 11,
+     "check": "dcd341fef0cd9e83",
+     "write": [
+      "\t/**\n\t * The lowest bits of x and of z side by side. The chunks around a player form a square, so each gets a place of its own,\n\t * and the ones just outside it find theirs empty.\n\t */\n",
+      [
+       0,
+       9
+      ],
+      "int place(long var1,",
+      [
+       15,
+       20
+      ],
+      "var3",
+      [
+       42,
+       55
+      ],
+      [
+       59,
+       65
+      ],
+      "var1 & this.wide | (int)(var1",
+      [
+       77,
+       85
+      ],
+      " << this.shift) & var3;"
+     ]
+    },
+    {
+     "line": 23,
+     "count": 1,
+     "check": "f2f83d387fe12b1d",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "count;\n\t}\n\n\t/** Where this key is, or -1. */\n\tprivate int find(long var1) {\n\t\tlong[] var3 = this.keys;\n\t\tObject[] var4 = this.values;\n\t\tint var5 = var3.length - 1;\n\n\t\tfor(int var6 = this.place(var1, var5); var4[var6] ",
+      [
+       1493,
+       1513,
+       "file"
+      ],
+      " + 1 & var5) {\n\t\t\tif(var3[var6] == var1) {\n\t\t\t\treturn var6;\n\t\t\t}\n\t\t}\n\n\t\treturn -1;"
+     ]
+    },
+    {
+     "line": 27,
+     "count": 1,
+     "check": "dfd2fe668e54e7b7",
+     "write": [
+      "\t\tlong[]",
+      [
+       5,
+       13
+      ],
+      "this.keys;\n\t\tObject[] var4 = this.values;\n\t\tint var5 = var3.length - 1;\n\t\tint var6 = this.place",
+      [
+       25,
+       30
+      ],
+      ", var5);"
+     ]
+    },
+    {
+     "line": 29,
+     "count": 3,
+     "check": "054483a9629ee4af",
+     "write": [
+      "\t\twhile(true",
+      [
+       124,
+       131
+      ],
+      "Object var7 = var4[var6];\n\t\t\tif(var7 == null || var3[var6]",
+      [
+       142,
+       165
+      ],
+      "var7;"
+     ]
+    },
+    {
+     "line": 33,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\tvar6 = var6 + 1 & var5;"
+     ]
+    },
+    {
+     "line": 34,
+     "count": 2,
+     "check": "87ff6d47a8c1e8d2"
+    },
+    {
+     "line": 39,
+     "count": 1,
+     "check": "23bc7e7b7781d11a",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "find",
+      [
+       22,
+       29
+      ],
+      ">= 0;"
+     ]
+    },
+    {
+     "line": 42,
+     "count": 2,
+     "check": "bdb59f69f6dc3128",
+     "write": [
+      "\t/** The value must not be null. */\n\tpublic void add",
+      [
+       32,
+       42
+      ],
+      ", Object var3",
+      [
+       42,
+       52
+      ],
+      "var4 = this.find",
+      [
+       71,
+       78
+      ],
+      "\n\t\tif(var4 >= 0) {\n\t\t\tthis.values[var4] = var3;\n\t\t} else {\n\t\t\t// At most half full, so there is always a free place nearby\n\t\t\tif(++this.count > this.keys.length / 2) {\n\t\t\t\tthis.grow();\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 45,
+     "count": 34,
+     "check": "c4db779548b9a648",
+     "write": [
+      [
+       691,
+       699
+      ],
+      "put(var1, var3);"
+     ]
+    },
+    {
+     "line": 82,
+     "count": 3,
+     "check": "4916742636e0574a",
+     "write": [
+      [
+       0,
+       14
+      ],
+      "put(long",
+      [
+       48,
+       53
+      ],
+      ", Object var3",
+      [
+       53,
+       59
+      ],
+      "int var4",
+      [
+       82,
+       90
+      ],
+      "place(var1, this.keys",
+      [
+       118,
+       125
+      ],
+      " - 1);"
+     ]
+    },
+    {
+     "line": 86,
+     "count": 4,
+     "check": "08163cf7e1dac544",
+     "write": [
+      "\t\twhile(this.values",
+      [
+       81,
+       87
+      ],
+      [
+       99,
+       114
+      ],
+      [
+       120,
+       124
+      ],
+      " = var4 + 1 & this.keys.length - 1;\n\t\t}"
+     ]
+    },
+    {
+     "line": 91,
+     "count": 8,
+     "check": "b5c67413e3c57005",
+     "write": [
+      "\t\tthis.keys[var4] = var1",
+      [
+       25,
+       29
+      ],
+      "this.values[var4] = var3;\n\t}\n\n\tprivate void grow() {\n\t\tlong[] var1 = this.keys;\n\t\tObject[] var2 = this.values;\n\t\tthis.keys = new long[var1.length * 2];\n\t\tthis.values = new Object[var1.length * 2];\n\t\tthis.shift = 32 - Integer.numberOfLeadingZeros(this.keys.length - 1) + 1 >> 1;\n\t\tthis.wide = (1 << this.shift) - 1;\n\n\t\tfor(int var3 = 0; var3 < var1.length; ++var3) {\n\t\t\tif(var2[var3] != null)",
+      [
+       33,
+       40
+      ],
+      "this.put(var1[var3], var2[",
+      [
+       104,
+       108
+      ],
+      "]);"
+     ]
+    },
+    {
+     "line": 105,
+     "count": 3,
+     "check": "5e9215c42c20b7c4",
+     "write": [
+      "\t\tint",
+      [
+       18,
+       31
+      ],
+      "find",
+      [
+       40,
+       50
+      ],
+      "if(var3 < 0) {\n\t\t\t",
+      [
+       50,
+       57
+      ],
+      [
+       65,
+       69
+      ],
+      ";\n\t\t}"
+     ]
+    },
+    {
+     "line": 109,
+     "count": 4,
+     "check": "c7ca0189b90a0947",
+     "write": [
+      "\t\tObject var4 = this.values[var3]",
+      [
+       78,
+       85
+      ],
+      [
+       154,
+       167
+      ],
+      "keys.length - 1;\n\t\tint var6 = var3;"
+     ]
+    },
+    {
+     "line": 114,
+     "count": 14,
+     "check": "3cc81ee15443fac8",
+     "write": [
+      "\t\t// Moves up what would no longer be found with a gap here\n\t\twhile(true",
+      [
+       94,
+       101
+      ],
+      "var6",
+      [
+       105,
+       112
+      ],
+      " + 1 & var5",
+      [
+       122,
+       130
+      ],
+      "this.values[",
+      [
+       130,
+       134
+      ],
+      "]",
+      [
+       138,
+       142
+      ],
+      "null",
+      [
+       146,
+       154
+      ],
+      "break;"
+     ]
+    },
+    {
+     "line": 130,
+     "count": 1,
+     "check": "93cb35a7fa9b3ca9",
+     "write": [
+      "\t\t\tint var7 = this.place(this.keys[var6], ",
+      [
+       3,
+       7
+      ],
+      ");\n\t\t\tif((var6 - var7 & var5) >= (var6 - var3 & var5)) {\n\t\t\t\tthis.keys[var3] = this.keys[var6];\n\t\t\t\tthis.values[var3] = this.values[var6];\n\t\t\t\tvar3",
+      [
+       7,
+       15
+      ],
+      "\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 133,
+     "count": 14,
+     "check": "42a9a8b22037efc8",
+     "write": [
+      "\t\tthis.values[var3] = null",
+      [
+       135,
+       139
+      ],
+      "--",
+      [
+       139,
+       144
+      ],
+      "count;",
+      [
+       349,
+       359
+      ],
+      "var4;"
      ]
     }
    ]
   },
   "net/minecraft/src/MemoryConnection.java": {
    "before": "a5760112bc4b23f55a1dcc5f743b79ecd2ad92ff6309be3e0061e7a101276a59",
-   "after": "7e34de366e2bb0b2a739de637d3734bbc7a93f823ba86510f7ca22d5cdff5ccf",
+   "after": "86ac1027847ef4b09669f466ed7c34e39d31116ab4550d4226896bf3b0c7f292",
    "edits": [
     {
      "line": 18,
@@ -12138,6 +13343,35 @@
      ]
     },
     {
+     "line": 100,
+     "count": 2,
+     "check": "ebad2bf85b41dc0e",
+     "write": [
+      "\t\t// Obsidian Edition: null once the server has stopped (IntegratedServerListenThread.forgetPlayers)\n\t\tNetHandler var2 = ",
+      [
+       671,
+       688,
+       "file"
+      ],
+      ";\n",
+      [
+       0,
+       5
+      ],
+      "var2 != null && ",
+      [
+       5,
+       31
+      ],
+      "var2",
+      [
+       48,
+       99
+      ],
+      "var2);"
+     ]
+    },
+    {
      "line": 104,
      "count": 0,
      "check": "0c6c8b2992d45c24",
@@ -12149,7 +13383,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "b5b5ea5b71cd0dc9d4bb7bb015b7a911c70fb703a08c0e1442788be319e2e0aa",
+   "after": "b16b6bf0104b430726ee2f875a6bba425211de3e65f9d4aa4b974b82e66e64fc",
    "edits": [
     {
      "line": 17,
@@ -12181,7 +13415,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.12\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.13\";"
      ]
     },
     {
@@ -12667,6 +13901,49 @@
      ]
     },
     {
+     "line": 1447,
+     "count": 0,
+     "check": "b7177151aa04815b",
+     "write": [
+      "\t\t\t// Obsidian Edition: the original kept the world that was left in memory until the next one was opened, and parts of it longer\n\t\t\t",
+      [
+       30518,
+       30540,
+       "file"
+      ],
+      " null;\n\t\t\tthis.",
+      [
+       2098,
+       2117,
+       "file"
+      ],
+      " = null;\n\t\t\tSinglePlayerTicks.setGameConnection",
+      [
+       22123,
+       22142,
+       "file"
+      ],
+      "null);\n\t\t\t",
+      [
+       46709,
+       46788,
+       "file"
+      ],
+      [
+       17494,
+       17518,
+       "file"
+      ],
+      "\n\n\t\t\t",
+      [
+       46804,
+       46875,
+       "file"
+      ],
+      "(World)null);\n\t\t\t}"
+     ]
+    },
+    {
      "line": 1618,
      "count": 39,
      "check": "7eb2fc05cfda490c"
@@ -12717,7 +13994,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "15ba721769ab52c282675b881f133245cca690bc827462d0a08d530d1ab802d8",
+   "after": "78071b0bbb551dc36e7602cc5e81b405aaabeb5d26d6dcc503dd6d73ab973ec5",
    "edits": [
     {
      "line": 39,
@@ -12929,11 +14206,31 @@
      ]
     },
     {
+     "line": 429,
+     "count": 0,
+     "check": "00210117aecab91f",
+     "write": [
+      "\t\t\tint[] var3 = ",
+      [
+       16185,
+       16211,
+       "file"
+      ],
+      "var1.lightOnly ? null : (int[])var2.heightMap.clone();"
+     ]
+    },
+    {
      "line": 430,
      "count": 2,
      "check": "9fb6e6ca889253e1",
      "write": [
-      "\t\t\tif(!var1.lightOnly) {\n\t\t\t\tColouredLight.chunkFilled(var2);\n\t\t\t}\n\n\t\t\tif(var1.lightOnly && var1.yChMin != 0) {\n\t\t\t\t// Obsidian Edition: corrected light shows in the sections it is in and right next to them\n\t\t\t\t",
+      "\t\t\tif(var3 !",
+      [
+       32908,
+       32939,
+       "file"
+      ],
+      "lightEngine.sectionsReplaced(var2, var1.yChMin, var3);\n\t\t\t}\n\n\t\t\tif(!var1.lightOnly) {\n\t\t\t\tColouredLight.chunkFilled(var2);\n\t\t\t}\n\n\t\t\tif(var1.lightOnly && var1.yChMin != 0) {\n\t\t\t\t// Obsidian Edition: corrected light shows in the sections it is in and right next to them\n\t\t\t\t",
       [
        16048,
        16110,
@@ -13356,6 +14653,20 @@
     }
    ]
   },
+  "net/minecraft/src/NetworkListenThread.java": {
+   "before": "c845074e68facb03cca8bbe097a5e6363ca286418fb8cc4555825695e88a8156",
+   "after": "5c11ed32be8ef145c925359a3f9d77cf87fe6ed4b03c796b77a05ac8f7c81fab",
+   "edits": [
+    {
+     "line": 52,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: the server has stopped, and its players must not keep the worlds in memory. */\n\tvoid forgetPlayers() {\n\t\tthis.c.clear();\n\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/NoiseGeneratorOctaves.java": {
    "before": "472f8b08d07393e5f94bc0001f40f674c8b2bc1bae8a2ef17c2d27f29c589e59",
    "after": "605fe870267836463f9d3f741e8144dd2d32617a03909059f33a66008b21b991",
@@ -13621,7 +14932,7 @@
   },
   "net/minecraft/src/Packet51MapChunk.java": {
    "before": "203898098e28a80d75b5a20fc829341ef0d97d584da9c93cdf78d4ee1a12b9e8",
-   "after": "9cfc93bfba2236f2b5c01da6a7ef31bdb699e1d9216f7538d817be1448b32705",
+   "after": "a104d827e0661eaac72d7c48b7e5b5ef85fd8fee41455d2fe700dc3298d79613",
    "edits": [
     {
      "line": 17,
@@ -13760,11 +15071,11 @@
      ]
     },
     {
-     "line": 104,
+     "line": 106,
      "count": 0,
-     "check": "11ef4b17c489ee81",
+     "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t/** Nether light: sections of nothing but air were left out, so the light of the lava sea was missing in them. */\n\tprivate static boolean hasBlockLight(",
+      "\t/** Nether light: sections of nothing but air were left out, so the light of the lava sea was missing in them. */\n\tprivate static boolean hasBlockLight(",
       [
        2817,
        2837,
@@ -13776,7 +15087,15 @@
        4096,
        "file"
       ],
-      ".data;\n\n\t\tfor(int var2 = 0; var2 < var1.length; ++var2) {\n\t\t\tif(var1[var2] != 0) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;"
+      ".data;\n\n\t\tfor(int var2 = 0; var2 < var1.length; ++var2) {\n\t\t\tif(var1[var2] != 0) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n"
+     ]
+    },
+    {
+     "line": 108,
+     "count": 0,
+     "check": "d4f4dc23a6541feb",
+     "write": [
+      "\t\tvar0.worldObj.lightEngine.settle();"
      ]
     },
     {
@@ -15665,7 +16984,7 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "102f9e144da60d0980857099aa72930b73826adfa80672d06b57cc09751147ac",
+   "after": "b1249969acd3b4e22aa4ec902eedb5b4fd8bb284459d8351844f4dbe934316bc",
    "edits": [
     {
      "line": 50,
@@ -15696,7 +17015,13 @@
      "count": 0,
      "check": "5627af593473d27f",
      "write": [
-      "\t\tDynamicLights.clear();"
+      "\t\tDynamicLights.clear();\n\t\tEyeEffects.forgetWorld();\n\t\tDarkness.forgetWorld();\n\t\t",
+      [
+       9979,
+       10007,
+       "file"
+      ],
+      "setWorld(var1);"
      ]
     },
     {
@@ -15704,7 +17029,53 @@
      "count": 0,
      "check": "0efed1e832211227",
      "write": [
-      "\t\t} else {\n\t\t\tthis.updateCeleritas();"
+      "\t\t} else {\n\t\t\t// Obsidian Edition: nothing of the world that was left stays in memory\n\t\t\t",
+      [
+       6893,
+       6935,
+       "file"
+      ],
+      [
+       71776,
+       71802,
+       "file"
+      ],
+      [
+       6957,
+       6982,
+       "file"
+      ],
+      "var2",
+      [
+       6986,
+       7015,
+       "file"
+      ],
+      "var2",
+      [
+       7019,
+       7044,
+       "file"
+      ],
+      "\n\t\t\t\t",
+      [
+       7251,
+       7273,
+       "file"
+      ],
+      "null;\n\t\t\t\t",
+      [
+       7366,
+       7394,
+       "file"
+      ],
+      "null",
+      [
+       7836,
+       7882,
+       "file"
+      ],
+      "\t\t\tthis.updateCeleritas();"
      ]
     },
     {
@@ -16516,7 +17887,7 @@
   },
   "net/minecraft/src/RenderManager.java": {
    "before": "ce4109074ee5b0c2de11414e43323c72d4e7c79bcad89225f671c78b124ef1a9",
-   "after": "b0ce74e59d46a65612caba10c8b873f7494353493e2cd1aa320c0c9d0bd2fc3a",
+   "after": "72106719c6a7a5abb6132305801645161196d903782bcc3dafd3e134edd3b280",
    "edits": [
     {
      "line": 155,
@@ -16538,6 +17909,26 @@
      "check": "4d1bbfbd497fcb4d",
      "write": [
       "\t\tColouredLight.tintOff();"
+     ]
+    },
+    {
+     "line": 244,
+     "count": 0,
+     "check": "1070d309d9c081c9",
+     "write": [
+      "\t\t// Obsidian Edition: these belong to the world before; every frame sets them anew\n\t\t",
+      [
+       5138,
+       5158,
+       "file"
+      ],
+      "null",
+      [
+       5162,
+       5187,
+       "file"
+      ],
+      "null;"
      ]
     }
    ]
@@ -18335,6 +19726,37 @@
     }
    ]
   },
+  "net/minecraft/src/ThreadMinecraftServer.java": {
+   "before": "ae5c9b833ea2e402190c4dc4c730a7e233a85fefaaf47e9cc091887f18be3d7a",
+   "after": "987c658f5edeece02bb976ac0e9e7700483332179b54d18635c07079204321fb",
+   "edits": [
+    {
+     "line": 5,
+     "count": 1,
+     "check": "dfe58a646923638e",
+     "write": [
+      "\tprivate",
+      [
+       6,
+       25
+      ]
+     ]
+    },
+    {
+     "line": 13,
+     "count": 1,
+     "check": "c50285947a4fc51c",
+     "write": [
+      "\t\ttry {\n\t",
+      [
+       0,
+       15
+      ],
+      "\n\t\t} finally {\n\t\t\t// Obsidian Edition: a block may still remember this thread (Block.lastBounds), which must not keep the worlds in memory\n\t\t\tthis.a = null;\n\t\t}"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ThreadedFileIOBase.java": {
    "before": "2e8b56fe9d1fd6472a4d6c23783f6ab7ecf6c35a088990f02102a8145c932e33",
    "after": "04f3a55252529f23a0c6f9c6cefd9e58371f1d231d513744da133c64b421bb79",
@@ -18387,7 +19809,7 @@
   },
   "net/minecraft/src/TileEntityRenderer.java": {
    "before": "0c54e87878342394e8b400b00a03ba5b26aedc3e0f7e098bf41811593bd0378a",
-   "after": "dd6e294a9af97bfa663fe5f501f6496a251ff63554f60a851aa1675aae750a94",
+   "after": "e5faab6dbdbab2186ec52c13ca5e63a7f906798952cca372d3644a773b3211b8",
    "edits": [
     {
      "line": 77,
@@ -18438,7 +19860,13 @@
      "count": 0,
      "check": "1070d309d9c081c9",
      "write": [
-      "\t\tTesrLightCache.clear();"
+      "\t\t",
+      [
+       2330,
+       2356,
+       "file"
+      ],
+      "null;\n\t\tTesrLightCache.clear();"
      ]
     }
    ]
@@ -18519,7 +19947,7 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "5f938c818cd5e0e4bde073770fe2f6fe0cdb75149062f941441abc9a2774c334",
+   "after": "b7f3f401627437084ea737db6c946ea86f628dabb03d10d4a5368035f995cece",
    "edits": [
     {
      "line": 51,
@@ -18527,6 +19955,19 @@
      "check": "faaf1f058e6510e4",
      "write": [
       "\t/** Obsidian Edition, from VintageFix: the chunks the players were in when G was filled, x and z of each. */\n\tprivate int[] activeAround;"
+     ]
+    },
+    {
+     "line": 52,
+     "count": 1,
+     "check": "53e49b442b55e9d7",
+     "write": [
+      "\tfinal LightEngine lightEngine = new LightEngine(this);\n\t/** Obsidian Edition: while new land is being decorated, see updateLightOfNewLand. */\n\tboolean makingLand;\n\tprivate ",
+      [
+       1,
+       27
+      ],
+      ";"
      ]
     },
     {
@@ -18795,27 +20236,15 @@
        8423,
        "file"
       ],
-      "}\n\n\t/**\n\t * Nether light: whether this block changed and its own light check is still to come. Other light updates leave it to\n\t * that check. They stop 17 blocks from where they began, so they would light only part of what is around it, and then\n\t * its own check would find nothing left to do.\n\t */\n\t",
-      [
-       1752,
-       1770,
-       "file"
-      ],
-      "hasLightCheckQueued",
-      [
-       6192,
-       6234,
-       "file"
-      ],
-      "false;\n\t}\n"
+      "}\n"
      ]
     },
     {
-     "line": 2144,
+     "line": 2103,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "2d07ac7cdf36bf5a",
      "write": [
-      "\t/** Falling water: checks the sky light of one block of a column whose height changed. That can be five whole columns at once. */\n\tvoid checkSkyLight",
+      "\t}\n\n\t/** Falling water: checks the sky light of one block of a column whose height changed. That can be five whole columns at once. */\n\tvoid checkSkyLight",
       [
        78134,
        78174,
@@ -18826,15 +20255,65 @@
        62235,
        "file"
       ],
-      "}\n"
+      "}\n\n\t/** Obsidian Edition: the light of this block is worked out together with that of others, once it is needed (LightEngine). */\n\t",
+      [
+       63263,
+       63354,
+       "file"
+      ],
+      "makingLand) {\n\t\t\tthis.updateLightOfNewLand",
+      [
+       25960,
+       25989,
+       "file"
+      ],
+      " else {\n\t\t\tthis.lightEngine.check",
+      [
+       25960,
+       25989,
+       "file"
+      ]
      ]
     },
     {
-     "line": 2145,
-     "count": 1,
-     "check": "61ffab4a82d08836",
+     "line": 2144,
+     "count": 2,
+     "check": "af187559b2609d66",
      "write": [
-      "\t\t// Obsidian Edition: a solid block that doesn't shine, such as ore put into stone, is always this bright. If it already is,\n\t\t// there is nothing to do, and the search below would find that out the long way (idea from Silver Edition, MIT licence).\n\t\tif(var3 >= 0 && var3 < 256 ",
+      "\t/**\n\t * Obsidian Edition: the original way of working out light, faults included. Flowers, mushrooms and the shores of lakes go by\n\t * the light while land is made, so with any other light, worlds would no longer come out the same from their seed.\n\t * LightEngine corrects all of it when the chunk's light is finished (WorldServer.finishSkyLight).\n\t */\n\tprivate",
+      [
+       7,
+       13
+      ],
+      "updateLightOfNewLand",
+      [
+       30,
+       92
+      ],
+      [
+       1940,
+       1962,
+       "file"
+      ],
+      "= null) {\n\t\t\t",
+      [
+       63762,
+       63787,
+       "file"
+      ],
+      " ",
+      [
+       1961,
+       1991,
+       "file"
+      ],
+      "\t}\n\n\t\tthis.lightEngine.checkLater",
+      [
+       8826,
+       8854,
+       "file"
+      ],
+      "// Obsidian Edition: a solid block that doesn't shine, such as ore put into stone, is always this bright. If it already is,\n\t\t// there is nothing to do, and the search below would find that out the long way (idea from Silver Edition, MIT licence).\n\t\tif(var3 >= 0 && var3 < 256 ",
       [
        27913,
        27937,
@@ -18887,15 +20366,15 @@
        18054,
        "file"
       ],
-      ") {\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n",
+      ") {\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif(this.",
       [
-       0,
-       51
+       92,
+       133
       ],
       "16",
       [
-       53,
-       57
+       135,
+       139
       ],
       "\n\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0), a backport of Forge pull request 4729: light only spreads 17 blocks when\n\t\t\t// the chunks around are there, otherwise 15, so an update near unloaded land no longer stalls the game.\n\t\t\tint lightRange = ",
       [
@@ -18919,24 +20398,6 @@
      ]
     },
     {
-     "line": 2214,
-     "count": 1,
-     "check": "ed9f0ad6f9c87d79",
-     "write": [
-      [
-       0,
-       21
-      ],
-      " && !this.hasLightCheckQueued",
-      [
-       65637,
-       65657,
-       "file"
-      ],
-      ")) {"
-     ]
-    },
-    {
      "line": 2221,
      "count": 1,
      "check": "48cb4121ef9d8116",
@@ -18956,7 +20417,7 @@
   },
   "net/minecraft/src/WorldClient.java": {
    "before": "3b0e613d0e99f5ca68eba573b01183cb0d47da87cb450c6db19fbb2755c92c5d",
-   "after": "dabebdef13462a15844d8a6754359a62b2d5eb8b67ae9578efbcfdc8cebf673e",
+   "after": "07c74e5b4e2e3a94161661beae15e0b5bfe10c8b3b7faf417c14b4124906d8cc",
    "edits": [
     {
      "line": 7,
@@ -18981,7 +20442,7 @@
      "count": 0,
      "check": "69755aca0413ee95",
      "write": [
-      "\t/** Nether light: changed blocks whose light still has to be checked, in order: x << 34 | z << 8 | y. */\n\tprivate final Set lightQueue = new java.util.LinkedHashSet();\n\tprivate static final long LIGHT_NANOS = 2000000L;"
+      "\tprivate static final long LIGHT_NANOS = 2000000L;\n\tprivate static final long LEAST_LIGHT_NANOS = 150000L;\n\tprivate long lastLightTime;"
      ]
     },
     {
@@ -18989,37 +20450,7 @@
      "count": 0,
      "check": "5389d74806bdeb57",
      "write": [
-      "\t}\n\n\t/**\n\t * Nether light: a new light is worked out for up to 15 blocks around it. The server sends many at once (fire,\n\t * glowstone and lava in new land), which held up one frame for all of them, so now each frame does some.\n\t */\n\tprotected void updateLightAfterChange",
-      [
-       5695,
-       5730,
-       "file"
-      ],
-      "this.lightQueue.add(lightKey(var1, var2, var3));\n\t}\n\n\t/** Falling water: water running down a cliff changes whole columns every few ticks, so these wait their turn as well (idea from Minecraft Silver Edition, MIT licence). */\n\tvoid checkSkyLight",
-      [
-       5695,
-       5730,
-       "file"
-      ],
-      "if(var2 >= 0 && var2 < 256) {\n\t\t\tthis.lightQueue.add(lightKey(var1, var2, var3));\n\t\t}\n\t}\n\n\tprotected boolean hasLightCheckQueued",
-      [
-       5695,
-       5730,
-       "file"
-      ],
-      "return !this.lightQueue.isEmpty() && this.lightQueue.contains(lightKey(var1, var2, var3));\n\t}\n\n\tprivate static Long lightKey(int var0, int var1, int var2) {\n\t\treturn Long.valueOf((long)(var0 + 30000000) << 34 | (long)(var2 + 30000000) << 8 | (long)var1);\n\t}\n\n\t/** Nether light: called before each frame is drawn. Does at least one check, so light the player places shows at once. */\n\tpublic void updateQueuedLight() {\n\t\tif(!this.lightQueue.isEmpty()) {\n\t\t\t",
-      [
-       1071,
-       1102,
-       "file"
-      ],
-      "lightQueue\");\n\t\t\tlong var1 = System.nanoTime();\n\t\t\tIterator var3 = this.lightQueue.iterator();\n\n\t\t\tdo {\n\t\t\t\tlong var4 = ((Long)var3.next()).longValue();\n\t\t\t\tvar3.remove();\n\t\t\t\tthis.updateAllLightTypes((int)(var4 >>> 34) - 30000000, (int)(var4 & 255L), (int)(var4 >>> 8 & 67108863L) - 30000000);\n\t\t\t} while(var3.hasNext() && System.nanoTime() - var1 < LIGHT_NANOS);\n\n\t\t\t",
-      [
-       2488,
-       2521,
-       "file"
-      ],
-      "}\n"
+      "\t}\n\n\t/**\n\t * Nether light: called before each frame is drawn. The server can send many changes at once (fire, glowstone and lava in new\n\t * land, water running down a cliff), so if there is much to work out, each frame does some of it (LightEngine).\n\t */\n\tpublic void updateQueuedLight() {\n\t\t// An eighth of the time a frame takes: 2 ms at 60 FPS, and at thousands of FPS so little that no frame stands out\n\t\tlong var1 = System.nanoTime();\n\t\tthis.lightEngine.settleFor(Math.max(LEAST_LIGHT_NANOS, Math.min(LIGHT_NANOS, var1 - this.lastLightTime >> 3)));\n\t\tthis.lastLightTime = var1;"
      ]
     },
     {
@@ -19089,8 +20520,35 @@
   },
   "net/minecraft/src/WorldGenBigTree.java": {
    "before": "b2df7b80aced45336714302240d223cfe4760c92208d95c7a8a091dae27e046f",
-   "after": "58d8bedce02fef9325a8ad0a7cd0efce044502e092a047810adebff00267d3f0",
+   "after": "0a5943f2aaad22b6509adbab009f7ba942c455c09a1468dc588e1ad79d42e866",
    "edits": [
+    {
+     "line": 342,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: lets go of the world afterwards, as every biome keeps one of these for good. */"
+     ]
+    },
+    {
+     "line": 344,
+     "count": 0,
+     "check": "1070d309d9c081c9",
+     "write": [
+      "\n\t\ttry {\n\t\t\treturn this.grow(var1, var2, ",
+      [
+       6490,
+       6512,
+       "file"
+      ],
+      " finally {\n\t\t\tthis.worldObj = null;\n\t\t}\n\t}\n\n\tprivate boolean grow",
+      [
+       9637,
+       9694,
+       "file"
+      ]
+     ]
+    },
     {
      "line": 357,
      "count": 0,
@@ -19342,7 +20800,7 @@
   },
   "net/minecraft/src/WorldServer.java": {
    "before": "eaf38591e342768b31b441737aca0121259aee638c4588ea292f9bfdd7a48a53",
-   "after": "3ef0eb4c7f1783f79c0ab49ad9ff05d335c25f55de85578fc751afae2e04c5f2",
+   "after": "04aed42a41df7253f178fead3ef35b74710ecaec0d905141c60059e4fb2800f1",
    "edits": [
     {
      "line": 21,
@@ -19395,9 +20853,9 @@
        6817,
        "file"
       ],
-      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\tif(this.provider.hasNoSky) {\n\t\t\tNetherLight.finish(this, var3);\n\t\t\tvar3.skipRelightChecks();\n\t\t} else {\n\t\t\tvar3.recheckAllSkyLightGaps();\n\t\t}\n\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tif(this.provider.hasNoSky) {\n\t\t\tthis.keepRecordedLight();\n\t\t} else {\n\t\t\tthis.sendRecordedSkyLight();\n\t\t}\n\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\t",
+      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.lightEngine.settleNewLand();\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\tif(this.provider.hasNoSky) {\n\t\t\tNetherLight.finish(this, var3);\n\t\t\tvar3.skipRelightChecks();\n\t\t} else {\n\t\t\tvar3.countTopLayer();\n\t\t\tthis.lightEngine.settle();\n\t\t\tthis.lightEngine.hold = true;\n\n\t\t\ttry {\n\t\t\t\tvar3.recheckAllSkyLightGaps();\n\t\t\t\tthis.lightEngine.checkUnlitLamps(var3);\n\t\t\t} finally {\n\t\t\t\tthis.lightEngine.hold = false;\n\t\t\t}\n\n\t\t\tif(var3.lightFromBefore) {\n\t\t\t\tthis.lightEngine.settle();\n\t\t\t\tNetherLight.finish(this, var3);\n\t\t\t\tvar3.lightFromBefore = false;\n\t\t\t}\n\t\t}\n\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tif(this.provider.hasNoSky) {\n\t\t\tthis.keepRecordedLight();\n\t\t} else {\n\t\t\tthis.sendRecordedSkyLight();\n\t\t}\n\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\tthis.lightEngine.settle",
       [
-       4891,
+       4885,
        4912,
        "file"
       ],
@@ -19419,7 +20877,7 @@
        15844,
        "file"
       ],
-      "hasNoSky || this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
+      "hasNoSky || this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
       [
        956,
        980,
@@ -19431,9 +20889,9 @@
        980,
        "file"
       ],
-      "long LIGHT_NANOS_PER_TICK = 5000000L;\n\n\t/**\n\t * Nether light: a chunk's light changes again when the chunks next to it are finished, so its corrections wait for them.\n\t * Chunks that no player has yet need none.\n\t */\n\tvoid keepRecordedLight() {\n\t\t",
+      "long LIGHT_NANOS_PER_TICK = 5000000L;\n\n\t/**\n\t * Nether light: a chunk's light changes again when the chunks next to it are finished, so its corrections wait for them.\n\t * Chunks that no player has yet need none.\n\t */\n\tvoid keepRecordedLight() {\n\t\tthis.lightEngine.settle",
       [
-       4891,
+       4885,
        4912,
        "file"
       ],
@@ -19563,7 +21021,7 @@
      "count": 1,
      "check": "4046eda155838b1e",
      "write": [
-      "\t\t\t// Black sky-light patches: send what this corrects, if anything, to the players who already have it.\n\t\t\tif(var7.hasSkyLightGapsToCheck()) {\n\t\t\t\tthis.startSkyLightRecording();\n\t",
+      "\t\t\t// Black sky-light patches: send what this corrects, if anything, to the players who already have it.\n\t\t\tif(var7.hasSkyLightGapsToCheck()) {\n\t\t\t\tthis.lightEngine.settle();\n\t\t\t\tthis.startSkyLightRecording();\n\t",
       [
        0,
        25

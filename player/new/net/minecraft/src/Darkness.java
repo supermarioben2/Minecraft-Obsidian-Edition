@@ -164,6 +164,11 @@ final class Darkness {
 		return (int)((value * (1.0F - gamma) + (1.0F - dark * dark * dark * dark) * gamma) * 255.0F + 0.5F);
 	}
 
+	/** The world was left: it must not stay in memory. The next tick in a world starts afresh. */
+	static void forgetWorld() {
+		lastWorld = null;
+	}
+
 	/** Once a tick: how much sky there is where the player looks from, and how light and murky the water is. */
 	static void tick(World world, EntityLivingBase viewer, int[] lightmap) {
 		int x = MathHelper.floor_double(viewer.posX);

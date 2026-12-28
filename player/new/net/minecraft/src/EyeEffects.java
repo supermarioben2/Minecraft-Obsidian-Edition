@@ -150,6 +150,11 @@ final class EyeEffects {
 		return mc.theWorld == lastWorld || mc.renderViewEntity != null;
 	}
 
+	/** The world was left: it must not stay in memory. The next frame in a world starts afresh. */
+	static void forgetWorld() {
+		lastWorld = null;
+	}
+
 	/** How far eyes have got used to the dark, 0 to 1. The first seconds bring little. */
 	static float rods() {
 		if(!isOn() || !Minecraft.getMinecraft().gameSettings.eyeAdaptation) {

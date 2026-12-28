@@ -203,11 +203,21 @@ public class ChunkBuilder {
     }
 
     public static final class WorkerThread extends Thread implements GlobalChunkBuildContext.Holder {
-        private final ChunkBuildContext context;
+        private ChunkBuildContext context;
 
         public WorkerThread(Runnable runnable, String name, ChunkBuildContext context) {
             super(runnable, name);
             this.context = context;
+        }
+
+        @Override
+        public void run() {
+            try {
+                super.run();
+            } finally {
+                // Obsidian Edition: a block may still remember this thread (Block.lastBounds), which must not keep the world in memory
+                this.context = null;
+            }
         }
 
         @Override

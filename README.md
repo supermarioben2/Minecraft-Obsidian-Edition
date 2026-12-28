@@ -3,7 +3,7 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.13, the Light Engine Update.** Light now goes where it should, without dark or bright patches, and big changes no longer make the game wait for it. The game also needs much less memory after you leave a world or change dimension, and your world is saved more safely.
+**Current version: v0.0.14, the Commands and Night Sky Update.** There are many new commands, with suggestions while you type. You can keep order in worlds you open to friends, teleporting far away no longer makes the land flicker, and the moon keeps its shape wherever you look.
 
 - [What's different](#whats-different)
 - [Night and darkness](#night-and-darkness)
@@ -14,6 +14,7 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 - [Settings that explain themselves](#settings-that-explain-themselves)
 - [Old looks and animations](#old-looks-and-animations)
 - [Extra features](#extra-features)
+- [Commands](#commands)
 - [Smoother single player](#smoother-single-player)
 - [Riding in multiplayer](#riding-in-multiplayer)
 - [Measuring performance](#measuring-performance)
@@ -38,14 +39,15 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Settings you can search:** find any setting by name, and rest the mouse on it to read what it does. [More below.](#settings-that-explain-themselves)
 - **Enchantments that tell you what they do:** no more looking up what Smite is for. [More below.](#settings-that-explain-themselves)
 - **Looks and animations of Alpha and Beta:** a slower arm swing, a steadier view, flat dropped items and plain item name boxes. [More below.](#old-looks-and-animations)
+- **New commands:** find a village or a biome, summon mobs, fill whole areas, and see suggestions while you type. [More below.](#commands)
 - **Zoom:** hold **C** to look at something far away. [More below.](#extra-features)
 - **Dynamic lights:** a torch in your hand lights up the cave around you. [More below.](#extra-features)
 - **Your choice of font:** keep the Minecraft font, or use any font on your computer. [More below.](#extra-features)
 - **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
 - **Better riding in multiplayer:** horses, boats and pigs answer at once, even on a server far away. [More below.](#riding-in-multiplayer)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
-- **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
-- **Fewer bugs:** 84 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second or makes the land flicker. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
+- **Fewer bugs:** 87 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Numbered worlds:** a second world with the same name is saved in a folder called "New World (1)" instead of "New World-". Worlds you already have keep their folders.
@@ -78,6 +80,7 @@ It only changes what you see. Light levels, monsters, crops and your saved world
 
 - The moon goes around the world once every eight days, so when it rises depends on its phase. It's amber near the horizon and silver blue high up.
 - There are thousands of stars in different colours, and a Milky Way.
+- The moon and the sun keep their size and shape wherever you look. In the original, a wide field of view stretches them towards the edges of the screen. Stars and the Milky Way are stretched much less there too, also in the original sky.
 
 ### Make it your own
 
@@ -138,9 +141,10 @@ We flew the same 25-second route over new land three times with each version, on
 | v0.0.10 | 5730 | 1745 |
 | v0.0.11 | 5901 | 1884 |
 | v0.0.12 | 5859 | 1935 |
-| **v0.0.13** | **5824** | **2032** |
+| v0.0.13 | 5824 | 2032 |
+| **v0.0.14** | **5778** | **1890** |
 
-That is with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. v0.0.13 is about as fast as v0.0.12: measured again on the same day, that one reached 5977 and 1973. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
+That is with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. v0.0.14 is about as fast as v0.0.13: measured again on the same day, that one reached 5881 and 1939. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
 
 Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. Since v0.0.10, the game also no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
 
@@ -219,6 +223,29 @@ They're in **Options > Video Settings > Visuals**:
 - **Zoom** (settings on the **Visuals** page): hold **C** to zoom in, and turn the mouse wheel to zoom further. Your hand and the crosshair are hidden while you zoom. You can choose another key in **Controls**.
 - **Dynamic Lights** (on the **Lighting** page): torches, glowstone and lava buckets light up what's around them while you hold them or when they lie on the ground. So do burning mobs, lit TNT and creepers about to explode, and Blazes glow faintly. A light you carry is a little weaker than one you place. It's only for show: monsters still appear as if the light weren't there. It's on by default in new installations, and needs the Celeritas renderer. If you're updating, your own setting is kept.
 - **Font** (in **Video Settings**): use any font installed on your computer for the game's text, and adjust its size, spacing, shadow and smoothing. The Minecraft font is the default, and it looks exactly as it always has.
+
+## Commands
+
+1.6.4 had few commands. These are new, or can do more than before:
+
+| What you can do | Command |
+| --- | --- |
+| Find the nearest village, temple, mineshaft, stronghold or Nether fortress. Click the place in the answer to get the command that takes you there. | `/locate` |
+| Find a biome, up to 16,384 blocks away. | `/locatebiome` |
+| Make a mob, a minecart, a boat and more. | `/summon` |
+| Place one block, fill an area, or copy one. | `/setblock`, `/fill`, `/clone` |
+| Put an item into a hand, an armour slot or a chest. | `/item replace` |
+| Hurt something, or seat it on something else. | `/damage`, `/ride` |
+| Give or check experience, or move the world's spawn. | `/experience`, `/setworldspawn` |
+| Remove or teleport anything, not only players. | `/kill`, `/tp` |
+
+- **Suggestions:** a list opens while you type, and **Tab** fills in the marked word. Turn it off with **Suggest Commands** in **Options > Multiplayer Settings**.
+- **Aim at more than players:** `@e` means everything that moves, and `@s` means yourself. `/kill @e[type=item,r=20]` clears away the items lying around you.
+- **Floating blocks:** add `strict` to `/setblock`, `/fill` or `/clone`, and sand stays in the air until something disturbs it. That's handy for traps.
+
+They need cheats, as commands always have. [All commands in detail.](docs/commands.md)
+
+**When you open your world to friends**, you can now use `/kick`, `/ban` and `/pardon`, and everyone can see who's there with `/list`. With cheats on, you can also make a friend an operator with `/op`. Nobody can kick or ban you from your own world.
 
 ## Smoother single player
 
@@ -346,6 +373,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Lit TNT, blocks in minecarts and wet wolves are no longer black in dark places. | MC-6932, MC-41825, MC-105248 |
 | The dark edges of the view fade in gently in dark places. Before, they appeared at once at high frame rates. | No report |
 | Closed rooms no longer fill with daylight when their roof is at certain heights, such as 63. | MC-7508 |
+| The sun and the moon keep their shape and size when they're near the edge of the screen. | MC-127400 (in part) |
 | Arrows stuck in a player no longer change the shading of other things. The Ender Dragon had the same problem. | MC-10135 |
 | Water running down into a big cave no longer freezes the game. | No report |
 | Smoke shows when lava meets water, and when a redstone torch burns out. | No report |
@@ -375,6 +403,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Completing a name in chat no longer freezes the game on servers with thousands of players. | No report |
 | Menus no longer make your computer work hard for nothing. | MC-11037 |
 | Worlds you've left no longer stay in memory. | MC-29277 |
+| Banning a newer kind of internet address (IPv6) works. | No report |
 
 ### Commands and map making
 
@@ -383,6 +412,7 @@ These matter if you use cheats, run a server or make maps.
 | What's better now | Bug |
 | --- | --- |
 | You can go to bed straight after `/time set night`. | MC-5550 |
+| Pressing Tab no longer completes commands you're not allowed to use. It could show the names and addresses of banned players. | No report |
 | `/help` with a page that doesn't exist tells you so, instead of "Unknown command". | MC-12769 |
 | A typing mistake in `/weather` no longer changes the weather's timing. | MC-12913 |
 | Breeding gives no experience when the `doMobLoot` rule is off. | MC-28400 |
@@ -475,7 +505,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.13" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.14" in the bottom left of the main menu.
 
 ## Updating
 
@@ -517,14 +547,15 @@ Obsidian Edition builds on the work of others. Please give their projects a visi
 These projects keep old Minecraft versions alive and running well:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and it inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
 - **[VintageFix](https://github.com/embeddedt/VintageFix)** by embeddedt, who also made Celeritas. This performance mod for Minecraft 1.12.2 showed us how to fix the black TNT, minecarts and wet wolves, the shading around arrows and the dragon, and the chat freeze. Studying it also led us to the memory savings. It's under the LGPL-3.0.
 - **[ArchaicFix](https://github.com/embeddedt/ArchaicFix)** by embeddedt. This mod with fixes for Minecraft 1.7.10 brought us the new light engine, the numbered world names and the search for leftover worlds in memory. It's under the LGPL-3.0.
 - **[Phosphor](https://www.curseforge.com/minecraft/mc-mods/phosphor-forge)** by JellySquid, who also made Sodium. ArchaicFix's light engine, and so [ours](#light-thats-right), is based on this mod.
 
-Old looks and clearer menus:
+Old looks, commands and clearer menus:
 
 - **[OSECA](https://github.com/Adrenix/OSECA)** (Old Sound, Eye Candy & Animations) by Adrenix. Our [old looks and animations](#old-looks-and-animations) are based on this mod, which brings the feel of Alpha and Beta to newer versions. It's under the Minecraft Mod Public License, so this part must always stay free of charge.
+- **[BiomeSpy](https://github.com/MoePus/BiomeSpy)** by MoePus. Its idea of looking at a coarse map first makes `/locatebiome` so quick. We wrote our own code.
 - **[Controlling](https://github.com/jaredlll08/Controlling)** by Jared. The search in Controls comes from this mod.
 - **[Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions)** by Darkhax. The idea of explaining enchantments right on the item is from this mod. We wrote our own texts.
 
@@ -533,6 +564,8 @@ And three projects that make the dark worth looking at, which our [night and dar
 - **[Realistic Dark](https://modrinth.com/shader/realistic-dark)** by dairycultist. This shader shows darkness the way real eyes see it. The blur, the grain and the colour eigengrau come from its ideas.
 - **[More Darkness](https://github.com/payangar-dev/more-darkness)** by Payangar. This mod is where the pitch black caves, nights that follow the moon, murky water and eyes that adapt come from.
 - **[Stellar View](https://github.com/Povstalec/StellarView)** by Povstalec. The moon's journey around the world, the coloured stars and the Milky Way are based on this mod.
+
+The moon that keeps its shape follows an idea from **[Distortion-Free Wide-Angle Portraits on Camera Phones](https://research.google/pubs/distortion-free-wide-angle-portrait-on-camera-phone/)** by YiChang Shih, Wei-Sheng Lai and Chia-Kai Liang: correct the one thing that looks wrong, and leave everything around it alone.
 
 Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
 

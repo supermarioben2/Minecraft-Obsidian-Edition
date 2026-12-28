@@ -25,6 +25,12 @@ step sound for each landing, and the hand that stays still in Creative. These we
 - `LowLatency`, after Low Latency VSync in Silver's `Minecraft`. Here the time between two refreshes is measured, and
   missed refreshes are told apart from close ones.
 
+**Commands**, after `McplusCommands` and the command suggestions of Silver Edition 1.12: `@e` and `@s` (`EntitySelector`),
+`/summon`, `/locate`, `/locatebiome`, `/item`, `/damage`, `/ride`, `/experience`, the additions to `/kill`, `/tp` and
+`/time`, the list while typing (`CommandSuggestions`) and moderation in opened worlds (`Moderation`). Silver decided what they
+are called and do; they were written anew here, and the searches work in another way. `/setblock`, `/fill`, `/clone` and
+`/setworldspawn` are this project's own.
+
 Silver Edition is under the MIT licence:
 
 MIT License

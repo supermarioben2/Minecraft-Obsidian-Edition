@@ -2,6 +2,27 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.14: Commands and Night Sky Update (2026-12-28)
+
+New commands with suggestions while you type, moderation for worlds you open to others, teleports without flicker, and a sky that keeps its shape. In the same 25-second flight (average of three runs each on the same day), v0.0.13 ran at 5881 FPS with a 1% low of 1939, and this version at 5778 FPS with a 1% low of 1890, which is within the usual variation.
+
+### Added
+- **New commands**: `/summon`, `/locate`, `/locatebiome`, `/item replace`, `/damage`, `/ride`, `/experience`, `/setblock`, `/fill`, `/clone` and `/setworldspawn`. `/kill` and `/tp` work on everything, and `/time` can be asked. See [commands.md](commands.md).
+- **`@e` and `@s`** in commands, with `type`, `name` and distances.
+- **`strict`** for `/setblock`, `/fill` and `/clone`: places blocks without telling the blocks around them, so that sand and pressure plates float until somebody steps on them.
+- **Suggestions while you type a command**, or how it is written. Can be turned off in the chat settings (Suggest Commands).
+- **Moderation in worlds you open to others**: `/kick`, `/ban`, `/pardon`, `/ban-ip`, `/pardon-ip`, `/banlist`, `/op`, `/deop` and `/list` (`Moderation`).
+- Several of these are based on Silver Edition (see [licences/SILVER.md](licences/SILVER.md)).
+
+### Fixed
+- **A piece of land could keep its old light or blocks until you moved**, when it changed again while it was being drawn (Celeritas renderer, `RenderSectionManager`). In v0.0.13 it happened in 4 of 28 test runs made for it, now in none.
+- **After a long teleport the land flickered for about a second.** The picture raced from the old place to the new one, again in every tick, because the game took the player out of the world together with the land they left. The player also stood still for that time. Since v0.0.9; now the new place is there at once and fills in from near to far (`WorldClient.unloadEntities`, `NetClientHandler.handleFlying`).
+- **The Celeritas renderer kept most of the land that was gone** after a teleport, and showed it for a moment when you came back. After five teleports it held 23,392 pieces, and now the 7,056 that are there (`CeleritasChunkTracker`).
+- **The moon, sun, stars and Milky Way were stretched away from the middle of the view.** A flat screen does that, so with a field of view of 90 the moon covered over four times as much of the screen near the side, more in the corners, and leaned over. Now the moon and the sun are equally large and square wherever they are in the view. The stars and the Milky Way are as they were in and around the middle, and their stretching levels off towards the edges. Everything stays in its place (`SkyShape`). This also goes for the original sun, moon and stars, whose stretching is one part of MC-127400; the land is still stretched as in the original. Graphics cards without shaders draw the sky as before.
+- **Completing a command showed lists to players who may not use it**, such as banned addresses (`CommandHandler`).
+- **IPv6 addresses were cut off wrongly** when checked against the ban list (`Moderation.addressOf`).
+- A wrong number in `/tp` and other commands showed the name of a message instead of the message.
+
 ## v0.0.13: Light Engine Update (2026-12-27)
 
 A new light engine after Phosphor and ArchaicFix, worlds that leave the memory when you leave them, and safer saving. In the same 25-second flight (average of three runs each on the same day), v0.0.12 ran at 5977 FPS with a 1% low of 1973, and this version at 5824 FPS with a 1% low of 2032.

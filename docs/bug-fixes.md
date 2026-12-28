@@ -4,6 +4,16 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.14
+
+Each fix was tested against the build before it.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-127400 (one part of it) | A flat screen stretches what is away from its middle, by 1/cos(a) across and 1/cos(a)² outwards. With a field of view of 90 the moon covered up to 6.65 times as much of the screen in the corners | `SkyShape` takes the stretching out of the sun and the moon in a vertex shader (now at most 1.07 times, which is rounding to whole dots). For stars and the Milky Way it levels off at 1.4. Places in the sky stay, and so does the land | Not fixed (the report was open in December 2026) |
+| No report | `ServerConfigurationManager.allowUserToConnect` cut an address at its first colon, so bans of IPv6 addresses didn't work | `Moderation.addressOf` | Not checked |
+| No report | `CommandHandler.getPossibleCommands` completed commands without asking whether the player may use them, which could show banned names and addresses | It asks first | Not checked |
+
 ## v0.0.13
 
 Each fix was tested against the build before it.

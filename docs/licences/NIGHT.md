@@ -12,6 +12,8 @@ The licences are those in the projects' own source repositories, in the versions
 
 None of their pictures or other asset files are included: star and glow pictures are made by our code, and the moon is the one from the player's own copy of the game.
 
+The way the sun, moon, stars and Milky Way keep their shape at the edges of the view (`SkyShape`) was written for this project. StellarView and Angelica were studied for it, and both draw the sky with the same perspective as the land. The idea to correct single things and leave everything around them in perspective comes from "Distortion-Free Wide-Angle Portraits on Camera Phones" by YiChang Shih, Wei-Sheng Lai and Chia-Kai Liang (2019). None of its code is used.
+
 ## StellarView
 
 Copyright (c) 2024 Povstalec

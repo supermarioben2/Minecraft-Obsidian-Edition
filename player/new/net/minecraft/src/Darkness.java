@@ -28,6 +28,11 @@ final class Darkness {
 		return settings.realisticDarkness && (dimension == -1 ? settings.darkNether : dimension != 1 || settings.darkEnd);
 	}
 
+	/** The light that is left where there is none (Beta Darkness): until Beta 1.8 every block kept 5% of its colour, and 10% in the Nether. */
+	static float least(World world) {
+		return !Minecraft.getMinecraft().gameSettings.betaDarkness || !isOn(world) ? 0.0F : (world.provider.dimensionId == -1 ? 0.1F : 0.05F);
+	}
+
 	/** How much of the night there is, 0 by day and 1 once the sun is well down. */
 	private static float night(World world, float partialTicks) {
 		if(world.provider.hasNoSky) {
@@ -61,6 +66,7 @@ final class Darkness {
 		float sun = world.getSunBrightness(1.0F);
 		float gain = 1.0F + LightTuning.EYE_GAIN * EyeEffects.rods();
 		float floor = Math.max(settings.caveBrightness * LightTuning.CAVE_LIGHT, EyeEffects.darkSight());
+		floor += least(world) * (1.0F - floor);
 		float[] moonColour = NightSky.moonColour(NightSky.moonHeight(world, 1.0F));
 		float moonShare = moon / (moon + 0.05F);
 		float hueRed = 0.7F + (moonColour[0] - 0.7F) * moonShare;

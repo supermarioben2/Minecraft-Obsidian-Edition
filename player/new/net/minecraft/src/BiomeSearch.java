@@ -92,7 +92,12 @@ final class BiomeSearch {
 
 	/** Looks on until it is done or the time (System.nanoTime) has come; true once done. */
 	boolean search(long var1) {
-		if(this.squares == null) {
+		if(this.manager instanceof BetaBiomes) {
+			return this.searchBeta((BetaBiomes)this.manager, var1);
+		} else if(this.biome >= BiomeGenBase.rainforest.biomeID && this.biome <= BiomeGenBase.iceDesert.biomeID && this.squares != null) {
+			// only in Beta 1.7.3 worlds
+			return true;
+		} else if(this.squares == null) {
 			// one biome everywhere: the Nether, the End, Superflat
 			if(this.manager.getBiomeGenAt(this.startX, this.startZ).biomeID == this.biome) {
 				this.found = new int[]{this.startX, this.startZ};
@@ -126,6 +131,57 @@ final class BiomeSearch {
 			}
 
 			return true;
+		}
+	}
+
+	/**
+	 * Beta's climate has no coarse map, but it can be asked for any place. So one place in 8 blocks is asked first, and where that
+	 * fits, those around it. The nearest is then right to a few blocks,
+	 * but for slivers narrower than that.
+	 */
+	private boolean searchBeta(BetaBiomes var1, long var2) {
+		if(!BetaBiomes.canHave(this.biome)) {
+			return true;
+		}
+
+		while(this.ring <= this.rings && (double)(this.ring - 1) * (SQUARE * 4) <= Math.sqrt(this.best)) {
+			for(; this.side < Math.max(1, this.ring * 8); ++this.side) {
+				if(System.nanoTime() >= var2) {
+					return false;
+				}
+
+				// around the ring: along one side after the other
+				int var4 = this.ring == 0 ? 0 : this.side % (this.ring * 2) - this.ring;
+				int var5 = this.ring == 0 ? 0 : this.side / (this.ring * 2);
+				int var6 = var5 == 0 ? var4 : (var5 == 1 ? this.ring : (var5 == 2 ? -var4 : -this.ring));
+				int var7 = var5 == 0 ? -this.ring : (var5 == 1 ? var4 : (var5 == 2 ? this.ring : -var4));
+				int var8 = (this.startX >> 7) + var6 << 7;
+				int var9 = (this.startZ >> 7) + var7 << 7;
+				if(var1.mayHave(this.biome, var8, var9)) {
+					this.lookInBeta(var1, var8, var9, 128, 8);
+				}
+			}
+
+			this.side = 0;
+			++this.ring;
+		}
+
+		return true;
+	}
+
+	private void lookInBeta(BetaBiomes var1, int var2, int var3, int var4, int var5) {
+		for(int var6 = var2; var6 < var2 + var4; var6 += var5) {
+			for(int var7 = var3; var7 < var3 + var4; var7 += var5) {
+				double var8 = (double)(var6 - this.startX);
+				double var10 = (double)(var7 - this.startZ);
+				if(var8 * var8 + var10 * var10 < this.best && var1.has(this.biome, var6, var7)) {
+					this.best = var8 * var8 + var10 * var10;
+					this.found = new int[]{var6, var7};
+					if(var5 > 2) {
+						this.lookInBeta(var1, var6 - var5, var7 - var5, var5 * 2, 2);
+					}
+				}
+			}
 		}
 	}
 

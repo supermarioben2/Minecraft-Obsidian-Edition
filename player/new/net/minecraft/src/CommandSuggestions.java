@@ -4,6 +4,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.lwjgl.opengl.GL11;
 
 /**
  * Obsidian Edition: the list of what can come next while a command is typed in the chat, or how the command is written if
@@ -29,6 +30,8 @@ final class CommandSuggestions {
 	private String shownFor;
 	private int selected;
 	private int scroll;
+	/** Where the list is on the screen, in pixels, while it glides to scroll. */
+	private final ScrollGlide glide = new ScrollGlide();
 	/** The text for which the player closed the list, or that came from the chat's history. */
 	private String quietFor;
 	/** The text after a word was taken from the list; the list stays, so Tab goes on to the next word. */
@@ -117,6 +120,7 @@ final class CommandSuggestions {
 		this.shownFor = var1;
 		this.selected = 0;
 		this.scroll = 0;
+		this.glide.set(0.0F);
 	}
 
 	private void ask(String var1) {
@@ -268,8 +272,22 @@ final class CommandSuggestions {
 
 				Gui.drawRect(var9, var10, var9 + var8, var6, 0xD0000000);
 
-				for(int var12 = 0; var12 < var7; ++var12) {
-					var1.drawStringWithShadow((String)this.shown.get(this.scroll + var12), var9 + 2, var10 + var12 * ROW_HEIGHT + 2, this.scroll + var12 == this.selected ? 0xFFFF55 : 0xAAAAAA);
+				float top = this.glide.follow((float)(this.scroll * ROW_HEIGHT), this.mc.gameSettings.scrollChat);
+				boolean slides = top != (float)(this.scroll * ROW_HEIGHT);
+				int first = slides ? MathHelper.floor_float(top / (float)ROW_HEIGHT) : this.scroll;
+				if(slides) {
+					ScrollGlide.clip(this.mc, (float)var9, (float)var10, (float)(var9 + var8), (float)var6);
+					GL11.glPushMatrix();
+					GL11.glTranslatef(0.0F, ScrollGlide.sharp((float)(first * ROW_HEIGHT) - top, (float)ScrollGlide.getScale(this.mc)), 0.0F);
+				}
+
+				for(int var12 = 0; var12 < (slides ? var7 + 1 : var7) && first + var12 < this.shown.size(); ++var12) {
+					var1.drawStringWithShadow((String)this.shown.get(first + var12), var9 + 2, var10 + var12 * ROW_HEIGHT + 2, first + var12 == this.selected ? 0xFFFF55 : 0xAAAAAA);
+				}
+
+				if(slides) {
+					GL11.glPopMatrix();
+					ScrollGlide.endClip();
 				}
 
 				// a line where the list goes on

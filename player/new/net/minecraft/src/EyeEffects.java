@@ -62,17 +62,17 @@ final class EyeEffects {
 	private static final int[] soft = new int[5];
 	private static final int[] frames = new int[5];
 	private static int sightProgram, finalProgram, brightProgram, downProgram, upProgram;
-	private static int sightSettings, sightView, finalEye, finalLook, finalSize, finalDay, finalBlack, finalHaze, finalFar, finalView, finalOutside, finalUnder, finalMist, finalPlace, finalGrain, finalDrift, brightGain, brightView, brightUnder, brightReach, downSize, upSize;
+	private static int sightSettings, sightView, sightLeast, finalEye, finalLook, finalSize, finalDay, finalBlack, finalLeast, finalHaze, finalFar, finalView, finalOutside, finalUnder, finalMist, finalPlace, finalGrain, finalDrift, brightGain, brightView, brightUnder, brightReach, downSize, upSize;
 	private static final ByteBuffer pixel = BufferUtils.createByteBuffer(4);
 
 	private static final String VERTEX = "#version 120\nvarying vec2 at;void main(){gl_Position=vec4(gl_Vertex.xy,0.0,1.0);at=gl_Vertex.xy*0.5+0.5;}";
 	private static final String LUMA = "float luma(vec3 c){return dot(c,vec3(0.2126,0.7152,0.0722));}\n";
 	/** Beyond the reach of dark sight, what only dark sight lit goes black again; real lights stay. */
-	private static final String SIGHT = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D depths;uniform vec4 settings;uniform vec2 view;\n" + LUMA
+	private static final String SIGHT = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D depths;uniform vec4 settings;uniform vec2 view;uniform float least;\n" + LUMA
 		+ "void main(){vec3 c=texture2D(scene,at).rgb;float d=texture2D(depths,at).r;float z=d*2.0-1.0;\n"
 		+ "float away=2.0*settings.z*settings.w/(settings.w+settings.z-z*(settings.w-settings.z));vec2 ray=(at*2.0-1.0)*view;away*=sqrt(1.0+dot(ray,ray));\n"
 		+ "float beyond=smoothstep(settings.x*0.7,settings.x*1.5,away)*(1.0-step(0.999999,d))*step(0.125,d);\n"
-		+ "gl_FragColor=vec4(c*mix(1.0,smoothstep(settings.y*0.3,settings.y*2.0,luma(c)),beyond),1.0);}";
+		+ "gl_FragColor=vec4(c*mix(1.0,max(least,smoothstep(settings.y*0.3,settings.y*2.0,luma(c))),beyond),1.0);}";
 	private static final String DOWN = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D other;uniform vec2 size;\n"
 		+ "vec4 less(sampler2D scene){vec2 h=0.5/size;return (texture2D(scene,at)*4.0+texture2D(scene,at-h)+texture2D(scene,at+h)+texture2D(scene,at+vec2(h.x,-h.y))+texture2D(scene,at-vec2(h.x,-h.y)))/8.0;}\n"
 		+ "void main(){gl_FragData[0]=less(scene);gl_FragData[1]=less(other);}";
@@ -87,7 +87,7 @@ final class EyeEffects {
 		+ "gl_FragData[1]=vec4(sqrt(min(c,vec3(0.7))),step(0.99999,texture2D(depths,at).r)*(under.w<0.999?step(0.0,horizon(at,reach)):1.0));}";
 	/** Stars and the Milky Way have no edges to blur, and in what is nearly light the blur can't be seen, so there it is left out.
 	 * eye: how much is made out in the dark, whether darkness is shown, glare, halo. look: noise, blur, size of the grain, how much of the second grain there is. */
-	private static final String FINAL = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D halo;uniform vec4 eye;uniform vec4 look;uniform vec2 size;uniform float day;uniform vec3 black;\n"
+	private static final String FINAL = "#version 120\nvarying vec2 at;uniform sampler2D scene;uniform sampler2D halo;uniform vec4 eye;uniform vec4 look;uniform vec2 size;uniform float day;uniform vec3 black;uniform float least;\n"
 		+ "uniform sampler2D depths;uniform vec4 haze;uniform vec3 far;uniform vec3 outside;uniform sampler2D grains;uniform vec4 grain;uniform vec4 drift;uniform sampler2D air;uniform vec4 mist;uniform vec4 place;\n" + HORIZON + LUMA
 		// what eyes make out of nothing: a fine grain that keeps turning into another one in place, and faint clouds that drift through it
 		+ "float murmur(){vec2 p=(floor(gl_FragCoord.xy/look.z)+0.5)/256.0;float a=texture2D(grains,p+grain.xy).r-0.5;float b=texture2D(grains,p.yx+grain.zw).r-0.5;\n"
@@ -101,6 +101,8 @@ final class EyeEffects {
 		// Leaves in deep shade keep their colour
 		+ "float most=max(c.r,max(c.g,c.b));float w=max(0.0,1.0-bright/" + LightTuning.DARK_BELOW_BY_DAY + ")*(1.0-0.85*smoothstep(0.15,0.6,(most-min(c.r,min(c.g,c.b)))/max(most,0.001))*smoothstep(0.01,0.045,most));\n"
 		+ "float all=s*s;vec3 r=mix(c,b,all);r=mix(r,vec3(luma(r)),all*" + LightTuning.COLOUR_LOSS + ")*mix(1.0,mix(" + LightTuning.UNUSED_EYES + ",1.0,sight),s)+floor0*all;\n"
+		// the last light of Beta Darkness is seen as it is
+		+ "r=max(r,min(c,vec3(least)));\n"
 		+ "return mix(r,mix(c,vec3(luma(b)),w)+floor0*w,sun);}\n"
 		+ "void main(){vec3 c=texture2D(scene,at).rgb;\n"
 		// Realistic Dark: each spot by its own brightness, wherever the player stands. A clear colour, as of water or moonlit land, counts as light.
@@ -190,12 +192,17 @@ final class EyeEffects {
 			return false;
 		}
 
+		// what is there without it stays
+		float least = Darkness.least(lastWorld);
+		floor += least * (1.0F - floor);
+
 		GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, sightFrame);
 		begin();
 		GL11.glViewport(0, 0, width, height);
 		sources(scene);
 		GL20.glUseProgram(sightProgram);
 		GL20.glUniform4f(sightSettings, LightTuning.DARK_SIGHT_REACH * (1.0F - 0.35F * Darkness.voidFog(lastWorld, 1.0F)), floor, 0.05F, far);
+		GL20.glUniform1f(sightLeast, least / floor);
 		float tall = (float)Math.tan(Math.toRadians((double)fieldOfView) / 2.0D);
 		GL20.glUniform2f(sightView, tall * (float)width / (float)height, tall);
 		cover();
@@ -329,6 +336,7 @@ final class EyeEffects {
 
 		float[] darkest = DARKEST[mc.gameSettings.darkestColour];
 		GL20.glUniform3f(finalBlack, darkest[0] / 255.0F, darkest[1] / 255.0F, darkest[2] / 255.0F);
+		GL20.glUniform1f(finalLeast, Darkness.least(mc.theWorld));
 		if(halo) {
 			GL13.glActiveTexture(GL13.GL_TEXTURE2);
 			GL11.glBindTexture(GL11.GL_TEXTURE_2D, textures[0]);
@@ -505,6 +513,7 @@ final class EyeEffects {
 		sightProgram = program(SIGHT);
 		sightSettings = GL20.glGetUniformLocation(sightProgram, "settings");
 		sightView = GL20.glGetUniformLocation(sightProgram, "view");
+		sightLeast = GL20.glGetUniformLocation(sightProgram, "least");
 		GL20.glUniform1i(GL20.glGetUniformLocation(sightProgram, "depths"), 1);
 		brightProgram = program(BRIGHT);
 		brightGain = GL20.glGetUniformLocation(brightProgram, "gain");
@@ -522,6 +531,7 @@ final class EyeEffects {
 		finalSize = GL20.glGetUniformLocation(finalProgram, "size");
 		finalDay = GL20.glGetUniformLocation(finalProgram, "day");
 		finalBlack = GL20.glGetUniformLocation(finalProgram, "black");
+		finalLeast = GL20.glGetUniformLocation(finalProgram, "least");
 		finalHaze = GL20.glGetUniformLocation(finalProgram, "haze");
 		finalFar = GL20.glGetUniformLocation(finalProgram, "far");
 		finalView = GL20.glGetUniformLocation(finalProgram, "view");

@@ -16,6 +16,7 @@ class GuiMenuBackgroundSlot extends GuiSlot {
 	void scrollTo(int index) {
 		this.func_77208_b(-1000000);
 		this.func_77208_b(Math.max(0, index - 1) * this.slotHeight);
+		this.jump();
 	}
 
 	/** Keeps short search results at the top instead of centering them. */

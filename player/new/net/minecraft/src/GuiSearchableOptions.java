@@ -12,8 +12,6 @@ import org.lwjgl.opengl.GL11;
  * vanilla option screens. If they don't fit, they scroll, gliding from row to row. After Silver Edition's GuiMcplusOptions.
  */
 public abstract class GuiSearchableOptions extends GuiScreen {
-	/** How long the mouse rests on a button before its description appears, in milliseconds. */
-	private static final long DESCRIPTION_DELAY = 400L;
 	protected final GuiScreen parentScreen;
 	/** Null on screens without a search box. */
 	protected GuiTextField searchField;
@@ -27,14 +25,9 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 	/** How far the list has moved up, in GUI pixels, and where it is gliding to. */
 	private float scroll;
 	private float scrollTarget;
-	private long lastGlide;
+	private final ScrollGlide glide = new ScrollGlide();
 	private boolean draggingBar;
-	/** The button the mouse rests on, since when, and where the mouse was. */
-	private int hoveredId = -1;
-	private long hoveredSince;
-	private int lastMouseX = -1;
-	private int lastMouseY = -1;
-	private boolean mouseMoved;
+	private final HoverNote note = new HoverNote();
 
 	protected GuiSearchableOptions(GuiScreen parentScreen) {
 		this.parentScreen = parentScreen;
@@ -42,7 +35,7 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 
 	/** Works out where everything goes, and adds the search box and Done. */
 	protected void startLayout(boolean search) {
-		this.mouseMoved = false;
+		this.note.reset();
 		this.i.clear();
 		int offset = Math.max(0, this.height / 6 - 40);
 		int doneY = Math.min(this.height - 24, offset + 244);
@@ -74,6 +67,7 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 	/** Moves the list there at once. */
 	private void scrollTo(float distance) {
 		this.scroll = this.scrollTarget = this.limitScroll(distance);
+		this.glide.set(this.scroll);
 		this.placeEntries();
 	}
 
@@ -95,15 +89,9 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 
 	/** Brings the list closer to where the mouse wheel sent it, equally fast at any frame rate. */
 	private void glide() {
-		long now = Minecraft.getSystemTime();
-		long passed = Math.min(now - this.lastGlide, 100L);
-		this.lastGlide = now;
-		if(this.scroll != this.scrollTarget) {
-			this.scroll += (this.scrollTarget - this.scroll) * (1.0F - (float)Math.exp((double)(-passed) / 60.0D));
-			if(Math.abs(this.scrollTarget - this.scroll) < 0.25F) {
-				this.scroll = this.scrollTarget;
-			}
-
+		float position = this.glide.follow(this.scrollTarget, this.mc.gameSettings.scrollMenus);
+		if(this.scroll != position) {
+			this.scroll = position;
 			this.placeEntries();
 		}
 
@@ -304,28 +292,11 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 
 	/** Waits until the mouse has rested on a button for a moment, and stays away while typing. */
 	protected void drawDescription(int mouseX, int mouseY) {
-		if(mouseX != this.lastMouseX || mouseY != this.lastMouseY) {
-			this.mouseMoved = this.lastMouseX >= 0;
-			this.lastMouseX = mouseX;
-			this.lastMouseY = mouseY;
-		}
-
-		GuiButton hovered = null;
-		for(Object object : this.i) {
-			GuiButton button = (GuiButton)object;
-			if(button.drawButton && button.func_82252_a()) {
-				hovered = button;
-			}
-		}
-
-		long now = Minecraft.getSystemTime();
-		if(hovered == null || !this.mouseMoved || hovered.id != this.hoveredId) {
-			this.hoveredId = hovered == null || !this.mouseMoved ? -1 : hovered.id;
-			this.hoveredSince = now;
-		} else if(now - this.hoveredSince >= DESCRIPTION_DELAY) {
+		GuiButton hovered = this.note.find(this.i, mouseX, mouseY);
+		if(hovered != null) {
 			List<String> lines = this.describe(hovered);
 			if(!lines.isEmpty()) {
-				this.drawNote(lines, hovered);
+				HoverNote.draw(this, this.fontRenderer, lines, hovered);
 			}
 		}
 
@@ -354,31 +325,5 @@ public abstract class GuiSearchableOptions extends GuiScreen {
 			lines.add((String)part);
 		}
 
-	}
-
-	/** Below the button, or above it if there is no room, so that the button can still be seen. Looks like the vanilla tooltips. */
-	private void drawNote(List<String> lines, GuiButton button) {
-		int width = 0;
-		for(String line : lines) {
-			width = Math.max(width, this.fontRenderer.getStringWidth(line));
-		}
-
-		int height = lines.size() * 10 - 2;
-		int x = Math.max(5, Math.min(button.xPosition + 4, this.width - width - 5));
-		int below = button.yPosition + 26;
-		int above = button.yPosition - 6 - height;
-		int y = below + height + 5 <= this.height || above < 5 ? below : above;
-		y = Math.max(5, Math.min(y, this.height - height - 5));
-		// in front of the items' pictures (GuiSwingSpeeds)
-		GL11.glPushMatrix();
-		GL11.glTranslatef(0.0F, 0.0F, 300.0F);
-		TooltipBox.draw(this, x, y, width, height);
-
-		for(String line : lines) {
-			this.fontRenderer.drawStringWithShadow(line, x, y, -1);
-			y += 10;
-		}
-
-		GL11.glPopMatrix();
 	}
 }

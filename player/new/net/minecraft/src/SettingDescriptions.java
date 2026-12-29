@@ -43,6 +43,14 @@ final class SettingDescriptions {
 		case ZOOM_CAMERA: return new String[]{"How the view follows your mouse while you zoom.", "Smooth", "glides like a film camera", "Normal", "follows at once"};
 		case USE_SERVER_TEXTURES: return new String[]{"Whether servers may offer you their own resource pack.", ON, "you are asked if a server has one", OFF, "you keep your own look"};
 		case ANAGLYPH: return new String[]{"A 3D picture for red and cyan glasses.", ON, "3D, but without eye adaptation, noise and mist", OFF, "the normal picture"};
+		// Environment
+		case BETA_GRASS: return new String[]{"The colour of grass, leaves and vines, in your hand too.", OFF, "the paler colours of 1.6.4, different in each biome", "Beta", "bright, rich greens, a little different in each biome; deserts stay brown", "Alpha", "one bright green everywhere, before there were biome colours"};
+		// Smooth Scrolling
+		case SCROLL_MENUS: return new String[]{"How long lists take to glide when you turn the wheel: settings, worlds, servers, blocks and more. Higher is slower and softer.", OFF, "they jump at once, as in the original", "200 ms", "quick and smooth", "600 ms", "the slowest"};
+		case SCROLL_CREATIVE: return new String[]{"How long the items in the Creative inventory take to glide. Higher is slower and softer.", OFF, "whole rows jump at once, as in the original", "200 ms", "quick and smooth", "600 ms", "the slowest"};
+		case SCROLL_CHAT: return new String[]{"How long the chat takes to glide when you scroll or a new message comes in. Higher is slower and softer.", OFF, "lines jump at once, as in the original", "200 ms", "quick and smooth", "600 ms", "the slowest"};
+		case SCROLL_HOTBAR: return new String[]{"How long the frame takes to slide to another slot. You hold the new item at once either way. Higher is slower and softer.", OFF, "it jumps at once, as in the original", "100 ms", "very quick", "600 ms", "the slowest"};
+		case HOTBAR_WRAP: return new String[]{"How the frame gets from the last slot to the first with the wheel, and back. Needs Hotbar Scroll.", ON, "out at one end and in at the other", OFF, "back across the whole hotbar"};
 		// Swing Speeds
 		case SWING_ALL: return new String[]{"One speed instead of all others. Higher is slower. If quick movement bothers you, try 10 or more.", "Not Set", "every kind has its own speed", "8", "as in Alpha and Beta", OFF, "no swing at all"};
 		case SWING_SWORD: return new String[]{"How your arm swings with a sword. Higher is slower.", "8", "as in Alpha and Beta", "6", "the original 1.6.4", OFF, "no swing at all"};
@@ -63,6 +71,7 @@ final class SettingDescriptions {
 		case EERIE_MIST: return new String[]{"A mist that hangs in dark places.", ON, "drifts through nights and caves", OFF, "clear air"};
 		case NIGHT_BRIGHTNESS: return new String[]{"How light the land is on a night without a moon.", "options.off", "pitch black", "100%", "easy to see"};
 		case CAVE_BRIGHTNESS: return new String[]{"How light caves are without any lamp.", "options.off", "pitch black", "100%", "you can make out the walls"};
+		case BETA_DARKNESS: return new String[]{"Complete darkness as in Alpha and Beta. It adds to the settings around it.", ON, "nearly black, but every block keeps a trace of its own colour", OFF, "only the light the other settings add"};
 		case DARKEST_COLOUR: return new String[]{"What complete darkness looks like.", "Black", "plain black", "Eigengrau", "the dark grey you see with your eyes closed", "End Void", "the dark purple of the End's sky"};
 		case DARK_NOISE: return new String[]{"A fine grain in the dark, as eyes see it.", "options.off", "no grain", "100%", "the strongest grain"};
 		case DARK_NETHER: return new String[]{"Whether Realistic Darkness works in the Nether.", ON, "dark away from lava and fire", OFF, "as light as in the original"};

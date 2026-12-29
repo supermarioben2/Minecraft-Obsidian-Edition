@@ -2,6 +2,27 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.15: Beta Worlds Update (2026-12-28)
+
+Worlds with the land of Beta 1.7.3, large biomes and a choice of structures for every world, old greens for grass and leaves, and smooth scrolling. In the same 25-second flight (average of three runs each, taking turns on the same day), the original 1.6.4 ran at 1289 FPS with a 1% low of 246, v0.0.14 at 5535 with 1636, and this version at 5538 with 1691. An earlier series the same day gave v0.0.14 5594 with 1709 and this version 5361 with 1671, which is within the usual variation.
+
+### Added
+- **Beta 1.7.3 worlds**: a new World Type when creating a world. Hills, cliffs, beaches, caves, ores and trees are those of Beta 1.7.3 for the same seed, and so are the Far Lands. Beta's own biomes are back: Rainforest, Seasonal Forest, Shrubland, Savanna and Ice Desert, while 1.6.4's Ice Plains stand in for its Tundra. About 15% of the land is pieces of 1.6.4's biomes, such as jungles, extreme hills and swamps, with mushroom islands in the sea. Villages, temples, strongholds, mineshafts, ravines and animals are 1.6.4's. Based on Moderner Beta and Silver Edition (see [licences/MODERNER-BETA.md](licences/MODERNER-BETA.md) and [licences/SILVER.md](licences/SILVER.md)). Other world types come out the same as before.
+- **Large Biomes for every kind of land**: a box to tick beside the World Type when creating a world, for Default and Beta 1.7.3 (Superflat has no biomes to widen). In a large Beta world each biome is four times as wide, and so are the pieces of 1.6.4's biomes, while hills, caves, the sea and mushroom islands keep their size. Large Biomes is therefore no longer a World Type of its own; worlds made with it stay as they are.
+- **Generate Structures has three choices**: "Off" makes none at all, "Beta" only dungeons, and "Full" everything. With Off and Beta there are no Nether fortresses and desert wells either. In 1.6.4 "Off" still made dungeons, fortresses and wells, and worlds made with it before go on that way (`StructureSet`).
+- Notes about both when the mouse rests on them, as in Video Settings (`HoverNote`).
+- Which caves a world gets is now chosen in one place (`CaveStyle`), so that other kinds can be added.
+- **Beta Grass Colours** (Video Settings, Environment): the rich greens of old versions for grass, leaves and vines. "Beta" (at first) still differs a little in each biome, "Alpha" is one bright green everywhere, and "Off" is as in 1.6.4. Grass (the sides of the block too), leaves and vines in your hand take the colour of the biome you are in. Based on Silver Edition (see [licences/SILVER.md](licences/SILVER.md)); each biome's colours are worked out once (`BetaColours`).
+- **Smooth scrolling** in lists, settings, the chat, the command suggestions, the Creative inventory and the hotbar, after the Smooth Scrolling mod (see [licences/SMOOTH-SCROLLING.md](licences/SMOOTH-SCROLLING.md)). Each has its own time in Video Settings, Visuals, Smooth Scrolling, where "Off" jumps as in the original. Hotbar Wrap decides whether the frame leaves at one end and comes in at the other. Equally fast at any frame rate (`ScrollGlide`).
+- **Beta Darkness** (Video Settings, Lighting, off at first): complete darkness as in Alpha and Beta, up to Beta 1.7.3. Every block keeps 5% of its own colour, and 10% in the Nether, instead of going fully black. It adds to Darkest Colour, Cave Light, Eye Adaptation, the mist and the noise, and needs Realistic Darkness (`Darkness.least`).
+
+### Changed
+- **Clouds** moved from Visuals to the new page Environment, which is on the first page of Video Settings.
+- The Optimisation page is now spelled **Optimization**. Searching finds it either way.
+
+### Fixed
+- **Eyes of Ender flew to strongholds that don't exist** (MC-131236) in worlds without structures. Now they stay in your hand there (`ChunkProviderGenerate.findClosestStructure`).
+
 ## v0.0.14: Commands and Night Sky Update (2026-12-28)
 
 New commands with suggestions while you type, moderation for worlds you open to others, teleports without flicker, and a sky that keeps its shape. In the same 25-second flight (average of three runs each on the same day), v0.0.13 ran at 5881 FPS with a 1% low of 1939, and this version at 5778 FPS with a 1% low of 1890, which is within the usual variation.

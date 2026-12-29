@@ -3,9 +3,10 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.14, the Commands and Night Sky Update.** There are many new commands, with suggestions while you type. You can keep order in worlds you open to friends, teleporting far away no longer makes the land flicker, and the moon keeps its shape wherever you look.
+**Current version: v0.0.15, the Beta Worlds Update.** You can create worlds with the land of Beta 1.7.3, make biomes larger, and choose which structures it has. Grass and leaves can have their rich old greens again, and lists, menus and the hotbar scroll smoothly.
 
 - [What's different](#whats-different)
+- [Beta worlds and world options](#beta-worlds-and-world-options)
 - [Night and darkness](#night-and-darkness)
 - [Light that's right](#light-thats-right)
 - [Coloured light](#coloured-light)
@@ -30,16 +31,18 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
+- **Beta 1.7.3 worlds:** hills, cliffs and beaches as they were in 2011, with the animals, villages and strongholds of 1.6.4. [More below.](#beta-worlds-and-world-options)
 - **Real darkness:** a cave without a torch is pitch black, and a night is as bright as its moon. [More below.](#night-and-darkness)
 - **A new night sky:** coloured stars, the Milky Way, and a moon that travels around the world. [More below.](#the-night-sky)
 - **Light that's right:** no more dark patches beside lava and lamps, or daylight left behind under a roof. [More below.](#light-thats-right)
 - **Coloured light:** lava glows orange, portals purple and redstone red. [More below.](#coloured-light)
-- **A much faster game:** the land is drawn in a new, modern way, and it still looks like 1.6.4. [More below.](#a-much-faster-game)
+- **A much faster game:** over four times the frame rate of the original 1.6.4 in our test. The land is drawn in a new, modern way, and it still looks like 1.6.4. [More below.](#a-much-faster-game)
 - **A clearer picture:** smooth edges, calm distant land, a gamma slider and a quicker VSync, all optional. [More below.](#a-clearer-picture)
 - **Settings you can search:** find any setting by name, and rest the mouse on it to read what it does. [More below.](#settings-that-explain-themselves)
 - **Enchantments that tell you what they do:** no more looking up what Smite is for. [More below.](#settings-that-explain-themselves)
-- **Looks and animations of Alpha and Beta:** a slower arm swing, a steadier view, flat dropped items and plain item name boxes. [More below.](#old-looks-and-animations)
+- **Looks and animations of Alpha and Beta:** rich green grass, a slower arm swing, a steadier view, flat dropped items and plain item name boxes. [More below.](#old-looks-and-animations)
 - **New commands:** find a village or a biome, summon mobs, fill whole areas, and see suggestions while you type. [More below.](#commands)
+- **Smooth scrolling:** lists, menus, the chat and the hotbar glide instead of jumping. [More below.](#extra-features)
 - **Zoom:** hold **C** to look at something far away. [More below.](#extra-features)
 - **Dynamic lights:** a torch in your hand lights up the cave around you. [More below.](#extra-features)
 - **Your choice of font:** keep the Minecraft font, or use any font on your computer. [More below.](#extra-features)
@@ -47,12 +50,37 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Better riding in multiplayer:** horses, boats and pigs answer at once, even on a server far away. [More below.](#riding-in-multiplayer)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
 - **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second or makes the land flicker. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
-- **Fewer bugs:** 87 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Fewer bugs:** 88 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Numbered worlds:** a second world with the same name is saved in a folder called "New World (1)" instead of "New World-". Worlds you already have keep their folders.
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
+
+## Beta worlds and world options
+
+When you create a world, click **More World Options**. Rest the mouse on an option to read what it does.
+
+**World Type: Beta 1.7.3** makes the land of Beta 1.7.3:
+
+- Hills, cliffs, beaches, caves, ores and trees are like Beta's. An old seed gives you nearly the same land again, and even the Far Lands are back.
+- Beta's own biomes return: Rainforest, Seasonal Forest, Shrubland, Savanna and Ice Desert.
+- About 15% of the land is made of 1.6.4's biomes, such as jungles, swamps and extreme hills. There are also mushroom islands in the sea.
+- Villages, temples, strongholds, mineshafts, ravines and animals are those of 1.6.4, so nothing is missing.
+
+**Large Biomes** is now a box beside the World Type. Tick it to make the biomes of a Default or Beta 1.7.3 world four times as wide.
+
+**Generate Structures** has three choices:
+
+| Choice | What you get |
+| --- | --- |
+| **Full** | Everything, as in 1.6.4. |
+| **Beta** | Only dungeons. |
+| **Off** | Nothing at all. In the original, "Off" still made dungeons, desert wells and Nether fortresses. |
+
+Without Nether fortresses there are no blazes, and without strongholds there's no way to the End, so choose **Full** if you want to finish the game.
+
+The worlds you already have don't change, and new Default worlds still come out the same from their seed.
 
 ## Night and darkness
 
@@ -92,6 +120,7 @@ It's all on by default. You can change it in **Options > Video Settings > Lighti
 | **Night Sky** | The new moon, stars and Milky Way, or the original sky. |
 | **Eye Adaptation** | Whether your eyes get used to the dark. |
 | **Darkest Colour** | What complete darkness looks like: **Black**, **Eigengrau** (the dark grey you see with your eyes closed) or **End Void** (the dark purple of the End's sky). |
+| **Beta Darkness** | Dark places are never fully black and keep a hint of their colour, as in Alpha and Beta. Off by default. |
 | **Dark Noise** | How strong the grain in the dark is, or none at all. |
 | **Eerie Mist**, **Murky Water** | Turn these on or off. |
 | **Starlight**, **Cave Light** | How light moonless nights and caves are at least. Turn these up if it's too dark for you. |
@@ -131,10 +160,11 @@ Coloured light is on by default, and in our tests it made no real difference to 
 
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer (the older ones on earlier days):
+We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.14 and v0.0.15 were measured on the same day, and the others on earlier days:
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
+| **Original Minecraft 1.6.4** | **1289** | **246** |
 | v0.0.7 | 1505 | 290 |
 | v0.0.8 | 3545 | 1260 |
 | v0.0.9 | 3840 | 1428 |
@@ -142,9 +172,12 @@ We flew the same 25-second route over new land three times with each version, on
 | v0.0.11 | 5901 | 1884 |
 | v0.0.12 | 5859 | 1935 |
 | v0.0.13 | 5824 | 2032 |
-| **v0.0.14** | **5778** | **1890** |
+| v0.0.14 | 5535 | 1636 |
+| **v0.0.15** | **5538** | **1691** |
 
-That is with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. v0.0.14 is about as fast as v0.0.13: measured again on the same day, that one reached 5881 and 1939. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Your own numbers will depend on your computer and settings.
+**That makes v0.0.15 about 4.3 times as fast as the original game on average, and almost 7 times as fast in the slowest moments.**
+
+Our numbers are with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.15 are about equally fast. Your own numbers will depend on your computer and settings.
 
 Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. Since v0.0.10, the game also no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
 
@@ -159,7 +192,7 @@ New in v0.0.11:
 - **No more freezes from running water:** water pouring into a big cave could stop the game for up to half a second.
 - **Less wasted memory:** while flying, the game makes about 70% less throwaway memory, so it has less to clean up.
 
-You can change all of it in **Options > Video Settings > Optimisation**:
+You can change all of it in **Options > Video Settings > Optimization**:
 
 | Setting | What it does |
 | --- | --- |
@@ -193,7 +226,7 @@ On our computer, at 2560x1440, FXAA, SMAA and Gamma each cost about a tenth of a
 
 ## Settings that explain themselves
 
-**Video Settings** is sorted into three pages, **Visuals**, **Lighting** and **Optimisation**, so nearly everything is one or two clicks away. If you're updating, your settings are kept.
+**Video Settings** is sorted into pages, such as **Visuals**, **Lighting**, **Environment** and **Optimization**, so nearly everything is one or two clicks away. If you're updating, your settings are kept.
 
 - **Search:** type in the box at the top to find any setting, and change it right there. Other common names work too, such as "fps limit" or "gamma".
 - **Descriptions:** rest the mouse on a setting to read what it changes and what each choice means. If a setting is greyed out, it tells you what it needs.
@@ -218,10 +251,17 @@ They're in **Options > Video Settings > Visuals**:
 | **Tool Breaking** | Whether a tool breaks with a sound and splinters. On by default. |
 | **Show Version** | Shows the version in the top left corner, as in Alpha and Beta. Off by default. |
 
+**Beta Grass Colours** is on the **Environment** page. It gives grass, leaves and vines the rich greens of old versions:
+
+- **Beta** (the default) still differs a little in each biome.
+- **Alpha** is one bright green everywhere.
+- **Off** has the colours of 1.6.4.
+
 ## Extra features
 
 - **Zoom** (settings on the **Visuals** page): hold **C** to zoom in, and turn the mouse wheel to zoom further. Your hand and the crosshair are hidden while you zoom. You can choose another key in **Controls**.
 - **Dynamic Lights** (on the **Lighting** page): torches, glowstone and lava buckets light up what's around them while you hold them or when they lie on the ground. So do burning mobs, lit TNT and creepers about to explode, and Blazes glow faintly. A light you carry is a little weaker than one you place. It's only for show: monsters still appear as if the light weren't there. It's on by default in new installations, and needs the Celeritas renderer. If you're updating, your own setting is kept.
+- **Smooth Scrolling** (on the **Visuals** page): settings, lists, the chat, the Creative inventory and the hotbar glide when you turn the mouse wheel. You can choose how long each takes, or turn it off.
 - **Font** (in **Video Settings**): use any font installed on your computer for the game's text, and adjust its size, spacing, shadow and smoothing. The Minecraft font is the default, and it looks exactly as it always has.
 
 ## Commands
@@ -351,6 +391,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | Nether portals light even if there's extra obsidian next to the frame. | MC-10077 |
 | After you go through a portal, other players see you where you really are. Before, you could appear about 50 blocks away. | MC-29424 |
 | Players who teleport are visible to others straight away. Before, they could stay invisible until they walked a few blocks. | No report |
+| Eyes of Ender stay in your hand in a world without strongholds, instead of leading you to one that isn't there. | MC-131236 |
 | Riding a minecart round a corner, your view turns with the cart again. | MC-201 |
 | Horses no longer lag behind and jump back when you ride them on a server. The server needs Obsidian Edition too. | MC-14946 |
 | Minecart sounds no longer stutter, or start slow and low. | No report |
@@ -505,7 +546,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.14" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.15" in the bottom left of the main menu.
 
 ## Updating
 
@@ -547,7 +588,8 @@ Obsidian Edition builds on the work of others. Please give their projects a visi
 These projects keep old Minecraft versions alive and running well:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours and the ores, plants and mixed biomes of our Beta worlds. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Moderner Beta](https://codeberg.org/Nostalgica-Reverie/moderner-beta)** by BlueStaggo and B3spectacled. The hills, climate and caves of our [Beta worlds](#beta-worlds-and-world-options) follow this mod, which brings back the land of old versions. We wrote our own code to make the same land. It's under the MIT licence.
 - **[VintageFix](https://github.com/embeddedt/VintageFix)** by embeddedt, who also made Celeritas. This performance mod for Minecraft 1.12.2 showed us how to fix the black TNT, minecarts and wet wolves, the shading around arrows and the dragon, and the chat freeze. Studying it also led us to the memory savings. It's under the LGPL-3.0.
 - **[ArchaicFix](https://github.com/embeddedt/ArchaicFix)** by embeddedt. This mod with fixes for Minecraft 1.7.10 brought us the new light engine, the numbered world names and the search for leftover worlds in memory. It's under the LGPL-3.0.
 - **[Phosphor](https://www.curseforge.com/minecraft/mc-mods/phosphor-forge)** by JellySquid, who also made Sodium. ArchaicFix's light engine, and so [ours](#light-thats-right), is based on this mod.
@@ -555,6 +597,7 @@ These projects keep old Minecraft versions alive and running well:
 Old looks, commands and clearer menus:
 
 - **[OSECA](https://github.com/Adrenix/OSECA)** (Old Sound, Eye Candy & Animations) by Adrenix. Our [old looks and animations](#old-looks-and-animations) are based on this mod, which brings the feel of Alpha and Beta to newer versions. It's under the Minecraft Mod Public License, so this part must always stay free of charge.
+- **[Smooth Scrolling](https://github.com/Leclowndu93150/Smooth-Scrolling)** by Leclowndu93150. What glides and how it feels, down to the hotbar frame that leaves at one end and comes in at the other, follows this mod. We wrote our own code.
 - **[BiomeSpy](https://github.com/MoePus/BiomeSpy)** by MoePus. Its idea of looking at a coarse map first makes `/locatebiome` so quick. We wrote our own code.
 - **[Controlling](https://github.com/jaredlll08/Controlling)** by Jared. The search in Controls comes from this mod.
 - **[Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions)** by Darkhax. The idea of explaining enchantments right on the item is from this mod. We wrote our own texts.
@@ -569,7 +612,7 @@ The moon that keeps its shape follows an idea from **[Distortion-Free Wide-Angle
 
 Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
 
-The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md), [Night sky, darkness and eyes](docs/licences/NIGHT.md), [Changes based on VintageFix](docs/licences/VINTAGEFIX.md), [Changes based on ArchaicFix and Phosphor](docs/licences/ARCHAICFIX.md), [Old looks and animations](docs/licences/OSECA.md) and [Settings menus](docs/licences/MENUS.md).
+The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md), [Night sky, darkness and eyes](docs/licences/NIGHT.md), [Changes based on VintageFix](docs/licences/VINTAGEFIX.md), [Changes based on ArchaicFix and Phosphor](docs/licences/ARCHAICFIX.md), [Beta 1.7.3 worlds](docs/licences/MODERNER-BETA.md), [Old looks and animations](docs/licences/OSECA.md), [Smooth scrolling](docs/licences/SMOOTH-SCROLLING.md) and [Settings menus](docs/licences/MENUS.md).
 
 ## AI-generated content
 

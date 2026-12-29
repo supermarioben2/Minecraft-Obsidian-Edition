@@ -65,6 +65,9 @@ such an address can't be banned.
 ## How fast
 Measured on the development computer:
 
+- `/locatebiome` in Beta 1.7.3 worlds asks the climate for one place in 8 blocks, then closer by. At most 45 ms, or 365 ms with
+  large biomes, spread over ticks.
+  Slivers of a biome narrower than that can be missed. Beta's own biomes are only found in these worlds.
 - `/locatebiome`: about 2 ms on average, 20 ms with Large Biomes. Testing point by point took 373 ms and missed 4 of 63. It rules
   places out on the coarse map that 1.6.4 makes its biomes from, an idea from [BiomeSpy](https://github.com/MoePus/BiomeSpy)
   by MoePus (none of its code is used). Long searches go on in later ticks, so the world never stands still.

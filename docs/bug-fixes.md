@@ -4,6 +4,14 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.15
+
+Tested in every world type with every choice of structures.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-131236 | `ChunkProviderGenerate.findClosestStructure` gave the place of a stronghold even in worlds made without structures, so Eyes of Ender flew to nothing and were used up | It asks `mapFeaturesEnabled` first, and the eye stays in the hand | Not checked |
+
 ## v0.0.14
 
 Each fix was tested against the build before it.

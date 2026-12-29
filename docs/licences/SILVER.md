@@ -31,6 +31,14 @@ step sound for each landing, and the hand that stays still in Creative. These we
 are called and do; they were written anew here, and the searches work in another way. `/setblock`, `/fill`, `/clone` and
 `/setworldspawn` are this project's own.
 
+**Beta Grass Colours** (`BetaColours`), after `McplusBetaColour` of Silver Edition 1.12: how a biome's green is chosen, its two
+presets, and the colour of grass, leaves and vines in the hand. Here each biome's colours are worked out once and kept.
+
+**Beta 1.7.3 worlds** (`ChunkProviderBeta`, `BetaPatches`), after `McplusBetaChunkProvider` and `McplusMushroomIsles`: Beta's
+order of ores, trees and plants with 1.6.4's structures and animals, veins of clay, mushroom islands raised from the sea, and
+the idea of its "Modern Beta" worlds to mix the biomes of both versions. The land itself follows Moderner Beta (see
+[MODERNER-BETA.md](MODERNER-BETA.md)).
+
 Silver Edition is under the MIT licence:
 
 MIT License

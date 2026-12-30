@@ -44,6 +44,16 @@ final class SettingDescriptions {
 		case USE_SERVER_TEXTURES: return new String[]{"Whether servers may offer you their own resource pack.", ON, "you are asked if a server has one", OFF, "you keep your own look"};
 		case ANAGLYPH: return new String[]{"A 3D picture for red and cyan glasses.", ON, "3D, but without eye adaptation, noise and mist", OFF, "the normal picture"};
 		// Environment
+		case CLOUD_HEIGHT: return new String[]{"How high the clouds are, in blocks. The sea is at 63.", "64", "right above the sea", "128", "the original height", "320", "high above the highest mountains"};
+		case SNOW_COVERS: return new String[]{"Snow also lies on grass, flowers, fences, walls, gates, slabs and stairs. In a friend's world their snow settings count.", ON, "snow lies on them, as far as it has fallen", OFF, "only full blocks and leaves carry snow; the rest waits until this is on again"};
+		case SNOW_UNDER_TREES: return new String[]{"Where snow gets to below trees, in new land and while it snows.", OFF, "nowhere, as in the original", "Ground", "on the ground under them", "All", "on the lower leaves as well"};
+		case SNOW_PILING: return new String[]{"When snow that falls makes the snow on the ground deeper.", OFF, "never, as in the original", "Storms", "in thunderstorms", "Always", "whenever it snows"};
+		case SNOW_DEPTH: return new String[]{"How deep falling snow can get. You can still pile up more by hand.", "1 Layer", "thin, as in the original", "6 Layers", "normal", "8 Layers", "a full block"};
+		case SNOW_MELTING: return new String[]{"What makes snow melt, one layer at a time.", "Never", "nothing", "By Light", "torches and other lights, as in the original", "Slowly", "also deep snow under the open sky, down to one layer", "Warm Biomes", "also all snow and ice where it is too warm for snow"};
+		case SNOW_FALLS: return new String[]{"Whether snow falls down when the block under it goes.", ON, "falls like sand, piles up on other snow and freezes water", OFF, "breaks, as in the original"};
+		case SOFT_SNOW: return new String[]{"How deep snow feels under your feet.", ON, "you sink in, walk slower and climb out easily, and falls hurt less", OFF, "nearly as firm as other blocks, as in the original"};
+		case HANDY_SNOW: return new String[]{"Easier ways to use snow.", ON, "plants, fences and other blocks go straight into it; use a shovel, or sneak with an empty hand, to take a snowball", OFF, "as in the original"};
+		case LEAF_SNOWFLAKES: return new String[]{"Snowflakes that now and then drift down from snowy leaves near you.", ON, "a few snowflakes", OFF, "none"};
 		case BETA_GRASS: return new String[]{"The colour of grass, leaves and vines, in your hand too.", OFF, "the paler colours of 1.6.4, different in each biome", "Beta", "bright, rich greens, a little different in each biome; deserts stay brown", "Alpha", "one bright green everywhere, before there were biome colours"};
 		// Smooth Scrolling
 		case SCROLL_MENUS: return new String[]{"How long lists take to glide when you turn the wheel: settings, worlds, servers, blocks and more. Higher is slower and softer.", OFF, "they jump at once, as in the original", "200 ms", "quick and smooth", "600 ms", "the slowest"};

@@ -168,6 +168,7 @@ final class CeleritasMeshTask extends ChunkBuilderTask<ChunkBuildOutput> {
 		Tessellator var10 = var8.tessellator;
 		var10.startDrawingQuads();
 		var6.renderBlockByRenderType(var1, var2, var3, var4);
+		var6.renderSnowOn(var1, var2, var3, var4);
 		// a glowing block's own faces keep their colours, except where it is mostly stone (ColouredLight)
 		boolean var12 = Block.lightValue[var1.blockID] != 0 && !(ColouredLight.isOn() && ColouredLight.isLitLikeStone(var1.blockID));
 		boolean var11 = Minecraft.isAmbientOcclusionEnabled() && !var12;

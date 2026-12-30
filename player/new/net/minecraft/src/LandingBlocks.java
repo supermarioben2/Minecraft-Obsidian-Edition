@@ -29,7 +29,7 @@ final class LandingBlocks {
 		int var2 = MathHelper.floor_double(var0.posX);
 		int var3 = MathHelper.floor_double(var0.posY);
 		int var4 = MathHelper.floor_double(var0.posZ);
-		if(var1.getBlockId(var2, var3, var4) != var0.blockID) {
+		if(var1.getBlockId(var2, var3, var4) != var0.blockID && (var0.blockID != Block.snow.blockID || var1.getSnowOn(var2, var3, var4) == 0)) {
 			waitFor.remove(var0);
 			return false;
 		}

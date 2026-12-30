@@ -23,6 +23,8 @@ final class CeleritasSection {
 	private NibbleArray metadata;
 	private NibbleArray blockLight;
 	private NibbleArray skyLight;
+	/** Obsidian Edition: the snow on blocks (SnowCover), or null. */
+	private NibbleArray snow;
 	/** The section's coloured light (ColouredLight.sectionLevels), or null. */
 	short[] colouredLight;
 	private final int[] heightMap = new int[256];
@@ -67,6 +69,7 @@ final class CeleritasSection {
 		this.metadata = copyOf(var2.getMetadataArray());
 		this.blockLight = copyOf(var2.getBlocklightArray());
 		this.skyLight = copyOf(var2.getSkylightArray());
+		this.snow = var1.worldObj.snowRules.covers ? copyOf(var2.snow) : null;
 		for(int var6 = 0; var6 < 4096; ++var6) {
 			int var10 = var3[var6] & 255;
 			if(var4 != null) {
@@ -99,11 +102,11 @@ final class CeleritasSection {
 	}
 
 	private static int nibble(NibbleArray var0, int var1) {
-		return var0.data[var1 >> 1] >> ((var1 & 1) << 2) & 15;
+		return var0.getData()[var1 >> 1] >> ((var1 & 1) << 2) & 15;
 	}
 
 	private static NibbleArray copyOf(NibbleArray var0) {
-		return var0 == null ? null : new NibbleArray((byte[])var0.data.clone(), 4);
+		return var0 == null ? null : var0.copy();
 	}
 
 	/** True when this section has blocks stored (Celeritas skips building sections without). */
@@ -114,7 +117,7 @@ final class CeleritasSection {
 	/** The game's own block light and the coloured light of a block, for ColouredLight.vertexLight: colours | block << 12. */
 	int getLightAndColour(int var1) {
 		int var2 = this.colouredLight == null ? 0 : this.colouredLight[var1];
-		return this.blockLight == null ? var2 : var2 | (this.blockLight.data[var1 >> 1] >> ((var1 & 1) << 2) & 15) << 12;
+		return this.blockLight == null ? var2 : var2 | (this.blockLight.getData()[var1 >> 1] >> ((var1 & 1) << 2) & 15) << 12;
 	}
 
 	int getBlockId(int var1, int var2, int var3) {
@@ -128,6 +131,10 @@ final class CeleritasSection {
 
 	int getBlockMetadata(int var1, int var2, int var3) {
 		return this.metadata == null ? 0 : nibble(this.metadata, var2 << 8 | var3 << 4 | var1);
+	}
+
+	int getSnowOn(int var1, int var2, int var3) {
+		return this.snow == null ? 0 : nibble(this.snow, var2 << 8 | var3 << 4 | var1);
 	}
 
 	TileEntity getBlockTileEntity(int var1, int var2, int var3) {

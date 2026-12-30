@@ -57,6 +57,9 @@ final class LightEngine {
 	private final Positions[] waiting = new Positions[]{new Positions(), new Positions()};
 	/** Blocks whose light the original game's way may have left wrong while land was made, block light with the top bit set. */
 	private final Positions newLand = new Positions();
+	/** Blocks last put into newLand. Most are noted many times over, and the list was mostly sorted to find that out. */
+	private static final int RECENT = 1 << 15;
+	private long[] recent;
 	/** For each light level: blocks set to 0 that had it, and blocks that have it now and pass it on. */
 	private final Positions[] darker = new Positions[16];
 	private final Positions[] brighter = new Positions[16];
@@ -68,7 +71,6 @@ final class LightEngine {
 
 	LightEngine(World var1) {
 		this.world = var1;
-
 		for(int var2 = 0; var2 < 16; ++var2) {
 			this.darker[var2] = new Positions();
 			this.brighter[var2] = new Positions();
@@ -98,7 +100,18 @@ final class LightEngine {
 	/** Notes that the light of this block, in new land, has to be checked when the light there is finished. */
 	void checkLater(EnumSkyBlock var1, int var2, int var3, int var4) {
 		if(var3 >= 0 && var3 < 256) {
-			this.newLand.add((long)(var2 + 30000000) << 34 | (long)(var4 + 30000000) << 8 | (long)var3 | (var1 == EnumSkyBlock.Sky ? 0L : Long.MIN_VALUE));
+			long var5 = (long)(var2 + 30000000) << 34 | (long)(var4 + 30000000) << 8 | (long)var3 | (var1 == EnumSkyBlock.Sky ? 0L : Long.MIN_VALUE);
+			int var7 = (var2 & 31 | (var4 & 31) << 5 | (var3 & 15) << 10 | (var1 == EnumSkyBlock.Sky ? 0 : 1 << 14)) & RECENT - 1;
+			if(this.recent == null) {
+				// only here, as the player's game makes no land
+				this.recent = new long[RECENT];
+				Arrays.fill(this.recent, -1L);
+			}
+
+			if(this.recent[var7] != var5) {
+				this.recent[var7] = var5;
+				this.newLand.add(var5);
+			}
 		}
 	}
 
@@ -124,6 +137,7 @@ final class LightEngine {
 			}
 
 			this.newLand.clear();
+			Arrays.fill(this.recent, -1L);
 			this.settle();
 		}
 	}
@@ -419,8 +433,10 @@ final class LightEngine {
 		}
 	}
 
-	/** This chunk was just loaded: checks the light along its sides where it changed while one of the two was missing. */
-	void checkEdges(Chunk var1) {
+	/** This chunk was just loaded: checks the light along its sides where it changed while one of the two was missing. False if nowhere. */
+	boolean checkEdges(Chunk var1) {
+		boolean var7 = false;
+
 		for(int var2 = 0; var2 < 4; ++var2) {
 			int var3 = SIDE_X[var2 + 2];
 			int var4 = SIDE_Z[var2 + 2];
@@ -429,6 +445,7 @@ final class LightEngine {
 				// Facing.oppositeSide of 2..5 is 3, 2, 5, 4
 				int var6 = (var1.lightEdges == null ? 0 : var1.lightEdges[var2]) | (var5.lightEdges == null ? 0 : var5.lightEdges[var2 ^ 1]);
 				if(var6 != 0) {
+					var7 = true;
 					this.checkEdge(var1, var3, var4, var6);
 					this.checkEdge(var5, -var3, -var4, var6);
 					if(var1.lightEdges != null) {
@@ -444,6 +461,55 @@ final class LightEngine {
 			}
 		}
 
+		return var7;
+	}
+
+	/**
+	 * The player's game: these sections of this chunk have just arrived. Their light is right, but that of the chunks next to it
+	 * may not be: it was worked out here while this one was missing, or changed on the server because of blocks in this one.
+	 * Checks the blocks right next to it whose light doesn't fit that of the blocks around them.
+	 */
+	void checkSides(Chunk var1, int var2) {
+		boolean var3 = !this.world.provider.hasNoSky;
+
+		for(int var4 = 2; var4 < 6; ++var4) {
+			Chunk var5 = this.world.chunkProvider.provideChunk(var1.xPosition + SIDE_X[var4], var1.zPosition + SIDE_Z[var4]);
+			if(!var5.isEmpty()) {
+				for(int var6 = 0; var6 < 16; ++var6) {
+					if((var2 >> var6 & 1) != 0 && (var1.getBlockStorageArray()[var6] != null || var5.getBlockStorageArray()[var6] != null)) {
+						for(int var7 = 0; var7 < 256; ++var7) {
+							int var8 = SIDE_X[var4] == 0 ? var7 & 15 : (SIDE_X[var4] > 0 ? 0 : 15);
+							int var9 = SIDE_Z[var4] == 0 ? var7 & 15 : (SIDE_Z[var4] > 0 ? 0 : 15);
+							long var10 = (long)((var5.xPosition << 4) + var8 + 30000000) << 34 | (long)((var5.zPosition << 4) + var9 + 30000000) << 8 | (long)((var6 << 4) + (var7 >> 4));
+							long var12 = var10 + SIDE[var4 ^ 1];
+							if(!this.fits(var5, var10, var1, var12, false)) {
+								this.waiting[BLOCK].add(var10);
+							}
+
+							if(var3 && !this.fits(var5, var10, var1, var12, true)) {
+								this.waiting[SKY].add(var10);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// A chunk that is unloaded must not be kept here
+		Arrays.fill(this.chunks, null);
+	}
+
+	/** Whether the first block's light is right, going by the second, which is next to it in another chunk, and by the others around it. */
+	private boolean fits(Chunk var1, long var2, Chunk var4, long var5, boolean var7) {
+		int var8 = lightAt(var1, var2, var7);
+		int var9 = lightAt(var4, var5, var7);
+		// Most blocks: all dark, or both under the open sky
+		if(var8 == 0 && var9 < 2 || var7 && var8 == 15 && ((int)var2 & 255) >= var1.heightMap[z(var2) << 4 | x(var2)]) {
+			return true;
+		}
+
+		int var10 = blockAt(var1, var2);
+		return this.lightFor(var1, var2, var7, sourceAt(var1, var2, var10, var7), opacity(var10)) == var8;
 	}
 
 	private void checkEdge(Chunk var1, int var2, int var3, int var4) {
@@ -453,6 +519,28 @@ final class LightEngine {
 					int var7 = var2 == 0 ? var6 & 15 : (var2 > 0 ? 15 : 0);
 					int var8 = var3 == 0 ? var6 & 15 : (var3 > 0 ? 15 : 0);
 					this.check(var5 < 16 ? EnumSkyBlock.Sky : EnumSkyBlock.Block, (var1.xPosition << 4) + var7, ((var5 & 15) << 4) + (var6 >> 4), (var1.zPosition << 4) + var8);
+				}
+			}
+		}
+
+	}
+
+	/**
+	 * Checks every block of this chunk under the open sky that is dark. When something is put into a layer of nothing but air
+	 * below a roof while land is made, such as under a monolith of Alpha, that layer begins without any light, and only the
+	 * edges of the roof are looked at later.
+	 */
+	void checkUnlitSky(Chunk var1) {
+		ExtendedBlockStorage[] var2 = var1.getBlockStorageArray();
+
+		for(int var3 = 0; var3 < var2.length; ++var3) {
+			if(var2[var3] != null) {
+				for(int var4 = 0; var4 < 256; ++var4) {
+					for(int var5 = Math.max(0, var1.heightMap[var4] - (var3 << 4)); var5 < 16; ++var5) {
+						if(var2[var3].getExtSkylightValue(var4 & 15, var5, var4 >> 4) != 15) {
+							this.check(EnumSkyBlock.Sky, (var1.xPosition << 4) + (var4 & 15), (var3 << 4) + var5, (var1.zPosition << 4) + (var4 >> 4));
+						}
+					}
 				}
 			}
 		}

@@ -17,7 +17,7 @@ public class MapGenBetaCaves extends MapGenBase {
 	private static final Tunnel[] NONE = new Tunnel[0];
 	/** For 32 by 32 chunks. */
 	private final Start[] starts = new Start[1024];
-	private final Random way = new Random();
+	private final Random way = new FastRandom();
 	private long seed;
 	private long seedX;
 	private long seedZ;
@@ -123,7 +123,7 @@ public class MapGenBetaCaves extends MapGenBase {
 	}
 
 	private void follow(List tunnels, double x, double y, double z, float wide, float turn, float slope, int step, int steps, double flatness) {
-		Random random = step > 0 ? new Random() : this.way;
+		Random random = step > 0 ? new FastRandom() : this.way;
 		random.setSeed(this.b.nextLong());
 		int most = this.range * 16 - 16;
 		if(steps <= 0) {

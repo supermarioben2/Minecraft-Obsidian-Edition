@@ -1,5 +1,5 @@
 {
- "version": "v0.0.15",
+ "version": "v0.0.16",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -367,7 +367,7 @@
   },
   "net/minecraft/src/AnvilChunkLoader.java": {
    "before": "e202d5f9ab4db9c9ef6f13346cd3697fd9b2ec04371be4b46e71b6f1ebca368a",
-   "after": "9ad427e9f2cb939ad565d3d808458e4f7c755629eee878d0be1ffa8dcca1d228",
+   "after": "032c4d1d75e61684f1e3fb359a589e2b8416522061f93de3d31003758dd99669",
    "edits": [
     {
      "line": 19,
@@ -461,13 +461,83 @@
        4423,
        "file"
       ],
-      "LightEngine\", var1.skyLightFinished);\n\t\tif(var1.lightEdges != null) {\n\t\t\t",
+      "LightEngine\", var1.skyLightFinished);\n\t\tif(var1.snowWaits) {\n\t\t\t",
+      [
+       4406,
+       4423,
+       "file"
+      ],
+      "ObsidianSnowWaits\", true);\n\t\t}\n\n\t\tif(var1.lightEdges != null) {\n\t\t\t",
       [
        4357,
        4375,
        "file"
       ],
       "LightEdges\", var1.lightEdges);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 166,
+     "count": 1,
+     "check": "7a105c91adcbb7d5",
+     "write": [
+      [
+       0,
+       56
+      ],
+      "getData());"
+     ]
+    },
+    {
+     "line": 169,
+     "count": 2,
+     "check": "4bd448615debafde",
+     "write": [
+      [
+       0,
+       56
+      ],
+      "getData()",
+      [
+       60,
+       127
+      ],
+      "getData());"
+     ]
+    },
+    {
+     "line": 172,
+     "count": 1,
+     "check": "f1ad00ac5fc34640",
+     "write": [
+      [
+       0,
+       61
+      ],
+      "getData());"
+     ]
+    },
+    {
+     "line": 174,
+     "count": 1,
+     "check": "03b708c686ca1c0e",
+     "write": [
+      [
+       0,
+       72
+      ],
+      "getData()",
+      [
+       76,
+       86
+      ],
+      "\n\t\t\t\t}\n\n\t\t\t\tif(var10.snow != null) {\n\t\t\t\t\t// Obsidian Edition: snow on blocks (SnowCover). A copy, as chunks are written while the world goes on\n\t\t\t\t\t",
+      [
+       4974,
+       4994,
+       "file"
+      ],
+      "ObsidianSnow\", (byte[])var10.snow.getData().clone());"
      ]
     },
     {
@@ -493,7 +563,13 @@
        7516,
        "file"
       ],
-      ") {\n\t\t\tvar5.skyLightFinished = false;\n\t\t\tvar5.lightFromBefore = true;\n\t\t}\n\n\t\tint[] lightEdges ",
+      ") {\n\t\t\tvar5.skyLightFinished = false;\n\t\t\tvar5.lightFromBefore = true;\n\t\t}\n\n\t\tvar5.snowWaits ",
+      [
+       7252,
+       7271,
+       "file"
+      ],
+      "ObsidianSnowWaits\");\n\t\tint[] lightEdges ",
       [
        7193,
        7213,
@@ -501,12 +577,85 @@
       ],
       "LightEdges\");\n\t\tif(lightEdges.length == 4) {\n\t\t\tvar5.lightEdges = lightEdges;\n\t\t}\n"
      ]
+    },
+    {
+     "line": 256,
+     "count": 2,
+     "check": "a23f7b4173a9f376",
+     "write": [
+      [
+       0,
+       76
+      ],
+      ").share(",
+      [
+       76,
+       160
+      ],
+      ".share());"
+     ]
+    },
+    {
+     "line": 259,
+     "count": 1,
+     "check": "92ca37e81fabf3ef",
+     "write": [
+      [
+       0,
+       77
+      ],
+      ".share());"
+     ]
+    },
+    {
+     "line": 263,
+     "count": 0,
+     "check": "803078b45ff4137d",
+     "write": [
+      "\t\t\t",
+      [
+       7809,
+       7826,
+       "file"
+      ],
+      "ObsidianSnow\")) {\n\t\t\t\tvar13.snow = ",
+      [
+       7862,
+       7898,
+       "file"
+      ],
+      "ObsidianSnow\"), 4);\n\t\t\t\tvar13.checkSnow();\n\t\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BiomeCacheBlock.java": {
+   "before": "5e1ba151ead9ec648b65e81f5e90ff7523ffd1a87abecc2ad92a94dade294410",
+   "after": "4830dc0f7552c943641d8094ea5afca2d2970b1e5de25d14c8493732a3548080",
+   "edits": [
+    {
+     "line": 3,
+     "count": 2,
+     "check": "438882f54c0ac9dc"
+    },
+    {
+     "line": 13,
+     "count": 2,
+     "check": "1d09b61c8c44a621"
+    },
+    {
+     "line": 18,
+     "count": 2,
+     "check": "78399f3f4e2158ff",
+     "write": [
+      "\t\t// Obsidian Edition: the original also worked out the temperature and rainfall here, each as much work again, and never used them"
+     ]
     }
    ]
   },
   "net/minecraft/src/BiomeGenBase.java": {
    "before": "b1cee52551a4540d04a7c5c83d8bbb1de73606938935adebeee3b9b52f0dda86",
-   "after": "07191200a0ab05eb1ba2ac13b25cd0663ae15857ed4e55f6264d8f618bc8cee5",
+   "after": "9e0bf8297f5c38fd02adc08375f1f65a545c7eb153fd4c1a564cc4d59a317b1f",
    "edits": [
     {
      "line": 32,
@@ -600,9 +749,46 @@
       "Desert",
       [
        2371,
-       2425,
+       2427,
        "file"
-      ]
+      ],
+      "/** Obsidian Edition: Alpha had one biome for all of its land, and some worlds where it was winter; only in Alpha 1.1.2 worlds. */\n\t",
+      [
+       237,
+       270,
+       "file"
+      ],
+      "alpha = BiomeGenBeta.alpha(105",
+      [
+       432,
+       466,
+       "file"
+      ],
+      "Alpha",
+      [
+       472,
+       500,
+       "file"
+      ],
+      "6F, 0.6F",
+      [
+       364,
+       401,
+       "file"
+      ],
+      "alphaWinter = BiomeGenBeta.alpha(106",
+      [
+       2326,
+       2361,
+       "file"
+      ],
+      "Alpha Winter",
+      [
+       2371,
+       2421,
+       "file"
+      ],
+      "6F);"
      ]
     }
    ]
@@ -1227,6 +1413,32 @@
     }
    ]
   },
+  "net/minecraft/src/BlockFlower.java": {
+   "before": "60fa704300579435bc0a125011ee8bbf2ea94bb5d9397f5d4d4e7e6e9b893e55",
+   "after": "264a5233ce655ad137e8e228f3c76421dfaeed10887886f3a1f01fc7ea7bdee8",
+   "edits": [
+    {
+     "line": 46,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: walking through the snow around it. */\n\tpublic void onEntityCollidedWithBlock",
+      [
+       854,
+       897,
+       "file"
+      ],
+      "Entity var5) {\n\t\tSnowCover.slow",
+      [
+       938,
+       971,
+       "file"
+      ],
+      "}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/BlockFlowing.java": {
    "before": "e566b1a8678aec556e88f4e4666f39b0819dbd36adb1bc799ff49300f4fd6110",
    "after": "5462f063a0867d576c3b30db9edbb3e1de9544bff1d244519cc5218619c0e700",
@@ -1412,8 +1624,29 @@
   },
   "net/minecraft/src/BlockGrass.java": {
    "before": "831078fe22e38c9b5362eca47e6f96d69f3cde909e0c88cc3a09c8734386f21e",
-   "after": "d66af6b288ffd268376aa73924e4a5e3efc96c05a589c33be2f41323674bfeca",
+   "after": "d59fc6daf9a4170ca87196b3e7f824858309179a72f587ffbe1c4cdebd7d00c1",
    "edits": [
+    {
+     "line": 26,
+     "count": 1,
+     "check": "515924e7d019dda4",
+     "write": [
+      [
+       0,
+       64
+      ],
+      "&& !SnowCover.isSnowy(var1, ",
+      [
+       2087,
+       2109,
+       "file"
+      ],
+      [
+       64,
+       101
+      ]
+     ]
+    },
     {
      "line": 54,
      "count": 1,
@@ -1429,6 +1662,36 @@
        67
       ],
       ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockIce.java": {
+   "before": "584f943c393b4bb85e5044b6f88b5027856a698c31438e6b83c64ad24aa1f9d7",
+   "after": "efbe1601d0650a9d54722f00bfbbc069f69806a2ecf1cd00dd03dd0a6158271e",
+   "edits": [
+    {
+     "line": 61,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: melts where it is warm, if the world's snow does (SnowCover.thaw). */\n\tvoid melt",
+      [
+       1411,
+       1452,
+       "file"
+      ],
+      ") {\n\t\tif(!",
+      [
+       929,
+       961,
+       "file"
+      ],
+      [
+       1770,
+       1837,
+       "file"
+      ]
      ]
     }
    ]
@@ -1584,6 +1847,33 @@
        14
       ],
       "LeafSupport.REACH; // vanilla 4; every leaf this log may have held up has to check again"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/BlockMycelium.java": {
+   "before": "fbf415dfc9afc344f918a23740dc2db8de801202d52075b57ce7c45d19ca40b9",
+   "after": "e13d37464d7f50f02036cc951859eb39b839799b6b4a76094f28a73467876851",
+   "edits": [
+    {
+     "line": 25,
+     "count": 1,
+     "check": "c46f7267ed009d41",
+     "write": [
+      [
+       0,
+       64
+      ],
+      "&& !SnowCover.isSnowy(var1, ",
+      [
+       1261,
+       1283,
+       "file"
+      ],
+      [
+       64,
+       102
+      ]
      ]
     }
    ]
@@ -2086,42 +2376,223 @@
   },
   "net/minecraft/src/BlockSnow.java": {
    "before": "bb2cb269c37c4dc856bc847034fa35417f6a0ada964905c6b129db096adc04fa",
-   "after": "61c42abf85feb9207ba399d82ad476f22b8d4e539e29cc17687cf56bde28b6b8",
+   "after": "d55c49ccb85d9121b9774a371cde411c15c8ba91fa57408aba489cf78bc0767b",
    "edits": [
     {
-     "line": 20,
-     "count": 1,
-     "check": "c43cbaeaeb7e0a6a",
+     "line": 19,
+     "count": 2,
+     "check": "1d2f63938aa94663",
      "write": [
       [
        0,
-       65
+       15
+      ],
+      "(float)SnowCover.firmness(var1.snowRules, var5 + 1)",
+      [
+       27,
+       94
       ],
       "bounds().",
       [
-       65,
-       90
+       94,
+       119
       ],
       ".bounds()",
       [
-       90,
-       117
+       119,
+       146
       ],
       "bounds().",
       [
-       117,
-       142
+       146,
+       171
       ],
       ".bounds()",
       [
-       142,
-       213
+       171,
+       201
+      ],
+      [
+       215,
+       242
       ],
       "bounds().",
       [
-       213,
-       219
+       242,
+       248
       ]
+     ]
+    },
+    {
+     "line": 47,
+     "count": 1,
+     "check": "a8d91b0a81fcfe6a",
+     "write": [
+      [
+       0,
+       192
+      ],
+      "var1.snowRules.covers && SnowCover.canCover(var5) && (var1.doesBlockHaveSolidTopSurface",
+      [
+       1618,
+       1641,
+       "file"
+      ],
+      "|| SnowCover.depth(var1, ",
+      [
+       1619,
+       1641,
+       "file"
+      ],
+      "== 8)",
+      [
+       197,
+       263
+      ]
+     ]
+    },
+    {
+     "line": 51,
+     "count": 1,
+     "check": "52f67b8f51dea87b",
+     "write": [
+      "\t\tif(!this.startFalling",
+      [
+       2046,
+       2075,
+       "file"
+      ],
+      [
+       0,
+       43
+      ],
+      "\n\t\t}\n\n\t}\n\n\tpublic void onBlockAdded",
+      [
+       1975,
+       2026,
+       "file"
+      ],
+      "BlockSand.fallInstantly) {\n\t\t\tthis.startFalling",
+      [
+       1917,
+       1944,
+       "file"
+      ],
+      "\t}\n\n\t}\n\n\t/** Obsidian Edition: without ground, snow falls in a moment, as sand does. */\n\tprivate boolean startFalling",
+      [
+       1975,
+       2026,
+       "file"
+      ],
+      "var1.snowRules.falls || !SnowCover.canFallInto(var1, ",
+      [
+       1519,
+       1540,
+       "file"
+      ],
+      ") {\n\t\t\treturn false;\n\t\t}\n\n\t\tvar1.scheduleBlockUpdate(var2, var3, var4, this.blockID, 2);\n\t\treturn true;\n\t}\n\n\t/** Obsidian Edition: deep snow slows feet down. */\n\tpublic void onEntityCollidedWithBlock",
+      [
+       1844,
+       1887,
+       "file"
+      ],
+      "Entity var5) {\n\t\tSnowCover.slow",
+      [
+       3210,
+       3245,
+       "file"
+      ],
+      "\n\t/** Obsidian Edition: snowflakes drift down from snowy leaves. */\n\tpublic void randomDisplayTick",
+      [
+       2782,
+       2845,
+       "file"
+      ],
+      "var5.nextInt(32) == 0 && Minecraft.getMinecraft().gameSettings.leafSnowflakes && ",
+      [
+       1503,
+       1540,
+       "file"
+      ],
+      " =",
+      [
+       1667,
+       1694,
+       "file"
+      ],
+      "var1.isBlockOpaqueCube(var2, var3 - 2, var4)) {\n\t\t\tvar1.spawnParticle(\"snowshovel\"",
+      [
+       777,
+       795,
+       "file"
+      ],
+      "var2 + var5.nextFloat()), (double)var3 - 1.05D",
+      [
+       777,
+       795,
+       "file"
+      ],
+      "var4 + var5.nextFloat()), 0.0D, 0.0D, 0.0D);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 81,
+     "count": 3,
+     "check": "ce46a6c81becac72",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "snowRules.falls && SnowCover.canFallInto",
+      [
+       98,
+       115
+      ],
+      " - 1",
+      [
+       115,
+       121
+      ],
+      ")) {\n\t\t\tif(!var1.isRemote && var1.checkChunksExist(var2 - 32, var3 - 32, var4 - 32, var2 + 32, var3 + 32, var4 + 32)) {\n\t\t\t\tEntityFallingSand var6 = new EntityFallingSand(var1",
+      [
+       777,
+       795,
+       "file"
+      ],
+      "var2 + 0.5F)",
+      [
+       777,
+       802,
+       "file"
+      ],
+      "0.5F)",
+      [
+       777,
+       795,
+       "file"
+      ],
+      "var4 + 0.5F), this.blockID",
+      [
+       121,
+       162
+      ],
+      " & 7",
+      [
+       165,
+       171
+      ],
+      "\tvar6.shouldDropItem = false;\n\t\t\t\t",
+      [
+       171,
+       176
+      ],
+      "spawnEntityInWorld(var6);\n\t\t\t}\n\t\t} else {\n\t\t\tSnowCover.tick(var1, ",
+      [
+       190,
+       206
+      ],
+      ", var5);"
      ]
     }
    ]
@@ -2307,7 +2778,7 @@
   },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
-   "after": "a460aa8e64ed760a2f3d748c8ce9781c8cd9aa327e10aa28c4f56b68bc1a8dab",
+   "after": "c048c3d44069dec463be8d2af326cbf3eb0bea25e54787279f99c1a9ee9966f6",
    "edits": [
     {
      "line": 16,
@@ -2323,6 +2794,52 @@
      "check": "093c59e70c321730",
      "write": [
       "\t// Black sky-light patches: true once the sky light has been finished with every chunk it depends on in place. Saved.\n\tpublic boolean skyLightFinished;\n\t/** Obsidian Edition: where light changed next to missing land, for each side: the sections' bits, sky light then block light. Saved. See LightEngine. */\n\tint[] lightEdges;\n\t/** Obsidian Edition: saved before v0.0.13, or by another version: its light may have old faults anywhere, and is checked in full once. */\n\tboolean lightFromBefore;\n\t/** Obsidian Edition: when a player first had to wait for this chunk's light (world time), or 0. See EntityPlayerMP.isLightComing. */\n\tlong waitedForLightSince;"
+     ]
+    },
+    {
+     "line": 58,
+     "count": 13,
+     "check": "4b548d7840973361",
+     "write": [
+      "\t\t// Obsidian Edition: a section at a time, instead of finding the section of every block\n",
+      [
+       0,
+       27
+      ],
+      "var5 >> 4",
+      [
+       29,
+       44
+      ],
+      [
+       265,
+       285,
+       "file"
+      ],
+      [
+       51,
+       56
+      ],
+      [
+       310,
+       338
+      ],
+      "var6",
+      [
+       343,
+       379
+      ],
+      "if(var7.fill(var2)) {\n",
+      [
+       387,
+       410
+      ],
+      "var6] =",
+      [
+       447,
+       452
+      ],
+      ";"
      ]
     },
     {
@@ -2921,6 +3438,26 @@
      ]
     },
     {
+     "line": 371,
+     "count": 0,
+     "check": "0542e15233d24031",
+     "write": [
+      "\t\t\tif(var10.snow != null && var8 != var4 && var10.setSnow",
+      [
+       10559,
+       10583,
+       "file"
+      ],
+      "0)) {\n\t\t\t\t// the snow on a block goes with it\n\t\t\t\tthis.worldObj.snowChanged",
+      [
+       10857,
+       10882,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
      "line": 372,
      "count": 1,
      "check": "c2e136a126baa255",
@@ -2961,6 +3498,71 @@
        31
       ],
       " && !var15) {"
+     ]
+    },
+    {
+     "line": 427,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: frees what holds the same value everywhere (NibbleArray). */\n\tvoid shareArrays",
+      [
+       26547,
+       26579,
+       "file"
+      ],
+      [
+       23327,
+       23356,
+       "file"
+      ],
+      [
+       2401,
+       2455,
+       "file"
+      ],
+      [
+       2462,
+       2487,
+       "file"
+      ],
+      "share();\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: how many layers of snow lie on the block here (SnowCover). */\n\tint getSnow(int x, int y, int z",
+      [
+       12300,
+       12327,
+       "file"
+      ],
+      "section = y ",
+      [
+       9091,
+       9124,
+       "file"
+      ],
+      " ? null : ",
+      [
+       1847,
+       1866,
+       "file"
+      ],
+      "y >> 4];\n\t\tNibbleArray snow = section == null ? null : section.snow;\n\t\treturn snow == null ? 0 : snow.get(x, y & 15, z);\n\t}\n\n\tboolean setSnow(int x, int y, int z, int layers",
+      [
+       12300,
+       12327,
+       "file"
+      ],
+      "section ",
+      [
+       3888,
+       3909,
+       "file"
+      ],
+      "y >> 4];\n\t\tif(section == null || !section.setSnow(x, y & 15, z, layers)) {\n\t\t\treturn false",
+      [
+       13750,
+       13785,
+       "file"
+      ],
+      "return true;\n\t}\n\n\t/** Obsidian Edition: the snow of this new land waits for the trees of the land around it (ChunkProviderGenerate). */\n\tboolean snowWaits;\n"
      ]
     },
     {
@@ -3251,17 +3853,194 @@
      ]
     },
     {
-     "line": 905,
-     "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "line": 824,
+     "count": 2,
+     "check": "73824a4e19903c70",
      "write": [
-      "\t/** Nether light: this chunk's light is the server's work, there is nothing to check. */\n\tvoid skipRelightChecks",
+      [
+       0,
+       4
+      ],
+      "var9.read",
+      [
+       20,
+       31
+      ],
+      [
+       63,
+       83
+      ],
+      "getData()",
+      [
+       87,
+       95
+      ]
+     ]
+    },
+    {
+     "line": 832,
+     "count": 2,
+     "check": "73824a4e19903c70",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "var9.read",
+      [
+       20,
+       31
+      ],
+      [
+       63,
+       83
+      ],
+      "getData()",
+      [
+       87,
+       95
+      ]
+     ]
+    },
+    {
+     "line": 841,
+     "count": 2,
+     "check": "fc76c2c961e2d88c",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "var9.read",
+      [
+       21,
+       32
+      ],
+      [
+       64,
+       85
+      ],
+      "getData()",
+      [
+       89,
+       97
+      ]
+     ]
+    },
+    {
+     "line": 857,
+     "count": 2,
+     "check": "fc76c2c961e2d88c",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "var9.read",
+      [
+       21,
+       32
+      ],
+      [
+       64,
+       85
+      ],
+      "getData()",
+      [
+       89,
+       97
+      ]
+     ]
+    },
+    {
+     "line": 903,
+     "count": 0,
+     "check": "6cbc8cad1d2e1f22",
+     "write": [
+      "\t}\n\n\t/** Nether light: this chunk's light is the server's work, there is nothing to check. */\n\tvoid skipRelightChecks",
       [
        26475,
        26507,
        "file"
       ],
-      "4096;\n\t}\n"
+      "4096;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ChunkCache.java": {
+   "before": "37244cec6621963867ce7708bff84b3aaa675bed75bcb76c299c2477739de5ae",
+   "after": "6539615900a0d5b0e2d2f95ea7d23bffbf4bdaa0ddc7e81a0afceb4f8319b779",
+   "edits": [
+    {
+     "line": 60,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\tpublic int getSnowOn",
+      [
+       1810,
+       1925,
+       "file"
+      ],
+      "if(var2 < 0 || var2 >= 256 || !this.worldObj.snowRules.covers || var4 < 0 || var4 >",
+      [
+       1025,
+       1042,
+       "file"
+      ],
+      ".length || var5 < 0 || var5 >",
+      [
+       1628,
+       1651,
+       "file"
+      ],
+      ".length || ",
+      [
+       1630,
+       1657,
+       "file"
+      ],
+      " == null) {\n\t\t\treturn 0;\n\t\t}\n\n\t\t",
+      [
+       1925,
+       1960,
+       "file"
+      ],
+      "getSnow",
+      [
+       1704,
+       1733,
+       "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ChunkLoader.java": {
+   "before": "f274fb6d207c4a8a9141aaa551bc0f165382016547563c91ae33570620249798",
+   "after": "a6f43043282acb4d3dceb5385edd6b3ebbe8f1b706ac83b5e389c4e9308abf21",
+   "edits": [
+    {
+     "line": 79,
+     "count": 3,
+     "check": "c85ebb2375e1e30c",
+     "write": [
+      [
+       0,
+       37
+      ],
+      "getData()",
+      [
+       41,
+       85
+      ],
+      "getData()",
+      [
+       89,
+       135
+      ],
+      "getData());"
      ]
     }
    ]
@@ -3320,8 +4099,24 @@
   },
   "net/minecraft/src/ChunkProviderEnd.java": {
    "before": "09a1efa81f6e724f6acc9f24559d600fb1f42858e9d9beef0c03f9f24872edcc",
-   "after": "2841bf9ec1d47961b3838229d1cb52502d93551847b9755ae4a93ec3104d93f9",
+   "after": "341940d37c49771f41b69d4c02f9fa73d79af497468a6a298b299836465c242f",
    "edits": [
+    {
+     "line": 24,
+     "count": 1,
+     "check": "27f4b0306570a530",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "FastRandom",
+      [
+       21,
+       28
+      ]
+     ]
+    },
     {
      "line": 150,
      "count": 0,
@@ -3382,8 +4177,24 @@
   },
   "net/minecraft/src/ChunkProviderFlat.java": {
    "before": "c72debba7ac16abfe1298fff3dd0715a6aed9a86839c947cfd921d71e03f6270",
-   "after": "d6baaa23d5b99e8130ca1f5f187e1ee165a7d1f1c451812ed40a6c22dacdcc41",
+   "after": "d499133feb4861d7cab1ad7d25e4522ea7ca1d4a8a1737a113cb764986901c1a",
    "edits": [
+    {
+     "line": 22,
+     "count": 1,
+     "check": "011ad81cd27c68f6",
+     "write": [
+      [
+       0,
+       15
+      ],
+      "FastRandom",
+      [
+       21,
+       28
+      ]
+     ]
+    },
     {
      "line": 57,
      "count": 1,
@@ -3408,7 +4219,7 @@
   },
   "net/minecraft/src/ChunkProviderGenerate.java": {
    "before": "eba5e997b4b4d0a02c726488b2c58e8faf06415118b8ec463cce31494ad35be0",
-   "after": "587fd9984f93565a521da1c0c9284d4b355b0db426b775217d94ed20ee5c8dd3",
+   "after": "88704a81f771c2a174e3e6f5baaedf22a88678e4007dc60395a40a7d3f49fb39",
    "edits": [
     {
      "line": 2,
@@ -3474,20 +4285,31 @@
     },
     {
      "line": 22,
-     "count": 1,
-     "check": "46994aadf77c75d5",
+     "count": 2,
+     "check": "c7da0e6be75d550c",
      "write": [
       "\t",
       [
        9,
-       89
-      ]
+       91
+      ],
+      "/** Null for land without ravines. */\n\t",
+      [
+       91,
+       98
+      ],
+      " final",
+      [
+       98,
+       125
+      ],
+      ";"
      ]
     },
     {
      "line": 36,
-     "count": 0,
-     "check": "abb1c6865d43390c",
+     "count": 1,
+     "check": "1ac3098e617abce8",
      "write": [
       "\t\tthis.structureSet = var1.getWorldInfo().getStructures(",
       [
@@ -3495,7 +4317,28 @@
        6671,
        "file"
       ],
-      " = CaveStyle.of(var1).make();"
+      " = CaveStyle.of(var1).make(",
+      [
+       6718,
+       6743,
+       "file"
+      ],
+      " = CaveStyle.hasRavines(var1) ? ",
+      [
+       989,
+       1007,
+       "file"
+      ],
+      " : null;\n",
+      [
+       0,
+       15
+      ],
+      "FastRandom",
+      [
+       21,
+       28
+      ]
      ]
     },
     {
@@ -3531,17 +4374,36 @@
      ]
     },
     {
-     "line": 205,
-     "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "line": 186,
+     "count": 1,
+     "check": "d9e1e32ba2513e6b",
      "write": [
-      "\t/** Obsidian Edition: where the noise being worked out is used (",
+      "\t\tif(",
+      [
+       6723,
+       6743,
+       "file"
+      ],
+      " != null) {\n\t",
+      [
+       0,
+       71
+      ],
+      "\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 204,
+     "count": 0,
+     "check": "a32a3bb7121485eb",
+     "write": [
+      "\n\t/** Obsidian Edition: where the noise being worked out is used (",
       [
        168,
        189,
        "file"
       ],
-      ".whereUsed). */\n\tprivate boolean[] noiseUsed;\n"
+      ".whereUsed). */\n\tprivate boolean[] noiseUsed;"
      ]
     },
     {
@@ -3596,6 +4458,22 @@
      ]
     },
     {
+     "line": 351,
+     "count": 1,
+     "check": "6e0a7176f09e5fdf",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "this.canHaveLava(var6) && ",
+      [
+       5,
+       40
+      ]
+     ]
+    },
+    {
      "line": 360,
      "count": 1,
      "check": "aad6954cdd4fa605",
@@ -3641,7 +4519,19 @@
      "count": 0,
      "check": "f1276c86f4f8d39c",
      "write": [
-      "\t}\n\n\t/** Obsidian Edition: these three are other for Beta's land (ChunkProviderBeta). */\n\tprotected boolean canHaveLake(",
+      "\t}\n\n\t/** Obsidian Edition: whether new land has snow at this height here (LandSnow). */\n\tboolean isSnowy(int x, int y, int z) {\n\t\treturn ",
+      [
+       11158,
+       11193,
+       "file"
+      ],
+      "x, z)",
+      [
+       4720,
+       4742,
+       "file"
+      ],
+      " <= 0.15F;\n\t}\n\n\t/** Obsidian Edition: these are other for the land of old versions (ChunkProviderBeta). */\n\tprotected boolean canHaveLake(",
       [
        4652,
        4669,
@@ -3659,7 +4549,13 @@
        11977,
        "file"
       ],
-      ";\n\t}\n\n\tprotected void decorate(",
+      ";\n\t}\n\n\t/** The same for lakes of lava. */\n\tprotected boolean canHaveLava(",
+      [
+       4652,
+       4669,
+       "file"
+      ],
+      ") {\n\t\treturn true;\n\t}\n\n\tprotected void decorate(",
       [
        4652,
        4669,
@@ -3709,7 +4605,7 @@
   },
   "net/minecraft/src/ChunkProviderHell.java": {
    "before": "80c540ec8b35891262eb982ebdb3a2f0952eb5d5d02900d8855e4ae65946afeb",
-   "after": "af52e730786c8951c22332caee35360b34aa68129dce8e946d8d9ac00d644bac",
+   "after": "47faaf52cbb1dfda7448eeccfecd793ee0cbf6b6600f15438ac69bc396fdf477",
    "edits": [
     {
      "line": 2,
@@ -3734,10 +4630,19 @@
     },
     {
      "line": 29,
-     "count": 0,
-     "check": "1070d309d9c081c9",
+     "count": 1,
+     "check": "27f4b0306570a530",
      "write": [
-      "\t\tthis.hasFortresses = var1.getWorldInfo().getStructures().fortresses;"
+      "\t\tthis.hasFortresses = var1.getWorldInfo().getStructures().fortresses;\n",
+      [
+       0,
+       15
+      ],
+      "FastRandom",
+      [
+       21,
+       28
+      ]
      ]
     },
     {
@@ -3873,7 +4778,7 @@
   },
   "net/minecraft/src/ChunkProviderServer.java": {
    "before": "6fe2ed55a2fd2b22d83576b7dd75d8e20d62c0558b99ee5334df6b9451db0cb6",
-   "after": "908119e7f067b08c8a83a48cafbbd7e0f591a7228dc087d5f7c3bcc6afe015f4",
+   "after": "8fc982c79a54db330024c29768596ddc04b6fbe372c1d4ae10e3d73986a48d76",
    "edits": [
     {
      "line": 4,
@@ -3909,11 +4814,17 @@
      ]
     },
     {
-     "line": 26,
+     "line": 24,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "ccab2fd9166c2957",
      "write": [
-      "\t/** Obsidian Edition: for /locate, the kinds of structures in this land. */\n\tList structures(",
+      "\t\tthis.landSnow = new LandSnow(this, var1, var3);\n\t}\n\n\t/** Obsidian Edition: finishes the snow of new land once the land around it is there. */\n\tprivate final LandSnow landSnow;\n\n\t/** Obsidian Edition: this chunk, or null while it isn't loaded. */\n\tChunk getIfLoaded",
+      [
+       801,
+       838,
+       "file"
+      ],
+      "findChunk(var1, var2);\n\t}\n\n\t/** Obsidian Edition: for /locate, the kinds of structures in this land. */\n\tList structures(",
       [
        5870,
        5908,
@@ -3949,7 +4860,7 @@
        761,
        "file"
       ],
-      ").structures() : Collections.emptyList()));\n\t}\n"
+      ").structures() : Collections.emptyList()));"
      ]
     },
     {
@@ -3970,11 +4881,47 @@
      ]
     },
     {
+     "line": 80,
+     "count": 0,
+     "check": "0aea31e95a149757",
+     "write": [
+      "\t\t\tthis.worldObj.loadedChunksChanged();"
+     ]
+    },
+    {
      "line": 82,
      "count": 0,
      "check": "fefeabbc06876142",
      "write": [
-      "\t\t\t\tthis.worldObj.lightEngine.checkEdges(var5);"
+      "\t\t\t\t",
+      [
+       958,
+       975,
+       "file"
+      ],
+      "lightEngine.checkEdges(var5) && !this.worldObj.makingLand && this.worldObj.startRecordingWaitingLight()) {\n\t\t\t\t\tthis.worldObj.keepRecordedLight();\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 84,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tthis.landSnow.loaded(var5);"
+     ]
+    },
+    {
+     "line": 85,
+     "count": 0,
+     "check": "8a7c67faf26db1ef",
+     "write": [
+      "\t\t\t",
+      [
+       5010,
+       5028,
+       "file"
+      ],
+      "makingLand) {\n\t\t\t\tthis.landSnow.finish();\n\t\t\t}"
      ]
     },
     {
@@ -4014,7 +4961,13 @@
        0,
        57
       ],
-      "\n\t\t\t\t} finally {\n\t\t\t\t\tthis.worldObj.makingLand = var6;\n\t\t\t\t}\n\n\t\t\t\tif(var5) {\n\t\t\t\t\tthis.worldObj.keepRecordedLight();\n\t\t\t\t}\n"
+      "\n\t\t\t\t} finally {\n\t\t\t\t\tthis.worldObj.makingLand = var6;\n\t\t\t\t}\n\n\t\t\t\tthis.landSnow.decorated(var4);\n\t\t\t\t",
+      [
+       5010,
+       5028,
+       "file"
+      ],
+      "makingLand) {\n\t\t\t\t\tthis.landSnow.finish();\n\t\t\t\t}\n\n\t\t\t\tif(var5) {\n\t\t\t\t\tthis.worldObj.keepRecordedLight();\n\t\t\t\t}\n"
      ]
     },
     {
@@ -4084,6 +5037,14 @@
      "check": "f54fc64adde66d76",
      "write": [
       "\t\t\t\t\tint var4 = var3.xPosition & 63 | (var3.zPosition & 63) << 6;\n\t\t\t\t\tif(this.foundChunks[var4] == var3) {\n\t\t\t\t\t\tthis.foundChunks[var4] = null;\n\t\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 194,
+     "count": 0,
+     "check": "3c83b2c3d8ccb6b0",
+     "write": [
+      "\t\t\t\t\tthis.worldObj.loadedChunksChanged();"
      ]
     }
    ]
@@ -4917,6 +5878,278 @@
     }
    ]
   },
+  "net/minecraft/src/DataWatcher.java": {
+   "before": "311fb3547ab15868386d96a753715689151ad440f562485b845c723b8942d17a",
+   "after": "d10da1aebb1944c231c88486951a9a08156386dfb15f306845494332cf751a51",
+   "edits": [
+    {
+     "line": 9,
+     "count": 3,
+     "check": "a97a000a015db715"
+    },
+    {
+     "line": 16,
+     "count": 1,
+     "check": "5875cd1a5c06fa21",
+     "write": [
+      "\t/**\n\t * Obsidian Edition: by number, of which there are 32. The original looked them up in a map with a new Integer each time, and\n\t * held a lock, though the list itself only changes while the entity is being made (idea from FoamFix by Adrian \"asie\"\n\t * Siekierka, docs/licences/FOAMFIX.md).\n\t */\n",
+      [
+       0,
+       15
+      ],
+      "WatchableObject[]",
+      [
+       18,
+       27
+      ],
+      "WatchableObject[32];"
+     ]
+    },
+    {
+     "line": 18,
+     "count": 1,
+     "check": "0a71ed3150e5f024"
+    },
+    {
+     "line": 26,
+     "count": 1,
+     "check": "d9a0c00b04028273",
+     "write": [
+      [
+       0,
+       18
+      ],
+      "[",
+      [
+       47,
+       51
+      ],
+      "] != null) {"
+     ]
+    },
+    {
+     "line": 30,
+     "count": 3,
+     "check": "d2c1b748d0d68e6b",
+     "write": [
+      [
+       30,
+       39
+      ],
+      "[",
+      [
+       60,
+       64
+      ],
+      "] =",
+      [
+       66,
+       71
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 39,
+     "count": 3,
+     "check": "f8d074f9276d16fc",
+     "write": [
+      [
+       29,
+       37
+      ],
+      "[",
+      [
+       58,
+       62
+      ],
+      "] =",
+      [
+       64,
+       69
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 70,
+     "count": 14,
+     "check": "198bed54416645bd",
+     "write": [
+      [
+       444,
+       453
+      ],
+      "this.c[var1];"
+     ]
+    },
+    {
+     "line": 121,
+     "count": 6,
+     "check": "1fc85265ea350f73",
+     "write": [
+      "\t\t\tfor(int",
+      [
+       40,
+       48
+      ],
+      "0; var2 < ",
+      [
+       48,
+       55
+      ],
+      "length; ++",
+      [
+       86,
+       90
+      ],
+      [
+       100,
+       131
+      ],
+      "this.c[",
+      [
+       148,
+       152
+      ],
+      "]",
+      [
+       159,
+       172
+      ],
+      " != null && var3",
+      [
+       172,
+       187
+      ]
+     ]
+    },
+    {
+     "line": 136,
+     "count": 1,
+     "check": "d763e3041d3be010"
+    },
+    {
+     "line": 144,
+     "count": 6,
+     "check": "51648fb2676671a9",
+     "write": [
+      "\t\tfor(int",
+      [
+       38,
+       46
+      ],
+      "0; var2 < ",
+      [
+       46,
+       53
+      ],
+      "length; ++",
+      [
+       83,
+       87
+      ],
+      [
+       97,
+       104
+      ],
+      "if(this.c[var2] != null) {\n\t",
+      [
+       157,
+       187
+      ],
+      "this.c[var2]);\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 152,
+     "count": 1,
+     "check": "7c1d44aa8cc8d8a5"
+    },
+    {
+     "line": 158,
+     "count": 1,
+     "check": "a60322a744901a94"
+    },
+    {
+     "line": 160,
+     "count": 5,
+     "check": "cd5c36eb4922bba6",
+     "write": [
+      [
+       24,
+       30
+      ],
+      "int",
+      [
+       38,
+       46
+      ],
+      "0; var2 < ",
+      [
+       46,
+       53
+      ],
+      "length; ++",
+      [
+       74,
+       78
+      ],
+      [
+       104,
+       111
+      ],
+      "if(this.c[var2] != null) {\n\t",
+      [
+       148,
+       174
+      ],
+      "\t",
+      [
+       174,
+       197
+      ],
+      "\n\t\t\t\t}\n\n\t\t\t\tvar1.add(this.c[var2]);"
+     ]
+    },
+    {
+     "line": 168,
+     "count": 1,
+     "check": "7c1d44aa8cc8d8a5"
+    },
+    {
+     "line": 248,
+     "count": 1,
+     "check": "651b5cddcdd9e72a"
+    },
+    {
+     "line": 253,
+     "count": 1,
+     "check": "2808b3255f2896d9",
+     "write": [
+      [
+       0,
+       26
+      ],
+      [
+       43,
+       49
+      ],
+      "[",
+      [
+       70,
+       91
+      ],
+      "];"
+     ]
+    },
+    {
+     "line": 259,
+     "count": 1,
+     "check": "0ffd6907dbd41cda"
+    }
+   ]
+  },
   "net/minecraft/src/DedicatedServer.java": {
    "before": "9fd62ea52428a57e2f2f0b5af5aa660c88c9734580bdee28502e7cb4b32e7925",
    "after": "36e5ccad00a9a96d2eae6731d4515eba2a2fbf3152600db896c88280bf705c22",
@@ -5219,7 +6452,7 @@
   },
   "net/minecraft/src/Entity.java": {
    "before": "da0a1f3270144351cd5422fbbb037c4578f257e679fe217ecf82d4edd1739e56",
-   "after": "fabc367fa347550a7e05dbf9526785a7e997fd88b1ebf4fc12d4e6d866b439bb",
+   "after": "2b847500e17cb09fb67e441b067d9f3fea4f9c8c3054cb650ad0a22536a11e64",
    "edits": [
     {
      "line": 46,
@@ -5269,6 +6502,52 @@
        "file"
       ],
       "movesInAir >= 5;\n\t\tthis.movesInAir = this.onGround ? 0 : this.movesInAir + 1;\n\t\tif(this.movesInAir == 1) {\n\t\t\tthis.landingHeard = false;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 438,
+     "count": 1,
+     "check": "92f302e3f82cd2dd",
+     "write": [
+      "\t\t\tfloat stepHeight = SnowCover.stepHeight(this);\n",
+      [
+       0,
+       6
+      ],
+      [
+       11,
+       109
+      ]
+     ]
+    },
+    {
+     "line": 443,
+     "count": 1,
+     "check": "7738136d8471e029",
+     "write": [
+      [
+       0,
+       19
+      ],
+      [
+       24,
+       35
+      ]
+     ]
+    },
+    {
+     "line": 487,
+     "count": 1,
+     "check": "661baf50e97d7c51",
+     "write": [
+      [
+       0,
+       22
+      ],
+      [
+       27,
+       39
+      ]
      ]
     },
     {
@@ -5347,6 +6626,24 @@
        71
       ],
       ")) {"
+     ]
+    },
+    {
+     "line": 625,
+     "count": 1,
+     "check": "4659698b6885eb1d",
+     "write": [
+      [
+       0,
+       73
+      ],
+      " || SnowCover.isSnowy(this.worldObj, ",
+      [
+       19110,
+       19131,
+       "file"
+      ],
+      ") {"
      ]
     },
     {
@@ -6237,6 +7534,49 @@
     }
    ]
   },
+  "net/minecraft/src/EntityFallingSand.java": {
+   "before": "4932429cfeabab727f8154b3f77abd940ef0f036292475bdeb6be361b11a65af",
+   "after": "359978199a2733d18a4d65886e22c082dc05e865f053e46a91dc7e14a7488776",
+   "edits": [
+    {
+     "line": 81,
+     "count": 0,
+     "check": "4df3a0313a799483",
+     "write": [
+      "\t\t\t\t\t",
+      [
+       4716,
+       4741,
+       "file"
+      ],
+      "snow.blockID) {\n\t\t\t\t\t\t// the snow it still was a moment ago may have carried it\n\t\t\t\t\t\tthis.onGround = false;\n\t\t\t\t\t}\n\t\t\t\t",
+      [
+       4709,
+       4741,
+       "file"
+      ],
+      "snow.blockID) {\n\t\t\t\t\t// Obsidian Edition: snow piles up on what is there (SnowCover)\n\t\t\t\t\tif(SnowCover.fallsIntoLiquid(this, var1, var2, var3)",
+      [
+       2041,
+       2094,
+       "file"
+      ],
+      [
+       2152,
+       2177,
+       "file"
+      ],
+      "\tthis.setDead();\n\t\t\t\t\t\tSnowCover.land",
+      [
+       2792,
+       2826,
+       "file"
+      ],
+      "(this.metadata & 7) + 1);\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/EntityGhast.java": {
    "before": "dc6a12b77eb5e63d646d7f74278525fdf5c83daf72f732e7512e3d9ccbfc9b1a",
    "after": "6b1dbf6de6049051c7c46f7f88fb98576365635b0f5413ca981a5e48911bc793",
@@ -6477,7 +7817,7 @@
   },
   "net/minecraft/src/EntityLivingBase.java": {
    "before": "4a2b59545dfd9ec75e91c012bae5a8289ab65f8639b0836050f10c5685e86bd4",
-   "after": "048383b80b8ead7745004bf5d92b0b4c2b202fbc7975a417e72d3a72643fe542",
+   "after": "17db924781ba8550a6c42466331cccbb1ca5c70485f05ae0d7c455a75eec8287",
    "edits": [
     {
      "line": 13,
@@ -6622,6 +7962,23 @@
        19,
        93
       ]
+     ]
+    },
+    {
+     "line": 726,
+     "count": 1,
+     "check": "fce8d3136acfb5fc",
+     "write": [
+      [
+       0,
+       41
+      ],
+      "(",
+      [
+       41,
+       61
+      ],
+      " * SnowCover.fallPart(this));"
      ]
     },
     {
@@ -7200,7 +8557,7 @@
   },
   "net/minecraft/src/EntityPlayerMP.java": {
    "before": "9c65f8bcbb1d1e8426df4b000079c0e64e14a7054213755d07a6a85b409bc12e",
-   "after": "123979b1bab0b2ab12dcb7f883c73745ddd2bb144074af3b7da3dfff26c87ded",
+   "after": "6f00d16e315d95ef1ed9d675a1acf4fb25ae286c8354820680bfba4cdfa20cf7",
    "edits": [
     {
      "line": 20,
@@ -7318,7 +8675,13 @@
        4461,
        "file"
       ],
-      "var1));\n\n\t\tfor(int var3 = 0; var3 < var2.size(); ++var3) {\n\t\t\t",
+      "var1));\n\n\t\tfor(int var5 = 0; var5 < var1.size(); ++var5) {\n\t\t\tPacket var6 = SnowPackets.chunk((Chunk)var1.get(var5));\n\t\t\tif(var6 ",
+      [
+       9804,
+       9858,
+       "file"
+      ],
+      "var6);\n\t\t\t}\n\t\t}\n\n\t\tfor(int var3 = 0; var3 < var2.size(); ++var3) {\n\t\t\t",
       [
        4591,
        4614,
@@ -7457,7 +8820,7 @@
   },
   "net/minecraft/src/EntityRenderer.java": {
    "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
-   "after": "d476909ca72bf56a9ebe68c393caf31b351b8622f189f2c3ccc73c55e2119e22",
+   "after": "c8869c4e7b2cb84676ed06124ba7a6bd98abbf6edfb7dfdceec4fb293ac03cea",
    "edits": [
     {
      "line": 53,
@@ -8217,6 +9580,28 @@
      ]
     },
     {
+     "line": 792,
+     "count": 1,
+     "check": "da0c12447fa79a86",
+     "write": [
+      [
+       0,
+       18
+      ],
+      [
+       4780,
+       4796,
+       "file"
+      ],
+      [
+       50883,
+       50901,
+       "file"
+      ],
+      "getCloudHeight()) {"
+     ]
+    },
+    {
      "line": 800,
      "count": 0,
      "check": "8efc8d6d2d287e2d",
@@ -8394,6 +9779,28 @@
        "file"
       ],
       "}\n"
+     ]
+    },
+    {
+     "line": 881,
+     "count": 1,
+     "check": "5bbbeebfec4d6953",
+     "write": [
+      [
+       0,
+       19
+      ],
+      [
+       4780,
+       4796,
+       "file"
+      ],
+      [
+       50883,
+       50901,
+       "file"
+      ],
+      "getCloudHeight()) {"
      ]
     },
     {
@@ -8958,7 +10365,7 @@
   },
   "net/minecraft/src/EntityTrackerEntry.java": {
    "before": "646d748a499847752ebd39e1883400b8a074aac9cb38a02d6d0411c59f1129bd",
-   "after": "e6c18e135e9a1002850097be1cb0f07377cf904779bc02dc1e25292b659a30b0",
+   "after": "560ca85b8ec36ffb15cf12500334fb76609164bffa2807d54b13aeacbc778c63",
    "edits": [
     {
      "line": 31,
@@ -9154,6 +10561,19 @@
      ]
     },
     {
+     "line": 198,
+     "count": 0,
+     "check": "cb3b4a19b95e2010",
+     "write": [
+      "\t\t\t\tvar3.clear();"
+     ]
+    },
+    {
+     "line": 199,
+     "count": 2,
+     "check": "27b37915ac2f917b"
+    },
+    {
      "line": 243,
      "count": 2,
      "check": "502eabb75e23a97f",
@@ -9306,7 +10726,7 @@
   },
   "net/minecraft/src/EnumOptions.java": {
    "before": "ae29e7a2988ac31f2fe0e420ca8e748e10adb09210b04180152af3e62b554bbb",
-   "after": "e76a721c0c2fc310a6f76282f71570b8b39e227e05aa8ed921a4de69d2990352",
+   "after": "4bddeffbacb267addfd2891f71358edd2206dd044fc75196b61ebbf03adbc7be",
    "edits": [
     {
      "line": 26,
@@ -9328,7 +10748,7 @@
        572,
        "file"
       ],
-      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Visuals and Lighting sections.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Lighting section (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tBETA_DARKNESS(\"Beta Darkness\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false),\n\t// Obsidian Edition, after OSECA (docs/licences/OSECA.md): the Visuals section and the Swing Speeds screen.\n\tVERTICAL_BOBBING(\"Vertical Bobbing\", false, false),\n\tCOLLISION_BOBBING(\"Collision Bobbing\", false, false),\n\tARM_SWAY(\"Arm Sway\", false, false),\n\tOLD_TOOLTIPS(\"Old Tooltips\", false, false),\n\tOLD_ITEMS(\"2D Items\", false, false),\n\tOLD_REEQUIP(\"Old Re-equip\", false, false),\n\tTOOL_BREAKING(\"Tool Breaking\", false, false),\n\tBETA_GRASS(\"Beta Grass Colours\", false, false),\n\tSCROLL_MENUS(\"Menu Scroll\", true, false),\n\tSCROLL_CREATIVE(\"Creative Scroll\", true, false),\n\tSCROLL_CHAT(\"Chat Scroll\", true, false),\n\tSCROLL_HOTBAR(\"Hotbar Scroll\", true, false),\n\tHOTBAR_WRAP(\"Hotbar Wrap\", false, false),\n\tSHOW_VERSION(\"Show Version\", false, false),\n\t// Obsidian Edition, after Silver Edition (docs/licences/SILVER.md).\n\tSCREEN_GAMMA(\"Gamma\", true, false),\n\tLOW_LATENCY_VSYNC(\"Low Latency VSync\", false, false),\n\tMIPMAPS(\"Mipmaps\", false, false),\n\tANISOTROPIC(\"Anisotropic\", false, false),\n\tANTIALIASING(\"Antialiasing\", false, false),\n\tSWING_ALL(\"All Swings\", true, false),\n\tSWING_SWORD(\"Sword Swing\", true, false),\n\tSWING_TOOL(\"Tool Swing\", true, false),\n\tSWING_BLOCK(\"Block Swing\", true, false),\n\tSWING_OTHER(\"Item Swing\", true, false),\n\tSWING_HASTE(\"Haste Swing\", true, false),\n\tSWING_FATIGUE(\"Fatigue Swing\", true, false),\n\tCOMMAND_SUGGESTIONS(\"Command Suggestions\", false, false);"
+      "SPAWNER_MOBS(\"Spawner Mobs\", false, false),\n\tCACHED_CLOUDS(\"Cached Clouds\", false, false),\n\tCACHED_ITEMS(\"Cached Items\", false, false),\n\tBATCHED_TEXT(\"Batched Text\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Celeritas terrain renderer.\n\tCELERITAS(\"Renderer\", false, false),\n\tCHUNK_THREADS(\"Chunk Threads\", false, false),\n\tCELERITAS_LIGHTING(\"Chunk Lighting\", false, false),\n\tCAVE_CULLING(\"Cave Culling\", false, false),\n\tENTITY_CULLING(\"Entity Culling\", false, false),\n\t// Obsidian Edition, from Angelica (LGPL-3.0): the Visuals and Lighting sections.\n\tDYNAMIC_LIGHTS(\"Dynamic Lights\", false, false),\n\t// Obsidian Edition: light in the colour of what gives it off (ColouredLight).\n\tCOLOURED_LIGHT(\"Coloured Light\", false, false),\n\tCOLOUR_STRENGTH(\"Colour Strength\", true, false),\n\tZOOM(\"Zoom\", false, false),\n\tZOOM_SMOOTH(\"Smooth Zoom\", false, false),\n\tZOOM_CAMERA(\"Zoom Camera\", false, false),\n\t// Obsidian Edition: the Lighting section (NightSky, Darkness and EyeEffects).\n\tREALISTIC_DARKNESS(\"Realistic Darkness\", false, false),\n\tNIGHT_SKY(\"Night Sky\", false, false),\n\tEERIE_MIST(\"Eerie Mist\", false, false),\n\tEYE_ADAPTATION(\"Eye Adaptation\", false, false),\n\tBETA_DARKNESS(\"Beta Darkness\", false, false),\n\tDARKEST_COLOUR(\"Darkest Colour\", false, false),\n\tMURKY_WATER(\"Murky Water\", false, false),\n\tDARK_NETHER(\"Dark Nether\", false, false),\n\tDARK_END(\"Dark End\", false, false),\n\tDARK_NOISE(\"Dark Noise\", true, false),\n\tNIGHT_BRIGHTNESS(\"Starlight\", true, false),\n\tCAVE_BRIGHTNESS(\"Cave Light\", true, false),\n\t// Obsidian Edition: the Debugging Settings screen.\n\tHUD_HIDES_DARKNESS(\"F1 Hides Darkness\", false, false),\n\t// Obsidian Edition, after OSECA (docs/licences/OSECA.md): the Visuals section and the Swing Speeds screen.\n\tVERTICAL_BOBBING(\"Vertical Bobbing\", false, false),\n\tCOLLISION_BOBBING(\"Collision Bobbing\", false, false),\n\tARM_SWAY(\"Arm Sway\", false, false),\n\tOLD_TOOLTIPS(\"Old Tooltips\", false, false),\n\tOLD_ITEMS(\"2D Items\", false, false),\n\tOLD_REEQUIP(\"Old Re-equip\", false, false),\n\tTOOL_BREAKING(\"Tool Breaking\", false, false),\n\tBETA_GRASS(\"Beta Grass Colours\", false, false),\n\tCLOUD_HEIGHT(\"Cloud Height\", true, false),\n\t// Obsidian Edition: snow (SnowRules), after Snow! Real Magic!, Snow Under Trees and Simple Snowy Fix.\n\tSNOW_COVERS(\"Snow-Covered Blocks\", false, false),\n\tSNOW_UNDER_TREES(\"Snow Under Trees\", false, false),\n\tSNOW_PILING(\"Snow Piling\", false, false),\n\tSNOW_DEPTH(\"Snow Depth\", true, false),\n\tSNOW_MELTING(\"Snow Melting\", false, false),\n\tSNOW_FALLS(\"Falling Snow\", false, false),\n\tSOFT_SNOW(\"Soft Snow\", false, false),\n\tHANDY_SNOW(\"Handy Snow\", false, false),\n\tLEAF_SNOWFLAKES(\"Leaf Snowflakes\", false, false),\n\tSCROLL_MENUS(\"Menu Scroll\", true, false),\n\tSCROLL_CREATIVE(\"Creative Scroll\", true, false),\n\tSCROLL_CHAT(\"Chat Scroll\", true, false),\n\tSCROLL_HOTBAR(\"Hotbar Scroll\", true, false),\n\tHOTBAR_WRAP(\"Hotbar Wrap\", false, false),\n\tSHOW_VERSION(\"Show Version\", false, false),\n\t// Obsidian Edition, after Silver Edition (docs/licences/SILVER.md).\n\tSCREEN_GAMMA(\"Gamma\", true, false),\n\tLOW_LATENCY_VSYNC(\"Low Latency VSync\", false, false),\n\tMIPMAPS(\"Mipmaps\", false, false),\n\tANISOTROPIC(\"Anisotropic\", false, false),\n\tANTIALIASING(\"Antialiasing\", false, false),\n\tSWING_ALL(\"All Swings\", true, false),\n\tSWING_SWORD(\"Sword Swing\", true, false),\n\tSWING_TOOL(\"Tool Swing\", true, false),\n\tSWING_BLOCK(\"Block Swing\", true, false),\n\tSWING_OTHER(\"Item Swing\", true, false),\n\tSWING_HASTE(\"Haste Swing\", true, false),\n\tSWING_FATIGUE(\"Fatigue Swing\", true, false),\n\tCOMMAND_SUGGESTIONS(\"Command Suggestions\", false, false);"
      ]
     }
    ]
@@ -9341,6 +10761,107 @@
      "line": 52,
      "count": 5,
      "check": "95c14de7b1f9f65d"
+    }
+   ]
+  },
+  "net/minecraft/src/ExtendedBlockStorage.java": {
+   "before": "816044098dc836869d5e919319bb64b198ca98024e8275aa6d63b5000189fca6",
+   "after": "6a53e81b9006bbe0098d1fa2b869287915c38b7f647a8b3a7f52056c83023478",
+   "edits": [
+    {
+     "line": 11,
+     "count": 0,
+     "check": "b8d287b6c57a60af",
+     "write": [
+      "\t/** Obsidian Edition: how many layers of snow lie on each block that isn't a full one (SnowCover), or null for none at all. */\n\tvolatile NibbleArray snow;\n\tprivate int snowCount;"
+     ]
+    },
+    {
+     "line": 63,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: takes over this section of newly made land, 128 high. Whether there are any blocks in it. */\n\tboolean fill(byte[] land) {\n\t\tbyte[] ids ",
+      [
+       746,
+       766,
+       "file"
+      ],
+      ";\n\n\t\tfor(int column = 0; column < 256; ++column) {\n\t\t\tint from = column << 7 | this.yBase;\n\t\t\tint to = column >> 4 | (column & 15) << 4;\n\n\t\t\tfor(int y = 0; y < 16; ++y) {\n\t\t\t\tbyte id = land[from + y];\n\t\t\t\tif(id != 0) {\n\t\t\t\t\tids[y << 8 | to] = id;\n\t\t\t\t\t",
+      [
+       3738,
+       3765,
+       "file"
+      ],
+      "Block block = ",
+      [
+       1205,
+       1222,
+       "file"
+      ],
+      "id];\n\t\t\t\t\tif(block != null && block",
+      [
+       3792,
+       3820,
+       "file"
+      ],
+      [
+       3822,
+       3848,
+       "file"
+      ],
+      "}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\t",
+      [
+       2552,
+       2578,
+       "file"
+      ],
+      "!= 0;\n\t}\n\n\t/** Changes the layers of snow on a block. Whether that changed anything. */\n\tboolean setSnow(int x, int y, int z, int layers) {\n\t\tNibbleArray snow = this.snow;\n\t\tint before = snow == null ? 0 : snow.get(x, y, z);\n\t\tif(before == layers) {\n\t\t\treturn false;\n\t\t}\n\n\t\tif(snow == null) {\n\t\t\tsnow ",
+      [
+       463,
+       481,
+       "file"
+      ],
+      "4096, 4);\n\t\t\tthis.snowCount = 0;\n\t\t}\n\n\t\tsnow.set(x, y, z, layers);\n\t\tthis.snowCount += (before == 0 ? 1 : 0) - (layers == 0 ? 1 : 0);\n\t\tthis.snow = this.snowCount > 0 ? snow : null;\n\t\treturn true;\n\t}\n\n\t/** After snow was loaded or received: only what can lie there stays. */\n\tvoid checkSnow() {\n\t\tNibbleArray snow = this.snow;\n\t\tthis.snowCount = 0;\n\t\tif(snow == null || snow.getData().length != 2048) {\n\t\t\tthis.snow = null;\n\t\t\treturn;\n\t\t}\n\n\t\tfor(int i = 0; i < 4096; ++i) {\n\t\t\tint layers = snow.get(i & 15, i >> 8, i >> 4 & 15);\n\t\t\tif(layers != 0) {\n\t\t\t\tif(layers > 8 || !SnowCover.canCover(",
+      [
+       3452,
+       3471,
+       "file"
+      ],
+      "i & 15, i >> 8, i >> 4 & 15))) {\n\t\t\t\t\tsnow.set(i & 15, i >> 8, i >> 4 & 15, 0);\n\t\t\t\t} else {\n\t\t\t\t\t++this.snowCount;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif(this.snowCount == 0) {\n\t\t\tthis.snow = null;\n\t\t}"
+     ]
+    },
+    {
+     "line": 172,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: frees what holds the same value everywhere (NibbleArray). */\n\tvoid share(",
+      [
+       2459,
+       2489,
+       "file"
+      ],
+      "share(",
+      [
+       509,
+       534,
+       "file"
+      ],
+      ".share();\n\t\tif(",
+      [
+       600,
+       619,
+       "file"
+      ],
+      "!= null",
+      [
+       593,
+       618,
+       "file"
+      ],
+      ".share();\n\t\t}\n\n\t}\n"
+     ]
     }
    ]
   },
@@ -10092,7 +11613,7 @@
   },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "acbc3a9fb2c32eb55b3cf8fb16fe6e467abdffc5987ab598dc27dc9306704de2",
+   "after": "4262697d6aab33ab3415d604d6875978bc5f394ec57d747e787f0cbba3c33aaa",
    "edits": [
     {
      "line": 38,
@@ -10188,7 +11709,7 @@
        1505,
        "file"
       ],
-      "oldItems = false;\n\t/** The brightness of the finished picture (ScreenGamma), 0.5 for as it is. */\n\tpublic float screenGamma = ScreenGamma.NORMAL;\n\t/** VSync with less delay (LowLatency). */\n\tpublic boolean lowLatencyVsync = false;\n\t/** Smaller versions of block textures (BlockMipmaps.NAMES). */\n\tpublic int mipmaps = 0;\n\t/** An index of BlockMipmaps.ANISOTROPIC. */\n\tpublic int anisotropic = 0;\n\t/** Smooth edges (Antialiasing.NAMES). */\n\tpublic int antialiasing = Antialiasing.OFF;\n\tpublic boolean oldReequip = false;\n\tpublic boolean toolBreaking = true;\n\t/** Obsidian Edition: an index of BetaColours.NAMES. */\n\tpublic int betaGrass = 1;\n\t/** Obsidian Edition: how long scrolling takes, in milliseconds; 0 jumps (ScrollGlide). */\n\tpublic int scrollMenus = 200;\n\tpublic int scrollCreative = 200;\n\tpublic int scrollChat = 200;\n\tpublic int scrollHotbar = 100;\n\tpublic boolean hotbarWrap = true;\n\t/** Obsidian Edition: the list of what can come next while a command is typed. */\n\tpublic boolean commandSuggestions ",
+      "oldItems = false;\n\t/** The brightness of the finished picture (ScreenGamma), 0.5 for as it is. */\n\tpublic float screenGamma = ScreenGamma.NORMAL;\n\t/** VSync with less delay (LowLatency). */\n\tpublic boolean lowLatencyVsync = false;\n\t/** Smaller versions of block textures (BlockMipmaps.NAMES). */\n\tpublic int mipmaps = 0;\n\t/** An index of BlockMipmaps.ANISOTROPIC. */\n\tpublic int anisotropic = 0;\n\t/** Smooth edges (Antialiasing.NAMES). */\n\tpublic int antialiasing = Antialiasing.OFF;\n\tpublic boolean oldReequip = false;\n\tpublic boolean toolBreaking = true;\n\t/** Obsidian Edition: an index of BetaColours.NAMES. */\n\tpublic int betaGrass = 1;\n\t/** Obsidian Edition, after Silver Edition: the height clouds drift at, from 64 to 320 in steps of 8. */\n\tpublic int cloudHeight = 128;\n\t/** Obsidian Edition: the snow of this player's worlds. */\n\tfinal SnowRules snowRules = new SnowRules();\n\t/** Obsidian Edition: snowflakes drift down from snowy leaves (BlockSnow). */\n\tpublic boolean leafSnowflakes = true;\n\t/** Obsidian Edition: how long scrolling takes, in milliseconds; 0 jumps (ScrollGlide). */\n\tpublic int scrollMenus = 200;\n\tpublic int scrollCreative = 200;\n\tpublic int scrollChat = 200;\n\tpublic int scrollHotbar = 100;\n\tpublic boolean hotbarWrap = true;\n\t/** Obsidian Edition: the list of what can come next while a command is typed. */\n\tpublic boolean commandSuggestions ",
       [
        1481,
        1505,
@@ -10243,6 +11764,34 @@
        8,
        50
       ]
+     ]
+    },
+    {
+     "line": 118,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprivate static int toCloudHeight(float var0) {\n\t\treturn 64 + Math.max(0, Math.min(32, Math.round(var0 * 32.0F))) * 8;\n\t}\n"
+     ]
+    },
+    {
+     "line": 119,
+     "count": 0,
+     "check": "681c85e5854f680b",
+     "write": [
+      "\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "CLOUD_HEIGHT) {\n\t\t\tthis.cloudHeight = toCloudHeight(var2",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SNOW_DEPTH) {\n\t\t\tthis.snowRules.depth = 1 + Math.round(var2 * 7.0F);\n\t\t}\n"
      ]
     },
     {
@@ -10540,6 +12089,54 @@
        5338,
        "file"
       ],
+      "SNOW_COVERS) {\n\t\t\tthis.snowRules.covers = !this.snowRules.covers",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SNOW_FALLS) {\n\t\t\tthis.snowRules.falls = !this.snowRules.falls",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SOFT_SNOW) {\n\t\t\tthis.snowRules.soft = !this.snowRules.soft",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "HANDY_SNOW) {\n\t\t\tthis.snowRules.handy = !this.snowRules.handy",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SNOW_UNDER_TREES) {\n\t\t\tthis.snowRules.underTrees = (this.snowRules.underTrees + 1) % SnowRules.TREES.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SNOW_PILING) {\n\t\t\tthis.snowRules.piling = (this.snowRules.piling + 1) % SnowRules.PILING.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SNOW_MELTING) {\n\t\t\tthis.snowRules.melting = (this.snowRules.melting + 1) % SnowRules.MELTING.length",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "LEAF_SNOWFLAKES) {\n\t\t\tthis.leafSnowflakes = !this.leafSnowflakes",
+      [
+       5306,
+       5338,
+       "file"
+      ],
       "BETA_GRASS) {\n\t\t\tthis.betaGrass = (this.betaGrass + 1) % BetaColours.NAMES.length;\n\t\t\tBetaColours.update(this.betaGrass)",
       [
        6980,
@@ -10689,6 +12286,18 @@
       [
        5201,
        5224,
+       "file"
+      ],
+      "CLOUD_HEIGHT) {\n\t\t\treturn (float)(this.cloudHeight - 64) / 256.0F",
+      [
+       5306,
+       5338,
+       "file"
+      ],
+      "SNOW_DEPTH) {\n\t\t\treturn (float)(this.snowRules.depth - 1) / 7.0F",
+      [
+       5306,
+       5338,
        "file"
       ],
       "SCREEN_GAMMA) {\n\t\t\treturn this.screenGamma",
@@ -11430,6 +13039,144 @@
        5224,
        "file"
       ],
+      "CLOUD_HEIGHT) {\n\t\t\treturn \"Cloud Height: \" + (this.cloudHeight == 128 ? \"128 (Normal)\" : String.valueOf(this.cloudHeight)",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SNOW_DEPTH) {\n\t\t\treturn \"Snow Depth: \" + (this.snowRules.depth == 1 ? \"1 Layer\" : this.snowRules.depth + \" Layers\"",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SNOW_COVERS) {\n\t\t\treturn \"Snow-Covered Blocks: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.snowRules.covers ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "SNOW_FALLS) {\n\t\t\treturn \"Falling Snow: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.snowRules.falls ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "SOFT_SNOW) {\n\t\t\treturn \"Soft Snow: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.snowRules.soft ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "HANDY_SNOW) {\n\t\t\treturn \"Handy Snow: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.snowRules.handy ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
+      "SNOW_UNDER_TREES) {\n\t\t\treturn \"Snow Under Trees: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "SnowRules.TREES[this.snowRules.underTrees]",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SNOW_PILING) {\n\t\t\treturn \"Snow Piling: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "SnowRules.PILING[this.snowRules.piling]",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "SNOW_MELTING) {\n\t\t\treturn \"Snow Melting: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "SnowRules.MELTING[this.snowRules.melting]",
+      [
+       5305,
+       5338,
+       "file"
+      ],
+      "LEAF_SNOWFLAKES) {\n\t\t\treturn \"Leaf Snowflakes: \" ",
+      [
+       10440,
+       10457,
+       "file"
+      ],
+      "this.leafSnowflakes ? \"options.on\" : ",
+      [
+       11572,
+       11591,
+       "file"
+      ],
+      "\n\n\t\t",
+      [
+       5201,
+       5224,
+       "file"
+      ],
       "BETA_GRASS) {\n\t\t\treturn \"Beta Grass Colours: \" ",
       [
        10440,
@@ -11926,6 +13673,96 @@
       [
        13539,
        13597,
+       "file"
+      ],
+      "cloudHeight\")) {\n\t\t\t\t\t\tthis.cloudHeight = toCloudHeight((float)(",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      " - 64) / 256.0F",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "snowDepth\")) {\n\t\t\t\t\t\tthis.snowRules.depth = Math.max(1, Math.min(8, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "leafSnowflakes\")) {\n\t\t\t\t\t\tthis.leafSnowflakes ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "snowCovers\")) {\n\t\t\t\t\t\tthis.snowRules.covers ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "snowFalls\")) {\n\t\t\t\t\t\tthis.snowRules.falls ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "snowSoft\")) {\n\t\t\t\t\t\tthis.snowRules.soft ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "snowHandy\")) {\n\t\t\t\t\t\tthis.snowRules.handy ",
+      [
+       13539,
+       13597,
+       "file"
+      ],
+      "snowUnderTrees\")) {\n\t\t\t\t\t\tthis.snowRules.underTrees = Math.max(0, Math.min(SnowRules.TREES.length - 1, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "snowPiling\")) {\n\t\t\t\t\t\tthis.snowRules.piling = Math.max(0, Math.min(SnowRules.PILING.length - 1, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
+       "file"
+      ],
+      "snowMelting\")) {\n\t\t\t\t\t\tthis.snowRules.melting = Math.max(0, Math.min(SnowRules.MELTING.length - 1, ",
+      [
+       13643,
+       13668,
+       "file"
+      ],
+      ")",
+      [
+       13073,
+       13108,
        "file"
       ],
       "betaGrass\")) {\n\t\t\t\t\t\tthis.betaGrass = Math.max(0, Math.min(BetaColours.NAMES.length - 1, ",
@@ -12467,6 +14304,66 @@
        17977,
        "file"
       ],
+      "cloudHeight:\" + this.cloudHeight",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowCovers:\" + this.snowRules.covers",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowFalls:\" + this.snowRules.falls",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowSoft:\" + this.snowRules.soft",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowHandy:\" + this.snowRules.handy",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowUnderTrees:\" + this.snowRules.underTrees",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowPiling:\" + this.snowRules.piling",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowMelting:\" + this.snowRules.melting",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "snowDepth:\" + this.snowRules.depth",
+      [
+       17957,
+       17977,
+       "file"
+      ],
+      "leafSnowflakes:\" + this.leafSnowflakes",
+      [
+       17957,
+       17977,
+       "file"
+      ],
       "scrollMenus:\" + this.scrollMenus",
       [
        17957,
@@ -12592,9 +14489,23 @@
     }
    ]
   },
+  "net/minecraft/src/GuiButtonLink.java": {
+   "before": "a7a04fab1330264dafa0b84f0c758f9b1f426fc06c05a3c9accfa02b79a492e5",
+   "after": "9098a81a79ff08cfedf499a92b8e692a918325831029f3bf4b1661343f3e7d0d",
+   "edits": [
+    {
+     "line": 12,
+     "count": 3,
+     "check": "967b34a814a216c3",
+     "write": [
+      "\t\t\tOpenLink.open(var2);"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiChat.java": {
    "before": "367c155c5e604103987217e7c50c7ef9a551a95582a4519141e2b5dc7630e54a",
-   "after": "9b3d35e032a611eb45581fbe7c65224a50ed9f09968def7e9177db94680c842b",
+   "after": "f45501304752451f50bf9f2b1d66c519e7078df5f134d21d84dd8d628dc7b374",
    "edits": [
     {
      "line": 19,
@@ -12685,6 +14596,14 @@
        "file"
       ],
       "setText(var7);\n\t\t\t\tthis.suggestions.quiet();\n\t\t\t\treturn;\n\t\t\t}\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 140,
+     "count": 3,
+     "check": "126d3e01c39db95d",
+     "write": [
+      "\t\t\tOpenLink.open(var1);"
      ]
     },
     {
@@ -13501,7 +15420,7 @@
   },
   "net/minecraft/src/GuiCreateWorld.java": {
    "before": "b84658613c943cfa9db1bf9f54ff35af83b7e23c9643a147cdfe1e127dfc348a",
-   "after": "872427f7453b676bdab400dce89b9db1c7742c4a22e4bdefa1bd7caf85090afb",
+   "after": "c854e379164cdaa3c7e0b20fc3ecc0d63de716a8900a4c61a92cedc1739cd61d",
    "edits": [
     {
      "line": 2,
@@ -13532,7 +15451,7 @@
        0,
        17
       ],
-      "largeBiomes;"
+      "largeBiomes;\n\tprivate boolean winter;"
      ]
     },
     {
@@ -13540,7 +15459,7 @@
      "count": 0,
      "check": "ee1ad7b42eee6b53",
      "write": [
-      "\tprivate GuiCheckButton buttonLargeBiomes;\n\tprivate final HoverNote note = new HoverNote();"
+      "\tprivate GuiCheckButton buttonLargeBiomes;\n\tprivate GuiCheckButton buttonWinter;\n\t/** Whether these two are beside the world type, with their labels above them. */\n\tprivate boolean boxesBeside;\n\tprivate final HoverNote note = new HoverNote();"
      ]
     },
     {
@@ -13554,19 +15473,25 @@
        2966,
        "file"
       ],
-      ".getStringWidth(\"Large Biomes?\");\n\t\tboolean var2 = this.width / 2 + 163 + var1 + 4 <= this.width",
+      ".getStringWidth(\"Large Biomes?\");\n\t\tthis.boxesBeside = this.width / 2 + 163 + var1 + 4 <= this.width",
       [
        1730,
        1750,
        "file"
       ],
-      "buttonLargeBiomes = var2 ? new GuiCheckButton(9, this.width / 2 + 163 + var1 / 2 - 10, 100) : new GuiCheckButton(9",
+      "buttonLargeBiomes = this.boxesBeside ? new GuiCheckButton(9, this.width / 2 + 163 + var1 / 2 - 10, 100) : new GuiCheckButton(9",
       [
        1651,
        1673,
        "file"
       ],
       "124));\n\t\tthis.buttonLargeBiomes",
+      [
+       2174,
+       2213,
+       "file"
+      ],
+      "buttonWinter = new GuiCheckButton(10, this.buttonLargeBiomes.xPosition, this.boxesBeside ? 136 : 124));\n\t\tthis.buttonWinter",
       [
        2174,
        2202,
@@ -13598,7 +15523,12 @@
        178,
        186
       ],
-      "largeBiomes;"
+      "largeBiomes",
+      [
+       244,
+       248
+      ],
+      "this.buttonWinter.ticked = this.winter;"
      ]
     },
     {
@@ -13685,7 +15615,7 @@
        78,
        135
       ],
-      ".withLargeBiomes(this.largeBiomes));\n\t\t\t\tvar6.setStructures(this.structures);"
+      ".withLargeBiomes(this.largeBiomes).withWinter(this.winter));\n\t\t\t\tvar6.setStructures(this.structures);"
      ]
     },
     {
@@ -13708,7 +15638,13 @@
        27,
        36
       ],
-      "largeBiomes;"
+      "largeBiomes",
+      [
+       7929,
+       7984,
+       "file"
+      ],
+      "10) {\n\t\t\t\tthis.winter = !this.winter;"
      ]
     },
     {
@@ -13722,7 +15658,31 @@
        9312,
        "file"
       ],
-      ".withLargeBiomes(true).hasLargeBiomes();"
+      ".withLargeBiomes(true).hasLargeBiomes();\n\t\tthis.buttonWinter",
+      [
+       9240,
+       9312,
+       "file"
+      ],
+      ".withWinter(true).hasWinter();\n\t\tif(!this.boxesBeside) {\n\t\t\t// in one row, further to the left if it doesn't fit\n\t\t\tint var2 = 24 + ",
+      [
+       2949,
+       2966,
+       "file"
+      ],
+      ".getStringWidth(\"Large Biomes?\");\n\t\t\tint var3 = this.buttonWinter.drawButton ? var2 + 30 + ",
+      [
+       2949,
+       2966,
+       "file"
+      ],
+      ".getStringWidth(\"Winter?\") : var2;\n\t\t\tthis.buttonLargeBiomes.xPosition = Math.min(",
+      [
+       1653,
+       1678,
+       "file"
+      ],
+      "width - var3 - 2);\n\t\t\tthis.buttonWinter.xPosition = this.buttonLargeBiomes.xPosition + var2 + 6;\n\t\t}\n"
      ]
     },
     {
@@ -13751,13 +15711,7 @@
      "count": 0,
      "check": "7b82796b9a8b2d93",
      "write": [
-      "\t\t\tif(this.buttonLargeBiomes.drawButton) {\n\t\t\t\tboolean var4 = this.buttonLargeBiomes.yPosition == 100;\n\t\t\t\t",
-      [
-       10571,
-       10606,
-       "file"
-      ],
-      "\"Large Biomes?\", var4 ? this.width / 2 + 163 : this.width / 2 + 29, var4 ? 88 : 130, 10526880);\n\t\t\t}\n"
+      "\t\t\tthis.drawLabel(this.buttonLargeBiomes, \"Large Biomes?\");\n\t\t\tthis.drawLabel(this.buttonWinter, \"Winter?\");\n"
      ]
     },
     {
@@ -13765,19 +15719,31 @@
      "count": 0,
      "check": "d698397578797477",
      "write": [
-      "\t\tGuiButton var5 = this.note.find(this.i, var1, var2);\n\t\tif(var5 == this.buttonLargeBiomes || var5 =",
+      "\t\tGuiButton var5 = this.note.find(this.i, var1, var2);\n\t\tif(var5 == this.buttonLargeBiomes || var5 == this.buttonWinter || var5 =",
       [
        4192,
        4223,
        "file"
       ],
-      ") {\n\t\t\tList<String> var6 = new ArrayList<String>();\n\t\t\tif(var5 == this.buttonLargeBiomes) {\n\t\t\t\tthis.addNote(var6, \"Makes every biome about four times as wide: larger deserts, forests and jungles, but a longer way from one to the next. The hills, caves and seas keep their size.\", this.largeBiomes ? \"options.on\" : \"options.off\", new String[]{\"options.on\", \"large biomes\", \"options.off\", \"biomes of the normal size\"});\n\t\t\t} else {\n\t\t\t\tthis.addNote(var6, \"Which buildings the world has. Can't be changed later.\", this.structures == StructureSet.OFF ? \"options.off\" : nameOf(this.structures), new String[]{\"options.off\", \"none at all, not even dungeons\", \"Beta\", \"only dungeons, as in Beta 1.7.3. No strongholds and Nether fortresses, so no way to the End and no brewing\", \"Full\", \"villages, temples, mineshafts, strongholds, Nether fortresses and dungeons\"});\n\t\t\t}\n\n\t\t\tHoverNote.draw(this, ",
+      ") {\n\t\t\tList<String> var6 = new ArrayList<String>();\n\t\t\tif(var5 == this.buttonLargeBiomes) {\n\t\t\t\tthis.addNote(var6, \"Makes every biome about four times as wide: larger deserts, forests and jungles, but a longer way from one to the next. The hills, caves and seas keep their size.\", this.largeBiomes ? \"options.on\" : \"options.off\", new String[]{\"options.on\", \"large biomes\", \"options.off\", \"biomes of the normal size\"});\n\t\t\t} else if(var5 == this.buttonWinter) {\n\t\t\t\tthis.addNote(var6, \"Some of Alpha's worlds were always in winter. Here you can choose. Can't be changed later.\", this.winter ? \"options.on\" : \"options.off\", new String[]{\"options.on\", \"snow and ice everywhere, with patches of cold biomes only: no deserts, jungles or swamps, and so no temples\", \"options.off\", \"green land, with patches of all kinds of biomes\"});\n\t\t\t} else {\n\t\t\t\tthis.addNote(var6, \"Which buildings the world has. Can't be changed later.\", this.structures == StructureSet.OFF ? \"options.off\" : nameOf(this.structures), new String[]{\"options.off\", \"none at all, not even dungeons\", \"Beta\", \"only dungeons, as in Beta 1.7.3. No strongholds and Nether fortresses, so no way to the End and no brewing\", \"Full\", \"villages, temples, mineshafts, strongholds, Nether fortresses and dungeons\"});\n\t\t\t}\n\n\t\t\tHoverNote.draw(this, ",
       [
        2949,
        2968,
        "file"
       ],
-      "var6, var5);\n\t\t}\n\n\t}\n\n\t/** What a choice does, then its values and what they mean, in pairs; the one chosen now is yellow, as in Video Settings. */\n\tprivate void addNote(List<String> var1, String var2, String var3, String[] var4) {\n\t\tvar1.addAll",
+      "var6, var5);\n\t\t}\n\n\t}\n\n\t/** Above its box, or to the right of it where there is no room. */\n\tprivate void drawLabel(GuiCheckButton var1, String var2) {\n\t\tif(var1.drawButton",
+      [
+       10564,
+       10606,
+       "file"
+      ],
+      "var2, this.boxesBeside ? var1.xPosition + 10 - ",
+      [
+       2949,
+       2966,
+       "file"
+      ],
+      ".getStringWidth(var2) / 2 : var1.xPosition + 24, var1.yPosition + (this.boxesBeside ? -12 : 6), 10526880);\n\t\t}\n\n\t}\n\n\t/** What a choice does, then its values and what they mean, in pairs; the one chosen now is yellow, as in Video Settings. */\n\tprivate void addNote(List<String> var1, String var2, String var3, String[] var4) {\n\t\tvar1.addAll",
       [
        2948,
        2966,
@@ -13807,7 +15773,7 @@
        0,
        43
       ],
-      "withLargeBiomes(false).",
+      "withLargeBiomes(false).withWinter(false).",
       [
        43,
        60
@@ -13818,7 +15784,13 @@
        11818,
        "file"
       ],
-      "hasLargeBiomes();"
+      "hasLargeBiomes();\n\t\tthis.winter ",
+      [
+       11794,
+       11818,
+       "file"
+      ],
+      "hasWinter();"
      ]
     },
     {
@@ -14120,7 +16092,7 @@
   },
   "net/minecraft/src/GuiMainMenu.java": {
    "before": "66e2bc050b231dc33148fed3af680d6487b60418dd204531ff4eec413e1de50f",
-   "after": "715d26f20d1fc2775a1392185b81a043ed284e2f61202fd39e2e5c8b0ceeb0a9",
+   "after": "d207429150f9d2597494b31af42d4c50f2fbb8afd99a38f8b09100bf2f750549",
    "edits": [
     {
      "line": 123,
@@ -14131,6 +16103,23 @@
      "line": 137,
      "count": 12,
      "check": "67011a15917b71c9"
+    },
+    {
+     "line": 239,
+     "count": 3,
+     "check": "ea2e51f806c17832",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "OpenLink.open(",
+      [
+       232,
+       247
+      ],
+      ");"
+     ]
     },
     {
      "line": 415,
@@ -14564,6 +16553,29 @@
     }
    ]
   },
+  "net/minecraft/src/GuiScreenDemo.java": {
+   "before": "e09f09cbaa7f59d8a7ec44d18ddabbd23322e21165b88f2938d4fe0b4b05e7cf",
+   "after": "a7749c67704750f6ddf64913b21680e62c8edb41567799fa9c621982ce02af36",
+   "edits": [
+    {
+     "line": 21,
+     "count": 3,
+     "check": "d30fb5b62c5c957a",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "OpenLink.open(",
+      [
+       229,
+       282
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiScreenSelectLocation.java": {
    "before": "7077ff657b34931eba041a2aa3056a52355cfa7aba0a09fece11be9f38ac3769",
    "after": "1a72f234dc94d1dabf3c5ba5f76021e242adcc5e102f12453b3af05c0de824b5",
@@ -14636,6 +16648,29 @@
        15
       ],
       "MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiScreenTemporaryResourcePackSelect.java": {
+   "before": "96a43c7f60b2b22e094ca0a876c192f3ef669c14433f9747caa69d6b2c726b0d",
+   "after": "18748584f9b04cebdc455ffec5e060b9a4b307c88b01332e2f6625d9c4acf220",
+   "edits": [
+    {
+     "line": 52,
+     "count": 3,
+     "check": "af54ddbf5886d1a8",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "OpenLink.open(",
+      [
+       232,
+       244
+      ],
+      ");"
      ]
     }
    ]
@@ -14894,7 +16929,7 @@
   },
   "net/minecraft/src/GuiVideoSettings.java": {
    "before": "aa35d93f908b7ba0d53155509dd20b97c96ccbbec2b92f69db025accaa0d5614",
-   "after": "a04b2c8da673f976509767be6ca3f85cadeb10fae2f4a0fb525f155bc6bfd21a",
+   "after": "34229a0de2c0644f08a5804aa74e21bba68bbe6f9e37d948053f81fcf96e8fdf",
    "edits": [
     {
      "line": 2,
@@ -14980,10 +17015,10 @@
       "BETA_GRASS",
       [
        510,
-       537,
+       551,
        "file"
       ],
-      "};\n\tprivate static final EnumOptions[] SCROLLING_OPTIONS ",
+      "SNOW_COVERS, EnumOptions.CLOUD_HEIGHT, EnumOptions.SNOW_UNDER_TREES, EnumOptions.SNOW_FALLS, EnumOptions.SNOW_PILING, EnumOptions.SNOW_DEPTH, EnumOptions.SNOW_MELTING, EnumOptions.SOFT_SNOW, EnumOptions.HANDY_SNOW, EnumOptions.LEAF_SNOWFLAKES};\n\tprivate static final EnumOptions[] SCROLLING_OPTIONS ",
       [
        262,
        294,
@@ -15076,7 +17111,7 @@
        593,
        "file"
       ],
-      ": return \"resource pack\";\n\t\tcase ZOOM_CAMERA: return \"smooth\";\n\t\tcase RENDER_CLOUDS: return \"sky weather\";\n\t\tcase BETA_GRASS: return \"leaves vines foliage biome colors green saturated bright old alpha\";\n\t\tcase SCROLL_MENUS: return \"smooth scrolling speed animation lists settings servers worlds wheel\";\n\t\tcase SCROLL_CREATIVE: return \"smooth scrolling speed animation inventory wheel\";\n\t\tcase SCROLL_CHAT: return \"smooth scrolling speed animation messages wheel\";\n\t\tcase SCROLL_HOTBAR: return \"smooth scrolling speed animation slot wheel\";\n\t\tcase HOTBAR_WRAP: return \"smooth scrolling rollover slot wheel\";\n\t\tcase GAMMA: return \"gamma light\";\n\t\tcase ",
+      ": return \"resource pack\";\n\t\tcase ZOOM_CAMERA: return \"smooth\";\n\t\tcase RENDER_CLOUDS: return \"sky weather\";\n\t\tcase CLOUD_HEIGHT: return \"sky weather altitude\";\n\t\tcase SNOW_COVERS: return \"winter layers snowy plants grass flowers fences walls gates slabs stairs snow real magic\";\n\t\tcase SNOW_UNDER_TREES: return \"winter generation forest taiga leaves\";\n\t\tcase SNOW_PILING: return \"winter weather accumulation layers snowfall storm\";\n\t\tcase SNOW_DEPTH: return \"winter weather accumulation layers height\";\n\t\tcase SNOW_MELTING: return \"winter weather warm biomes thaw\";\n\t\tcase SNOW_FALLS: return \"winter gravity sand ice\";\n\t\tcase SOFT_SNOW: return \"winter sink fall damage deep walk step\";\n\t\tcase HANDY_SNOW: return \"winter shovel snowballs place blocks\";\n\t\tcase LEAF_SNOWFLAKES: return \"winter particles trees snow\";\n\t\tcase BETA_GRASS: return \"leaves vines foliage biome colors green saturated bright old alpha\";\n\t\tcase SCROLL_MENUS: return \"smooth scrolling speed animation lists settings servers worlds wheel\";\n\t\tcase SCROLL_CREATIVE: return \"smooth scrolling speed animation inventory wheel\";\n\t\tcase SCROLL_CHAT: return \"smooth scrolling speed animation messages wheel\";\n\t\tcase SCROLL_HOTBAR: return \"smooth scrolling speed animation slot wheel\";\n\t\tcase HOTBAR_WRAP: return \"smooth scrolling rollover slot wheel\";\n\t\tcase GAMMA: return \"gamma light\";\n\t\tcase ",
       [
        345,
        362,
@@ -15186,7 +17221,7 @@
      "count": 1,
      "check": "e486dd635ba17a77",
      "write": [
-      "\t\t\tfor(EnumOptions option : getOptions(this.page)) {\n\t\t\t\tif(option == EnumOptions.ZOOM) {\n\t\t\t\t\t// after the other looks of old versions\n\t\t\t\t\tthis.entries.add(this.createLink(SWINGS, 150));\n\t\t\t\t}\n\n\t\t\t\tthis.entries.add(this.createButton(option));\n\t\t\t}\n\n\t\t\tif(this.page == LIGHTING) {\n\t\t\t\tthis.entries.add(this.createLink(DEBUGGING, 150));\n\t\t\t}\n\n\t\t\tthis.layoutEntries();\n\t\t}\n\n\t\tthis.updateButtons();\n\t}\n\n\t/** The settings changed most, the sections, and the two screens with a list of their own. */\n\tprivate void addFirstPage() {\n\t\tint step = this.listBottom - this.listTop >= 190 ? 24 : 22;\n\t\tint y = this.listTop;\n\n\t\tfor(int index = 0; index < FIRST_OPTIONS.length; ++index) {\n\t\t\tthis.place(this.createButton(FIRST_OPTIONS[index]), index % 2 * 160 - 155, y + step * (index >> 1));\n\t\t}\n\n\t\ty += step * (FIRST_OPTIONS.length + 1 >> 1) + 12;\n\t\tint[] sections = {VISUALS, ENVIRONMENT, LIGHTING, OPTIMISATION, BACKGROUND, FONT};\n\t\tfor(int index = 0; index < sections.length; ++index) {\n\t\t\tthis.place(this.createLink(sections[index], 150), index % 2 * 160 - 155, y + step * (index >> 1));\n\t\t}\n\n\t}\n\n\tprivate void place(GuiButton button, int x, int y) {\n\t\tbutton.xPosition = this.width / 2 + x;\n\t\tbutton.yPosition = y;\n\t\tthis.i.add(button);\n\t}\n\n\t/** Settings and screens whose name matches come first, then those that match by another name. This page's go before the others'. */\n\tprivate void addResults(String search) {\n\t\tList<GuiButton> byOtherName = new ArrayList<GuiButton>();\n\n\t\tfor(int section = VISUALS; section <= SCROLLING; ++section) {\n\t\t\tif(section == this.page) {\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\tif(matches(search, getTitle(section))) {\n\t\t\t\tthis.entries.add(this.createLink(section, 150));\n\t\t\t} else if(section == FONT && matches(search, \"text style smoothing\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == SWINGS && matches(search, \"hand arm animation swinging items photosensitive motion sickness\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == ENVIRONMENT && matches(search, \"world nature clouds beta grass colours old\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == SCROLLING && matches(search, \"scroll speed animation wheel menus chat hotbar creative\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t}\n\t\t}\n\n\t\tfor(int page : this.page == VISUALS ? new int[]{VISUALS, SCROLLING, SWINGS, 0, ENVIRONMENT, LIGHTING, OPTIMISATION, DEBUGGING} : new int[]{0, VISUALS, ENVIRONMENT, LIGHTING, OPTIMISATION, DEBUGGING, SCROLLING, SWINGS}) {\n\t\t\tfor(EnumOptions option : getOptions(page)) {\n\t\t\t\tString name = this.getName(option);\n\t\t\t\tif(matches(search, name)) {\n\t\t\t\t\tthis.entries.add(this.createButton(option));\n\t\t\t\t} else if(matches(search, name + \" \" + getOtherNames(option))) {\n\t\t\t\t\tbyOtherName.add(this.createButton(option));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.entries.addAll(byOtherName);\n\t}\n\n\t/** The name of a setting without its value. */\n\tprivate String getName(EnumOptions option) {\n\t\tString text ",
+      "\t\t\tfor(EnumOptions option : getOptions(this.page)) {\n\t\t\t\tif(option == EnumOptions.ZOOM) {\n\t\t\t\t\t// after the other looks of old versions\n\t\t\t\t\tthis.entries.add(this.createLink(SWINGS, 150));\n\t\t\t\t}\n\n\t\t\t\tthis.entries.add(this.createButton(option));\n\t\t\t}\n\n\t\t\tif(this.page == LIGHTING) {\n\t\t\t\tthis.entries.add(this.createLink(DEBUGGING, 150));\n\t\t\t}\n\n\t\t\tthis.layoutEntries();\n\t\t}\n\n\t\tthis.updateButtons();\n\t}\n\n\t/** The settings changed most, the sections, and the two screens with a list of their own. */\n\tprivate void addFirstPage() {\n\t\tint step = this.listBottom - this.listTop >= 190 ? 24 : 22;\n\t\tint y = this.listTop;\n\n\t\tfor(int index = 0; index < FIRST_OPTIONS.length; ++index) {\n\t\t\tthis.place(this.createButton(FIRST_OPTIONS[index]), index % 2 * 160 - 155, y + step * (index >> 1));\n\t\t}\n\n\t\ty += step * (FIRST_OPTIONS.length + 1 >> 1) + 12;\n\t\tint[] sections = {VISUALS, ENVIRONMENT, LIGHTING, OPTIMISATION, BACKGROUND, FONT};\n\t\tfor(int index = 0; index < sections.length; ++index) {\n\t\t\tthis.place(this.createLink(sections[index], 150), index % 2 * 160 - 155, y + step * (index >> 1));\n\t\t}\n\n\t}\n\n\tprivate void place(GuiButton button, int x, int y) {\n\t\tbutton.xPosition = this.width / 2 + x;\n\t\tbutton.yPosition = y;\n\t\tthis.i.add(button);\n\t}\n\n\t/** Settings and screens whose name matches come first, then those that match by another name. This page's go before the others'. */\n\tprivate void addResults(String search) {\n\t\tList<GuiButton> byOtherName = new ArrayList<GuiButton>();\n\n\t\tfor(int section = VISUALS; section <= SCROLLING; ++section) {\n\t\t\tif(section == this.page) {\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\tif(matches(search, getTitle(section))) {\n\t\t\t\tthis.entries.add(this.createLink(section, 150));\n\t\t\t} else if(section == FONT && matches(search, \"text style smoothing\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == SWINGS && matches(search, \"hand arm animation swinging items photosensitive motion sickness\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == ENVIRONMENT && matches(search, \"world nature clouds beta grass colours old snow winter weather\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t} else if(section == SCROLLING && matches(search, \"scroll speed animation wheel menus chat hotbar creative\")) {\n\t\t\t\tbyOtherName.add(this.createLink(section, 150));\n\t\t\t}\n\t\t}\n\n\t\tfor(int page : this.page == VISUALS ? new int[]{VISUALS, SCROLLING, SWINGS, 0, ENVIRONMENT, LIGHTING, OPTIMISATION, DEBUGGING} : new int[]{0, VISUALS, ENVIRONMENT, LIGHTING, OPTIMISATION, DEBUGGING, SCROLLING, SWINGS}) {\n\t\t\tfor(EnumOptions option : getOptions(page)) {\n\t\t\t\tString name = this.getName(option);\n\t\t\t\tif(matches(search, name)) {\n\t\t\t\t\tthis.entries.add(this.createButton(option));\n\t\t\t\t} else if(matches(search, name + \" \" + getOtherNames(option))) {\n\t\t\t\t\tbyOtherName.add(this.createButton(option));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.entries.addAll(byOtherName);\n\t}\n\n\t/** The name of a setting without its value. */\n\tprivate String getName(EnumOptions option) {\n\t\tString text ",
       [
        2309,
        2346,
@@ -15228,7 +17263,7 @@
        2142,
        "file"
       ],
-      ";\n\t\tswitch(option) {\n\t\tcase DYNAMIC_LIGHTS:\n\t\tcase COLOURED_LIGHT:\n\t\tcase COLOUR_STRENGTH:\n\t\t\t// the land is lit by Celeritas\n\t\t\treturn !(settings.celeritas && CeleritasSetup.isSupported()) ? \"Needs the Celeritas renderer\" : (option == EnumOptions.COLOUR_STRENGTH && !settings.colouredLight ? \"Needs Coloured Light\" : null);\n\t\tcase LOW_LATENCY_VSYNC:\n\t\t\treturn settings.enableVsync ? null : \"Needs VSync\";\n\t\tcase SCREEN_GAMMA:\n\t\t\treturn ScreenGamma.isSupported() ? null : \"Your graphics card can't do this\";\n\t\tcase ANTIALIASING:\n\t\t\treturn Antialiasing.isSupported() ? null : \"Your graphics card can't do this\";\n\t\tcase MIPMAPS:\n\t\t\treturn BlockMipmaps.isTooLarge() ? \"This resource pack's textures are too large\" : null;\n\t\tcase ANISOTROPIC:\n\t\t\treturn BlockMipmaps.mostAnisotropic() < 2.0F ? \"Your graphics card can't do this\" : (settings.mipmaps == 0 || BlockMipmaps.isTooLarge() ? \"Needs Mipmaps\" : null);\n\t\tcase VERTICAL_BOBBING:\n\t\tcase COLLISION_BOBBING:\n\t\t\treturn settings.viewBobbing ? null : \"Needs View Bobbing\";\n\t\tcase OLD_ITEMS:\n\t\t\treturn settings.fancyGraphics ? null : \"Fast graphics always has them\";\n\t\tcase HOTBAR_WRAP:\n\t\t\treturn settings.scrollHotbar > 0 ? null : \"Needs Hotbar Scroll\";\n\t\tcase SWING_SWORD:\n\t\tcase SWING_TOOL:\n\t\tcase SWING_BLOCK:\n\t\tcase SWING_OTHER:\n\t\tcase SWING_HASTE:\n\t\tcase SWING_FATIGUE:\n\t\t\treturn settings.swingSpeeds.all == SwingSpeeds.NOT_SET ? null : \"All Swings is set\";\n\t\tcase EYE_ADAPTATION:\n\t\tcase EERIE_MIST:\n\t\tcase NIGHT_BRIGHTNESS:\n\t\tcase CAVE_BRIGHTNESS:\n\t\tcase BETA_DARKNESS:\n\t\tcase DARKEST_COLOUR:\n\t\tcase DARK_NOISE:\n\t\tcase DARK_NETHER:\n\t\tcase DARK_END:\n\t\tcase MURKY_WATER:\n\t\t\treturn settings.realisticDarkness ? null : \"Needs Realistic Darkness\";\n\t\tdefault:\n\t\t\treturn null;\n\t\t}\n\t}\n\n\t",
+      ";\n\t\tswitch(option) {\n\t\tcase DYNAMIC_LIGHTS:\n\t\tcase COLOURED_LIGHT:\n\t\tcase COLOUR_STRENGTH:\n\t\t\t// the land is lit by Celeritas\n\t\t\treturn !(settings.celeritas && CeleritasSetup.isSupported()) ? \"Needs the Celeritas renderer\" : (option == EnumOptions.COLOUR_STRENGTH && !settings.colouredLight ? \"Needs Coloured Light\" : null);\n\t\tcase LOW_LATENCY_VSYNC:\n\t\t\treturn settings.enableVsync ? null : \"Needs VSync\";\n\t\tcase SCREEN_GAMMA:\n\t\t\treturn ScreenGamma.isSupported() ? null : \"Your graphics card can't do this\";\n\t\tcase ANTIALIASING:\n\t\t\treturn Antialiasing.isSupported() ? null : \"Your graphics card can't do this\";\n\t\tcase MIPMAPS:\n\t\t\treturn BlockMipmaps.isTooLarge() ? \"This resource pack's textures are too large\" : null;\n\t\tcase ANISOTROPIC:\n\t\t\treturn BlockMipmaps.mostAnisotropic() < 2.0F ? \"Your graphics card can't do this\" : (settings.mipmaps == 0 || BlockMipmaps.isTooLarge() ? \"Needs Mipmaps\" : null);\n\t\tcase VERTICAL_BOBBING:\n\t\tcase COLLISION_BOBBING:\n\t\t\treturn settings.viewBobbing ? null : \"Needs View Bobbing\";\n\t\tcase OLD_ITEMS:\n\t\t\treturn settings.fancyGraphics ? null : \"Fast graphics always has them\";\n\t\tcase HOTBAR_WRAP:\n\t\t\treturn settings.scrollHotbar > 0 ? null : \"Needs Hotbar Scroll\";\n\t\tcase CLOUD_HEIGHT:\n\t\t\treturn settings.clouds ? null : \"Needs Clouds\";\n\t\tcase SNOW_DEPTH:\n\t\t\treturn settings.snowRules.piling > 0 ? null : \"Needs Snow Piling\";\n\t\tcase SWING_SWORD:\n\t\tcase SWING_TOOL:\n\t\tcase SWING_BLOCK:\n\t\tcase SWING_OTHER:\n\t\tcase SWING_HASTE:\n\t\tcase SWING_FATIGUE:\n\t\t\treturn settings.swingSpeeds.all == SwingSpeeds.NOT_SET ? null : \"All Swings is set\";\n\t\tcase EYE_ADAPTATION:\n\t\tcase EERIE_MIST:\n\t\tcase NIGHT_BRIGHTNESS:\n\t\tcase CAVE_BRIGHTNESS:\n\t\tcase BETA_DARKNESS:\n\t\tcase DARKEST_COLOUR:\n\t\tcase DARK_NOISE:\n\t\tcase DARK_NETHER:\n\t\tcase DARK_END:\n\t\tcase MURKY_WATER:\n\t\t\treturn settings.realisticDarkness ? null : \"Needs Realistic Darkness\";\n\t\tdefault:\n\t\t\treturn null;\n\t\t}\n\t}\n\n\t",
       [
        220,
        246,
@@ -15445,7 +17480,7 @@
      "count": 0,
      "check": "d698397578797477",
      "write": [
-      "\n\t\tthis.drawDescription(var1, var2);\n\t}\n\n\tprotected List<String> describe(GuiButton button) {\n\t\tList<String> lines = new ArrayList<String>();\n\t\tEnumOptions option = getOption(button);\n\t\tif(option == null) {\n\t\t\tString text = getPageDescription(button.id);\n\t\t\tif(text != null) {\n\t\t\t\tthis.addLine(lines, EnumChatFormatting.GRAY + text);\n\t\t\t}\n\n\t\t\treturn lines;\n\t\t}\n\n\t\tString obstacle = this.getObstacle(option);\n\t\tif(obstacle != null) {\n\t\t\tthis.addLine(lines, EnumChatFormatting.RED + obstacle);\n\t\t}\n\n\t\tthis.addSetting(lines, SettingDescriptions.get(option), button.f);\n\t\treturn lines;\n\t}\n\n\tprivate static String getPageDescription(int id) {\n\t\tswitch(id) {\n\t\tcase VISUALS: return \"How the world looks: graphics, smooth edges, smooth scrolling, particles, zoom, and the frame rate limit.\";\n\t\tcase LIGHTING: return \"Shadows, coloured and moving lights, the night sky and the dark.\";\n\t\tcase OPTIMISATION: return \"What makes the game faster. The normal settings suit most computers.\";\n\t\tcase DEBUGGING: return \"For developers and for taking pictures. You can safely ignore these.\";\n\t\tcase BACKGROUND: return \"Choose the block that is shown behind the menus.\";\n\t\tcase FONT: return \"Choose the font of all text, and how it is drawn.\";\n\t\tcase ENVIRONMENT: return \"The land and the sky: the colours of grass and leaves, and clouds.\";\n\t\tcase SCROLLING: return \"How lists, the chat, the Creative inventory and the hotbar move when you scroll.\";\n\t\tcase SWINGS: return \"How fast your arm swings, for each kind of item or a single one, and with potion effects.\";\n\t\tdefault: return null;\n\t\t}"
+      "\n\t\tthis.drawDescription(var1, var2);\n\t}\n\n\tprotected List<String> describe(GuiButton button) {\n\t\tList<String> lines = new ArrayList<String>();\n\t\tEnumOptions option = getOption(button);\n\t\tif(option == null) {\n\t\t\tString text = getPageDescription(button.id);\n\t\t\tif(text != null) {\n\t\t\t\tthis.addLine(lines, EnumChatFormatting.GRAY + text);\n\t\t\t}\n\n\t\t\treturn lines;\n\t\t}\n\n\t\tString obstacle = this.getObstacle(option);\n\t\tif(obstacle != null) {\n\t\t\tthis.addLine(lines, EnumChatFormatting.RED + obstacle);\n\t\t}\n\n\t\tthis.addSetting(lines, SettingDescriptions.get(option), button.f);\n\t\treturn lines;\n\t}\n\n\tprivate static String getPageDescription(int id) {\n\t\tswitch(id) {\n\t\tcase VISUALS: return \"How the world looks: graphics, smooth edges, smooth scrolling, particles, zoom, and the frame rate limit.\";\n\t\tcase LIGHTING: return \"Shadows, coloured and moving lights, the night sky and the dark.\";\n\t\tcase OPTIMISATION: return \"What makes the game faster. The normal settings suit most computers.\";\n\t\tcase DEBUGGING: return \"For developers and for taking pictures. You can safely ignore these.\";\n\t\tcase BACKGROUND: return \"Choose the block that is shown behind the menus.\";\n\t\tcase FONT: return \"Choose the font of all text, and how it is drawn.\";\n\t\tcase ENVIRONMENT: return \"The land and the sky: the colours of grass and leaves, clouds, and how snow falls, lies and melts.\";\n\t\tcase SCROLLING: return \"How lists, the chat, the Creative inventory and the hotbar move when you scroll.\";\n\t\tcase SWINGS: return \"How fast your arm swings, for each kind of item or a single one, and with potion effects.\";\n\t\tdefault: return null;\n\t\t}"
      ]
     }
    ]
@@ -15464,6 +17499,25 @@
        15
       ],
       "1.0F / MenuBackground.BLOCK_SIZE;"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/IBlockAccess.java": {
+   "before": "12465b303ed2b146dde6c3607fa2b776d6da2b8edf21e3b0846a02f5970d5158",
+   "after": "41edc5453220823caaf8cfd2f07c30eb1d37b5b7c3d5a3bfdd350a69bc9cae85",
+   "edits": [
+    {
+     "line": 14,
+     "count": 0,
+     "check": "f573704cd418a5a4",
+     "write": [
+      "\n\t/** Obsidian Edition: how many layers of snow lie on the block here (SnowCover); 0 if that is turned off. */\n\tint getSnowOn",
+      [
+       75,
+       106,
+       "file"
+      ]
      ]
     }
    ]
@@ -15605,9 +17659,77 @@
     }
    ]
   },
+  "net/minecraft/src/ItemBlock.java": {
+   "before": "78e1f4aa686861f2ec48a71a1ebb270f32f581074fe60e3c7d42c93987442433",
+   "after": "2c6d9afa2e8b0247fc6f25a902e0d766d8ec874804c5e8cb1f38d275242862d8",
+   "edits": [
+    {
+     "line": 27,
+     "count": 1,
+     "check": "6fa27839350c0a76",
+     "write": [
+      [
+       0,
+       36
+      ],
+      "SnowCover.givesWay",
+      [
+       36,
+       41
+      ],
+      ", ",
+      [
+       59,
+       76
+      ],
+      ") {"
+     ]
+    },
+    {
+     "line": 65,
+     "count": 0,
+     "check": "822db75b779234a5",
+     "write": [
+      "\t\t\tint var15 = SnowCover.takesIn(var3",
+      [
+       1777,
+       1798,
+       "file"
+      ],
+      ") ? SnowCover.depth",
+      [
+       1683,
+       1706,
+       "file"
+      ],
+      ") : 0;"
+     ]
+    },
+    {
+     "line": 66,
+     "count": 0,
+     "check": "9cc91e2a4a4768cb",
+     "write": [
+      "\t\t\t\tif(var15 > 0 && ",
+      [
+       1813,
+       1871,
+       "file"
+      ],
+      "SnowCover.surround",
+      [
+       1683,
+       1708,
+       "file"
+      ],
+      "var15);\n\t\t\t\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ItemInWorldManager.java": {
    "before": "b66bf867e646d6636beecd1bab789602e0ee98ea48f61cdd47acd672981eb762",
-   "after": "89aa6cc19550d4c3f5e1d17f6d98b8f4750967d7752cb157d356f82121750bdb",
+   "after": "56652a010dae799245346109fb06dc082ea1492b391bead76bb6abf52a281a11",
    "edits": [
     {
      "line": 18,
@@ -15634,11 +17756,11 @@
      ]
     },
     {
-     "line": 144,
+     "line": 146,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t/** Blocks coming back: this block is still being mined here and will break by itself in a moment. */\n\tboolean willFinishBreaking",
+      "\t/** Blocks coming back: this block is still being mined here and will break by itself in a moment. */\n\tboolean willFinishBreaking",
       [
        4159,
        4194,
@@ -15650,7 +17772,98 @@
        1402,
        "file"
       ],
-      "&& this.posX == var1 && this.posY == var2 && this.posZ == var3;"
+      "&& this.posX == var1 && this.posY == var2 && this.posZ == var3;\n\t}\n"
+     ]
+    },
+    {
+     "line": 158,
+     "count": 1,
+     "check": "dd20af1a5d0cf08d",
+     "write": [
+      [
+       0,
+       17
+      ],
+      "SnowCover.remove(",
+      [
+       17,
+       30
+      ],
+      ", ",
+      [
+       45,
+       63
+      ]
+     ]
+    },
+    {
+     "line": 172,
+     "count": 0,
+     "check": "f8d53b5a773eaa29",
+     "write": [
+      "\t\t\t",
+      [
+       3085,
+       3105,
+       "file"
+      ],
+      " && SnowCover.breakSnowFirst",
+      [
+       3524,
+       3556,
+       "file"
+      ],
+      ")",
+      [
+       2183,
+       2205,
+       "file"
+      ],
+      [
+       6301,
+       6363,
+       "file"
+      ],
+      "Block.snow.blockID);\n\t\t\t\treturn false;\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 178,
+     "count": 0,
+     "check": "091404503033ba6d",
+     "write": [
+      "\t\t\t\tSnowPackets.sendAgain",
+      [
+       694,
+       713,
+       "file"
+      ],
+      [
+       6532,
+       6554,
+       "file"
+      ],
+      ", ",
+      [
+       3525,
+       3556,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 225,
+     "count": 0,
+     "check": "be889d7270151b40",
+     "write": [
+      "\t\tif(SnowCover.collect",
+      [
+       6589,
+       6608,
+       "file"
+      ],
+      "var4, var5, var6)) {\n\t\t\treturn true;\n\t\t}\n"
      ]
     }
    ]
@@ -15894,6 +18107,115 @@
      "check": "629d193ddcc17c8c",
      "write": [
       "\t\t\t\tif(!var4.worldObj.isRemote) {\n\t\t\t\t\tvar4.playSound(\"mob.horse.leather\", 0.5F, 1.0F); // MC-28405\n\t\t\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ItemSnow.java": {
+   "before": "2c834048461af4b22e19c24d91085b74a03c69e4a104429f1c8dbea818775fac",
+   "after": "c3c738bda33aafed6281cd7307ce4095380a0dcbf745b1d9bf971cf70ffd807a",
+   "edits": [
+    {
+     "line": 5,
+     "count": 0,
+     "check": "b790ca7e129229d5",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: a layer of snow on a block that isn't a full one (SnowCover). */\n\tprivate boolean putOn(ItemStack var1, World var2, int ",
+      [
+       215,
+       239,
+       "file"
+      ],
+      ") {\n\t\tif(!SnowCover.addLayers(",
+      [
+       1164,
+       1188,
+       "file"
+      ],
+      [
+       404,
+       430,
+       "file"
+      ],
+      "\n\n\t\tStepSound var6 = Block.snow.stepSound;\n\t\tvar2",
+      [
+       858,
+       891,
+       "file"
+      ],
+      "var3 ",
+      [
+       896,
+       921,
+       "file"
+      ],
+      [
+       891,
+       935,
+       "file"
+      ],
+      "var6",
+      [
+       980,
+       999,
+       "file"
+      ],
+      "var6",
+      [
+       1014,
+       1043,
+       "file"
+      ],
+      "var6",
+      [
+       1058,
+       1081,
+       "file"
+      ],
+      [
+       1084,
+       1104,
+       "file"
+      ],
+      "return true;\n\t}\n\n\tpublic boolean canPlaceItemBlockOnSide(World var1, int var2, int ",
+      [
+       215,
+       241,
+       "file"
+      ],
+      "EntityPlayer var6, ItemStack var7) {\n\t\treturn var1.snowRules.covers && (SnowCover.canCover(var1.getBlockId(var2, var3, var4)) || SnowCover.canCover(var1.getBlockId(var2 + Facing.offsetsXForSide[var5], var3 + Facing.offsetsYForSide[var5], var4 + Facing.offsetsZForSide[var5]))) || super.canPlaceItemBlockOnSide",
+      [
+       1157,
+       1198,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 25,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\tif(SnowCover.canCover(var11) && this.putOn(var1",
+      [
+       1168,
+       1192,
+       "file"
+      ],
+      ")) {\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tint var15 = var4 + Facing.offsetsXForSide[var7];\n\t\t\tint var16 = var5 + Facing.offsetsYForSide[var7];\n\t\t\tint var17 = var6 + Facing.offsetsZForSide[var7];\n\t\t\tif(SnowCover.canCover(",
+      [
+       453,
+       469,
+       "file"
+      ],
+      "var15, var16, var17)) && ",
+      [
+       358,
+       377,
+       "file"
+      ],
+      "var15, var16, var17, var7, var1) && this.putOn(var1, var3, var15, var16, var17)) {\n\t\t\t\treturn true;\n\t\t\t}\n"
      ]
     }
    ]
@@ -16348,6 +18670,68 @@
     }
    ]
   },
+  "net/minecraft/src/MapGenBase.java": {
+   "before": "e45127b3a6f15fd8ddb6290094eaa6aca052685fb3e5a5b5214dd21727bd4a21",
+   "after": "d834e3e7c8bc6c665cc508b8a752ed96df7239396363828b5c61b80f150efe25",
+   "edits": [
+    {
+     "line": 6,
+     "count": 1,
+     "check": "c876d74789c614c4",
+     "write": [
+      [
+       0,
+       26
+      ],
+      "FastRandom();"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenCaves.java": {
+   "before": "292dde1b8b9c0d4c341378d43de0559819efd3c92f3494da0e54682a27504ea4",
+   "after": "e688363b6cc72db102c3700390766b363928782bca2da2ff1dd097f868270bb5",
+   "edits": [
+    {
+     "line": 14,
+     "count": 1,
+     "check": "3c2ebed4d967c894",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "FastRandom",
+      [
+       27,
+       34
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenCavesHell.java": {
+   "before": "7c003def4be65a637f9c7a0816e1831ecbb9d7a1b1b8e0cbb7f23ef3c963bd36",
+   "after": "3206d68c57e1917216e20e2791b407bfd911b28a36b67bd2a72d2dffdf1c4fe7",
+   "edits": [
+    {
+     "line": 14,
+     "count": 1,
+     "check": "3c2ebed4d967c894",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "FastRandom",
+      [
+       27,
+       34
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/MapGenNetherBridge.java": {
    "before": "f0c9c2688e7d657e7388cc212b8b3347db101fda7078bcc6e32a1e97f67281a5",
    "after": "d66531b4da87f623f130eb54b3cca4ad287b8972bb62ca7ee8873bdb6345cb82",
@@ -16393,6 +18777,28 @@
        "file"
       ],
       ";\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenRavine.java": {
+   "before": "2900e93614f3a4124a9d65260993a9438d8831be2c19f8dbf51998d4a5125f44",
+   "after": "8277a8f7f4c77fa3db56954701e5d905f2eb6f7c799a9935673ef1e416a45e4f",
+   "edits": [
+    {
+     "line": 8,
+     "count": 1,
+     "check": "281ab319a3c05c35",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "FastRandom",
+      [
+       27,
+       34
+      ]
      ]
     }
    ]
@@ -16455,7 +18861,7 @@
   },
   "net/minecraft/src/MapGenStronghold.java": {
    "before": "3d84ec076bc2f1c7d5e1f4393e0c0cdf3b05b70699225501bd3121ec97d24aa4",
-   "after": "215a3cacd0180aa86e8ee6127e241d70014743ed9bc28e0f75a9ddf4d2ec4b5c",
+   "after": "a0f5ecf61d285716deb076203c2f0d0253ddb6d099d0c101747cc9599b986d9a",
    "edits": [
     {
      "line": 11,
@@ -16466,7 +18872,7 @@
        0,
        358
       ],
-      ", BiomeGenBase.rainforest, BiomeGenBase.seasonalForest, BiomeGenBase.shrubland, BiomeGenBase.savanna, BiomeGenBase.iceDesert};"
+      ", BiomeGenBase.rainforest, BiomeGenBase.seasonalForest, BiomeGenBase.shrubland, BiomeGenBase.savanna, BiomeGenBase.iceDesert, BiomeGenBase.alpha, BiomeGenBase.alphaWinter};"
      ]
     },
     {
@@ -16597,7 +19003,7 @@
   },
   "net/minecraft/src/MapGenVillage.java": {
    "before": "21dcd7040db400af864f9d41ba2ef98c9abce6204a5ff7ef6cf74ed3a91a2ac8",
-   "after": "c0f4089a0d6fb49e09b211aa3aec446e6af0884d41ae3fe7376b4ef2ed9a5deb",
+   "after": "825549192ef62bc2d971d4b5bbfc9d08f1b6a8870f6e27b8b99e11307ff47eff",
    "edits": [
     {
      "line": 10,
@@ -16608,7 +19014,7 @@
        0,
        103
       ],
-      ", BiomeGenBase.savanna, BiomeGenBase.shrubland});"
+      ", BiomeGenBase.savanna, BiomeGenBase.shrubland, BiomeGenBase.alpha, BiomeGenBase.alphaWinter});"
      ]
     },
     {
@@ -16778,7 +19184,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "5e49d1c5fd16adb2df8d8d9432b2a880ff1068e127bfea2e699fad2e9281e56b",
+   "after": "09179d29b14adcb30f81285b28b9b1283c1e4b2435149d1413c2495e99b8ab76",
    "edits": [
     {
      "line": 17,
@@ -16810,7 +19216,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.15\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.16\";"
      ]
     },
     {
@@ -16865,6 +19271,14 @@
      ]
     },
     {
+     "line": 222,
+     "count": 0,
+     "check": "1d63296f07d97717",
+     "write": [
+      "\t\tVersionAssets.start(this, this.aq, this.packsOnTop);"
+     ]
+    },
+    {
      "line": 264,
      "count": 0,
      "check": "d8a346310968580f",
@@ -16885,6 +19299,14 @@
      ]
     },
     {
+     "line": 290,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tvar1.addAll(this.packsOnTop);"
+     ]
+    },
+    {
      "line": 298,
      "count": 0,
      "check": "e3b0c44298fc1c14",
@@ -16902,6 +19324,14 @@
        "file"
       ],
       ";\n\t}\n"
+     ]
+    },
+    {
+     "line": 301,
+     "count": 0,
+     "check": "a32a3bb7121485eb",
+     "write": [
+      "\n\t/** Obsidian Edition: above any resource pack a player chooses (VersionAssets). */\n\tprivate final List packsOnTop = new ArrayList();"
      ]
     },
     {
@@ -17230,6 +19660,20 @@
      ]
     },
     {
+     "line": 1001,
+     "count": 0,
+     "check": "078c4d4d1c05db81",
+     "write": [
+      "\t\tif(VersionAssets.hasNew()) {\n\t\t\t",
+      [
+       8570,
+       8597,
+       "file"
+      ],
+      "}\n"
+     ]
+    },
+    {
      "line": 1080,
      "count": 0,
      "check": "685bcbc9577c84f0",
@@ -17417,7 +19861,7 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "fd6b641fa7ced0d72c91f49a9dee0bdc6448a3bcce5e39043ce4f9f76e0a1eef",
+   "after": "5ea8e373ac46430b646c5b9733a32437413d749d60520cf606b6b2409577625c",
    "edits": [
     {
      "line": 39,
@@ -17661,7 +20105,19 @@
        32939,
        "file"
       ],
-      "lightEngine.sectionsReplaced(var2, var1.yChMin, var3);\n\t\t\t}\n\n\t\t\tif(!var1.lightOnly) {\n\t\t\t\tColouredLight.chunkFilled(var2);\n\t\t\t}\n\n\t\t\tif(var1.lightOnly && var1.yChMin != 0) {\n\t\t\t\t// Obsidian Edition: corrected light shows in the sections it is in and right next to them\n\t\t\t\t",
+      "lightEngine.sectionsReplaced(var2, var1.yChMin, var3",
+      [
+       18257,
+       18293,
+       "file"
+      ],
+      "lightEngine.checkSides(var2",
+      [
+       16018,
+       16042,
+       "file"
+      ],
+      " ? '\\uffff' : var1.yChMin);\n\t\t\t}\n\n\t\t\tif(!var1.lightOnly) {\n\t\t\t\tColouredLight.chunkFilled(var2);\n\t\t\t}\n\n\t\t\tif(var1.lightOnly && var1.yChMin != 0) {\n\t\t\t\t// Obsidian Edition: corrected light shows in the sections it is in and right next to them\n\t\t\t\t",
       [
        16048,
        16110,
@@ -17742,7 +20198,13 @@
      "count": 0,
      "check": "4683b8ceaee0b65b",
      "write": [
-      "\t\t\t\tColouredLight.chunkFilled(var5);"
+      "\t\t\t\t",
+      [
+       4137,
+       4154,
+       "file"
+      ],
+      "lightEngine.checkSides(var5, '\\uffff');\n\t\t\t\tColouredLight.chunkFilled(var5);"
      ]
     },
     {
@@ -17826,11 +20288,31 @@
      ]
     },
     {
+     "line": 1043,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: the snow of the world this player is in, the original's until it says otherwise (SnowPackets). */\n\tfinal SnowRules snowRules = SnowRules.original();\n"
+     ]
+    },
+    {
      "line": 1044,
      "count": 1,
      "check": "7e53d1bfd3081dee",
      "write": [
-      "\t\tif(Riding.CHANNEL",
+      "\t\tif(SnowPackets.CHANNEL",
+      [
+       38185,
+       38207,
+       "file"
+      ],
+      "SnowPackets.fromServer",
+      [
+       9883,
+       9907,
+       "file"
+      ],
+      "data);\n\t\t} else if(Riding.CHANNEL",
       [
        38185,
        38207,
@@ -17885,7 +20367,7 @@
   },
   "net/minecraft/src/NetServerHandler.java": {
    "before": "b4eb6ef8ef6a6d1c3ac345468e269d5a83e8f10e70f489a280f602ea2fe52de1",
-   "after": "1c738256f602d4fa338ee53b7efda3e50660da67e430eb6d986dffa6841d897f",
+   "after": "8fc29157874c9646cec5e779426d6f9772548b425e17249a5c25f446c74b1f89",
    "edits": [
     {
      "line": 76,
@@ -17963,6 +20445,20 @@
      ]
     },
     {
+     "line": 297,
+     "count": 0,
+     "check": "0ddfc603340a4c81",
+     "write": [
+      "\t\t\t\t\tSnowPackets.sendAgain(this, ",
+      [
+       10936,
+       10958,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
      "line": 300,
      "count": 1,
      "check": "8fc12e7df24c7862",
@@ -17985,6 +20481,62 @@
        "file"
       ],
       ") {"
+     ]
+    },
+    {
+     "line": 302,
+     "count": 0,
+     "check": "0ddfc603340a4c81",
+     "write": [
+      "\t\t\t\t\tSnowPackets.sendAgain(this, ",
+      [
+       10936,
+       10958,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 307,
+     "count": 0,
+     "check": "0ddfc603340a4c81",
+     "write": [
+      "\t\t\t\t\tSnowPackets.sendAgain(this, ",
+      [
+       10936,
+       10958,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 341,
+     "count": 0,
+     "check": "7ab32c00c9ec7981",
+     "write": [
+      "\t\t\tSnowPackets.sendAgain(this, ",
+      [
+       12610,
+       12632,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 366,
+     "count": 0,
+     "check": "7ab32c00c9ec7981",
+     "write": [
+      "\t\t\tSnowPackets.sendAgain(this, ",
+      [
+       12610,
+       12632,
+       "file"
+      ],
+      ");"
      ]
     },
     {
@@ -18094,6 +20646,151 @@
      "check": "e3b0c44298fc1c14",
      "write": [
       "\t/** Obsidian Edition: the server has stopped, and its players must not keep the worlds in memory. */\n\tvoid forgetPlayers() {\n\t\tthis.c.clear();\n\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/NibbleArray.java": {
+   "before": "071ceb3fd5883f320722037624ae826f87f30ffc585e86c5c3eee0ab807805aa",
+   "after": "88f058786941fc9947566e84cc974e39d28175d78526704d5da12d2ac8dc555e",
+   "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "import java.util.Arrays;\n\n/**\n * 4 bits for each block.\n *\n * Obsidian Edition: most of these hold the same value everywhere: no light under the ground, full light in the sky, no\n * metadata. Those all share one array for each value, which nobody ever writes to, and get one of their own with the first\n * block that is different. That is what FoamFix does for other things that are held in memory many times over.\n */"
+     ]
+    },
+    {
+     "line": 3,
+     "count": 1,
+     "check": "f561cc9d0be93500",
+     "write": [
+      "\tprivate static",
+      [
+       7,
+       13
+      ],
+      " int SHARED_LENGTH = 2048;\n\tprivate static final byte[][] SHARED = new byte[16][];\n\n\tstatic {\n\t\tfor(int var0 = 0; var0 < 16; ++var0) {\n\t\t\tSHARED[var0] = new byte[SHARED_LENGTH];\n\t\t\tArrays.fill(SHARED[var0], (byte)(var0 << 4 | var0));\n\t\t}\n\t}\n\n\tprivate",
+      [
+       13,
+       26
+      ],
+      "\n\t/** Whether data is one of SHARED. Only the thread that changes the world changes this; the others only read data. */\n\tprivate boolean isShared;"
+     ]
+    },
+    {
+     "line": 8,
+     "count": 1,
+     "check": "093e717c7b3cfd36",
+     "write": [
+      "\t\tthis.isShared = var1 >> 1 == SHARED_LENGTH;\n",
+      [
+       0,
+       13
+      ],
+      " this.isShared ? SHARED[0] :",
+      [
+       13,
+       34
+      ]
+     ]
+    },
+    {
+     "line": 19,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** To read from only: it may be shared. It is the array of this moment, and may be replaced later. */\n\tpublic byte[] getData() {\n\t\treturn this.data;\n\t}\n\n\t/** A copy for another thread, which shares what is shared. */\n\tNibbleArray copy() {\n\t\tNibbleArray var1 = new NibbleArray(this.isShared ? this.data : (byte[])this.data.clone(), this.depthBits);\n\t\tvar1.isShared = this.isShared;\n\t\treturn var1;\n\t}\n\n\t/** Takes over all values from this place of another array. */\n\tvoid read",
+      [
+       313,
+       341,
+       "file"
+      ],
+      "int var3 = this.data.length;\n\t\tif(var3 == SHARED_LENGTH && isUniform(var1, var2)) {\n\t\t\tthis.data = SHARED[var1[var2] & 15];\n\t\t\tthis.isShared = true;\n\t\t} else {\n\t\t\tif(this.isShared) {\n\t\t\t\t",
+      [
+       195,
+       216,
+       "file"
+      ],
+      "var3];\n\t\t\t\tthis.isShared = false;\n\t\t\t}\n\n\t\t\tSystem.arraycopy(var1, var2, this.data, 0, var3);\n\t\t}\n\t}\n\n\t/** Shares the array if all values are the same by now. */\n\tNibbleArray share() {\n\t\tif(!this.isShared && this.data.length == SHARED_LENGTH && isUniform(this.data, 0)) {\n\t\t\tthis.data = SHARED[this.data[0] & 15];\n\t\t\tthis.isShared = true;\n\t\t}\n\n\t\treturn this;\n\t}\n\n\tprivate static boolean isUniform(byte[] var0, int var1) {\n\t\tbyte var2 = var0[var1];\n\t\tif((var2 & 15) != (var2 >> 4 & 15)) {\n\t\t\treturn false;\n\t\t}\n\n\t\tfor(int var3 = var1 + SHARED_LENGTH - 1; var3 > var1; --var3) {\n\t\t\tif(var0[var3] != var2) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\n\t\treturn true;\n\t}\n\n\t/** Whether everything has this value, as far as that is known without looking at all of it. */\n\tboolean isAll(int var1) {\n\t\treturn this.data == SHARED[var1];\n\t}\n\n\t/** Gives everything this value. */\n\tvoid fill(int var1) {\n\t\tif(this.data.length == SHARED_LENGTH) {\n\t\t\tthis.data = SHARED[var1];\n\t\t\tthis.isShared = true;\n\t\t} else {\n\t\t\tArrays.fill(this.data, (byte)(var1 << 4 | var1));\n\t\t}\n\t}\n"
+     ]
+    },
+    {
+     "line": 21,
+     "count": 3,
+     "check": "dc272d351c61f93e",
+     "write": [
+      "\t\treturn this.data[",
+      [
+       13,
+       22
+      ],
+      "] >> ((",
+      [
+       37,
+       45
+      ],
+      ") << 2)",
+      [
+       111,
+       117
+      ]
+     ]
+    },
+    {
+     "line": 29,
+     "count": 3,
+     "check": "be1c3cced05b999d",
+     "write": [
+      "\t\tbyte[]",
+      [
+       5,
+       13
+      ],
+      "this.data",
+      [
+       21,
+       28
+      ],
+      "this.isShared) {\n\t\t\tif((",
+      [
+       28,
+       32
+      ],
+      "[0] & 15) == (var4 & 15)) {\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tvar7 = this.data = (byte[])var7.clone();\n\t\t\tthis.isShared = false;\n\t\t}\n\n\t\tif((var5 & 1)",
+      [
+       32,
+       44
+      ],
+      "var7",
+      [
+       53,
+       69
+      ],
+      "var7",
+      [
+       78,
+       104
+      ]
+     ]
+    },
+    {
+     "line": 33,
+     "count": 1,
+     "check": "fecd2f4c6374ee11",
+     "write": [
+      "\t\t\tvar7",
+      [
+       12,
+       28
+      ],
+      "var7",
+      [
+       37,
+       69
+      ]
      ]
     }
    ]
@@ -18363,7 +21060,7 @@
   },
   "net/minecraft/src/Packet51MapChunk.java": {
    "before": "203898098e28a80d75b5a20fc829341ef0d97d584da9c93cdf78d4ee1a12b9e8",
-   "after": "a104d827e0661eaac72d7c48b7e5b5ef85fd8fee41455d2fe700dc3298d79613",
+   "after": "40d964e42137a620e61ca8736fa9261762a5a98e86ea2495e1b8f7a7fa9ffa42",
    "edits": [
     {
      "line": 17,
@@ -18512,13 +21209,31 @@
        2837,
        "file"
       ],
-      " var0) {\n\t\tbyte[] var1 = var0",
+      " var0) {\n\t\tif(var0",
       [
        4075,
        4096,
        "file"
       ],
-      ".data;\n\n\t\tfor(int var2 = 0; var2 < var1.length; ++var2) {\n\t\t\tif(var1[var2] != 0) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n"
+      ".isAll(0)) {\n\t\t\treturn false;\n\t\t}\n\n\t\tbyte[] var1 = var0",
+      [
+       4075,
+       4096,
+       "file"
+      ],
+      ".getData();\n\n\t\tfor(int var2 = 0; var2 < var1.length; ++var2) {\n\t\t\tif(var1[var2] != 0) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n\n\t/**\n\t * Obsidian Edition: a section of nothing but air is left out, and then everything below the top of its column counts as dark.\n\t * That is wrong where light comes in from the side, as under a monolith of Alpha.\n\t */\n\tprivate static boolean isLitUnderRoof(Chunk var0, ",
+      [
+       2817,
+       2837,
+       "file"
+      ],
+      " var1) {\n\t\tif(var1",
+      [
+       4410,
+       4429,
+       "file"
+      ],
+      ".isAll(0)) {\n\t\t\treturn false;\n\t\t}\n\n\t\tfor(int var2 = 0; var2 < 256; ++var2) {\n\t\t\tint var3 = Math.min(16, var0.heightMap[var2] - var1.getYLocation());\n\n\t\t\tfor(int var4 = 0; var4 < var3; ++var4) {\n\t\t\t\tif(var1.getExtSkylightValue(var2 & 15, var4, var2 >> 4) != 0) {\n\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n"
      ]
     },
     {
@@ -18551,7 +21266,7 @@
        4244,
        "file"
       ],
-      " && hasBlockLight(var4[var8]))) {\n\t\t\t\t\tvar2 &= ~(1 << var8);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n"
+      " ? hasBlockLight(var4[var8]) : isLitUnderRoof(var0, var4[var8]))) {\n\t\t\t\t\tvar2 &= ~(1 << var8);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n"
      ]
     },
     {
@@ -18600,6 +21315,32 @@
      ]
     },
     {
+     "line": 139,
+     "count": 2,
+     "check": "95568b7a17b4a9be",
+     "write": [
+      [
+       0,
+       27
+      ],
+      "getData()",
+      [
+       31,
+       54
+      ],
+      "getData()",
+      [
+       58,
+       86
+      ],
+      "getData()",
+      [
+       90,
+       98
+      ]
+     ]
+    },
+    {
      "line": 145,
      "count": 1,
      "check": "fe2ea216a45995e8",
@@ -18611,6 +21352,32 @@
       [
        60,
        90
+      ]
+     ]
+    },
+    {
+     "line": 147,
+     "count": 2,
+     "check": "95568b7a17b4a9be",
+     "write": [
+      [
+       0,
+       27
+      ],
+      "getData()",
+      [
+       31,
+       54
+      ],
+      "getData()",
+      [
+       58,
+       86
+      ],
+      "getData()",
+      [
+       90,
+       98
       ]
      ]
     },
@@ -18630,6 +21397,32 @@
      ]
     },
     {
+     "line": 156,
+     "count": 2,
+     "check": "66620c2a7385e5dd",
+     "write": [
+      [
+       0,
+       28
+      ],
+      "getData()",
+      [
+       32,
+       55
+      ],
+      "getData()",
+      [
+       59,
+       88
+      ],
+      "getData()",
+      [
+       92,
+       100
+      ]
+     ]
+    },
+    {
      "line": 164,
      "count": 1,
      "check": "e24901f4d20bd147",
@@ -18641,6 +21434,32 @@
       [
        61,
        132
+      ]
+     ]
+    },
+    {
+     "line": 166,
+     "count": 2,
+     "check": "66620c2a7385e5dd",
+     "write": [
+      [
+       0,
+       28
+      ],
+      "getData()",
+      [
+       32,
+       55
+      ],
+      "getData()",
+      [
+       59,
+       88
+      ],
+      "getData()",
+      [
+       92,
+       100
       ]
      ]
     }
@@ -18911,9 +21730,87 @@
     }
    ]
   },
+  "net/minecraft/src/PlayerControllerMP.java": {
+   "before": "3844c4c4c816c6b7e1eb10f184fa4c06d8ce52ed5c81e9fd98efd10e0ae0c765",
+   "after": "701645e067ffeb2bbd6046155e1e570a1704c8872e92b76abdab07cffc5c7357",
+   "edits": [
+    {
+     "line": 59,
+     "count": 0,
+     "check": "ccd24476103df724",
+     "write": [
+      "\t\t\t",
+      [
+       1640,
+       1687,
+       "file"
+      ],
+      "SnowCover.breakSnowFirst",
+      [
+       2256,
+       2279,
+       "file"
+      ],
+      ")) ",
+      [
+       1983,
+       2029,
+       "file"
+      ],
+      "Block.snow.blockID);\n\t\t\t\treturn false;"
+     ]
+    },
+    {
+     "line": 62,
+     "count": 1,
+     "check": "cdbfcbee5fa11f69",
+     "write": [
+      [
+       0,
+       19
+      ],
+      "SnowCover.remove(",
+      [
+       19,
+       23
+      ],
+      ", ",
+      [
+       38,
+       56
+      ]
+     ]
+    },
+    {
+     "line": 201,
+     "count": 0,
+     "check": "6c84045f16f9fbaf",
+     "write": [
+      "\t\tif(SnowCover.collect",
+      [
+       10399,
+       10424,
+       "file"
+      ],
+      "var5, var6",
+      [
+       10685,
+       10734,
+       "file"
+      ],
+      [
+       8306,
+       8401,
+       "file"
+      ],
+      "\treturn true;\n\t\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/PlayerInstance.java": {
    "before": "90dad99aea906a14b43c0e4e8eb51efeb2013739bb18de8fe42ecf0879c5421a",
-   "after": "8aa36aa8baa30364008cbb438a045bcb9f70ad7f9b8888d3e2ded31b6b8fcd81",
+   "after": "89721ee0af87d86922465854973e9b23393e609977b4e421147c5fef52f165f7",
    "edits": [
     {
      "line": 19,
@@ -18984,6 +21881,18 @@
        37
       ],
       "\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 46,
+     "count": 1,
+     "check": "8185b5064ce63e97",
+     "write": [
+      [
+       0,
+       33
+      ],
+      " || this.snowCount > 0) {"
      ]
     },
     {
@@ -19065,13 +21974,51 @@
      ]
     },
     {
+     "line": 95,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: where the snow on blocks changed, each x << 12 | z << 8 | y. */\n\tprivate short[] snowPlaces = new short[8];\n\tprivate int snowCount;\n\tprivate static final int MOST_SNOW = 8000;\n\n\tvoid markSnow",
+      [
+       2582,
+       2625,
+       "file"
+      ],
+      "snowCount ",
+      [
+       2643,
+       2733,
+       "file"
+      ],
+      " else if(this.snowCount == MOST_SNOW) {\n\t\t\tthis.sendSnow();\n\t\t}\n\n\t\tif(this.snowCount == this.snowPlaces.length) {\n\t\t\tthis.snowPlaces = java.util.Arrays.copyOf(this.snowPlaces, Math.min(MOST_SNOW, this.snowCount * 2));\n\t\t}\n\n\t\tthis.snowPlaces[this.snowCount++] ",
+      [
+       2833,
+       2875,
+       "file"
+      ],
+      "\t}\n\n\tprivate void sendSnow() {\n\t\tif(this.snowCount > 0 && this.isSent()) {\n\t\t\t",
+      [
+       3699,
+       3734,
+       "file"
+      ],
+      "SnowPackets.changes",
+      [
+       4271,
+       4407,
+       "file"
+      ],
+      "this.snowPlaces, this.snowCount));\n\t\t}\n\n\t\tthis.snowCount = 0;\n\t}\n"
+     ]
+    },
+    {
      "line": 96,
      "count": 0,
      "check": "b30bae98bb015464",
      "write": [
-      "\t\t",
+      "\t\tthis.sendChanges();\n\t\tthis.sendSnow();\n\t}\n\n\tprivate void sendChanges",
       [
-       3379,
+       3372,
        3409,
        "file"
       ],
@@ -19121,7 +22068,7 @@
   },
   "net/minecraft/src/PlayerManager.java": {
    "before": "71554adf0cf609abafeb7da407667dada1e08d3d3a7bdc04b2bca78226919bdc",
-   "after": "d0e09cd59ed03273a09a5c612bf00a032dc407aa2a356579454bbcc86d5a3cdf",
+   "after": "029ec6f2af0df9ba4efe1185676d9febb90109905d0f366639f64ca28fe851c5",
    "edits": [
     {
      "line": 30,
@@ -19212,7 +22159,24 @@
        1564,
        "file"
       ],
-      "loadChunk(var3, var4);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\tint getViewRadius() {\n\t\treturn ",
+      "loadChunk(var3, var4);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: the players who have this chunk are told about the snow on this block (SnowCover). */\n\tvoid snowChanged",
+      [
+       2024,
+       2059,
+       "file"
+      ],
+      [
+       5871,
+       5916,
+       "file"
+      ],
+      "var1 >> 4, var3 >> 4, false);\n\t\tif(var4 != null) {\n\t\t\tvar4.markSnow",
+      [
+       2221,
+       2261,
+       "file"
+      ],
+      "int getViewRadius() {\n\t\treturn ",
       [
        2889,
        2913,
@@ -19603,7 +22567,7 @@
   },
   "net/minecraft/src/RenderBlocks.java": {
    "before": "8a813bb6aaea744786125397e0d2eb8ef0cc7db118b3850cfa8a1cd9adde15d7",
-   "after": "df61de665e1cd1a3916fe698e9ae7f7547448021e706e8427a50fceeda50ce60",
+   "after": "75020ece6253892284351f825252fd6fd2d9e1f0767129212172938f77b67301",
    "edits": [
     {
      "line": 11,
@@ -19974,6 +22938,22 @@
      ]
     },
     {
+     "line": 2658,
+     "count": 1,
+     "check": "769227df0c2041ec",
+     "write": [
+      [
+       0,
+       12
+      ],
+      " this.drawingSnow ? 16777215 :",
+      [
+       12,
+       70
+      ]
+     ]
+    },
+    {
      "line": 2689,
      "count": 1,
      "check": "66e8a2358b843b10",
@@ -20091,6 +23071,383 @@
        22
       ],
       "this.tessellator;"
+     ]
+    },
+    {
+     "line": 3237,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: while the snow on a block is drawn, each part of the block gets a cover of snow instead of being drawn. */\n\tprivate boolean drawingSnow;\n\n\t/**\n\t * Obsidian Edition: the snow that lies on or around a block (SnowCover), drawn right after it. The look follows Snow! Real\n\t * Magic! (MIT licence, see docs/licences/SNOW-REAL-MAGIC.md): snow around it, on top of each part, and hanging over the edges.\n\t */\n\tvoid renderSnowOn(Block block, int x, int y, int z) {\n\t\tif(block == Block.snow) {\n\t\t\t// snow on an upper slab or stair hangs over its edge\n\t\t\tint below ",
+      [
+       8720,
+       8739,
+       "file"
+      ],
+      "getBlockId(x, y - 1, z);\n\t\t\tif(SnowCover.canCover(below",
+      [
+       97743,
+       97765,
+       "file"
+      ],
+      [
+       56712,
+       56741,
+       "file"
+      ],
+      "x, y - 1, z)) {\n\t\t\t\tthis.renderSnowEdge(block, x, y, z",
+      [
+       26528,
+       26548,
+       "file"
+      ],
+      "1.0D, 1.0D, 0.375D);\n\t\t\t}\n\n\t\t\treturn;\n\t\t}\n\n\t\tif(!SnowCover.canCover(block.blockID)) {\n\t\t\treturn;\n\t\t}\n\n\t\tint layers ",
+      [
+       8720,
+       8739,
+       "file"
+      ],
+      "getSnowOn(x, y, z);\n\t\tif(layers == 0) {\n\t\t\treturn;\n\t\t}\n\n\t\tint meta ",
+      [
+       8720,
+       8756,
+       "file"
+      ],
+      "x, y, z);\n\t\tint kind = SnowCover.kind(block.blockID, meta);\n\t\tif(kind == SnowCover.SLAB",
+      [
+       8996,
+       9032,
+       "file"
+      ],
+      "5D, 0.0D, 1.0D, 0.625D",
+      [
+       9055,
+       9092,
+       "file"
+      ],
+      "Block.snow, x, y, z);\n\t\t\tthis.renderSnowEdge(block, x, y, z, 0.0D, 0.",
+      [
+       36223,
+       36245,
+       "file"
+      ],
+      "0.375D);\n\t\t\treturn;\n\t\t}\n\n\t\tif(kind == SnowCover.PLANT) {\n\t\t\tif(block ",
+      [
+       138478,
+       138496,
+       "file"
+      ],
+      " && meta != 0) {\n\t\t\t\tthis.drawingSnow = true;\n\t\t\t\t",
+      [
+       5146,
+       5175,
+       "file"
+      ],
+      "meta == 2 ? SnowSprites.fern : SnowSprites.grass);\n\t\t\t\t",
+      [
+       5962,
+       5988,
+       "file"
+      ],
+      "block, x, y, z",
+      [
+       31424,
+       31468,
+       "file"
+      ],
+      "\tthis.drawingSnow = false;\n\t\t\t}\n\t\t} else if(kind != SnowCover.NONE) {\n\t\t\tthis.drawingSnow = true;\n\t\t\t",
+      [
+       5184,
+       5213,
+       "file"
+      ],
+      "block, x, y, z);\n\t\t\tthis.drawingSnow = false;\n\t\t}\n\n\t\tif(kind == SnowCover.PLANT || kind == SnowCover.POST",
+      [
+       8996,
+       9048,
+       "file"
+      ],
+      "(double)layers / 8",
+      [
+       43106,
+       43146,
+       "file"
+      ],
+      "Block.snow, x, y, z);\n\t\t}\n\t}\n\n\t/** The snow on top of the part of a block that the render bounds are set to. */\n\tprivate boolean renderSnowCap(Block block, int x, int y, int z) {\n\t\tboolean stairs = block instanceof BlockStairs;\n\t\tdouble top = ",
+      [
+       11870,
+       11889,
+       "file"
+      ],
+      "// not on the lower bars of fences and gates\n\t\tif(!stairs && top < 0.7D || top >= 1.0D ",
+      [
+       97745,
+       97765,
+       "file"
+      ],
+      [
+       169732,
+       169750,
+       "file"
+      ],
+      "x, y + 1, z)) {\n\t\t\treturn false;\n\t\t}\n\n\t\tdouble lift = 0.002D;\n\t\tdouble x1 = this.renderMinX - lift;\n\t\tdouble x2 = ",
+      [
+       218261,
+       218279,
+       "file"
+      ],
+      "lift;\n\t\tdouble z1 = this.renderMinZ - lift;\n\t\tdouble z2 = ",
+      [
+       234490,
+       234508,
+       "file"
+      ],
+      "lift;\n\t\tIcon icon = Block.snow",
+      [
+       324211,
+       324238,
+       "file"
+      ],
+      ";\n\t\tTessellator to = this.tessellator;\n\t\tto.setBrightness(block",
+      [
+       9992,
+       10038,
+       "file"
+      ],
+      "x, top >= 1.0D ? y + 1 : y, z));\n\t\tto",
+      [
+       27935,
+       27981,
+       "file"
+      ],
+      "u1 = (double)icon",
+      [
+       286312,
+       286365,
+       "file"
+      ],
+      "u2 = (double)icon",
+      [
+       286385,
+       286438,
+       "file"
+      ],
+      "v1 = (double)icon",
+      [
+       286458,
+       286511,
+       "file"
+      ],
+      "v2 = (double)icon",
+      [
+       286531,
+       286577,
+       "file"
+      ],
+      "double height = (double)y + top + lift;\n\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + x2, height, (double)z + z2, u2, v2);\n\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + x2, height, (double)z + z1, u2, v1);\n\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + x1, height, (double)z + z1, u1, v1);\n\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + x1, height, (double)z + z2, u1, v2);\n\t\tthis.renderSnowEdge(block, x, y, z, ",
+      [
+       37115,
+       37132,
+       "file"
+      ],
+      "top, ",
+      [
+       236285,
+       236307,
+       "file"
+      ],
+      [
+       228349,
+       228366,
+       "file"
+      ],
+      "renderMaxZ, Math.min(0.375D, top ",
+      [
+       218564,
+       218582,
+       "file"
+      ],
+      ");\n\t\treturn true;\n\t}\n\n\t/** Snow that hangs down on all four sides from this height. */\n\tprivate void renderSnowEdge(Block block, int x, int y, int z, double x1, double top, double z1, double x2, double z2, double hang) {\n\t\tdouble lift = 0.002D;\n\t\tIcon icon = SnowSprites.edge;\n\t\tTessellator to = this.tessellator;\n\t\tdouble high = (double)y + top + lift;\n\t\tdouble low = (double)y + top - hang;\n\t\tdouble v1 = (double)icon",
+      [
+       10322,
+       10343,
+       "file"
+      ],
+      "v2 = (double)icon",
+      [
+       30483,
+       30501,
+       "file"
+      ],
+      "hang * 16.0D);\n\t\tint aroundY = top <= 0.0D ? y - 1 : y;\n\t\tfor(int side = 2; side < 6; ++side) {\n\t\t\tboolean alongX = side < 4;\n\t\t\tdouble at = side == 2 ? z1 : (side == 3 ? z2 : (side == 4 ? x1 : x2));\n\t\t\tboolean flush = at <= 0.0D || at >= 1.0D;\n\t\t\tint nx = x + (flush ? Facing.offsetsXForSide[side] : 0);\n\t\t\tint nz = z + (flush ? Facing.offsetsZForSide[side] : 0);\n\t\t\tif(flush ",
+      [
+       97745,
+       97765,
+       "file"
+      ],
+      [
+       169732,
+       169750,
+       "file"
+      ],
+      "nx, aroundY, nz)) {\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\tto.setBrightness(block",
+      [
+       9992,
+       10038,
+       "file"
+      ],
+      "nx, aroundY, nz));\n\t\t\tfloat shade = alongX ? 0.8F : 0.6F;\n\t\t\tto",
+      [
+       10092,
+       10110,
+       "file"
+      ],
+      "shade, shade, shade);\n\t\t\tdouble from = alongX ? x1 : z1;\n\t\t\tdouble until = alongX ? x2 : z2;\n\t\t\tdouble u1 = (double)icon",
+      [
+       16351,
+       16369,
+       "file"
+      ],
+      "from * 16.0D);\n\t\t\tdouble u2 = (double)icon",
+      [
+       16351,
+       16369,
+       "file"
+      ],
+      "until * 16.0D);\n\t\t\tat += side == 2 || side == 4 ? -lift : lift;\n\t\t\tfrom -= lift;\n\t\t\tuntil += lift;\n\t\t\tif(side == 2) {\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + from, high, (double)z + at, u1, v1);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + until, high, (double)z + at, u2, v1);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + until, low, (double)z + at, u2, v2);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + from, low, (double)z + at, u1, v2);\n\t\t\t} else if(side == 3) {\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + from, high, (double)z + at, u1, v1);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + from, low, (double)z + at, u1, v2);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + until, low, (double)z + at, u2, v2);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + until, high, (double)z + at, u2, v1);\n\t\t\t} else if(side == 4) {\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, high, (double)z + until, u2, v1);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, high, (double)z + from, u1, v1);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, low, (double)z + from, u1, v2);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, low, (double)z + until, u2, v2);\n\t\t\t} else {\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, low, (double)z + until, u2, v2);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, low, (double)z + from, u1, v2);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, high, (double)z + from, u1, v1);\n\t\t\t\tto",
+      [
+       30657,
+       30682,
+       "file"
+      ],
+      "x + at, high, (double)z + until, u2, v1);\n\t\t\t}\n\t\t}\n\t}\n"
+     ]
+    },
+    {
+     "line": 3238,
+     "count": 0,
+     "check": "4552ce54f44188b8",
+     "write": [
+      "\t\tif(this.drawingSnow) {\n\t\t\treturn this.renderSnowCap",
+      [
+       27595,
+       27625,
+       "file"
+      ]
      ]
     },
     {
@@ -20540,7 +23897,7 @@
   },
   "net/minecraft/src/RenderFallingSand.java": {
    "before": "e029cc04338bed75a9751c74458540444bfe4218ba53a24ee711b0dd0e8d3bf8",
-   "after": "a9cc436aee6503c8e0b76c17af91bac6cff59c3b0c823de181f3149c362f5e4d",
+   "after": "e13c87692ae9061fe28bacbb80b72902aa03e8b9c72a803a70d49a0aefe5fcaa",
    "edits": [
     {
      "line": 14,
@@ -20557,6 +23914,14 @@
        50
       ],
       ")) { // Landing blocks: hidden once the chunk draws the block, not when it arrives"
+     ]
+    },
+    {
+     "line": 37,
+     "count": 0,
+     "check": "39a8a2927a257fc4",
+     "write": [
+      "\t\t\t\tif(var11 == Block.snow) {\n\t\t\t\t\t((BlockSnow)Block.snow).setBlockBoundsForSnowDepth(var1.metadata);\n\t\t\t\t}\n"
      ]
     },
     {
@@ -20598,7 +23963,7 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "07c85c97b0748ab59c8fc4f76c96fa1fce840997ba4013b55a3025151e5adee1",
+   "after": "c29e5088c02f5ea117e960e2d5f382c86eaf44415b7121f9dd22a99e86464169",
    "edits": [
     {
      "line": 50,
@@ -20772,19 +24137,55 @@
      ]
     },
     {
-     "line": 259,
+     "line": 211,
+     "count": 2,
+     "check": "0410b7720b886249"
+    },
+    {
+     "line": 221,
      "count": 0,
-     "check": "0b6f41714aebdc17",
+     "check": "4907605b42504d1c",
      "write": [
-      "\t\t\tthis.updateCeleritas();"
+      "\t\t\tthis.updateCeleritas();\n\t\t\tif(this.celeritasOn) {\n\t\t\t\t// Obsidian Edition: Celeritas has its own, these would only take up memory\n\t\t\t\t",
+      [
+       7251,
+       7273,
+       "file"
+      ],
+      "null;\n\t\t\t\t",
+      [
+       7366,
+       7394,
+       "file"
+      ],
+      "null;\n\t\t\t\tthis.m.clear();\n\t\t\t\tthis.a.clear();\n\t\t\t\t",
+      [
+       9711,
+       9752,
+       "file"
+      ],
+      "\t\treturn;\n\t\t\t}"
      ]
     },
     {
-     "line": 260,
+     "line": 223,
      "count": 0,
-     "check": "3713bbfd76dcaac1",
+     "check": "6f84c3694edf8f50",
      "write": [
-      "\t}\n\n\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0, its dynamic item render distance): counts last frame's dropped items\n\t * by distance (in steps of the squared distance over 4) and, if there were more than the limit, draws only those\n\t * closer than where the limit was passed.\n\t */\n\tprivate void updateItemRenderDistance() {\n\t\tint var1 ",
+      "\t\t\t",
+      [
+       7251,
+       7484,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 262,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition, from Angelica (LGPL-3.0, its dynamic item render distance): counts last frame's dropped items\n\t * by distance (in steps of the squared distance over 4) and, if there were more than the limit, draws only those\n\t * closer than where the limit was passed.\n\t */\n\tprivate void updateItemRenderDistance() {\n\t\tint var1 ",
       [
        6838,
        6861,
@@ -20814,7 +24215,7 @@
        23068,
        "file"
       ],
-      "var2 += this.itemCountByDistance[var4];\n\t\t\tthis.itemCountByDistance[var4] = 0;\n\t\t\tif(!var3 && var2 > var1) {\n\t\t\t\tvar3 = true;\n\t\t\t\tthis.itemRenderDistance = var4 == 0 ? 1 : var4;\n\t\t\t}\n\t\t}\n\n\t\tif(!var3) {\n\t\t\tthis.itemRenderDistance = 255;\n\t\t}\n"
+      "var2 += this.itemCountByDistance[var4];\n\t\t\tthis.itemCountByDistance[var4] = 0;\n\t\t\tif(!var3 && var2 > var1) {\n\t\t\t\tvar3 = true;\n\t\t\t\tthis.itemRenderDistance = var4 == 0 ? 1 : var4;\n\t\t\t}\n\t\t}\n\n\t\tif(!var3) {\n\t\t\tthis.itemRenderDistance = 255;\n\t\t}\n\n\t}\n"
      ]
     },
     {
@@ -21213,6 +24614,33 @@
      "check": "2327b318a61b4c1e",
      "write": [
       "\t\tif(this.celeritasOn) {\n\t\t\treturn this.celeritasUpdateRenderers();\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1248,
+     "count": 1,
+     "check": "e22922a1c7994fb4",
+     "write": [
+      [
+       0,
+       33
+      ],
+      "SnowCover.outline(this.theWorld, var6",
+      [
+       49177,
+       49216,
+       "file"
+      ],
+      ", ",
+      [
+       33,
+       139
+      ],
+      ")",
+      [
+       139,
+       234
+      ]
      ]
     },
     {
@@ -22157,7 +25585,7 @@
   },
   "net/minecraft/src/ServerConfigurationManager.java": {
    "before": "b44f602b91cd9967f512b9a86cfc6ddc4b6568183f671b0c4ec70eef02d2cd61",
-   "after": "75a684edd2378d455398e1a94ba1edb78015e6b9cc772269f188ff65740c66a6",
+   "after": "bdfbd8b0cb6c0df0d18a80762390e912f2f01daccd554084f00354b1e8872e26",
    "edits": [
     {
      "line": 20,
@@ -22247,7 +25675,13 @@
      "count": 0,
      "check": "ee6b200125649dc9",
      "write": [
-      "\t\tRiding.playerJoined(var2);"
+      "\t\tRiding.playerJoined(",
+      [
+       2094,
+       2119,
+       "file"
+      ],
+      "SnowPackets.rules(var5.snowRules));"
      ]
     },
     {
@@ -22374,7 +25808,7 @@
   },
   "net/minecraft/src/SoundManager.java": {
    "before": "03a2a6367112eef05566eee3fe5df4272b867e8dd3d02c008cebeea189aa210e",
-   "after": "7bf91026b2fe7050a53d78a18f3ee2f82cb59a4d4e2329dc4ff57f0f09fe7922",
+   "after": "0efa863c18fb77bd41a9dbb0241c0a79849e00dad64139ca787817eba2aa9606",
    "edits": [
     {
      "line": 20,
@@ -22436,6 +25870,88 @@
        103,
        145
       ]
+     ]
+    },
+    {
+     "line": 358,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition: the sounds the pause menu stopped. The original started all of them again afterwards, also those that had\n\t * long ended (from Forkage by immibis, as brought along by FoamFix, docs/licences/FOAMFIX.md).\n\t */\n\t",
+      [
+       958,
+       977,
+       "file"
+      ],
+      "paused ",
+      [
+       979,
+       998,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 363,
+     "count": 1,
+     "check": "e77a154f665d9537",
+     "write": [
+      "\t\t\t",
+      [
+       7334,
+       7362,
+       "file"
+      ],
+      [
+       0,
+       22
+      ],
+      "\n\t\t\t\tthis.paused.add(var2);\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 369,
+     "count": 5,
+     "check": "2002cf874c4ec307",
+     "write": [
+      "\t\tfor(int",
+      [
+       10,
+       18
+      ],
+      "0; var1 < ",
+      [
+       18,
+       23
+      ],
+      "paused.size(); ++",
+      [
+       46,
+       50
+      ],
+      [
+       60,
+       67
+      ],
+      [
+       6689,
+       6708,
+       "file"
+      ],
+      "this.paused.get(var1))) {\n\t",
+      [
+       102,
+       117
+      ],
+      "(String)this.paused.get(var1));\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 376,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tthis.paused.clear();"
      ]
     },
     {
@@ -22936,14 +26452,26 @@
   },
   "net/minecraft/src/Tessellator.java": {
    "before": "9ca3785ceff4393357b2b01019d34fc4220d878c7339d61cbbc9926676a38d37",
-   "after": "db6853a182d538356eaf9a1906a8ce131373109f096332fd0343d38a2ab547ce",
+   "after": "a4bd46c17f2df6d0dc3c97af856c7236a1eef04df28d326e35e606d2c1672ba9",
    "edits": [
+    {
+     "line": 37,
+     "count": 1,
+     "check": "c0477c75469b15a2",
+     "write": [
+      [
+       0,
+       60
+      ],
+      "65536);"
+     ]
+    },
     {
      "line": 44,
      "count": 0,
      "check": "c0fc2c97469fb5dd",
      "write": [
-      "\t// Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): a capture Tessellator only collects vertices,\n\t// for the Celeritas chunk builder to read after each block, and never draws. It needs no OpenGL, so a chunk-building\n\t// thread can have its own. It also notes, per vertex, whether the vertex came from vanilla smooth lighting\n\t// (Angelica's StateAwareTessellator), so Celeritas can light that vertex itself.\n\t",
+      "\t/** Obsidian Edition: the most it may collect before it draws, as in the original, which took 16 MB for that at once. It starts small and grows. */\n\tprivate static final int MOST = 2097152;\n\t// Obsidian Edition, from Angelica (LGPL-3.0, see docs/licences/ANGELICA.md): a capture Tessellator only collects vertices,\n\t// for the Celeritas chunk builder to read after each block, and never draws. It needs no OpenGL, so a chunk-building\n\t// thread can have its own. It also notes, per vertex, whether the vertex came from vanilla smooth lighting\n\t// (Angelica's StateAwareTessellator), so Celeritas can light that vertex itself.\n\t",
       [
        989,
        1009,
@@ -22961,11 +26489,35 @@
      ]
     },
     {
+     "line": 47,
+     "count": 4,
+     "check": "a688437ee7bbc80c",
+     "write": [
+      [
+       0,
+       7
+      ],
+      "makeBuffers();"
+     ]
+    },
+    {
      "line": 60,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t",
+      "\tprivate void makeBuffers() {\n\t\t",
+      [
+       1271,
+       1316,
+       "file"
+      ],
+      "this.bufferSize ",
+      [
+       1321,
+       1431,
+       "file"
+      ],
+      "}\n\n\t",
       [
        1211,
        1231,
@@ -23027,8 +26579,8 @@
     },
     {
      "line": 308,
-     "count": 1,
-     "check": "3199db8801056d80",
+     "count": 3,
+     "check": "451641e5e2c3c3a5",
      "write": [
       "\t\tif(this.captureOnly) {\n\t\t\t// Slots not set for this drawing hold another block's values: give them neutral ones (white, no normal, dark).\n\t\t\tint var7 ",
       [
@@ -23074,15 +26626,32 @@
       "this.bufferSize);\n\t\t\t\tthis.vertexStates = java.util.Arrays.copyOf(this.vertexStates, this.bufferSize / 8);\n\t\t\t}\n\t\t} else ",
       [
        2,
-       80
-      ]
+       84
+      ],
+      "if(this.bufferSize < MOST) {\n\t\t\t\tthis.bufferSize *= 2;\n\t\t\t\tthis.rawBuffer = java.util.Arrays.copyOf",
+      [
+       1892,
+       1909,
+       "file"
+      ],
+      "this.bufferSize);\n\t\t\t\tthis.makeBuffers();\n\t\t\t} else {\n\t\t\t\t",
+      [
+       84,
+       97
+      ],
+      "\t",
+      [
+       97,
+       122
+      ],
+      "\n\t\t\t}"
      ]
     }
    ]
   },
   "net/minecraft/src/TextureAtlasSprite.java": {
    "before": "a61b796faf91c92821fac4cc88f3fda63426ee5f5d2428cfa6a0057aeb7829a3",
-   "after": "d7272d7d824ad1570f7c0160b1e64c3ee93c60c0b9f5a3a608f3772506a37a24",
+   "after": "3915a8178d7c1f04c697fa54ff6d7eb7e9c71e587a46ac61f9b5f311a9079b1f",
    "edits": [
     {
      "line": 1,
@@ -23121,7 +26690,7 @@
        301,
        "file"
       ],
-      "[0];\n\tprivate static Set capture;\n\tprivate static Thread captureThread;\n\tprivate boolean animationVisible;\n\tprivate boolean animationSkipped;\n\t/** Obsidian Edition: has a border and smaller versions (BlockMipmaps). */\n\tboolean bordered;"
+      "[0];\n\tprivate static Set capture;\n\tprivate static Thread captureThread;\n\tprivate boolean animationVisible;\n\tprivate boolean animationSkipped;\n\t/** Obsidian Edition: has a border and smaller versions (BlockMipmaps). */\n\tboolean bordered;\n\t/** Obsidian Edition: its pictures on the graphics card, once it was seen moving. */\n\tprivate AnimationFrames frames;"
      ]
     },
     {
@@ -23265,7 +26834,25 @@
        2735,
        "file"
       ],
-      "}\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: puts one of its pictures on the atlas, which is bound. */\n\tvoid upload(int picture, boolean first) {\n\t\tif(this.bordered) {\n\t\t\tBlockMipmaps.upload",
+      "}\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: puts one of its pictures on the atlas, which is bound. */\n\tvoid upload(int picture, boolean first) {\n\t\tif(AnimationFrames.atlas != 0) {\n\t\t\tif(this.frames == null) {\n\t\t\t\tthis.frames = AnimationFrames.make(",
+      [
+       2920,
+       2950,
+       "file"
+      ],
+      "a.size(), this.bordered);\n\t\t\t}\n\n\t\t\tif(this.frames != null && this.frames.show",
+      [
+       2894,
+       2913,
+       "file"
+      ],
+      "picture), picture",
+      [
+       2918,
+       2971,
+       "file"
+      ],
+      ")) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t}\n\n\t\tif(this.bordered) {\n\t\t\tBlockMipmaps.upload",
       [
        2894,
        2913,
@@ -23319,12 +26906,80 @@
       ],
       "0);\n\t\t\tint var2 = 0;\n\t\t\tfor(int var3 = 0; var3 < var1.length; ++var3) {\n\t\t\t\tint var4 = var1[var3] >>> 24;\n\t\t\t\tif(var4 == 0) {\n\t\t\t\t\tvar2 = Math.max(var2, 1);\n\t\t\t\t} else if(var4 < 255) {\n\t\t\t\t\tvar2 = 2;\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tthis.transparencyLevel = org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel.values()[var2];\n\t\t}\n\t}\n"
      ]
+    },
+    {
+     "line": 209,
+     "count": 0,
+     "check": "5ee7f3f74b831399",
+     "write": [
+      "\t\tif(this.frames != null) {\n\t\t\tthis.frames.delete();\n\t\t\tthis.frames = null;\n\t\t}\n"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/TextureClock.java": {
+   "before": "eb4dc6ecc460ee48ad7a7f533f7d962f7b52752d63e54575cb5becfa8d2bcf5c",
+   "after": "1ead7410621a5d4f7c7cda71cf1fcb17156c6e5aac8879fdaf53899c2dfce78b",
+   "edits": [
+    {
+     "line": 48,
+     "count": 1,
+     "check": "5f60e1b331827a41",
+     "write": [
+      [
+       0,
+       4
+      ],
+      [
+       40,
+       45
+      ],
+      "upload",
+      [
+       50,
+       68
+      ],
+      [
+       129,
+       138
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/TextureCompass.java": {
+   "before": "968e360702caef22ea16ab59945c48cdcc64addb67b5c455699bb7f79307c2a7",
+   "after": "819fab94807e85a08df1d1a7c7f784ff25a875f7a25bf47098a34654195da15c",
+   "edits": [
+    {
+     "line": 64,
+     "count": 1,
+     "check": "5f60e1b331827a41",
+     "write": [
+      [
+       0,
+       4
+      ],
+      [
+       40,
+       45
+      ],
+      "upload",
+      [
+       50,
+       68
+      ],
+      [
+       129,
+       138
+      ]
+     ]
     }
    ]
   },
   "net/minecraft/src/TextureMap.java": {
    "before": "1cd1e2bffa4874e596740d715ee604a02e08156d97a57d6cbc73c96f01bb2ef1",
-   "after": "51dced7a74fa76d11bb8f7024f7fc3cf967f3c0b8c901f6e6f9251b5fffb351a",
+   "after": "fed6b17fc821c23fa99f36d13dac00a03974d37c502dba555e6bcda931b24b8c",
    "edits": [
     {
      "line": 5,
@@ -23380,6 +27035,25 @@
        48
       ],
       ").withBorder(bordered);"
+     ]
+    },
+    {
+     "line": 52,
+     "count": 1,
+     "check": "5af1d9c11c289c5e",
+     "write": [
+      "\t\t\t\t",
+      [
+       3767,
+       3787,
+       "file"
+      ],
+      "!= 0 || !SnowSprites.make(var7, var1)) {\n\t",
+      [
+       0,
+       44
+      ],
+      "\n\t\t\t\t}"
      ]
     },
     {
@@ -23581,17 +27255,39 @@
      ]
     },
     {
-     "line": 153,
+     "line": 126,
      "count": 0,
-     "check": "e3b0c44298fc1c14",
+     "check": "f4313cabde1d49a1",
      "write": [
-      "\t\t// Obsidian Edition, from Angelica (LGPL-3.0): textures that weren't drawn since the last tick aren't uploaded.\n\t\tboolean var3 = ",
+      "\t\t\tSnowSprites.register(this);"
+     ]
+    },
+    {
+     "line": 151,
+     "count": 0,
+     "check": "2932412569187ead",
+     "write": [
+      "\t\tAnimationFrames.atlas = ",
+      [
+       2540,
+       2561,
+       "file"
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 152,
+     "count": 0,
+     "check": "fffa1c51238de69f",
+     "write": [
+      "\n\t\t// Obsidian Edition, from Angelica (LGPL-3.0): textures that weren't drawn since the last tick aren't uploaded.\n\t\tboolean var3 = ",
       [
        2029,
        2054,
        "file"
       ],
-      "gameSettings.animateVisibleOnly;\n"
+      "gameSettings.animateVisibleOnly;"
      ]
     },
     {
@@ -23605,32 +27301,84 @@
       ],
       "tickAnimation(var3);"
      ]
+    },
+    {
+     "line": 158,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tAnimationFrames.atlas = 0;"
+     ]
     }
    ]
   },
   "net/minecraft/src/TextureUtil.java": {
    "before": "411124e9621895eb180ef06c5ce52bd22c6c8f219893fe620326363a076f46be",
-   "after": "d70ef83f36c2c7bf3ebbe14f96683f64fb8fc330acb750f68b82010ea4516377",
+   "after": "8537badc204355901046fdc373c618e696937f28cad4d46b0e0e13346d451cd5",
    "edits": [
     {
-     "line": 63,
+     "line": 10,
      "count": 1,
-     "check": "f95b0368aab2c122",
+     "check": "7001b89b7d0ec8c6",
      "write": [
-      "\t\t// Obsidian Edition: as big as the picture. The original took 16 MB for each one, however small.\n",
+      "\t/** Obsidian Edition: pictures go to the graphics card in parts of this many pixels. The original held 16 MB ready for that all the time. */\n\t",
+      [
+       239,
+       260,
+       "file"
+      ],
+      "int PART = 262144;\n",
       [
        0,
-       23
+       71
+      ],
+      "PART);"
+     ]
+    },
+    {
+     "line": 28,
+     "count": 1,
+     "check": "b3ceab628ed99e12",
+     "write": [
+      [
+       0,
+       13
+      ],
+      "PART",
+      [
+       20,
+       28
+      ]
+     ]
+    },
+    {
+     "line": 62,
+     "count": 2,
+     "check": "229a9bb2d8d6519f",
+     "write": [
+      [
+       0,
+       13
+      ],
+      "PART",
+      [
+       20,
+       28
+      ],
+      "\n\t\t// Obsidian Edition: as big as the picture. The original took 16 MB for each one, however small.",
+      [
+       28,
+       52
       ],
       "Math.min(",
       [
-       23,
-       27
+       52,
+       56
       ],
       ", var6)",
       [
-       27,
-       36
+       56,
+       65
       ]
      ]
     }
@@ -23790,6 +27538,89 @@
     }
    ]
   },
+  "net/minecraft/src/TileEntityHopper.java": {
+   "before": "548e06df98d877a5c859bf051661fab6fd26c4e1e10f42c59ea902fa52205a95",
+   "after": "30747e89fec735f4daf0317e9f7ac44c528ed053da0b2aa161cfa303e2a0dc56",
+   "edits": [
+    {
+     "line": 144,
+     "count": 2,
+     "check": "98ff77a0c58958d7",
+     "write": [
+      "\t\t\t\t// Obsidian Edition: an empty hopper has nothing to pass on and a full one takes nothing in, so they needn't look for\n\t\t\t\t// chests and items around them every tick (idea from FoamFix by Adrian \"asie\" Siekierka, docs/licences/FOAMFIX.md)\n",
+      [
+       0,
+       18
+      ],
+      " this.holdsAnything() &&",
+      [
+       18,
+       60
+      ],
+      "this.hasRoom() && ",
+      [
+       60,
+       94
+      ]
+     ]
+    },
+    {
+     "line": 157,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\t}\n\n\tprivate boolean holdsAnything() {\n\t\tfor(int var1 = 0; var1 ",
+      [
+       998,
+       1032,
+       "file"
+      ],
+      "var1",
+      [
+       1036,
+       1068,
+       "file"
+      ],
+      "var1] != null) {\n\t\t\t\treturn true",
+      [
+       5514,
+       5555,
+       "file"
+      ],
+      "boolean hasRoom() {\n\t\tfor(int var1 = 0; var1 ",
+      [
+       998,
+       1032,
+       "file"
+      ],
+      "var1",
+      [
+       1036,
+       1068,
+       "file"
+      ],
+      "var1] == null || ",
+      [
+       1789,
+       1827,
+       "file"
+      ],
+      "!",
+      [
+       1956,
+       1986,
+       "file"
+      ],
+      [
+       7983,
+       8000,
+       "file"
+      ],
+      ") {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/TileEntityMobSpawner.java": {
    "before": "048317bfa2716e5aa926ff661460bbc9c7bab11eee2e473d7baaea9079ad9f0b",
    "after": "0f7edacd4ca9d365b14ba382092dfb51afb2a65af340f45daee17bf83e4ddebb",
@@ -23944,7 +27775,7 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "480f8e03dd7bbfe3c9417dfb513b1bc4b2e5f83b3e8816ad63e23a7d865e3099",
+   "after": "39f2b348b8448986fc4c82b4aab68ebe93a4f89e4e5a6f1c191fb379068aec1c",
    "edits": [
     {
      "line": 51,
@@ -23959,12 +27790,12 @@
      "count": 1,
      "check": "53e49b442b55e9d7",
      "write": [
-      "\tfinal LightEngine lightEngine = new LightEngine(this);\n\t/** Obsidian Edition: while new land is being decorated, see updateLightOfNewLand. */\n\tboolean makingLand;\n\t/** Obsidian Edition: while /setblock, /fill and /clone place blocks as they are; the blocks themselves aren't told. */\n\tboolean strictPlacing;\n\tprivate ",
+      "\tfinal LightEngine lightEngine",
       [
-       1,
-       27
+       27,
+       34
       ],
-      ";"
+      "LightEngine(this);\n\t/** Obsidian Edition: how snow behaves here. */\n\tSnowRules snowRules = new SnowRules();\n\t/** Obsidian Edition: while new land is being decorated, see updateLightOfNewLand. */\n\tboolean makingLand;\n\t/** Obsidian Edition: while /setblock, /fill and /clone place blocks as they are; the blocks themselves aren't told. */\n\tboolean strictPlacing;"
      ]
     },
     {
@@ -24093,6 +27924,61 @@
      ]
     },
     {
+     "line": 283,
+     "count": 0,
+     "check": "6ddd9eb628e9d18d",
+     "write": [
+      "\t}\n\n\t/** Obsidian Edition: how many layers of snow lie on the block here (SnowCover). */\n\tpublic int getSnowOn",
+      [
+       6192,
+       6234,
+       "file"
+      ],
+      "!this.snowRules.covers || var2 < 0 || var2 >= 256 || var1 < -30000000 || var3 < -30000000 || var1 >= 30000000 || var3 >= 30000000 ? 0 : ",
+      [
+       14356,
+       14407,
+       "file"
+      ],
+      "getSnow",
+      [
+       14424,
+       14459,
+       "file"
+      ],
+      "/** Whether that changed anything. */\n\tboolean setSnowOn",
+      [
+       13350,
+       13398,
+       "file"
+      ],
+      "var2 < 0 || var2 >= 256 || !",
+      [
+       14356,
+       14407,
+       "file"
+      ],
+      "setSnow",
+      [
+       52867,
+       52901,
+       "file"
+      ],
+      ") {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.snowChanged",
+      [
+       6373,
+       6402,
+       "file"
+      ],
+      "true;\n\t}\n\n\t/** Obsidian Edition: the snow on this block is other than before. Players have to be told, or it has to be drawn. */\n\tvoid snowChanged",
+      [
+       5344,
+       5376,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 379,
      "count": 1,
      "check": "1cb5423de3fcd899",
@@ -24106,6 +27992,25 @@
        45,
        63
       ]
+     ]
+    },
+    {
+     "line": 436,
+     "count": 0,
+     "check": "720c821ae9382ca4",
+     "write": [
+      "\t\t\t\t\tif(SnowCover.canCover(var5)) {\n\t\t\t\t\t\tSnowCover.checkGround",
+      [
+       10960,
+       10985,
+       "file"
+      ],
+      [
+       53773,
+       53810,
+       "file"
+      ],
+      "\t\t\t\t}"
      ]
     },
     {
@@ -24149,11 +28054,55 @@
      ]
     },
     {
-     "line": 879,
+     "line": 697,
+     "count": 1,
+     "check": "90e44d83b379ef71",
+     "write": [
+      [
+       0,
+       33
+      ],
+      " SnowCover.trace(this,",
+      [
+       33,
+       94
+      ],
+      ", var11",
+      [
+       21502,
+       21535,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 819,
+     "count": 1,
+     "check": "840e3070cfd8d59b",
+     "write": [
+      [
+       0,
+       34
+      ],
+      " SnowCover.trace(this,",
+      [
+       34,
+       95
+      ],
+      ", var35",
+      [
+       21502,
+       21535,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 877,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t// Server effects: for a particle made by code that runs only on the server. Since 1.3 those were made on the\n\t// server, where nobody sees them. A client world shows it itself; WorldServer sends it to the players nearby.\n\tpublic void spawnParticleForAll",
+      "\t}\n\n\t// Server effects: for a particle made by code that runs only on the server. Since 1.3 those were made on the\n\t// server, where nobody sees them. A client world shows it itself; WorldServer sends it to the players nearby.\n\tpublic void spawnParticleForAll",
       [
        26021,
        26119,
@@ -24162,10 +28111,23 @@
       "this",
       [
        26208,
-       26269,
+       26267,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 980,
+     "count": 0,
+     "check": "9dbd107bc7d80941",
+     "write": [
+      "\t\t\t\t\t\t\tif(SnowCover.canCover(var12.blockID)) {\n\t\t\t\t\t\t\t\tSnowCover.addCollision(this, var12.blockID",
+      [
+       28972,
+       29006,
        "file"
       ],
-      "}\n"
+      ");\n\t\t\t\t\t\t\t}"
      ]
     },
     {
@@ -24174,6 +28136,45 @@
      "check": "4ffaefcc81db12fe",
      "write": [
       "\t\t}\n\n\t\t// Riding: other boats and mobs are somewhere else on the rider's screen, so only blocks can stop their mount.\n\t\tif(var1.reins != null && var1.reins.moving) {\n\t\t\treturn this.M;"
+     ]
+    },
+    {
+     "line": 1020,
+     "count": 0,
+     "check": "61f6687631834e8e",
+     "write": [
+      "\t\t\t\t\t\t\tif(SnowCover.canCover(var11.blockID)) {\n\t\t\t\t\t\t\t\tSnowCover.addCollision(this, var11.blockID",
+      [
+       30267,
+       30300,
+       "file"
+      ],
+      ");\n\t\t\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 1257,
+     "count": 1,
+     "check": "4a10a40f9f8e9209",
+     "write": [
+      "\t\tif(!this.f.isEmpty()) {\n\t\t\t// Obsidian Edition: the original compared every entity with every one that goes, which adds up when chunks are unloaded\n\t",
+      [
+       0,
+       25
+      ],
+      ".size() > 4 ? new HashSet(this.f) : this.f);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1346,
+     "count": 1,
+     "check": "7e215655185962ef",
+     "write": [
+      [
+       0,
+       26
+      ],
+      ".size() > 4 ? new HashSet(this.b) : this.b);"
      ]
     },
     {
@@ -24237,45 +28238,75 @@
      ]
     },
     {
-     "line": 2103,
-     "count": 0,
-     "check": "2d07ac7cdf36bf5a",
+     "line": 2105,
+     "count": 3,
+     "check": "c26519312a3aff12",
      "write": [
-      "\t}\n\n\t/** Falling water: checks the sky light of one block of a column whose height changed. That can be five whole columns at once. */\n\tvoid checkSkyLight",
+      "\t/** Falling water: checks the sky light of one block of a column whose height changed. That can be five whole columns at once. */\n\tvoid checkSkyLight",
       [
-       78134,
-       78174,
-       "file"
+       30,
+       59
       ],
+      ") {\n\t\t",
       [
-       62179,
+       62174,
        62235,
        "file"
       ],
       "}\n\n\t/** Obsidian Edition: the light of this block is worked out together with that of others, once it is needed (LightEngine). */\n\t",
       [
        63263,
-       63354,
+       63293,
        "file"
+      ],
+      [
+       61,
+       73
+      ],
+      " ",
+      [
+       6872,
+       6901,
+       "file"
+      ],
+      [
+       73,
+       87
+      ],
+      [
+       115,
+       120
       ],
       "makingLand) {\n\t\t\tthis.updateLightOfNewLand",
       [
-       25960,
-       25989,
-       "file"
+       137,
+       154
       ],
-      " else {\n\t\t\tthis.lightEngine.check",
+      ", var4);"
+     ]
+    },
+    {
+     "line": 2109,
+     "count": 32,
+     "check": "f7b28acfae8e6d18",
+     "write": [
+      "\t\t\t",
       [
-       25960,
-       25989,
-       "file"
-      ]
+       14,
+       19
+      ],
+      "lightEngine.check",
+      [
+       29,
+       46
+      ],
+      ", var4);"
      ]
     },
     {
      "line": 2144,
-     "count": 2,
-     "check": "af187559b2609d66",
+     "count": 20,
+     "check": "5eb980519d62bf63",
      "write": [
       "\t/**\n\t * Obsidian Edition: the original way of working out light, faults included. Flowers, mushrooms and the shores of lakes go by\n\t * the light while land is made, so with any other light, worlds would no longer come out the same from their seed.\n\t * LightEngine corrects all of it when the chunk's light is finished (WorldServer.finishSkyLight).\n\t */\n\tprivate",
       [
@@ -24285,130 +28316,77 @@
       "updateLightOfNewLand",
       [
        30,
+       84
+      ],
+      [
+       87,
        92
       ],
+      "lightEngine.checkLater",
       [
-       1940,
-       1962,
-       "file"
+       262,
+       290
       ],
-      "= null) {\n\t\t\t",
+      "if(this.landLight == null",
       [
-       63762,
-       63787,
-       "file"
-      ],
-      " ",
-      [
-       1961,
-       1991,
-       "file"
-      ],
-      "\t}\n\n\t\tthis.lightEngine.checkLater",
-      [
-       8826,
-       8854,
-       "file"
-      ],
-      "// Obsidian Edition: a solid block that doesn't shine, such as ore put into stone, is always this bright. If it already is,\n\t\t// there is nothing to do, and the search below would find that out the long way (idea from Silver Edition, MIT licence).\n\t\tif(var3 >= 0 && var3 < 256 ",
-      [
-       27913,
-       27937,
-       "file"
-      ],
-      " >> 4, var4 >> 4)) {\n\t\t\tChunk solidIn ",
-      [
-       18967,
-       19024,
-       "file"
-      ],
-      "int solidId = solidIn.getBlockID(",
-      [
-       18027,
-       18059,
-       "file"
-      ],
-      "if(",
-      [
-       62585,
-       62602,
-       "file"
-      ],
-      "solidId] == 0 && ",
-      [
-       62623,
-       62642,
-       "file"
-      ],
-      "solidId] >= 15) {\n\t\t\t\tint solidLight = ",
-      [
-       16886,
-       16910,
-       "file"
-      ],
-      " && solidIn",
-      [
-       14406,
-       14425,
-       "file"
+       492,
+       499
       ],
       [
-       18027,
-       18054,
-       "file"
+       500,
+       505
       ],
-      " ? 15 : 0;\n\t\t\t\tif(solidLight == solidIn",
+      "landLight = new LandLight(this)",
       [
-       18001,
-       18054,
-       "file"
+       542,
+       546
       ],
-      ") {\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif(this.",
-      [
-       92,
-       133
-      ],
-      "16",
-      [
-       135,
-       139
-      ],
-      "\n\t\t\t// Obsidian Edition, from Angelica (LGPL-3.0), a backport of Forge pull request 4729: light only spreads 17 blocks when\n\t\t\t// the chunks around are there, otherwise 15, so an update near unloaded land no longer stalls the game.\n\t\t\tint lightRange = ",
-      [
-       63349,
-       63395,
-       "file"
-      ],
-      "18) ? 17 : 15;"
+      "}"
      ]
     },
     {
-     "line": 2189,
-     "count": 1,
-     "check": "a4690a2f94671db0",
+     "line": 2165,
+     "count": 9,
+     "check": "c1be05e3e2a095bd",
      "write": [
+      "\t\tthis.landLight.update",
       [
-       0,
-       38
-      ],
-      "lightRange);"
-     ]
-    },
-    {
-     "line": 2221,
-     "count": 1,
-     "check": "48cb4121ef9d8116",
-     "write": [
-      [
-       0,
-       33
-      ],
-      "lightRange",
-      [
-       35,
-       47
+       11521,
+       11549,
+       "file"
       ]
      ]
+    },
+    {
+     "line": 2175,
+     "count": 7,
+     "check": "06565cae1fd37828",
+     "write": [
+      "\t/** Obsidian Edition: works out the light while land is made, or null while that hasn't happened yet. */\n\tprivate LandLight landLight;"
+     ]
+    },
+    {
+     "line": 2183,
+     "count": 2,
+     "check": "0028240828afe13c",
+     "write": [
+      "\t/** Obsidian Edition: a chunk was loaded or unloaded. */\n\tvoid loadedChunksChanged() {\n\t\tif(this.landLight != null) {\n",
+      [
+       4,
+       12
+      ],
+      "landLight.forgetChunks(",
+      [
+       54,
+       59
+      ],
+      "}"
+     ]
+    },
+    {
+     "line": 2186,
+     "count": 66,
+     "check": "d6139bce8b3736cb"
     },
     {
      "line": 2747,
@@ -24429,7 +28407,7 @@
        82778,
        "file"
       ],
-      ".isBeta() ? (double)BetaLand.SEA : ",
+      ".isOldLand() ? (double)BetaLand.SEA : ",
       [
        68,
        73
@@ -24461,7 +28439,7 @@
   },
   "net/minecraft/src/WorldClient.java": {
    "before": "3b0e613d0e99f5ca68eba573b01183cb0d47da87cb450c6db19fbb2755c92c5d",
-   "after": "0d40234f3b47e9312cc404cb50a047b83bda887f7b7637ae77b60766a60d87c3",
+   "after": "e1e6b93ba94bb361293b3072d0bbea473123431366137fff38d85598f9c282b6",
    "edits": [
     {
      "line": 4,
@@ -24503,11 +28481,30 @@
      ]
     },
     {
+     "line": 19,
+     "count": 0,
+     "check": "1cfbbcb1f8731f41",
+     "write": [
+      "\t\tthis.snowRules = var1.snowRules;"
+     ]
+    },
+    {
      "line": 22,
      "count": 0,
      "check": "5389d74806bdeb57",
      "write": [
-      "\t}\n\n\t/**\n\t * Nether light: called before each frame is drawn. The server can send many changes at once (fire, glowstone and lava in new\n\t * land, water running down a cliff), so if there is much to work out, each frame does some of it (LightEngine).\n\t */\n\tpublic void updateQueuedLight() {\n\t\t// An eighth of the time a frame takes: 2 ms at 60 FPS, and at thousands of FPS so little that no frame stands out\n\t\tlong var1 = System.nanoTime();\n\t\tthis.lightEngine.settleFor(Math.max(LEAST_LIGHT_NANOS, Math.min(LIGHT_NANOS, var1 - this.lastLightTime >> 3)));\n\t\tthis.lastLightTime = var1;"
+      "\t}\n\n\t/**\n\t * Nether light: called before each frame is drawn. The server can send many changes at once (fire, glowstone and lava in new\n\t * land, water running down a cliff), so if there is much to work out, each frame does some of it (LightEngine).\n\t */\n\tpublic void updateQueuedLight() {\n\t\t// An eighth of the time a frame takes: 2 ms at 60 FPS, and at thousands of FPS so little that no frame stands out\n\t\tlong var1 = System.nanoTime();\n\t\tthis.lightEngine.settleFor(Math.max(LEAST_LIGHT_NANOS, Math.min(LIGHT_NANOS, var1 - this.lastLightTime >> 3)));\n\t\tthis.lastLightTime = var1;\n\t}\n\n\tvoid snowChanged",
+      [
+       5695,
+       5730,
+       "file"
+      ],
+      "this.markBlockForUpdate(",
+      [
+       4377,
+       4395,
+       "file"
+      ]
      ]
     },
     {
@@ -24668,6 +28665,90 @@
      "check": "e3b0c44298fc1c14",
      "write": [
       "\t\t\t\t\tthis.finishTree(var1);"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/WorldGenMinable.java": {
+   "before": "9fe01539782d0745ffaf6fec16a3a15e9b6e01c1dd4d79fcb35ba3403122ad7f",
+   "after": "f844ec3d8ec322537cddcf913d2290f893bdbc48b3b6251aecc881fefbf0cf5c",
+   "edits": [
+    {
+     "line": 8,
+     "count": 0,
+     "check": "38b8d4e38fc1c457",
+     "write": [
+      "\tprivate double[] depths = new double[16];"
+     ]
+    },
+    {
+     "line": 28,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t// Obsidian Edition: the chunk of the last block, as most blocks looked at lie in the same one\n\t\tChunk var47 = null;\n"
+     ]
+    },
+    {
+     "line": 42,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t// Obsidian Edition: worked out once, not again for every row\n\t\t\tint var48 = var37 - var34 + 1;\n\t\t\tif(this.depths.length < var48) {\n\t\t\t\tthis.depths = new double[var48 * 2];\n\t\t\t}\n\n\t\t\tfor(int var49 = 0; var49 < var48; ++var49) {\n\t\t\t\t",
+      [
+       2515,
+       2539,
+       "file"
+      ],
+      "(var34 + var49) ",
+      [
+       2545,
+       2583,
+       "file"
+      ],
+      "this.depths[var49] = var45 * var45;\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 49,
+     "count": 3,
+     "check": "1f4113ddc42d6a6e",
+     "write": [
+      [
+       72,
+       115
+      ],
+      "this.depths[var44 - var34]",
+      [
+       128,
+       139
+      ],
+      "var41 >= 0 && var41 < 256 && var38 >= -30000000 && var44 >= -30000000 && var38 < 30000000 && var44 < 30000000) {\n\t\t\t\t\t\t\t\t\tif(var47 == null || var47.xPosition != var38 >> 4 || var47.zPosition != var44 >> 4) {\n\t\t\t\t\t\t\t\t\t\tvar47 = ",
+      [
+       139,
+       144
+      ],
+      "getChunkFromChunkCoords",
+      [
+       154,
+       160
+      ],
+      " >> 4, var44 >> 4);\n\t\t\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t\t\tif(var47.getBlockID(var38 & 15",
+      [
+       160,
+       174
+      ],
+      " & 15",
+      [
+       174,
+       202
+      ],
+      "\t",
+      [
+       202,
+       273
+      ],
+      "\n\t\t\t\t\t\t\t\t\t}"
      ]
     }
    ]
@@ -24933,7 +29014,7 @@
   },
   "net/minecraft/src/WorldProvider.java": {
    "before": "3f1aca8f5f0009393b55307ad444d92614d5c417f4aeca19b557187a19eb04be",
-   "after": "18f54beb307eaed78dd1a21a882527c17237b850b4541bb97e01dd29abeec36b",
+   "after": "dd91e62e6e2a7edaf671ea1fa2d2a9d842004b5be264a78f0fc70537ed6eed03",
    "edits": [
     {
      "line": 36,
@@ -24946,7 +29027,7 @@
        1120,
        "file"
       ],
-      ".isBeta() && this.worldObj instanceof WorldServer) ",
+      ".isOldLand() && this.worldObj instanceof WorldServer) ",
       [
        1384,
        1414,
@@ -24963,7 +29044,7 @@
        625,
        "file"
       ],
-      ".hasLargeBiomes());"
+      ");"
      ]
     },
     {
@@ -24977,7 +29058,7 @@
        1547,
        "file"
       ],
-      ".isBeta()) {\n\t\t\treturn new ChunkProviderBeta",
+      ".isOldLand()) {\n\t\t\treturn new ChunkProviderBeta",
       [
        1718,
        1811,
@@ -24987,13 +29068,23 @@
      ]
     },
     {
-     "line": 48,
-     "count": 1,
-     "check": "69dafe3d3bca0b87",
+     "line": 47,
+     "count": 2,
+     "check": "bbeb496c1dc9d065",
      "write": [
       [
        0,
-       36
+       13
+      ],
+      "BetaBiomes.uncovered(",
+      [
+       13,
+       26
+      ],
+      ", ",
+      [
+       50,
+       99
       ],
       " || var3 == Block.sand.blockID && ",
       [
@@ -25001,14 +29092,34 @@
        586,
        "file"
       ],
-      ".isBeta();"
+      ".isOldLand();"
+     ]
+    },
+    {
+     "line": 121,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: a setting (GameSettings.cloudHeight). Only the game draws clouds, never a server. */"
+     ]
+    },
+    {
+     "line": 122,
+     "count": 1,
+     "check": "2bcc2fe0c73d1bea",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "(float)Minecraft.getMinecraft().gameSettings.cloudHeight;"
      ]
     }
    ]
   },
   "net/minecraft/src/WorldRenderer.java": {
    "before": "e804430da6da9984779ecaf0db4836f05fa24a5a6dd8d569ba83a050ac25c330",
-   "after": "9775026adc9daab4b8661fc897ade0be62d1310d1a72d6daf2b1512977c669a6",
+   "after": "1d4fa493e78e12078261af7abe18418fac07ca941ad8bbed93dcb8fed6489136",
    "edits": [
     {
      "line": 27,
@@ -25051,6 +29162,19 @@
      ]
     },
     {
+     "line": 137,
+     "count": 0,
+     "check": "030597cff6dd0ddb",
+     "write": [
+      "\t\t\t\t\t\t\t\t\t\t\tvar10.renderSnowOn",
+      [
+       4742,
+       4771,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 161,
      "count": 0,
      "check": "0812d29fe1d20c13",
@@ -25070,7 +29194,7 @@
   },
   "net/minecraft/src/WorldServer.java": {
    "before": "eaf38591e342768b31b441737aca0121259aee638c4588ea292f9bfdd7a48a53",
-   "after": "c9cc510b8daf06ede26bc6be6ee1c97aac92c42a18d2d02371f8eb8b710ec802",
+   "after": "913278e1c46aa3675730a65fd482572f27f3e967b1cc903b4a5c6d9a786a5427",
    "edits": [
     {
      "line": 21,
@@ -25078,6 +29202,14 @@
      "check": "08b9d3f5438c2772",
      "write": [
       "\t/** MC-673: whether this world's players were last told that it is thundering. */\n\tprivate boolean toldThundering;"
+     ]
+    },
+    {
+     "line": 33,
+     "count": 0,
+     "check": "c06b2744ade93ba9",
+     "write": [
+      "\t\tif(var1 instanceof IntegratedServer && Minecraft.getMinecraft() != null && Minecraft.getMinecraft().gameSettings != null) {\n\t\t\tthis.snowRules = Minecraft.getMinecraft().gameSettings.snowRules;\n\t\t}\n\n\t\tthis.toldSnowRules = this.snowRules.write();"
      ]
     },
     {
@@ -25123,7 +29255,7 @@
        6817,
        "file"
       ],
-      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.lightEngine.settleNewLand();\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\tif(this.provider.hasNoSky) {\n\t\t\tNetherLight.finish(this, var3);\n\t\t\tvar3.skipRelightChecks();\n\t\t} else {\n\t\t\tvar3.countTopLayer();\n\t\t\tthis.lightEngine.settle();\n\t\t\tthis.lightEngine.hold = true;\n\n\t\t\ttry {\n\t\t\t\tvar3.recheckAllSkyLightGaps();\n\t\t\t\tthis.lightEngine.checkUnlitLamps(var3);\n\t\t\t} finally {\n\t\t\t\tthis.lightEngine.hold = false;\n\t\t\t}\n\n\t\t\tif(var3.lightFromBefore) {\n\t\t\t\tthis.lightEngine.settle();\n\t\t\t\tNetherLight.finish(this, var3);\n\t\t\t\tvar3.lightFromBefore = false;\n\t\t\t}\n\t\t}\n\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tif(this.provider.hasNoSky) {\n\t\t\tthis.keepRecordedLight();\n\t\t} else {\n\t\t\tthis.sendRecordedSkyLight();\n\t\t}\n\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\tthis.lightEngine.settle",
+      "var1 + var4, var2 + var5).isTerrainPopulated) {\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.lightEngine.settle();\n\t\t// The light of new land also reaches chunks that players have already\n\t\tthis.startSkyLightRecording();\n\t\tthis.lightEngine.settleNewLand();\n\t\tif(this.provider.hasNoSky) {\n\t\t\tNetherLight.finish(this, var3);\n\t\t\tvar3.skipRelightChecks();\n\t\t} else {\n\t\t\tvar3.countTopLayer();\n\t\t\tthis.lightEngine.settle();\n\t\t\tthis.lightEngine.hold = true;\n\n\t\t\ttry {\n\t\t\t\tvar3.recheckAllSkyLightGaps();\n\t\t\t\tthis.lightEngine.checkUnlitSky(var3);\n\t\t\t\tthis.lightEngine.checkUnlitLamps(var3);\n\t\t\t} finally {\n\t\t\t\tthis.lightEngine.hold = false;\n\t\t\t}\n\n\t\t\tif(var3.lightFromBefore) {\n\t\t\t\tthis.lightEngine.settle();\n\t\t\t\tNetherLight.finish(this, var3);\n\t\t\t\tvar3.lightFromBefore = false;\n\t\t\t}\n\t\t}\n\n\t\tvar3.skyLightFinished = true;\n\t\tvar3.isModified = true;\n\t\tvar3.shareArrays();\n\t\tif(this.provider.hasNoSky) {\n\t\t\tthis.keepRecordedLight();\n\t\t} else {\n\t\t\tthis.sendRecordedSkyLight();\n\t\t}\n\n\t\treturn true;\n\t}\n\n\tprivate void startSkyLightRecording() {\n\t\tif(this.skyLightChanges == null) {\n\t\t\tthis.skyLightChanges = new java.util.HashMap();\n\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends the sections whose sky light was corrected to the players who already have them. */\n\tprivate void sendRecordedSkyLight() {\n\t\tthis.lightEngine.settle",
       [
        4885,
        4912,
@@ -25141,13 +29273,7 @@
        4149,
        "file"
       ],
-      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/**\n\t * Nether light: lava, glowstone and fire put into new land light up chunks that players may have already, and nothing\n\t * tells their games. Returns false if nothing has to be recorded, or something else is recording already.\n\t */\n\tboolean startRecordingNewLand(",
-      [
-       15820,
-       15844,
-       "file"
-      ],
-      "hasNoSky || this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
+      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/**\n\t * Nether light: lava, glowstone and fire put into new land light up chunks that players may have already, and nothing\n\t * tells their games. The same goes for the shade of trees and hills. Returns false if something else is recording already.\n\t */\n\tboolean startRecordingNewLand() {\n\t\tif(this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** As startRecordingNewLand, for light that waits to be worked out already. */\n\tboolean startRecordingWaitingLight() {\n\t\tif(this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
       [
        956,
        980,
@@ -25243,7 +29369,43 @@
        11798,
        "file"
       ],
-      "this.skyLightCursor = (this.skyLightCursor + 1) % var1.size();\n\t\t\tChunk var4 = (Chunk)var1.get(this.skyLightCursor);\n\t\t\tif(!var4.skyLightFinished) {\n\t\t\t\tthis.finishSkyLight(var4.xPosition, var4.zPosition);\n\t\t\t\tif(System.nanoTime() - var5 > LIGHT_NANOS_PER_TICK) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.sendKeptLight();\n\t}\n"
+      "this.skyLightCursor = (this.skyLightCursor + 1) % var1.size();\n\t\t\tChunk var4 = (Chunk)var1.get(this.skyLightCursor);\n\t\t\tif(!var4.skyLightFinished) {\n\t\t\t\tthis.finishSkyLight(var4.xPosition, var4.zPosition);\n\t\t\t\tif(System.nanoTime() - var5 > LIGHT_NANOS_PER_TICK) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tthis.sendKeptLight();\n\t}\n\n\t/** Obsidian Edition: the snow settings the players here know, SnowRules.write. */\n\tprivate int toldSnowRules;\n\n\tvoid snowChanged",
+      [
+       9436,
+       9465,
+       "file"
+      ],
+      ") {\n\t\t",
+      [
+       4127,
+       4149,
+       "file"
+      ],
+      "snowChanged(var1, var2, var3);\n\t}\n\n\tprivate void tellSnowRules() {\n\t\tint var1 = this.snowRules.write",
+      [
+       21697,
+       21719,
+       "file"
+      ],
+      "toldSnowRules) {\n\t\t\tthis.toldSnowRules = var1;\n\n\t\t\t",
+      [
+       16970,
+       16995,
+       "file"
+      ],
+      "this.h.size(); ++var2",
+      [
+       19859,
+       19884,
+       "file"
+      ],
+      "this.h.get(var2)",
+      [
+       19889,
+       19925,
+       "file"
+      ],
+      "SnowPackets.rules(this.snowRules));\n\t\t\t}\n\t\t}\n\n\t}\n"
      ]
     },
     {
@@ -25251,13 +29413,13 @@
      "count": 0,
      "check": "a630c55fd7859104",
      "write": [
-      "\t\t",
+      "\t\tthis.tellSnowRules",
       [
-       3198,
-       3229,
+       4073,
+       4096,
        "file"
       ],
-      "finishSkyLight\");\n\t\tthis.finishSomeSkyLight",
+      "startSection(\"finishSkyLight\");\n\t\tthis.finishSomeSkyLight",
       [
        4073,
        4096,
@@ -25300,11 +29462,123 @@
      ]
     },
     {
-     "line": 284,
+     "line": 233,
+     "count": 0,
+     "check": "926b7975e13ff779",
+     "write": [
+      "\t\t\t\t} else if(!SnowCover.isCold",
+      [
+       8445,
+       8465,
+       "file"
+      ],
+      "var10 + var6)) {\n\t\t\t\t\tSnowCover.thaw",
+      [
+       8445,
+       8470,
+       "file"
+      ],
+      ", var10 + var6, this.s);\n\t\t\t\t} else ",
+      [
+       8166,
+       8194,
+       "file"
+      ],
+      "// Obsidian Edition: also on what isn't a full block, and one time in three on the ground below a tree\n\t\t\t\t\tSnowCover.snowfall",
+      [
+       8445,
+       8470,
+       "file"
+      ],
+      ", var10 + var6, 3);\n\t\t\t\t\tif(this.snowRules.underTrees > 0 && ",
+      [
+       8324,
+       8377,
+       "file"
+      ],
+      " == Block.leaves.blockID && this.s.nextInt(3) == 0) {\n\t\t\t\t\t\tSnowCover.snowUnderLeaves",
+      [
+       8445,
+       8470,
+       "file"
+      ],
+      ", var10 + var6, 3);\n\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 252,
+     "count": 1,
+     "check": "e7ef51a538c7b67a",
+     "write": [
+      [
+       0,
+       24
+      ],
+      "(",
+      [
+       24,
+       50
+      ],
+      " || var20.snow != null)) {"
+     ]
+    },
+    {
+     "line": 261,
+     "count": 0,
+     "check": "456da93d1b5bdaf6",
+     "write": [
+      "\t\t\t\t\t\tif(var20.snow != null && SnowCover.canCover(var17) && this.getSnowOn(",
+      [
+       9255,
+       9311,
+       "file"
+      ],
+      ") > 0) {\n\t\t\t\t\t\t\tSnowCover.tick",
+      [
+       9248,
+       9330,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 262,
+     "count": 1,
+     "check": "7bae7be3161a28c9",
+     "write": [
+      [
+       0,
+       49
+      ],
+      " && this.isLandAround",
+      [
+       6816,
+       6847,
+       "file"
+      ],
+      ", var14, var15)) {"
+     ]
+    },
+    {
+     "line": 275,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t/**\n\t * Obsidian Edition: the waiting block updates in M once more, by chunk. The original looked through all of the world's for\n\t * every chunk it saved (idea from Minecraft Silver Edition, MIT licence). Has no value here on purpose: land is made, with\n\t * waiting updates, before this class's own values would be set.\n\t */\n\tprivate java.util.Map updatesByChunk;\n\n\tprivate static Long updateKey",
+      "\t/**\n\t * Obsidian Edition: grass, vines, crops, saplings, lava and others look at blocks around them. At the edge of the loaded land\n\t * that loaded or made the chunk next to it, whose own edge did the same later. Such blocks now wait. The idea is from FoamFix\n\t * by Adrian \"asie\" Siekierka (docs/licences/FOAMFIX.md), which does it for a few of these blocks.\n\t */\n\tprivate boolean isLandAround",
+      [
+       9436,
+       9481,
+       "file"
+      ],
+      "int var5 = var3 < 5 ? -1 : (var3 > 10 ? 1 : 0);\n\t\tint var6 = var4 < 5 ? -1 : (var4 > 10 ? 1 : 0);\n\t\treturn (var5 == 0 || this.chunkExists(var1 + var5, var2)) && (var6 == 0 || this.chunkExists(var1, var2 + var6)) && (var5 == 0 || var6 == 0 || this.chunkExists(var1 + var5, var2 + var6));\n\t}\n"
+     ]
+    },
+    {
+     "line": 282,
+     "count": 0,
+     "check": "7c1ecbbc9b8d523d",
+     "write": [
+      "\t}\n\n\t/**\n\t * Obsidian Edition: the waiting block updates in M once more, by chunk. The original looked through all of the world's for\n\t * every chunk it saved (idea from Minecraft Silver Edition, MIT licence). Has no value here on purpose: land is made, with\n\t * waiting updates, before this class's own values would be set.\n\t */\n\tprivate java.util.Map updatesByChunk;\n\n\tprivate static Long updateKey",
       [
        11806,
        11824,
@@ -25334,7 +29608,7 @@
        14133,
        "file"
       ],
-      ");\n\t\tLong var2 = updateKey(var1);\n\t\tSet var3 = (Set)this.updatesByChunk.get(var2);\n\t\tif(var3 != null && var3.remove(var1) && var3.isEmpty()) {\n\t\t\tthis.updatesByChunk.remove(var2);\n\t\t}\n\n\t}\n"
+      ");\n\t\tLong var2 = updateKey(var1);\n\t\tSet var3 = (Set)this.updatesByChunk.get(var2);\n\t\tif(var3 != null && var3.remove(var1) && var3.isEmpty()) {\n\t\t\tthis.updatesByChunk.remove(var2);\n\t\t}\n"
      ]
     },
     {
@@ -25382,6 +29656,52 @@
       [
        17,
        24
+      ]
+     ]
+    },
+    {
+     "line": 380,
+     "count": 1,
+     "check": "7f2aef332819420f",
+     "write": [
+      [
+       0,
+       5
+      ],
+      "// Obsidian Edition: water and lava look up to 5 blocks away for where to flow. At the edge of the loaded land they\n\t\t\t\t\t// wait for the land beyond, instead of having it loaded or made (idea from FoamFix, as in isLandAround).\n\t\t\t\t\t",
+      [
+       10006,
+       10026,
+       "file"
+      ],
+      "var6] instanceof BlockFlowing && !",
+      [
+       12250,
+       12286,
+       "file"
+      ],
+      "5",
+      [
+       12438,
+       12464,
+       "file"
+      ],
+      " - 5, var4.xCoord + 5",
+      [
+       12438,
+       12464,
+       "file"
+      ],
+      " + 5)) {\n\t\t\t\t\t\t",
+      [
+       13203,
+       13281,
+       "file"
+      ],
+      "40);\n\t\t\t\t\t} else ",
+      [
+       5,
+       68
       ]
      ]
     },
@@ -25650,7 +29970,7 @@
   },
   "net/minecraft/src/WorldType.java": {
    "before": "8e6a986fca4104a920cf71cfb3efee39a22028a40c4530ea8172c5e5f8b09426",
-   "after": "7786f5f9c7690b88be30d3db9274b3370cef99a111e20b5bcd86410cc8b29e74",
+   "after": "9ce21a7a7295923c0233e72fb8127296897d2e961c17ee4c468e852e7f426f04",
    "edits": [
     {
      "line": 6,
@@ -25693,6 +30013,46 @@
       "BETA_LARGE = (new WorldType(4, \"beta173Large\"",
       [
        430,
+       458,
+       "file"
+      ],
+      "/**\n\t * Obsidian Edition: the land of Alpha 1.1.2, by the same class. Whether it is all winter and has large biomes is part of the\n\t * type. No name may be longer than 16 letters: a player who joins would be thrown out.\n\t */\n\t",
+      [
+       119,
+       149,
+       "file"
+      ],
+      "ALPHA = new WorldType(5, \"alpha112",
+      [
+       268,
+       303,
+       "file"
+      ],
+      "ALPHA_LARGE = (new WorldType(6, \"alpha112Large\"",
+      [
+       430,
+       458,
+       "file"
+      ],
+      [
+       119,
+       149,
+       "file"
+      ],
+      "ALPHA_WINTER = (new WorldType(7, \"alphaWinter\"",
+      [
+       430,
+       458,
+       "file"
+      ],
+      [
+       119,
+       149,
+       "file"
+      ],
+      "ALPHA_WINTER_LARGE = (new WorldType(9, \"alphaWinterLarge\"",
+      [
+       430,
        456,
        "file"
       ]
@@ -25703,13 +30063,25 @@
      "count": 0,
      "check": "e9ed4d83a3ec1ce7",
      "write": [
-      "\t}\n\n\t/** Obsidian Edition: the name for the menu; the game's own texts have none for Beta. */\n\tpublic String getShownName() {\n\t\treturn this.isBeta() ? \"Beta 1.7.3\" : I18n.getString(this.",
+      "\t}\n\n\t/** Obsidian Edition: the name for the menu; the game's own texts have none for Beta and Alpha. */\n\tpublic String getShownName() {\n\t\treturn this.isBeta() ? \"Beta 1.7.3\" : (this.isAlpha() ? \"Alpha 1.1.2\" : I18n.getString(this.",
       [
        954,
        972,
        "file"
       ],
-      ");\n\t}\n\n\tpublic boolean isBeta() {\n\t\treturn this == BETA || this == BETA_LARGE;\n\t}\n\n\t/**\n\t * Obsidian Edition: the same land with large biomes, or without. In the menu this is a choice of its own (GuiCreateWorld), but it\n\t * is kept as a type, as in the original. A type that has no large biomes stays as it is.\n\t */\n\tpublic WorldType withLargeBiomes(boolean var1) {\n\t\tif(this == DEFAULT || this == LARGE_BIOMES) {\n\t\t\treturn var1 ? LARGE_BIOMES : DEFAULT;\n\t\t} else if(this.isBeta()) {\n\t\t\treturn var1 ? BETA_LARGE : BETA;\n\t\t} else {\n\t\t\treturn this;\n\t\t}\n\t}\n\n\tpublic boolean hasLargeBiomes() {\n\t\treturn this == LARGE_BIOMES || this == BETA_LARGE;"
+      "));\n\t}\n\n\tpublic boolean isBeta() {\n\t\treturn this == BETA || this == BETA_LARGE;\n\t}\n\n\tpublic boolean isAlpha() {\n\t\treturn this == ALPHA || this == ALPHA_LARGE || this.hasWinter();\n\t}\n\n\t/** Whether the land is one of an old version's, which is made by ChunkProviderBeta. */\n\tpublic boolean isOldLand() {\n\t\treturn this.isBeta() || this.isAlpha();\n\t}\n\n\t/** Snow and ice everywhere, as in some of Alpha's worlds. Other types stay as they are. */\n\tpublic WorldType withWinter(boolean ",
+      [
+       1137,
+       1158,
+       "file"
+      ],
+      ".isAlpha() ? alpha(var1, this.hasLargeBiomes()) : ",
+      [
+       1297,
+       1323,
+       "file"
+      ],
+      "hasWinter() {\n\t\treturn this == ALPHA_WINTER || this == ALPHA_WINTER_LARGE;\n\t}\n\n\tprivate static WorldType alpha(boolean var0, boolean var1) {\n\t\treturn var0 ? (var1 ? ALPHA_WINTER_LARGE : ALPHA_WINTER) : (var1 ? ALPHA_LARGE : ALPHA);\n\t}\n\n\t/**\n\t * Obsidian Edition: the same land with large biomes, or without. In the menu this is a choice of its own (GuiCreateWorld), but it\n\t * is kept as a type, as in the original. A type that has no large biomes stays as it is.\n\t */\n\tpublic WorldType withLargeBiomes(boolean var1) {\n\t\tif(this == DEFAULT || this == LARGE_BIOMES) {\n\t\t\treturn var1 ? LARGE_BIOMES : DEFAULT;\n\t\t} else if(this.isBeta()) {\n\t\t\treturn var1 ? BETA_LARGE : BETA;\n\t\t} else if(this.isAlpha()) {\n\t\t\treturn alpha(this.hasWinter(), var1);\n\t\t} else {\n\t\t\treturn this;\n\t\t}\n\t}\n\n\tpublic boolean hasLargeBiomes() {\n\t\treturn this == LARGE_BIOMES || this == BETA_LARGE || this == ALPHA_LARGE || this == ALPHA_WINTER_LARGE;"
      ]
     }
    ]
@@ -25719,7 +30091,7 @@
   "net/minecraft/src/CeleritasWorldSlice.java": {
    "from": "net/minecraft/src/ChunkCache.java",
    "before": "37244cec6621963867ce7708bff84b3aaa675bed75bcb76c299c2477739de5ae",
-   "after": "2bd14e88d71c0a07990cca5b1f0b3bc65892c18514da1742dca8a88e22513b2b",
+   "after": "57e2acf95249f2df0213212ae3d23634deeee5d3e317ef32c3717c20adeecfd0",
    "write": [
     [
      0,
@@ -25990,9 +30362,26 @@
      7620,
      "file"
     ],
-    "0",
+    "0;\n\t\t}\n\t}\n\n\tpublic int getSnowOn",
     [
-     4593,
+     1313,
+     1348,
+     "file"
+    ],
+    "CeleritasSection var4 = var2 < 0 || var2 > 255 ? null : this.section",
+    [
+     4697,
+     4734,
+     "file"
+    ],
+    "null ? 0 : var4.getSnowOn(var1 & 15, var2 & 15",
+    [
+     1999,
+     2025,
+     "file"
+    ],
+    [
+     4611,
      4861,
      "file"
     ],

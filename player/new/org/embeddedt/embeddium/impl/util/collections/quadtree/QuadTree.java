@@ -142,8 +142,10 @@ public final class QuadTree<T> extends Rect2i
 
         if (entries != null)
         {
-            for (Entry<T> e : entries)
+            // Obsidian Edition: without an iterator, which was most of the garbage of building land
+            for (int i = 0, count = entries.size(); i < count; ++i)
             {
+                Entry<T> e = entries.get(i);
                 if (e.contains(x, y))
                 {
                     return e.item;

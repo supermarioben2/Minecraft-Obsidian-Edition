@@ -94,8 +94,8 @@ final class BiomeSearch {
 	boolean search(long var1) {
 		if(this.manager instanceof BetaBiomes) {
 			return this.searchBeta((BetaBiomes)this.manager, var1);
-		} else if(this.biome >= BiomeGenBase.rainforest.biomeID && this.biome <= BiomeGenBase.iceDesert.biomeID && this.squares != null) {
-			// only in Beta 1.7.3 worlds
+		} else if(this.biome >= BiomeGenBase.rainforest.biomeID && this.biome <= BiomeGenBase.alphaWinter.biomeID && this.squares != null) {
+			// only in Beta 1.7.3 and Alpha 1.1.2 worlds
 			return true;
 		} else if(this.squares == null) {
 			// one biome everywhere: the Nether, the End, Superflat
@@ -140,7 +140,7 @@ final class BiomeSearch {
 	 * but for slivers narrower than that.
 	 */
 	private boolean searchBeta(BetaBiomes var1, long var2) {
-		if(!BetaBiomes.canHave(this.biome)) {
+		if(!var1.canHave(this.biome)) {
 			return true;
 		}
 

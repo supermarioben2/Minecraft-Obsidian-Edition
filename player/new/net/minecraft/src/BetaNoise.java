@@ -3,7 +3,7 @@ package net.minecraft.src;
 import java.util.Random;
 
 /**
- * Obsidian Edition: the noise that Beta 1.7.3's land is made of, so that a seed gives the land it gave then. The formulas follow
+ * Obsidian Edition: the noise that the land of Beta 1.7.3 and Alpha 1.1.2 is made of, so that a seed gives the land it gave then. The formulas follow
  * Moderner Beta (MIT, docs/licences/MODERNER-BETA.md), and every number comes out the same to the last bit. Unlike 1.6.4's, it
  * doesn't repeat far away, so the Far Lands are where they were. What is the same for a whole row is worked out once per row,
  * and entries nobody needs are left out.
@@ -84,11 +84,15 @@ final class BetaNoise {
 
 		/** A flat piece, x by x and then z by z. */
 		double[] flat(double[] out, int x, int z, int sizeX, int sizeZ, double scaleX, double scaleZ) {
-			return this.block(out, (double)x, 0.0D, (double)z, sizeX, 1, sizeZ, scaleX, 1.0D, scaleZ, null);
+			return this.make(out, (double)x, 0.0D, (double)z, sizeX, 1, sizeZ, scaleX, 1.0D, scaleZ, null, true);
 		}
 
 		/** A piece, x by x, then z by z, then y by y. Where needed is given, the other entries stay 0. */
 		double[] block(double[] out, double x, double y, double z, int sizeX, int sizeY, int sizeZ, double scaleX, double scaleY, double scaleZ, boolean[] needed) {
+			return this.make(out, x, y, z, sizeX, sizeY, sizeZ, scaleX, scaleY, scaleZ, needed, false);
+		}
+
+		private double[] make(double[] out, double x, double y, double z, int sizeX, int sizeY, int sizeZ, double scaleX, double scaleY, double scaleZ, boolean[] needed, boolean flat) {
 			int size = sizeX * sizeY * sizeZ;
 			if(out == null || out.length != size) {
 				out = new double[size];
@@ -112,7 +116,7 @@ final class BetaNoise {
 			double wide = 1.0D;
 			for(int i = 0; i < this.orders.length; ++i) {
 				this.row(i, 2, z, sizeZ, scaleZ * wide, this.cellZ, this.restZ, this.fadeZ);
-				if(sizeY == 1) {
+				if(flat) {
 					this.addFlat(i, out, x, sizeX, sizeZ, scaleX * wide, 1.0D / wide);
 				} else {
 					this.row(i, 1, y, sizeY, scaleY * wide, this.cellY, this.restY, this.fadeY);

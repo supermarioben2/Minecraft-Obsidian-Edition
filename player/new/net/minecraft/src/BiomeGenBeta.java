@@ -3,8 +3,8 @@ package net.minecraft.src;
 import java.util.Random;
 
 /**
- * Obsidian Edition: the biomes only Beta had, for Beta 1.7.3 worlds. Their land is decorated by ChunkProviderBeta; the numbers
- * here are for Superflat worlds made of them.
+ * Obsidian Edition: the biomes only Beta or Alpha had, for Beta 1.7.3 and Alpha 1.1.2 worlds. Their land is decorated by
+ * ChunkProviderBeta; the numbers here are for Superflat worlds made of them.
  */
 public class BiomeGenBeta extends BiomeGenBase {
 	private final boolean lush;
@@ -34,6 +34,11 @@ public class BiomeGenBeta extends BiomeGenBase {
 		BiomeGenBase biome = new BiomeGenBeta(id, false, 0, 0, 0);
 		biome.K.add(new SpawnListEntry(EntityHorse.class, 5, 2, 6));
 		return biome;
+	}
+
+	/** Green hills with groups of trees. */
+	static BiomeGenBase alpha(int id) {
+		return new BiomeGenBeta(id, false, 2, 2, 0);
 	}
 
 	/** Sand under snow. */

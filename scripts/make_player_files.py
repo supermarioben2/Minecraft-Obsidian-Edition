@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "work/retromcp-164/minecraft"
 BEFORE, AFTER = GAME / "src_original", GAME / "src"
 OUT = ROOT / "player"
-# The only files besides code that may be published: Celeritas' own shaders (LGPL-3.0). Everything else is Mojang's.
-OWN_RESOURCES = "assets/sodium/shaders/"
+# The only files besides code that may be published: Celeritas' own shaders (LGPL-3.0) and our list of addresses. The rest is Mojang's.
+OWN_RESOURCES = ("assets/sodium/shaders/", "obsidian/version_assets.json")
 SHORTEST_COPY = 4  # shorter matches are noise, such as a lone bracket
 SHORTEST_MOVE = 16  # shortest text to look up elsewhere in the original file
 # The decompiler writes this file in one of two ways, so positions in the whole file would not be reliable.
@@ -154,7 +154,7 @@ def main():
         shutil.copyfile(AFTER / name, target)
     (OUT / "changes.json").write_text(json.dumps(changes, indent=1) + "\n", encoding="utf-8")
     print(f"{changes['version']}: {len(changes['edit'])} files edited, {len(after - before)} added, "
-          f"{len(resources)} shader files, "
+          f"{len(resources)} resource files, "
           f"{len(changes['delete'])} removed")
 
 

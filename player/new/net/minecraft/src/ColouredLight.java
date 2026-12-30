@@ -447,7 +447,7 @@ final class ColouredLight {
 			ExtendedBlockStorage blocks = storage[section];
 			if(blocks != null) {
 				NibbleArray extra = blocks.getBlockMSBArray();
-				hashes[section] = Arrays.hashCode(blocks.getBlockLSBArray()) * 31 + (extra == null ? 0 : Arrays.hashCode(extra.data));
+				hashes[section] = Arrays.hashCode(blocks.getBlockLSBArray()) * 31 + (extra == null ? 0 : Arrays.hashCode(extra.getData()));
 			}
 
 			if(levels.hashes == null || levels.hashes[section] != hashes[section]) {

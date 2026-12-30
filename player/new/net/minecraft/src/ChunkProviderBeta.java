@@ -6,10 +6,13 @@ import java.util.Random;
  * Obsidian Edition: the land of Beta 1.7.3, for the world type of that name. Its shape, ground, caves, ores, trees and plants
  * are Beta's, after Moderner Beta (MIT, docs/licences/MODERNER-BETA.md) and Minecraft: Silver Edition (MIT,
  * docs/licences/SILVER.md). Structures, animals and ravines are 1.6.4's, and so is what grows in the pieces of 1.6.4's biomes.
+ * The land of Alpha 1.1.2 is made here too, as most of it is the same.
  */
 public class ChunkProviderBeta extends ChunkProviderGenerate {
 	/** Beta put veins four blocks higher than 1.6.4 does. */
 	private static final int VEIN_LIFT = 4;
+	/** Stands beside the kinds of BetaClimate for Alpha's one biome. */
+	private static final int ALPHA = -1;
 	private final World world;
 	private final BetaBiomes biomes;
 	private final WorldGenerator clay = new WorldGenMinable(Block.blockClay.blockID, 32, Block.sand.blockID);
@@ -48,12 +51,12 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 		this.biomes = (BetaBiomes)world.getWorldChunkManager();
 		this.villageGenerator = new MapGenVillage() {
 			protected boolean canSpawnStructureAtCoords(int cx, int cz) {
-				return super.canSpawnStructureAtCoords(cx, cz) && ChunkProviderBeta.this.biomes.isDry(cx * 16 + 8, cz * 16 + 8);
+				return super.canSpawnStructureAtCoords(cx, cz) && ChunkProviderBeta.this.biomes.isFirm(cx * 16 + 8, cz * 16 + 8);
 			}
 		};
 		this.scatteredFeatureGenerator = new MapGenScatteredFeature() {
 			protected boolean canSpawnStructureAtCoords(int cx, int cz) {
-				return super.canSpawnStructureAtCoords(cx, cz) && ChunkProviderBeta.this.biomes.isDry(cx * 16 + 8, cz * 16 + 8);
+				return super.canSpawnStructureAtCoords(cx, cz) && ChunkProviderBeta.this.biomes.isFirm(cx * 16 + 8, cz * 16 + 8);
 			}
 		};
 	}
@@ -67,14 +70,18 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 		this.biomes.land.cover(cx, cz, blocks, here, (long)cx * 341873128712L + (long)cz * 132897987541L);
 	}
 
-	/** Beta had lakes in deserts too. */
+	/** Beta had lakes in deserts too. Alpha had none. */
 	protected boolean canHaveLake(BiomeGenBase biome) {
-		return true;
+		return this.biomes.alpha == null || this.canHaveLava(biome) && super.canHaveLake(biome);
+	}
+
+	protected boolean canHaveLava(BiomeGenBase biome) {
+		return this.biomes.alpha == null || biome != this.biomes.alpha && biome != BiomeGenBase.ocean && biome != BiomeGenBase.frozenOcean;
 	}
 
 	protected void decorate(BiomeGenBase biome, int x, int z) {
 		BiomeGenBase piece = this.biomes.patches.at(x + 16, z + 16);
-		int kind = this.biomes.land.climate.kindAt(x + 16, z + 16);
+		int kind = this.biomes.alpha != null ? ALPHA : this.biomes.land.climate.kindAt(x + 16, z + 16);
 		if(piece == null && kind == BetaClimate.TUNDRA) {
 			piece = BiomeGenBase.icePlains;
 		}
@@ -117,6 +124,8 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 			trees += forest + 5;
 		} else if(kind == BetaClimate.SEASONAL_FOREST) {
 			trees += forest + 2;
+		} else if(kind == ALPHA) {
+			trees += Math.max(0, forest);
 		} else if(kind == BetaClimate.DESERT || kind == BetaClimate.PLAINS) {
 			trees = 0;
 		}
@@ -124,13 +133,23 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 		for(int i = 0; i < trees; ++i) {
 			int tx = x + random.nextInt(16) + 8;
 			int tz = z + random.nextInt(16) + 8;
+			if(kind == ALPHA && this.world.getHeightValue(tx, tz) > 121) {
+				// Alpha's world ended just above: nothing grew on the monoliths
+				continue;
+			}
+
 			WorldGenerator tree = this.tree(kind, random);
 			tree.setScale(1.0D, 1.0D, 1.0D);
 			tree.generate(this.world, random, tx, this.world.getHeightValue(tx, tz), tz);
 		}
 
-		this.plants(this.dandelion, kind == BetaClimate.SEASONAL_FOREST ? 4 : (kind == BetaClimate.PLAINS ? 3 : (kind == BetaClimate.FOREST || kind == BetaClimate.TAIGA ? 2 : 0)));
+		this.plants(this.dandelion, kind == BetaClimate.SEASONAL_FOREST ? 4 : (kind == BetaClimate.PLAINS ? 3 : (kind == BetaClimate.FOREST || kind == BetaClimate.TAIGA || kind == ALPHA ? 2 : 0)));
 		int grass = kind == BetaClimate.RAINFOREST || kind == BetaClimate.PLAINS ? 10 : (kind == BetaClimate.FOREST || kind == BetaClimate.SEASONAL_FOREST ? 2 : (kind == BetaClimate.TAIGA ? 1 : 0));
+		if(kind == ALPHA && random.nextInt(20) == 0) {
+			// there was none, but in 1.6.4 it is where seeds come from
+			grass = 1;
+		}
+
 		for(int i = 0; i < grass; ++i) {
 			this.plants(kind == BetaClimate.RAINFOREST && random.nextInt(3) != 0 ? this.fern : this.tallGrass, 1);
 		}
@@ -141,7 +160,7 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 		this.plants(this.redMushroom, random.nextInt(8) == 0 ? 1 : 0);
 		this.plants(this.reeds, 10);
 		this.plants(this.pumpkins, random.nextInt(32) == 0 ? 1 : 0);
-		this.plants(this.cactus, kind == BetaClimate.DESERT ? 10 : 0);
+		this.plants(this.cactus, kind == BetaClimate.DESERT ? 10 : (kind == ALPHA ? 1 : 0));
 
 		for(int i = 0; i < 50; ++i) {
 			int sx = x + random.nextInt(16) + 8;
@@ -189,13 +208,17 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 
 	/** In Beta it was colder higher up: mountains in mild land have snow on top. Pieces of 1.6.4 have 1.6.4's snow. */
 	protected void finish(int x, int z) {
+		if(this.biomes.alpha != null) {
+			return;
+		}
+
 		for(int i = 0; i < 256; ++i) {
 			int sx = x + (i & 15);
 			int sz = z + (i >> 4);
 			int y = this.world.getPrecipitationHeight(sx, sz);
-			if(y > 0 && y < 128 && this.world.isAirBlock(sx, y, sz) && this.biomes.patches.at(sx, sz) == null) {
+			if(this.world.isAirBlock(sx, y, sz) && this.biomes.patches.at(sx, sz) == null && this.isCold(sx, y, sz)) {
 				Material below = this.world.getBlockMaterial(sx, y - 1, sz);
-				if(below.isSolid() && below != Material.ice && this.biomes.land.climate.warmAt(sx, sz) - (double)(y - 64) / 64.0D * 0.3D < 0.5D) {
+				if(below.isSolid() && below != Material.ice) {
 					this.world.setBlock(sx, y, sz, Block.snow.blockID, 0, 2);
 				}
 			}
@@ -203,7 +226,15 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 
 	}
 
+	boolean isSnowy(int x, int y, int z) {
+		return super.isSnowy(x, y, z) || this.biomes.alpha == null && this.biomes.patches.at(x, z) == null && this.isCold(x, y, z);
+	}
+
+	private boolean isCold(int x, int y, int z) {
+		return y > 0 && y < 128 && this.biomes.land.climate.warmAt(x, z) - (double)(y - 64) / 64.0D * 0.3D < 0.5D;
+	}
+
 	public String makeString() {
-		return "BetaLevelSource";
+		return this.biomes.alpha != null ? "AlphaLevelSource" : "BetaLevelSource";
 	}
 }

@@ -48,6 +48,11 @@ final class BetaColours {
 			return pick(0.95D, 0.8D, ofLeaves);
 		}
 
+		if(biome == BiomeGenBase.alpha || biome == BiomeGenBase.alphaWinter) {
+			// its own green here too
+			return pick(0.95D, 0.8D, ofLeaves);
+		}
+
 		if(biome == BiomeGenBase.swampland) {
 			// a forest's colour instead of the murky one
 			return ofLeaves ? BiomeGenBase.forest.getBiomeFoliageColor() : BiomeGenBase.forest.getBiomeGrassColor();

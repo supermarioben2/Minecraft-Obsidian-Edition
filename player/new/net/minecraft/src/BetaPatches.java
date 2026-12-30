@@ -3,7 +3,7 @@ package net.minecraft.src;
 import java.util.Random;
 
 /**
- * Obsidian Edition: pieces of 1.6.4's biomes in the land of Beta: jungles, extreme hills, mushroom islands and so on. The idea,
+ * Obsidian Edition: pieces of 1.6.4's biomes in the land of Beta or Alpha: jungles, extreme hills, mushroom islands and so on. The idea,
  * the other way round, is from the "Modern Beta" worlds of Minecraft: Silver Edition (MIT, docs/licences/SILVER.md). There is at
  * most one in each square, and it never reaches the next square. With large biomes the squares and the pieces are 4 times as
  * wide. The sea is not, so mushroom islands keep their size and their own squares.
@@ -17,6 +17,8 @@ final class BetaPatches {
 	/** With large biomes: the mushroom islands, and nothing else. Null otherwise, as they are among the pieces then. */
 	private final BetaPatches islands;
 	private final boolean onlyIslands;
+	/** Only pieces with snow, and still the islands. */
+	private final boolean winter;
 	private final long seed;
 	private final BetaLand land;
 	private final BetaNoise.Simplex edges;
@@ -42,15 +44,16 @@ final class BetaPatches {
 		}
 	}
 
-	BetaPatches(long seed, BetaLand land, int size) {
-		this(seed, land, size, false);
+	BetaPatches(long seed, BetaLand land, int size, boolean winter) {
+		this(seed, land, size, winter, false);
 	}
 
-	private BetaPatches(long seed, BetaLand land, int size, boolean onlyIslands) {
+	private BetaPatches(long seed, BetaLand land, int size, boolean winter, boolean onlyIslands) {
 		this.size = size;
 		this.cell = CELL * size;
 		this.onlyIslands = onlyIslands;
-		this.islands = size == 1 ? null : new BetaPatches(seed, land, 1, true);
+		this.winter = winter;
+		this.islands = size == 1 ? null : new BetaPatches(seed, land, 1, winter, true);
 		this.seed = seed;
 		this.land = land;
 		this.edges = new BetaNoise.Simplex(new Random(seed ^ 7146057691288625177L), 2);
@@ -143,12 +146,12 @@ final class BetaPatches {
 		return false;
 	}
 
-	/** One that suits Beta's climate there. */
+	/** One that suits Beta's climate there. Alpha had none, but this way what is cold and what is hot are not side by side. */
 	private BiomeGenBase biomeFor(int x, int z, boolean high, Random random) {
 		double warm = this.land.climate.warmAt(x, z);
 		int kind = BetaClimate.kind(warm, this.land.climate.wetAt(x, z));
 		BiomeGenBase[] biomes;
-		if(warm < 0.5D) {
+		if(warm < 0.5D || this.winter) {
 			biomes = high ? new BiomeGenBase[]{BiomeGenBase.iceMountains, BiomeGenBase.taigaHills} : new BiomeGenBase[]{BiomeGenBase.taiga, BiomeGenBase.icePlains};
 		} else if(kind == BetaClimate.DESERT || kind == BetaClimate.SAVANNA) {
 			biomes = high ? new BiomeGenBase[]{BiomeGenBase.extremeHills, BiomeGenBase.desertHills} : new BiomeGenBase[]{BiomeGenBase.desert, BiomeGenBase.plains};
@@ -206,6 +209,15 @@ final class BetaPatches {
 		} else {
 			return cell.biome;
 		}
+	}
+
+	/** Whether any piece can have this biome in it. */
+	boolean canHave(BiomeGenBase biome) {
+		if(this.winter) {
+			return biome == BiomeGenBase.taiga || biome == BiomeGenBase.taigaHills || biome == BiomeGenBase.icePlains || biome == BiomeGenBase.iceMountains || biome == BiomeGenBase.mushroomIsland || biome == BiomeGenBase.mushroomIslandShore;
+		}
+
+		return biome != null && biome.biomeID <= BiomeGenBase.jungleHills.biomeID && biome != BiomeGenBase.river && biome != BiomeGenBase.frozenRiver && biome != BiomeGenBase.beach && biome != BiomeGenBase.hell && biome != BiomeGenBase.sky;
 	}
 
 	/** Whether the piece near here can have this biome in it; false is certain. */

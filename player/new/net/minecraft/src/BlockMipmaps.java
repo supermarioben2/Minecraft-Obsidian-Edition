@@ -19,7 +19,7 @@ import org.lwjgl.opengl.GLContext;
 final class BlockMipmaps {
 	/** Around each texture. All places on the atlas are multiples of this, so that they stay whole in the smallest version. */
 	static final int BORDER = 16;
-	private static final int LEVELS = 4;
+	static final int LEVELS = 4;
 	static final String[] NAMES = new String[]{"options.off", "Low", "High"};
 	static final int[] ANISOTROPIC = new int[]{1, 2, 4, 8, 16};
 	private static final int[][] smaller = new int[LEVELS + 1][];

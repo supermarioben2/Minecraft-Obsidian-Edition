@@ -2,6 +2,45 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.16: Those who Snow (2026-12-29)
+
+Worlds with the land of Alpha 1.1.2, snow that piles up, falls and feels soft, and fewer stutters with less memory. In the same 25-second flight (average of three runs each, taking turns on the same day), the original 1.6.4 ran at 1285 FPS with a 1% low of 251, v0.0.15 at 5679 with 1681, and this version at 5757 with 1836. An earlier series the same day gave the original 1279 with 236, v0.0.15 5434 with 1606 and this version 5664 with 1665. It was repeated because v0.0.15's runs differed by 13%.
+
+### Added
+- **Alpha 1.1.2 worlds**: a new World Type when creating a world, also with Large Biomes. Hills, cliffs, beaches, caves, ores and trees are those of Alpha 1.1.2 for the same seed, with its rare monoliths. About 85% of the land is Alpha's one biome, with pieces of 1.6.4's biomes and mushroom islands. Villages, temples, strongholds, mineshafts, ravines and animals are 1.6.4's. Based on Moderner Beta and Silver Edition (see [licences/MODERNER-BETA.md](licences/MODERNER-BETA.md) and [licences/SILVER.md](licences/SILVER.md)).
+- **More monoliths**, after Silver Edition's Modern Alpha: huge, flat at the height limit, and hollow below with air and deep water. Two of three squares of 1400 blocks have one (`BetaMonoliths`).
+- **Winter**: a box to tick for Alpha 1.1.2 worlds, for its snow-covered worlds. The pieces of 1.6.4's biomes are cold ones there.
+- **`/locate monolith`** in Alpha 1.1.2 worlds. Click the place in the answer to get the `/tp` to its top.
+- **Cloud Height** (Video Settings, Environment, under Clouds): 64 to 320 blocks, 128 as in the original at first. After Silver Edition (see [licences/SILVER.md](licences/SILVER.md)).
+- **Better snow**, after Snow! Real Magic! ([licences/SNOW-REAL-MAGIC.md](licences/SNOW-REAL-MAGIC.md)) and Snow Under Trees ([licences/SNOW-UNDER-TREES.md](licences/SNOW-UNDER-TREES.md)). Each has its own setting in Video Settings, Environment:
+  - **Snow-Covered Blocks**: snow lies around grass, flowers, fences, walls and gates and on slabs and stairs. The block stays what it is, and worlds still open in earlier versions (which drop this snow).
+  - **Snow Under Trees**: Off, on the ground, or on lower leaves too.
+  - **Falling Snow**: snow without ground falls, piles up where it lands, and freezes still water.
+  - **Snow Piling** and **Snow Depth**: storms add layers, evenly, up to 6. **Snow Melting**: extra layers melt slowly afterwards.
+  - **Soft Snow**: feet sink in, deep snow slows you down, softens falls, and can be climbed out of without jumping.
+  - **Handy Snow**: fences, plants and stairs go into snow. A shovel, or an empty hand while sneaking, takes one layer as a snowball.
+  - **Leaf Snowflakes**: a few snowflakes drift down from snowy leaves.
+  - The edges of the snow are made from the resource pack's own pictures (`SnowSprites`). In worlds opened to others, the host's settings count. Players with v0.0.15 can still join and just don't see this snow.
+- **Files from other versions** (`VersionAssets`): new features can use Mojang's textures and sounds from older and newer versions without this project containing them. Nothing uses it yet, so nothing is downloaded. See [version-assets.md](version-assets.md), [privacy.md](privacy.md#files-from-other-versions) and [licences/TX-LOADER.md](licences/TX-LOADER.md).
+- Alpha has its own entry in `CaveStyle`, and whether a world has ravines is decided there too.
+
+### Faster and smaller
+Several ideas come from FoamFix ([licences/FOAMFIX.md](licences/FOAMFIX.md)). Nothing looks different and worlds come out the same, so there are no new settings. Measured against the build before, taking turns, at Render Distance Far (five runs each): standing among 240 animals and villagers the 1% low rose from 812 to 1153 FPS and the 0.1% low from 580 to 854, and flying over new land from 1195 to 1488 and from 673 to 851. In the usual 25-second flight (four runs each) the 1% low rose from 2030 to 2230, and the 0.1% low stayed within the usual variation (866 and 825). The average stayed the same within the usual variation (-2 to +3%), because the graphics card sets it. The server's ticks take 8 to 11% less time.
+
+- **Moving textures stay on the graphics card** (`AnimationFrames`). Water, lava, fire and portals are copied there instead of being sent again in every tick. That takes 52 instead of 178 microseconds with mipmaps on High, and was the largest regular hitch. Still only what is in view is moved, as before. Needs `ARB_copy_image`; other graphics cards work as before.
+- **New land takes 10 to 15% less time to make**: 15% in Default, 10% in Beta 1.7.3 and 13% in Alpha 1.1.2 worlds. Its light looks up chunks less often (`LandLight`, `LightEngine`), ores and caves do less arithmetic (`WorldGenMinable`), and random numbers are made without locks (`FastRandom`, the same numbers).
+- **A world takes 30% less memory**: 98 instead of 139 MB at Far, and the title screen 31 instead of 39 MB. Light that is the same in a whole section is held once for all of them (`NibbleArray`), the original renderer's pieces are no longer made while Celeritas draws, and buffers start small and grow when needed (`Tessellator`, `TextureUtil`): 3 instead of 26 MB.
+- **Hoppers** that are empty or full stop searching (`TileEntityHopper`), which takes them half to a third of the time when full. Entity data is read without a lock (`DataWatcher`), and many entities are removed at once 20 times as fast (`World.updateEntities`).
+- **Plants, water and lava at the edge of the loaded land** no longer load the land behind it (`WorldServer.isLandAround`). Flowing water there waits until its surroundings have been loaded.
+
+### Fixed
+- **Sounds that had ended started again after the pause menu.** Now only those go on that the menu stopped (`SoundManager`).
+- **Links open through the desktop's own program on Linux** (`xdg-open`), instead of loading Java's window system into the game (`OpenLink`).
+- **Trees without snow along the borders of chunks in new land** (MC-119599), in every kind of world. After an idea of Simple Snowy Fix ([licences/SIMPLE-SNOWY-FIX.md](licences/SIMPLE-SNOWY-FIX.md)).
+- **Slightly dark or bright spots along the borders of chunks**, in every kind of world. The light of land that had not arrived yet was never looked at again in the player's game (`LightEngine.checkSides`), and the server kept some corrections in new land to itself (`WorldServer.finishSkyLight`, `ChunkProviderServer.populate`).
+- **Dark sky light in open air below roofs in new land**: a layer of nothing but air began without light when something was put into it while land was made (`LightEngine.checkUnlitSky`).
+- **Light under high roofs was missing in the player's game** where a layer held nothing but air (`Packet51MapChunk.isLitUnderRoof`).
+
 ## v0.0.15: Beta Worlds Update (2026-12-28)
 
 Worlds with the land of Beta 1.7.3, large biomes and a choice of structures for every world, old greens for grass and leaves, and smooth scrolling. In the same 25-second flight (average of three runs each, taking turns on the same day), the original 1.6.4 ran at 1289 FPS with a 1% low of 246, v0.0.14 at 5535 with 1636, and this version at 5538 with 1691. An earlier series the same day gave v0.0.14 5594 with 1709 and this version 5361 with 1671, which is within the usual variation.

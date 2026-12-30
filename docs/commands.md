@@ -27,7 +27,7 @@ Tab always did.
 | `/kill [target]` | Without a target: yourself, as before |
 | `/tp`, `/teleport` | Moves everything, to land that isn't loaded as well |
 | `/time query <daytime\|day\|gametime>` | |
-| `/locate <structure>` | `village`, `temple` (or `desert_temple`, `jungle_temple`, `witch_hut`), `mineshaft`, `stronghold`, `fortress`. Click the place in the answer to get the `/tp` for it |
+| `/locate <structure>` | `village`, `temple` (or `desert_temple`, `jungle_temple`, `witch_hut`), `mineshaft`, `stronghold`, `fortress`, and `monolith` in Alpha 1.1.2 worlds. Click the place in the answer to get the `/tp` for it |
 | `/locatebiome <biome>` | Up to 16384 blocks away |
 | `/item replace entity <target> <slot> with <item> [count] [data]` | `weapon`, `armor.head`, `hotbar.0`, `inventory.0` … |
 | `/item replace block <x y z> container.<n> with <item> [count] [data]` | |

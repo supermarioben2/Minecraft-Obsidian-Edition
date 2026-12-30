@@ -3,10 +3,11 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.15, the Beta Worlds Update.** You can create worlds with the land of Beta 1.7.3, make biomes larger, and choose which structures it has. Grass and leaves can have their rich old greens again, and lists, menus and the hotbar scroll smoothly.
+**Current version: v0.0.16, the "Those who Snow" update.** You can create worlds with the land of Alpha 1.1.2, with endless winter if you like. Snow piles up, falls, lies around grass and fences, and is soft under your feet. The game also stutters less and needs less memory.
 
 - [What's different](#whats-different)
-- [Beta worlds and world options](#beta-worlds-and-world-options)
+- [Old worlds and world options](#old-worlds-and-world-options)
+- [Better snow](#better-snow)
 - [Night and darkness](#night-and-darkness)
 - [Light that's right](#light-thats-right)
 - [Coloured light](#coloured-light)
@@ -31,7 +32,9 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
-- **Beta 1.7.3 worlds:** hills, cliffs and beaches as they were in 2011, with the animals, villages and strongholds of 1.6.4. [More below.](#beta-worlds-and-world-options)
+- **Beta 1.7.3 worlds:** hills, cliffs and beaches as they were in 2011, with the animals, villages and strongholds of 1.6.4. [More below.](#old-worlds-and-world-options)
+- **Alpha 1.1.2 worlds:** the wild hills of 2010, with strange monoliths and, if you like, endless winter. [More below.](#old-worlds-and-world-options)
+- **Better snow:** it piles up in storms, falls, lies around grass and fences, and is soft under your feet. [More below.](#better-snow)
 - **Real darkness:** a cave without a torch is pitch black, and a night is as bright as its moon. [More below.](#night-and-darkness)
 - **A new night sky:** coloured stars, the Milky Way, and a moon that travels around the world. [More below.](#the-night-sky)
 - **Light that's right:** no more dark patches beside lava and lamps, or daylight left behind under a roof. [More below.](#light-thats-right)
@@ -50,14 +53,14 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Better riding in multiplayer:** horses, boats and pigs answer at once, even on a server far away. [More below.](#riding-in-multiplayer)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
 - **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second or makes the land flicker. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
-- **Fewer bugs:** 88 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
+- **Fewer bugs:** 91 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
 - **Numbered worlds:** a second world with the same name is saved in a folder called "New World (1)" instead of "New World-". Worlds you already have keep their folders.
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
 
-## Beta worlds and world options
+## Old worlds and world options
 
 When you create a world, click **More World Options**. Rest the mouse on an option to read what it does.
 
@@ -68,7 +71,15 @@ When you create a world, click **More World Options**. Rest the mouse on an opti
 - About 15% of the land is made of 1.6.4's biomes, such as jungles, swamps and extreme hills. There are also mushroom islands in the sea.
 - Villages, temples, strongholds, mineshafts, ravines and animals are those of 1.6.4, so nothing is missing.
 
-**Large Biomes** is now a box beside the World Type. Tick it to make the biomes of a Default or Beta 1.7.3 world four times as wide.
+**World Type: Alpha 1.1.2** makes the land of Alpha 1.1.2, from 2010:
+
+- Hills, cliffs, beaches, caves, ores and trees are like Alpha's for the same seed.
+- About 85% of the land is Alpha's one biome. The rest is pieces of 1.6.4's biomes, and there are mushroom islands.
+- **Monoliths** are huge blocks of land that reach the height limit, hollow below with deep water. In Alpha they were a rare accident, and here there are more. `/locate monolith` finds the nearest one.
+- **Winter** is a box you can tick, for a world covered in snow. Alpha chose this at random.
+- Villages, temples, strongholds, mineshafts, ravines and animals are those of 1.6.4 here too.
+
+**Large Biomes** is a box beside the World Type. Tick it to make the biomes of a Default, Beta 1.7.3 or Alpha 1.1.2 world four times as wide.
 
 **Generate Structures** has three choices:
 
@@ -81,6 +92,29 @@ When you create a world, click **More World Options**. Rest the mouse on an opti
 Without Nether fortresses there are no blazes, and without strongholds there's no way to the End, so choose **Full** if you want to finish the game.
 
 The worlds you already have don't change, and new Default worlds still come out the same from their seed.
+
+## Better snow
+
+In the original, snow is a thin carpet that only lies on full blocks. Now it behaves more like the real thing, in every kind of world.
+
+You can change each part in **Options > Video Settings > Environment**:
+
+| Setting | What it does |
+| --- | --- |
+| **Snow-Covered Blocks** | Snow also lies around grass, flowers, fences, walls and gates, and on slabs and stairs. |
+| **Snow Under Trees** | Whether snow gets to the ground under trees, or to their lower leaves too. |
+| **Snow Piling**, **Snow Depth** | When falling snow gets deeper, and how deep. At first it's in thunderstorms, up to 6 layers. |
+| **Snow Melting** | What makes snow melt. At first, deep snow slowly melts down to one layer. |
+| **Falling Snow** | Snow falls when the block under it goes, piles up where it lands, and freezes still water. |
+| **Soft Snow** | You sink into deep snow and walk slower, but falls hurt less and you can climb out easily. |
+| **Handy Snow** | Plants, fences and other blocks go straight into snow. Use a shovel, or sneak with an empty hand, to take a snowball. |
+| **Leaf Snowflakes** | A few snowflakes drift down from snowy leaves. |
+
+It's all on by default, and it uses the pictures of your own resource pack. In a friend's world, their settings count. Friends with v0.0.15 can still join you, but they don't see the new snow.
+
+If you open such a world in an older version, everything is still there except the snow around plants, fences and stairs.
+
+**Cloud Height**, on the same page, moves the clouds anywhere from 64 to 320 blocks high. The original is 128.
 
 ## Night and darkness
 
@@ -160,11 +194,11 @@ Coloured light is on by default, and in our tests it made no real difference to 
 
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.14 and v0.0.15 were measured on the same day, and the others on earlier days:
+We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.15 and v0.0.16 were measured on the same day, and the others on earlier days:
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
-| **Original Minecraft 1.6.4** | **1289** | **246** |
+| **Original Minecraft 1.6.4** | **1285** | **251** |
 | v0.0.7 | 1505 | 290 |
 | v0.0.8 | 3545 | 1260 |
 | v0.0.9 | 3840 | 1428 |
@@ -173,13 +207,21 @@ We flew the same 25-second route over new land three times with each version, on
 | v0.0.12 | 5859 | 1935 |
 | v0.0.13 | 5824 | 2032 |
 | v0.0.14 | 5535 | 1636 |
-| **v0.0.15** | **5538** | **1691** |
+| v0.0.15 | 5679 | 1681 |
+| **v0.0.16** | **5757** | **1836** |
 
-**That makes v0.0.15 about 4.3 times as fast as the original game on average, and almost 7 times as fast in the slowest moments.**
+**That makes v0.0.16 about 4.5 times as fast as the original game on average, and over 7 times as fast in the slowest moments.**
 
-Our numbers are with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.15 are about equally fast. Your own numbers will depend on your computer and settings.
+Our numbers are with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.16 are about equally fast on average. Your own numbers will depend on your computer and settings.
 
 Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. Since v0.0.10, the game also no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
+
+New in v0.0.16:
+
+- **Fewer stutters:** compared with the build just before these changes, the frame rate in the slowest moments is about 25% higher when flying far over new land, and about 40% higher among 240 animals and villagers. The average stays about the same, because the graphics card sets it.
+- **Less memory:** a world takes 98 MB instead of 139 at the farthest view.
+- **Quicker land:** new land takes 10 to 15% less time to make, depending on the kind of world.
+- **Moving water, lava and fire** stay on the graphics card instead of being sent there again and again. That was the largest regular hitch.
 
 New in v0.0.13:
 
@@ -270,7 +312,7 @@ They're in **Options > Video Settings > Visuals**:
 
 | What you can do | Command |
 | --- | --- |
-| Find the nearest village, temple, mineshaft, stronghold or Nether fortress. Click the place in the answer to get the command that takes you there. | `/locate` |
+| Find the nearest village, temple, mineshaft, stronghold, Nether fortress or monolith. Click the place in the answer to get the command that takes you there. | `/locate` |
 | Find a biome, up to 16,384 blocks away. | `/locatebiome` |
 | Make a mob, a minecart, a boat and more. | `/summon` |
 | Place one block, fill an area, or copy one. | `/setblock`, `/fill`, `/clone` |
@@ -381,6 +423,8 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | --- | --- |
 | Living trees keep their leaves. Before, big oaks, huge jungle trees, swamp trees, pines and spruces slowly lost some of them. Leaves still fall when you cut a tree down. | No report |
 | Pine and swamp trees can grow high up in the mountains, above height 128. | No report |
+| Trees in new land no longer miss some of their snow in straight lines. | MC-119599 |
+| Plants and flowing water at the edge of the loaded land no longer make the game load the land behind it. | No report |
 | Exploring no longer uses up memory and holds up redstone and water. The game was checking every block of sand and gravel in new land to see if it should fall. | No report |
 
 ### Getting around
@@ -431,6 +475,7 @@ The MC numbers are from Mojang's public bug tracker. You can look any of them up
 | --- | --- |
 | You can hear the rain with **Particles** set to **Minimal**. | No report |
 | Thunderstorms look properly dark, instead of like ordinary rain. | MC-673 |
+| Minecart sounds that had already ended no longer start again when you close the pause menu. | No report |
 | Landing from a jump makes one footstep sound instead of two at once. | No report |
 | Music discs follow the **Sound** slider all the time. Before, they jumped to the **Music** slider when you changed a volume setting. | MC-29321 |
 
@@ -546,7 +591,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.15" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.16" in the bottom left of the main menu.
 
 ## Updating
 
@@ -588,10 +633,11 @@ Obsidian Edition builds on the work of others. Please give their projects a visi
 These projects keep old Minecraft versions alive and running well:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours and the ores, plants and mixed biomes of our Beta worlds. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
-- **[Moderner Beta](https://codeberg.org/Nostalgica-Reverie/moderner-beta)** by BlueStaggo and B3spectacled. The hills, climate and caves of our [Beta worlds](#beta-worlds-and-world-options) follow this mod, which brings back the land of old versions. We wrote our own code to make the same land. It's under the MIT licence.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours, the cloud height, the ores, plants and mixed biomes of our Beta worlds, and the monoliths of our Alpha worlds. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Moderner Beta](https://codeberg.org/Nostalgica-Reverie/moderner-beta)** by BlueStaggo and B3spectacled. The hills, climate and caves of our [Beta and Alpha worlds](#old-worlds-and-world-options) follow this mod, which brings back the land of old versions. We wrote our own code to make the same land. It's under the MIT licence.
 - **[VintageFix](https://github.com/embeddedt/VintageFix)** by embeddedt, who also made Celeritas. This performance mod for Minecraft 1.12.2 showed us how to fix the black TNT, minecarts and wet wolves, the shading around arrows and the dragon, and the chat freeze. Studying it also led us to the memory savings. It's under the LGPL-3.0.
 - **[ArchaicFix](https://github.com/embeddedt/ArchaicFix)** by embeddedt. This mod with fixes for Minecraft 1.7.10 brought us the new light engine, the numbered world names and the search for leftover worlds in memory. It's under the LGPL-3.0.
+- **[FoamFix](https://github.com/asiekierka/FoamFix)** by Adrian "asie" Siekierka and its contributors. This mod for saving memory gave us the ideas for keeping moving textures on the graphics card, sharing what's held in memory many times, quicker hoppers, and not loading land beyond the edge. The fix for sounds after a pause came to it from Forkage by immibis. We wrote our own code. FoamFix is under the LGPL-3.0, and its version for Minecraft 1.7.10 under the MIT licence.
 - **[Phosphor](https://www.curseforge.com/minecraft/mc-mods/phosphor-forge)** by JellySquid, who also made Sodium. ArchaicFix's light engine, and so [ours](#light-thats-right), is based on this mod.
 
 Old looks, commands and clearer menus:
@@ -601,6 +647,13 @@ Old looks, commands and clearer menus:
 - **[BiomeSpy](https://github.com/MoePus/BiomeSpy)** by MoePus. Its idea of looking at a coarse map first makes `/locatebiome` so quick. We wrote our own code.
 - **[Controlling](https://github.com/jaredlll08/Controlling)** by Jared. The search in Controls comes from this mod.
 - **[Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions)** by Darkhax. The idea of explaining enchantments right on the item is from this mod. We wrote our own texts.
+
+Snow and files from other versions:
+
+- **[Snow! Real Magic!](https://github.com/Snownee/SnowRealMagic)** by Snownee. How [our snow](#better-snow) lies, piles up, falls, melts and feels follows this mod. We wrote our own code and use none of its pictures. It's under the MIT licence.
+- **[Snow Under Trees](https://github.com/bl4ckscor3/SnowUnderTrees)** by bl4ckscor3. Snow below leaves follows this mod. It's under the MIT licence.
+- **[Simple Snowy Fix](https://github.com/KostromDan/Simple-Snowy-Fix)** by KostromDan. It showed us how to give every new tree its snow. It's under the LGPL-3.0.
+- **[TX Loader](https://github.com/glowredman/TX-Loader)** by glowredman. The idea of using Mojang's files from other versions without including them is from this mod. Nothing in the game uses it yet. It's under the LGPL-3.0.
 
 And three projects that make the dark worth looking at, which our [night and darkness](#night-and-darkness) are based on:
 
@@ -612,7 +665,7 @@ The moon that keeps its shape follows an idea from **[Distortion-Free Wide-Angle
 
 Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
 
-The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md), [Night sky, darkness and eyes](docs/licences/NIGHT.md), [Changes based on VintageFix](docs/licences/VINTAGEFIX.md), [Changes based on ArchaicFix and Phosphor](docs/licences/ARCHAICFIX.md), [Beta 1.7.3 worlds](docs/licences/MODERNER-BETA.md), [Old looks and animations](docs/licences/OSECA.md), [Smooth scrolling](docs/licences/SMOOTH-SCROLLING.md) and [Settings menus](docs/licences/MENUS.md).
+The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md), [Night sky, darkness and eyes](docs/licences/NIGHT.md), [Changes based on VintageFix](docs/licences/VINTAGEFIX.md), [Changes based on ArchaicFix and Phosphor](docs/licences/ARCHAICFIX.md), [Changes based on FoamFix](docs/licences/FOAMFIX.md), [Beta and Alpha worlds](docs/licences/MODERNER-BETA.md), [Snow](docs/licences/SNOW-REAL-MAGIC.md), [Snow under trees](docs/licences/SNOW-UNDER-TREES.md), [Snow on new trees](docs/licences/SIMPLE-SNOWY-FIX.md), [Files from other versions](docs/licences/TX-LOADER.md), [Old looks and animations](docs/licences/OSECA.md), [Smooth scrolling](docs/licences/SMOOTH-SCROLLING.md) and [Settings menus](docs/licences/MENUS.md).
 
 ## AI-generated content
 

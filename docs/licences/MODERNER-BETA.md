@@ -8,6 +8,10 @@ back the land of old versions. The noise, climate, shape of the land, ground, ca
 trees and ores. The differences are on purpose: caves don't end in flat walls at the borders of chunks, and there are
 pieces of 1.6.4's biomes, its structures and its ravines.
 
+**Alpha 1.1.2 worlds** follow Moderner Beta's settings for Alpha 1.1.2, and use the same classes. 900 chunks, with and without
+Winter, were the same block for block as well. The differences on purpose are those above, the additional monoliths, and no
+lakes in Alpha's own land.
+
 Moderner Beta is under the MIT licence:
 
 MIT License

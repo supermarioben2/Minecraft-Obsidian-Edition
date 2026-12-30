@@ -39,6 +39,11 @@ order of ores, trees and plants with 1.6.4's structures and animals, veins of cl
 the idea of its "Modern Beta" worlds to mix the biomes of both versions. The land itself follows Moderner Beta (see
 [MODERNER-BETA.md](MODERNER-BETA.md)).
 
+**Alpha 1.1.2 worlds** (`BetaMonoliths`, `/locate monolith`), after the "Modern Alpha" worlds of Silver Edition: more monoliths
+than Alpha's own, spread over squares of land, Alpha's one biome among pieces of 1.6.4's, and finding the nearest monolith.
+
+**Cloud Height** (Video Settings, Environment), after the same setting of Silver Edition: 64 to 320 blocks, 128 at first.
+
 Silver Edition is under the MIT licence:
 
 MIT License

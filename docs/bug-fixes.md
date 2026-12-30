@@ -4,6 +4,16 @@ Technical notes on the bugs from the original Minecraft 1.6.4 that Obsidian Edit
 
 The fixes are written for this project. [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition) was the main reference, and the notes say where our fix differs.
 
+## v0.0.16
+
+Tested in Default, Beta 1.7.3 and Alpha 1.1.2 worlds, with and without Large Biomes, and Alpha also with Winter.
+
+| Bug | What was wrong | Fix | Mojang fixed it in |
+| --- | --- | --- | --- |
+| MC-119599 | Each chunk got its snow before the chunks beside it had their trees, so leaves near its border stayed green | `LandSnow` finishes the snow once all chunks around have been made. Bare leaves near a cold place in seed 1: 28 in Default, 41 in Large Biomes, 29 in Alpha, now none. All other blocks come out the same from their seed | Not checked |
+| No report | `SoundManager.resumeAllSounds` started every looping sound again after the pause menu, also those that had ended | It remembers which ones it paused. In a test with one running and one ended sound, the ended one started again 3 of 3 times, now never | Not checked |
+| No report | Random block ticks and flowing water at the edge of the loaded land loaded or made the chunks behind it, one after the other | `WorldServer` leaves blocks within 5 blocks of missing land alone until it is there | Not checked |
+
 ## v0.0.15
 
 Tested in every world type with every choice of structures.

@@ -78,7 +78,21 @@ These are game features, not telemetry:
 - **Skins and capes** are looked up by player name through Mojang's public profile service. The token is not sent. See [Skins and capes](skins.md).
 - **Online login** sends the token to `session.minecraft.net`, which it needs to join online servers.
 
-Sounds and other assets are downloaded by Prism, not by the game.
+Sounds and other assets of 1.6.4 are downloaded by Prism, not by the game.
+
+### Files from other versions
+
+`VersionAssets` can download Mojang's files from other versions of the game. **Its list is empty for now, so it makes no connection.**
+Once a feature needs a file, the game asks for it once, and never again while it is there. It works like this:
+
+- It is a plain request for a few bytes at a fixed address, over https. It is the same for every player.
+- All it holds: the address, which bytes, `User-Agent: Java` without a version, `Accept: */*`, and `Cache-Control` and `Pragma: no-cache`.
+- No name, account, token, cookie or number of any kind, and nothing about the computer, the world or this project.
+- Only `resources.download.minecraft.net`, `piston-data.mojang.com` and `launcher.mojang.com` are ever asked. An answer can't send the game to another address.
+- Nothing is reported back, and a failed download is logged without its address or reason.
+
+As with every download, and with skins, Mojang's server sees the internet address (IP) the request comes from. Only a proxy or VPN can hide that.
+The developer's tool `scripts/version_assets.py` sends the same kind of request. It also asks `piston-meta.mojang.com` for the public lists of versions.
 
 ## For future changes
 

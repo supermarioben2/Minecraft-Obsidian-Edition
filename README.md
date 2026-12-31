@@ -3,11 +3,12 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.17, the "Far Horizons" update.** You can now see up to 512 blocks away, over three times as far as before. New land arrives about twice as fast, and baby zombies burn in the sun like grown-up ones.
+**Current version: v0.0.18, the "Play with Friends" update.** You can now open your world to friends anywhere, straight from the game menu. There's no router to set up and nothing extra to install, and neither of you learns the other's internet address.
 
 - [What's different](#whats-different)
 - [Old worlds and world options](#old-worlds-and-world-options)
 - [Better snow](#better-snow)
+- [Playing with friends](#playing-with-friends)
 - [Seeing further](#seeing-further)
 - [Night and darkness](#night-and-darkness)
 - [Light that's right](#light-thats-right)
@@ -33,6 +34,7 @@ It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
 It's still early in development, so it plays like the 1.6.4 you remember, with these improvements:
 
+- **Play with friends online:** open your world and send a friend the address. No router settings, no extra programs. [More below.](#playing-with-friends)
 - **Beta 1.7.3 worlds:** hills, cliffs and beaches as they were in 2011, with the animals, villages and strongholds of 1.6.4. [More below.](#old-worlds-and-world-options)
 - **Alpha 1.1.2 worlds:** the wild hills of 2010, with strange monoliths and, if you like, endless winter. [More below.](#old-worlds-and-world-options)
 - **Better snow:** it piles up in storms, falls, lies around grass and fences, and is soft under your feet. [More below.](#better-snow)
@@ -58,7 +60,7 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Baby zombies burn in daylight**, like other zombies. A helmet, shade or water protects them too.
 - **Fewer bugs:** 91 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
-- **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
+- **More privacy:** the game no longer sends usage statistics to Mojang, your login details stay out of its log files, and logging in to servers is encrypted.
 - **Numbered worlds:** a second world with the same name is saved in a folder called "New World (1)" instead of "New World-". Worlds you already have keep their folders.
 - **Working skins and capes:** they stopped loading in the original 1.6.4. Slim (Alex-style) skins have proper slim arms.
 - **Custom menu backgrounds:** choose from 92 blocks under **Options > Video Settings > Menu Background**.
@@ -118,6 +120,38 @@ It's all on by default, and it uses the pictures of your own resource pack. In a
 If you open such a world in an older version, everything is still there except the snow around plants, fences and stairs.
 
 **Cloud Height**, on the same page, moves the clouds anywhere from 64 to 320 blocks high. The original is 128.
+
+## Playing with friends
+
+Open your world to a friend, wherever they are. It works through the free relays of [e4mc](https://github.com/vgskye/e4mc-minecraft-architectury), which pass everything on between your two games.
+
+You both need Obsidian Edition v0.0.18 or later, and each your own Minecraft account.
+
+**To open your world:**
+
+1. Press **Esc** and choose **Play with Friends**.
+2. Choose **Open World**. After a moment, the address of your world is copied for you.
+3. Paste it to your friend, for example in a chat program.
+4. When your friend joins, accept them in **Esc > Online World**, or type `/e4mc accept`.
+
+**To join a friend's world:** choose **Multiplayer > Direct Connect** in the main menu, paste the address and join.
+
+The world stays open until you choose **Close to Others** or leave it. It gets a new address each time.
+
+**Made to be safe:**
+
+- **You don't see each other's internet address,** and no door is opened in your home network.
+- **What you do and write is encrypted** between your two games. The relay can't read it.
+- **Nobody can pretend to be your friend.** Mojang confirms every guest's account.
+- **You decide who comes in.** With **Ask Before Joining**, which is on at first, each new player waits until you accept them.
+- Give the address only to people you want to play with, and don't show it in a stream or a screenshot.
+
+**Good to know:**
+
+- The relay itself does see both of your internet addresses, as every website you visit does. Only a VPN hides that. [What everyone can see, in detail.](docs/privacy.md#online-worlds)
+- Everything your friend does travels through the relay, so they may notice a short delay. The further you both are from the relay, the longer it is. You as the host notice nothing.
+- This needs e4mc's service to be running. It isn't ours, so we can't promise that it always is.
+- To play in the same home, set **Open To** to **Local Network**. That is the original's Open to LAN, and works without the internet.
 
 ## Seeing further
 
@@ -209,11 +243,11 @@ Coloured light is on by default, and in our tests it made no real difference to 
 
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.16 and v0.0.17 were measured on the same day, and the others on earlier days:
+We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.17 and v0.0.18 were measured on the same day, and the others on earlier days:
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
-| **Original Minecraft 1.6.4** | **1314** | **238** |
+| **Original Minecraft 1.6.4** | **1346** | **253** |
 | v0.0.7 | 1505 | 290 |
 | v0.0.8 | 3545 | 1260 |
 | v0.0.9 | 3840 | 1428 |
@@ -224,11 +258,12 @@ We flew the same 25-second route over new land three times with each version, on
 | v0.0.14 | 5535 | 1636 |
 | v0.0.15 | 5679 | 1681 |
 | v0.0.16 | 5976 | 2039 |
-| **v0.0.17** | **5918** | **2056** |
+| v0.0.17 | 5831 | 1912 |
+| **v0.0.18** | **5728** | **1913** |
 
-**That makes v0.0.17 about 4.5 times as fast as the original game on average, and over 8 times as fast in the slowest moments.**
+**That makes v0.0.18 over 4 times as fast as the original game on average, and over 7 times as fast in the slowest moments.** Online play is what's new in it, and nothing was changed about its speed.
 
-Our numbers are with Render Distance on Far, all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.17 are about equally fast on average. Your own numbers will depend on your computer and settings.
+Our numbers are with Render Distance on Far, all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.18 are about equally fast on average. Your own numbers will depend on your computer and settings.
 
 Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. Since v0.0.10, the game also no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
 
@@ -349,7 +384,7 @@ They're in **Options > Video Settings > Visuals**:
 
 They need cheats, as commands always have. [All commands in detail.](docs/commands.md)
 
-**When you open your world to friends**, you can now use `/kick`, `/ban` and `/pardon`, and everyone can see who's there with `/list`. With cheats on, you can also make a friend an operator with `/op`. Nobody can kick or ban you from your own world.
+**When you open your world to friends**, you can use `/kick`, `/ban` and `/pardon`, and everyone can see who's there with `/list`. With cheats on, you can also make a friend an operator with `/op`. Nobody can kick or ban you from your own world. `/e4mc` looks after [online worlds](#playing-with-friends).
 
 ## Smoother single player
 
@@ -362,13 +397,13 @@ In Obsidian Edition, the game and its server take turns again, as single player 
 - Mobs no longer jitter when you walk past them.
 - If the game gets busy (for example while it makes new land), it doesn't slow down. Blocks you've mined stay mined, and you're not pulled back while walking.
 
-This only applies to single player. Worlds opened to LAN and servers work as in the original game.
+This only applies to single player. Servers and worlds opened to others work as in the original game.
 
 ## Riding in multiplayer
 
 In the original game, a horse, boat or pig on a server only moves after the server has answered, so it feels slow and jumpy. Now your own game moves it at once, and the server checks that the move is possible. Minecarts glide more smoothly too.
 
-Both you and the server, or the friend who opened their world to LAN, need v0.0.11 or later. If one of you has something older, riding works as it did before.
+Both you and the server, or the friend who opened their world, need v0.0.11 or later. If one of you has something older, riding works as it did before.
 
 ## Measuring performance
 
@@ -532,7 +567,7 @@ Want the technical details? See [Vanilla bug fixes](docs/bug-fixes.md). The [cha
 ## Good to know
 
 - **Your worlds:** worlds from normal 1.6.4 and older versions of Obsidian Edition should open as usual. This is still an early version, so back up any world you care about.
-- **Multiplayer:** you can join normal 1.6.4 servers, and friends with normal 1.6.4 can join you. Many of the fixes run on the computer that hosts the game, so you won't get all of them on a normal 1.6.4 server. Smoother single player is for single player only.
+- **Multiplayer:** you can join normal 1.6.4 servers, and friends with normal 1.6.4 can join you on your local network. [Online worlds](#playing-with-friends) need Obsidian Edition on both sides. Many of the fixes run on the computer that hosts the game, so you won't get all of them on a normal 1.6.4 server. Smoother single player is for single player only.
 - **Modern skins:** the game shows them without their outer clothing layers, because 1.6.4 can't draw those. Hats are shown.
 - **Windows and Mac:** Obsidian Edition has only been tested on Linux so far. It should work on the others too.
 
@@ -613,7 +648,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.17" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.18" in the bottom left of the main menu.
 
 ## Updating
 
@@ -655,7 +690,7 @@ Obsidian Edition builds on the work of others. Please give their projects a visi
 These projects keep old Minecraft versions alive and running well:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours, the cloud height, the Very Far render distance, the ores, plants and mixed biomes of our Beta worlds, and the monoliths of our Alpha worlds. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours, the cloud height, the Very Far render distance, the ores, plants and mixed biomes of our Beta worlds, and the monoliths of our Alpha worlds. It showed how a game as old as 1.6.4 can use e4mc's relays. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
 - **[Moderner Beta](https://codeberg.org/Nostalgica-Reverie/moderner-beta)** by BlueStaggo and B3spectacled. The hills, climate and caves of our [Beta and Alpha worlds](#old-worlds-and-world-options) follow this mod, which brings back the land of old versions. We wrote our own code to make the same land. It's under the MIT licence.
 - **[VintageFix](https://github.com/embeddedt/VintageFix)** by embeddedt, who also made Celeritas. This performance mod for Minecraft 1.12.2 showed us how to fix the black TNT, minecarts and wet wolves, the shading around arrows and the dragon, and the chat freeze. Studying it also led us to the memory savings. It's under the LGPL-3.0.
 - **[ArchaicFix](https://github.com/embeddedt/ArchaicFix)** by embeddedt. This mod with fixes for Minecraft 1.7.10 brought us the new light engine, the numbered world names and the search for leftover worlds in memory. It's under the LGPL-3.0.
@@ -663,6 +698,12 @@ These projects keep old Minecraft versions alive and running well:
 - **[C2ME](https://github.com/RelativityMC/C2ME-fabric)** by ishland and the RelativityMC team. This mod for much later versions gave us the ideas for preparing land on other processor threads and reading saved land ahead of time. We wrote our own code. It's under the LGPL-3.0.
 - **[Generator Accelerator](https://github.com/DenisMasterHerobrine/GeneratorAccelerator)** by DenisMasterHerobrine. This mod for much later versions gave us the ideas for quicker ore veins, caves and structures. We wrote our own code and used none of the mod's, which is under the PolyForm Shield licence.
 - **[Phosphor](https://www.curseforge.com/minecraft/mc-mods/phosphor-forge)** by JellySquid, who also made Sodium. ArchaicFix's light engine, and so [ours](#light-thats-right), is based on this mod.
+
+Playing with friends:
+
+- **[e4mc](https://github.com/vgskye/e4mc-minecraft-architectury)** by Skye. Our [online worlds](#playing-with-friends) use its free relays, and how the game talks to them follows this mod. It's under the MIT licence. Thank you for running this service for everyone!
+- **[e4mc Retro](https://github.com/xhyrom/e4mc-retro)** by xhyrom. This version for old Minecraft helped us understand how it all works. We used none of its code. It's under the Apache License 2.0.
+- **[Netty](https://netty.io)** by The Netty Project makes the connection to the relays. It's under the Apache License 2.0.
 
 Old looks, commands and clearer menus:
 
@@ -689,7 +730,7 @@ The moon that keeps its shape follows an idea from **[Distortion-Free Wide-Angle
 
 Angelica itself stands on the shoulders of others. Thank you also to the people behind [Celeritas](https://git.taumc.org/embeddedt/celeritas), Embeddium and Sodium (the new way of drawing the land), FalseTweaks, LambDynamicLights and DynamicLightsReforged.
 
-The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md), [Night sky, darkness and eyes](docs/licences/NIGHT.md), [Changes based on VintageFix](docs/licences/VINTAGEFIX.md), [Changes based on ArchaicFix and Phosphor](docs/licences/ARCHAICFIX.md), [Changes based on FoamFix](docs/licences/FOAMFIX.md), [Beta and Alpha worlds](docs/licences/MODERNER-BETA.md), [Snow](docs/licences/SNOW-REAL-MAGIC.md), [Snow under trees](docs/licences/SNOW-UNDER-TREES.md), [Snow on new trees](docs/licences/SIMPLE-SNOWY-FIX.md), [Files from other versions](docs/licences/TX-LOADER.md), [Old looks and animations](docs/licences/OSECA.md), [Smooth scrolling](docs/licences/SMOOTH-SCROLLING.md) and [Settings menus](docs/licences/MENUS.md).
+The full credits and licences are in [Code ported from Angelica](docs/licences/ANGELICA.md), [Code ported from Minecraft: Silver Edition](docs/licences/SILVER.md), [Night sky, darkness and eyes](docs/licences/NIGHT.md), [Changes based on VintageFix](docs/licences/VINTAGEFIX.md), [Changes based on ArchaicFix and Phosphor](docs/licences/ARCHAICFIX.md), [Changes based on FoamFix](docs/licences/FOAMFIX.md), [Online worlds](docs/licences/E4MC.md), [Beta and Alpha worlds](docs/licences/MODERNER-BETA.md), [Snow](docs/licences/SNOW-REAL-MAGIC.md), [Snow under trees](docs/licences/SNOW-UNDER-TREES.md), [Snow on new trees](docs/licences/SIMPLE-SNOWY-FIX.md), [Files from other versions](docs/licences/TX-LOADER.md), [Old looks and animations](docs/licences/OSECA.md), [Smooth scrolling](docs/licences/SMOOTH-SCROLLING.md) and [Settings menus](docs/licences/MENUS.md).
 
 ## AI-generated content
 

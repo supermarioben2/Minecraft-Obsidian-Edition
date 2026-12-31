@@ -2,6 +2,27 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.18: Play with Friends (2026-12-31)
+
+| 25-second test flight, Far, average of 3 runs | FPS | 1% low |
+| --- | --- | --- |
+| Original 1.6.4 | 1346 | 253 |
+| v0.0.17 | 5831 | 1912 |
+| v0.0.18 | 5728 | 1913 |
+
+The averages of the two versions are 1.8% apart, while runs of the same version differ by up to 5%. An earlier series gave 5844 and 6006 FPS, 2.7% apart.
+
+### Online worlds
+
+- **Play with friends over the internet, without setting up a router.** Game menu, Play with Friends, Open World. The game gets an address from [e4mc](https://github.com/vgskye/e4mc-minecraft-architectury) and copies it; a friend pastes it in Multiplayer, Direct Connect. It is built in; the player script fetches the library it needs (Netty). The way it works follows e4mc and [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition).
+- Both players need Obsidian Edition and their own Minecraft account. **Open To: Local Network** is the original Open to LAN.
+- **Safe and private by design.** Neither player learns the other's internet address, no port is opened, everything is encrypted between the two games, and guests must prove their account. See [Privacy](privacy.md#online-worlds).
+- **Ask Before Joining** (on by default): the host accepts or declines each new player, in the Online World screen or with `/e4mc accept` and `/e4mc decline`. Also `/e4mc copy`, `status`, `retry` and `stop`. Only the host can use them.
+- The Online World screen replaces Play with Friends in the game menu while the world is online. It copies or shows the address, lists who is waiting, and closes the world to others without leaving it.
+- If the connection to e4mc is lost, the game tries again by itself and gets a new address.
+- Logging in to any online server now sends the session token to Mojang encrypted. The original sent it over an unencrypted connection.
+- In a test through e4mc's real service the guest was in the world after about 1 second and had all land within 3. The delay is the distance to the relay and back.
+
 ## v0.0.17: Far Horizons (2026-12-31)
 
 | 25-second test flight, Far, average of 3 runs | FPS | 1% low |

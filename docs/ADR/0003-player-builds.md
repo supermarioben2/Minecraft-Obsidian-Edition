@@ -49,6 +49,13 @@ The decompiler must be given the same libraries that Prism uses. Without them, a
 
 ## Verification
 
+### v0.0.18
+
+- Built twice from the official jar in throwaway Prism folders: once with live downloads, and once with the network blocked. As Netty is new in this version, the second folder was given it beforehand.
+- Every file in the finished jar matches the development build, except the manifest and the two classes that the decompiler writes in different forms.
+- `changes.json` was compared with the original source. No blocks of the game's code are new in it, only single common statements.
+- Tested on Linux only. For Windows and Mac, the choice of Netty's files was tested, but not the game.
+
 ### v0.0.17
 
 - Built twice from the official jar in throwaway Prism folders: once with live downloads, and once with the network blocked.

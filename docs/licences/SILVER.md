@@ -31,6 +31,10 @@ step sound for each landing, and the hand that stays still in Creative. These we
 are called and do; they were written anew here, and the searches work in another way. `/setblock`, `/fill`, `/clone` and
 `/setworldspawn` are this project's own.
 
+**Online worlds** (`E4mcSession`, `OnlineWorld`): Silver Edition 1.12's `mcplus.e4mc` showed how 1.6.4 can use e4mc's newer relays, by
+sending the greeting they expect first. It was written anew here, without an open port and with the relay's certificate checked. See
+[E4MC.md](E4MC.md).
+
 **Beta Grass Colours** (`BetaColours`), after `McplusBetaColour` of Silver Edition 1.12: how a biome's green is chosen, its two
 presets, and the colour of grass, leaves and vines in the hand. Here each biome's colours are worked out once and kept.
 

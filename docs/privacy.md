@@ -18,6 +18,7 @@ There are two layers:
 | Session tokens, in plain or web address form | `[session-token-removed]` |
 | Names of the player and of other players seen in the session | `[player]` |
 | IP addresses, and host names attached to them | `[address]` |
+| Addresses of online worlds (`….e4mc.link`) | `[address]` |
 | Home folder path | `~` |
 | User names in other folder paths | `[user]` |
 
@@ -76,7 +77,8 @@ It is removed, not just switched off, so there is no setting that can turn it ba
 These are game features, not telemetry:
 
 - **Skins and capes** are looked up by player name through Mojang's public profile service. The token is not sent. See [Skins and capes](skins.md).
-- **Online login** sends the token to `session.minecraft.net`, which it needs to join online servers.
+- **Online login** sends the token to `sessionserver.mojang.com`, which it needs to join online servers and online worlds. From v0.0.18 this is always encrypted (https). The original used unencrypted http.
+- **Hosting an online world** asks the same service whether each guest's account is theirs. It sends the guest's name and a one-time code, not their address.
 
 Sounds and other assets of 1.6.4 are downloaded by Prism, not by the game.
 
@@ -94,8 +96,27 @@ Once a feature needs a file, the game asks for it once, and never again while it
 As with every download, and with skins, Mojang's server sees the internet address (IP) the request comes from. Only a proxy or VPN can hide that.
 The developer's tool `scripts/version_assets.py` sends the same kind of request. It also asks `piston-meta.mojang.com` for the public lists of versions.
 
+## Online worlds
+
+From v0.0.18, **Play with Friends** can open a world to friends over the internet through [e4mc](licences/E4MC.md)'s free relays. Nothing connects to e4mc unless you open a world this way or join one.
+
+| Who | Learns | Does not learn |
+| --- | --- | --- |
+| The other player | Your player name, and what you do and write in the world | Your internet address |
+| e4mc's relay | Both players' internet addresses, the world's random address, when and how much data passes | Names, chat, the world's name or content, login tokens |
+| Someone who finds the address | That an Obsidian Edition world is there, and how many are playing | The host's name, the world's name. They can't come in unless the host lets them |
+| The local network | Nothing: no port is opened and nothing is announced | |
+
+- **Encryption:** everything after the first greeting is encrypted between the two games. Mojang's account check covers the keys, so if anyone in between replaced them, the guest is not let in.
+- **Accounts:** guests must prove to Mojang that their account is theirs. Nobody can use a friend's name.
+- **Ask Before Joining** (on unless you turn it off): the host decides about each new player. The answer counts until the world is closed and isn't saved.
+- **The address** is new each time, hidden until you ask for it, not written to logs, and gone when the world is closed.
+- **Before a guest is let in**, the game accepts only the few kinds of messages that logging in needs.
+- **Limits:** the relay always sees the internet address of both players, as every website does; only a VPN hides that. A relay that was itself tampered with could learn the name of a guest who tries to join, but not their token, and that guest would not get in. Links that other players write in chat lead wherever they say, and opening one shows your internet address to that site.
+
 ## For future changes
 
+- Online worlds: nothing about the player, computer or world may go to the relay unencrypted. The private test `run_online.sh` records what the relay sees and searches it.
 - Do not log names, addresses, chat or tokens. The filter is a backup, not a replacement for this.
 - Log through `ILogAgent`. New code that writes its own files must call `PrivacyFilter.clean` itself.
 - A future dedicated server would need a console reply that does not go through `MinecraftServer.sendChatToPlayer`, which no longer logs.

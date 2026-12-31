@@ -52,7 +52,19 @@ something next to them changes or somebody steps on the plate:
 | --- | --- |
 | Everyone | `/list` |
 | The host, and operators | `/kick`, `/ban`, `/pardon`, `/banlist` |
-| The host | `/ban-ip`, `/pardon-ip`, and with cheats `/op`, `/deop` |
+| The host | `/ban-ip`, `/pardon-ip`, `/e4mc`, and with cheats `/op`, `/deop` |
+
+`/e4mc` looks after an online world (Play with Friends) and needs no cheats:
+
+| Command | What it does |
+| --- | --- |
+| `/e4mc accept [player]`, `/e4mc decline [player]` | Lets a waiting player in, or not, until the world is closed |
+| `/e4mc copy` | Copies the address |
+| `/e4mc status` | Whether the world is online |
+| `/e4mc retry` | Tries to put the world online again |
+| `/e4mc stop` | Closes the world to others |
+
+Guests of an online world have no address, so `/ban-ip` doesn't work on them; `/ban` does, by their account's name.
 
 "Allow Cheats: ON" gives guests the other commands, but doesn't make them moderators. Nobody can act on the host, and only the
 host on operators. Operators last until the world is closed; bans are kept in the game's folder, for all of its worlds. Dedicated

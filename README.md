@@ -3,11 +3,12 @@
 Obsidian Edition is a fan-made mod of Minecraft Java Edition 1.6.4. The goal is to reimagine that classic version with new features and mechanics.
 It runs on its own, so you don't need Forge, Fabric or any other mod loader.
 
-**Current version: v0.0.16, the "Those who Snow" update.** You can create worlds with the land of Alpha 1.1.2, with endless winter if you like. Snow piles up, falls, lies around grass and fences, and is soft under your feet. The game also stutters less and needs less memory.
+**Current version: v0.0.17, the "Far Horizons" update.** You can now see up to 512 blocks away, over three times as far as before. New land arrives about twice as fast, and baby zombies burn in the sun like grown-up ones.
 
 - [What's different](#whats-different)
 - [Old worlds and world options](#old-worlds-and-world-options)
 - [Better snow](#better-snow)
+- [Seeing further](#seeing-further)
 - [Night and darkness](#night-and-darkness)
 - [Light that's right](#light-thats-right)
 - [Coloured light](#coloured-light)
@@ -35,6 +36,7 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Beta 1.7.3 worlds:** hills, cliffs and beaches as they were in 2011, with the animals, villages and strongholds of 1.6.4. [More below.](#old-worlds-and-world-options)
 - **Alpha 1.1.2 worlds:** the wild hills of 2010, with strange monoliths and, if you like, endless winter. [More below.](#old-worlds-and-world-options)
 - **Better snow:** it piles up in storms, falls, lies around grass and fences, and is soft under your feet. [More below.](#better-snow)
+- **Seeing further:** a new Render Distance shows land up to 512 blocks away. [More below.](#seeing-further)
 - **Real darkness:** a cave without a torch is pitch black, and a night is as bright as its moon. [More below.](#night-and-darkness)
 - **A new night sky:** coloured stars, the Milky Way, and a moon that travels around the world. [More below.](#the-night-sky)
 - **Light that's right:** no more dark patches beside lava and lamps, or daylight left behind under a roof. [More below.](#light-thats-right)
@@ -52,7 +54,8 @@ It's still early in development, so it plays like the 1.6.4 you remember, with t
 - **Smoother single player:** mobs, items and arrows move evenly and are shown where they really are. [More below.](#smoother-single-player)
 - **Better riding in multiplayer:** horses, boats and pigs answer at once, even on a server far away. [More below.](#riding-in-multiplayer)
 - **See how well it runs:** an optional FPS counter and graph, and a `/benchmark` command that saves a detailed report. [More below.](#measuring-performance)
-- **Smoother exploring:** new land is made in a little over half the time and loaded bit by bit, so teleporting far away no longer freezes the world for about a second or makes the land flicker. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
+- **Smoother exploring:** new land is prepared in the background and loaded bit by bit, so teleporting far away no longer freezes the world for about a second or makes the land flicker. New land in the Nether no longer makes the game stutter, and redstone and water keep working on time while you explore.
+- **Baby zombies burn in daylight**, like other zombies. A helmet, shade or water protects them too.
 - **Fewer bugs:** 91 long-standing problems are fixed. [See the full list below.](#bugs-weve-fixed)
 - **Menus that don't overwork your computer:** the original drew some menus thousands of times a second, for no benefit. They now run at a sensible speed.
 - **More privacy:** the game no longer sends usage statistics to Mojang, and your login details stay out of its log files.
@@ -115,6 +118,18 @@ It's all on by default, and it uses the pictures of your own resource pack. In a
 If you open such a world in an older version, everything is still there except the snow around plants, fences and stairs.
 
 **Cloud Height**, on the same page, moves the clouds anywhere from 64 to 320 blocks high. The original is 128.
+
+## Seeing further
+
+Set **Options > Video Settings > Render Distance** to **Very Far**, one step beyond Far, to see land up to 32 chunks (512 blocks) away. Far shows about 10 chunks. It works in every kind of world, old and new.
+
+- **Only what you see changes.** Mobs, machines and plants work as they do with Far.
+- **Nearest land comes first.** After a jump to a new place, all of it was there in about 9 seconds in our test. Saved land takes about as long.
+- **It costs frames.** On our computer, standing still ran at about 2000 FPS instead of 5900, and the world took about 360 MB of memory instead of 110. On a slower computer, try it and see if it still feels smooth.
+- **It needs memory.** With less than 2 GB for the game you see 24 chunks, and with less than 1 GB 16.
+- **With friends:** in a world you open to others, a guest gets Very Far if you have both chosen it.
+
+It needs the Celeritas renderer, which is on by default. The Nether and the End look the same as with Far, because their fog hides everything beyond 96 blocks.
 
 ## Night and darkness
 
@@ -194,11 +209,11 @@ Coloured light is on by default, and in our tests it made no real difference to 
 
 ## A much faster game
 
-We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.15 and v0.0.16 were measured on the same day, and the others on earlier days:
+We flew the same 25-second route over new land three times with each version, on the same computer with the same settings. The original 1.6.4, v0.0.16 and v0.0.17 were measured on the same day, and the others on earlier days:
 
 | Version | Average FPS | FPS in the slowest moments |
 | --- | --- | --- |
-| **Original Minecraft 1.6.4** | **1285** | **251** |
+| **Original Minecraft 1.6.4** | **1314** | **238** |
 | v0.0.7 | 1505 | 290 |
 | v0.0.8 | 3545 | 1260 |
 | v0.0.9 | 3840 | 1428 |
@@ -208,13 +223,20 @@ We flew the same 25-second route over new land three times with each version, on
 | v0.0.13 | 5824 | 2032 |
 | v0.0.14 | 5535 | 1636 |
 | v0.0.15 | 5679 | 1681 |
-| **v0.0.16** | **5757** | **1836** |
+| v0.0.16 | 5976 | 2039 |
+| **v0.0.17** | **5918** | **2056** |
 
-**That makes v0.0.16 about 4.5 times as fast as the original game on average, and over 7 times as fast in the slowest moments.**
+**That makes v0.0.17 about 4.5 times as fast as the original game on average, and over 8 times as fast in the slowest moments.**
 
-Our numbers are with all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.16 are about equally fast on average. Your own numbers will depend on your computer and settings.
+Our numbers are with Render Distance on Far, all of the new lighting on, and the options from [A clearer picture](#a-clearer-picture) off. "The slowest moments" are the slowest 1% of frames, the ones you notice as stutter. Results differ by a few percent from run to run and from day to day, so small differences between our versions mean nothing: v0.0.10 to v0.0.17 are about equally fast on average. Your own numbers will depend on your computer and settings.
 
 Most of this comes from a new way of drawing the land, called Celeritas. It prepares new land in the background, so the game doesn't have to stop and wait. There are smaller savings too: clouds, held and dropped items and text take less work to draw, and textures you can't see aren't animated. Since v0.0.10, the game also no longer keeps asking the graphics card where the camera is, which used to hold up every frame.
+
+New in v0.0.17:
+
+- **Land comes about twice as fast:** it's prepared on other processor threads, and each piece takes less work. With [Very Far](#seeing-further), all the land around a new place is there in about 9 seconds instead of 17 to 23, depending on the kind of world. The land itself is the same as before.
+- **Less work for the world while you fly:** about a third less with Very Far.
+- While that much land arrives at once, the slowest frames can be slower than before, mostly on computers with few processor threads: 138 FPS instead of 243 in our test with 4 threads.
 
 New in v0.0.16:
 
@@ -591,7 +613,7 @@ It usually takes about a minute and needs an internet connection. When it has wo
 1. Close Prism Launcher and open it again.
 2. Select **Minecraft Obsidian Edition** and click **Launch**.
 
-You should see "Minecraft: Obsidian Edition v0.0.16" in the bottom left of the main menu.
+You should see "Minecraft: Obsidian Edition v0.0.17" in the bottom left of the main menu.
 
 ## Updating
 
@@ -633,11 +655,13 @@ Obsidian Edition builds on the work of others. Please give their projects a visi
 These projects keep old Minecraft versions alive and running well:
 
 - **[Angelica](https://github.com/GTNewHorizons/Angelica)** by the GT New Horizons team and its contributors. This performance mod for Minecraft 1.7.10 is where the faster rendering, dynamic lights, zoom and font features come from. We brought them over to 1.6.4 under its licence, the LGPL-3.0.
-- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours, the cloud height, the ores, plants and mixed biomes of our Beta worlds, and the monoliths of our Alpha worlds. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
+- **[Minecraft: Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition)** by phoenixinflames. It was our main reference for fixing old bugs, and our coloured light, with its colours, is based on its version. Riding in multiplayer is adapted from it too, as are antialiasing, mipmaps, gamma and Low Latency VSync, and most of our [new commands](#commands), their suggestions and the moderation of opened worlds follow its example. So do our Beta grass colours, the cloud height, the Very Far render distance, the ores, plants and mixed biomes of our Beta worlds, and the monoliths of our Alpha worlds. It also inspired our FPS counter, benchmark, smoother single player, faster land loading, sorted settings and many of the fixes for stutters.
 - **[Moderner Beta](https://codeberg.org/Nostalgica-Reverie/moderner-beta)** by BlueStaggo and B3spectacled. The hills, climate and caves of our [Beta and Alpha worlds](#old-worlds-and-world-options) follow this mod, which brings back the land of old versions. We wrote our own code to make the same land. It's under the MIT licence.
 - **[VintageFix](https://github.com/embeddedt/VintageFix)** by embeddedt, who also made Celeritas. This performance mod for Minecraft 1.12.2 showed us how to fix the black TNT, minecarts and wet wolves, the shading around arrows and the dragon, and the chat freeze. Studying it also led us to the memory savings. It's under the LGPL-3.0.
 - **[ArchaicFix](https://github.com/embeddedt/ArchaicFix)** by embeddedt. This mod with fixes for Minecraft 1.7.10 brought us the new light engine, the numbered world names and the search for leftover worlds in memory. It's under the LGPL-3.0.
 - **[FoamFix](https://github.com/asiekierka/FoamFix)** by Adrian "asie" Siekierka and its contributors. This mod for saving memory gave us the ideas for keeping moving textures on the graphics card, sharing what's held in memory many times, quicker hoppers, and not loading land beyond the edge. The fix for sounds after a pause came to it from Forkage by immibis. We wrote our own code. FoamFix is under the LGPL-3.0, and its version for Minecraft 1.7.10 under the MIT licence.
+- **[C2ME](https://github.com/RelativityMC/C2ME-fabric)** by ishland and the RelativityMC team. This mod for much later versions gave us the ideas for preparing land on other processor threads and reading saved land ahead of time. We wrote our own code. It's under the LGPL-3.0.
+- **[Generator Accelerator](https://github.com/DenisMasterHerobrine/GeneratorAccelerator)** by DenisMasterHerobrine. This mod for much later versions gave us the ideas for quicker ore veins, caves and structures. We wrote our own code and used none of the mod's, which is under the PolyForm Shield licence.
 - **[Phosphor](https://www.curseforge.com/minecraft/mc-mods/phosphor-forge)** by JellySquid, who also made Sodium. ArchaicFix's light engine, and so [ours](#light-thats-right), is based on this mod.
 
 Old looks, commands and clearer menus:

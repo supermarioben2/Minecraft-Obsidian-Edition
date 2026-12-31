@@ -2,6 +2,67 @@
 
 All notable project changes, newest first. Do not include usernames, home folder paths or other personal details.
 
+## v0.0.17: Far Horizons (2026-12-31)
+
+| 25-second test flight, Far, average of 3 runs | FPS | 1% low |
+| --- | --- | --- |
+| Original 1.6.4 | 1314 | 238 |
+| v0.0.16 | 5976 | 2039 |
+| v0.0.17 | 5918 | 2056 |
+
+The two versions are equal within what differs from run to run.
+
+### Very Far render distance
+
+- **Render Distance: Very Far** (Video Settings, one step beyond Far) shows land up to 32 chunks (512 blocks) away; Far shows about 10. The idea is from [Minecraft Silver Edition](https://github.com/phoenixinflames/Minecraft-Silver-Edition). It works in every world type, old and new. With less than 2 GB of memory for the game it is 24 chunks, with less than 1 GB 16.
+- It needs the Celeritas renderer (Optimization, Renderer). With the original renderer, and in the Nether and the End, whose fog hides everything beyond 96 blocks anyway, it is the same as Far.
+- Only what you see changes. Mobs, machines, growing plants and the number of animals and monsters work as with Far.
+- In a world opened to others, each player has their own distance. Guests get Very Far if they and the host have both chosen it.
+- Land loads nearest first, in a circle, as its corners would never be drawn. While you move, land at the edge comes little by little and with its light already right.
+- When only the light of a chunk is corrected, its height map is no longer worked out again. This helps every render distance.
+
+| Average of 4 runs, 1280x720 | v0.0.16, Far | Now, Far | Very Far |
+| --- | --- | --- | --- |
+| Standing, FPS / 1% low | 5879 / 1884 | 5907 / 1947 | 2017 / 884 |
+| Flying over new land, FPS / 1% low | 5411 / 1391 | 5417 / 1442 | 1778 / 468 |
+| Memory held | 104 MB | 107 MB | 364 MB |
+
+### Java settings
+
+- **No more freezes of about 60 ms on long flights with Very Far.** They came from Java's full clean-ups of memory, one about every 40 seconds. `scripts/install_prism.sh` now gives the game its 4 GB from the start and a small, fixed part for short-lived data. In 4-minute flights the worst frame went from 64 to 66 ms to 15 to 19 ms, with the same average FPS. With Far nothing changes. A full clean-up can still come after a much longer flight.
+- This is for development builds. The player script still starts the game with 1 GB and lets it grow to 4 GB.
+- The game comes to use its whole 4 GB, so this is only set on computers with at least 12 GB, and never over settings changed by hand.
+- Tried and not used, as they were slower or no better: the G1 and CMS collectors, and only a larger start.
+
+### Faster land
+
+Ideas from [C2ME](https://github.com/RelativityMC/C2ME-fabric) and [Generator Accelerator](https://github.com/DenisMasterHerobrine/GeneratorAccelerator), two mods for much later versions, written anew for this one. Every world type still makes the same land from the same seed, and there is nothing to set.
+
+- **Land is prepared on up to two other processor threads**, whether it is new or read from the disk. The world's own thread adds what needs its neighbours, in the same order as before.
+- **Less work for each chunk:** ore veins go straight into the land, each cave tunnel is followed once (Default worlds), and a chunk no longer looks through every village and mineshaft ever found in the world.
+- **Very Far fills up in half the time while you stand still.** The land at its edge used to wait 5 seconds for neighbours that weren't coming. While you move it still comes little by little, as that is smoother.
+- **Saving keeps up.** Thousands of chunks could wait in memory to be written.
+- **Sand and gravel:** in new land nobody has seen yet they fall at once instead of one by one, and blocks that have just landed are only drawn where you can see them.
+
+| Very Far, after a jump to new land | Before | Now |
+| --- | --- | --- |
+| Default, all land in sight | 17.1 s | 8.9 s |
+| Beta 1.7.3 | 22.9 s | 9.5 s |
+| Alpha 1.1.2 | 20.9 s | 9.3 s |
+| Default, 4 processor threads and 2 GB | 17.0 s | 9.5 s |
+| Flying, FPS / 1% low | 1820 / 522 | 1868 / 522 |
+| Flying, the world's work for each tick | 7.2 ms | 4.7 ms |
+
+With Far, the frame rate is the same as before. While all that land arrives in half the time, the slowest frames can be slower: on 4 processor threads the 1% low was 138 FPS instead of 243.
+
+### Gameplay
+
+- **Baby zombies burn in daylight**, by the same rules as other zombies: only under the open sky, not in water, and not while something on their head protects them. A helmet wears out in the sun as theirs does. Zombie pigmen still don't burn.
+
+### Fixes
+
+- **Some new Superflat worlds crashed the game while they were created** (4 of 40 in our test, with structures and a bonus chest; only in v0.0.16). The game looked for the spawn point before the world could note changes of its light.
+
 ## v0.0.16: Those who Snow (2026-12-29)
 
 Worlds with the land of Alpha 1.1.2, snow that piles up, falls and feels soft, and fewer stutters with less memory. In the same 25-second flight (average of three runs each, taking turns on the same day), the original 1.6.4 ran at 1285 FPS with a 1% low of 251, v0.0.15 at 5679 with 1681, and this version at 5757 with 1836. An earlier series the same day gave the original 1279 with 236, v0.0.15 5434 with 1606 and this version 5664 with 1665. It was repeated because v0.0.15's runs differed by 13%.

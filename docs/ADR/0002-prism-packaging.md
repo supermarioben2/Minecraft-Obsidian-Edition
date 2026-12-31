@@ -28,6 +28,9 @@ Prism's own 1.6.4 client jar has the same SHA-1 as the jar that was decompiled (
 - A component file, `patches/obsidian.json`, sets `mainJar` to the local jar in the instance's `libraries/` folder.
 - Later runs replace only the jar and keep the last one as `minecraft-obsidian.jar.previous`.
   `--rollback` swaps the two.
+- Sets the Java options in `prism_env.sh` (since 2026-12-31): 4 GB from the start, 384 MB of it for new data, kept there for two
+  clean-ups at most. Only with 12 GB of memory or more, only over the settings the script itself once made, and only while Prism is
+  closed, as it would write its own copy back. The old settings stay in `instance.cfg.previous`.
 - Refuses to run while that instance's game is open, or if an instance of the same name was not created by the script.
 
 ### Settings

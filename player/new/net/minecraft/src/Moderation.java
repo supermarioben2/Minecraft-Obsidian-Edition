@@ -20,13 +20,13 @@ import net.minecraft.server.MinecraftServer;
  *
  * - Everyone: /list
  * - The host and the operators they chose with /op: /kick, /ban, /pardon, /banlist
- * - The host: /ban-ip and /pardon-ip (they show addresses), and with cheats /op and /deop
+ * - The host: /e4mc, /ban-ip and /pardon-ip (they show addresses), and with cheats /op and /deop
  *
  * "Allow Cheats: ON" in the menu gives everyone commands, but doesn't make them moderators. Operators last until the world is
  * closed; bans are kept in the game's folder, for all worlds.
  */
 final class Moderation {
-	private static final Set COMMANDS = new HashSet(Arrays.asList(new String[]{"kick", "ban", "ban-ip", "pardon", "pardon-ip", "banlist", "list", "op", "deop"}));
+	private static final Set COMMANDS = new HashSet(Arrays.asList(new String[]{"kick", "ban", "ban-ip", "pardon", "pardon-ip", "banlist", "list", "op", "deop", "e4mc"}));
 
 	private Moderation() {
 	}
@@ -62,7 +62,7 @@ final class Moderation {
 		} else if("op".equals(var1) || "deop".equals(var1)) {
 			return isHost(var2, var3) && var2.getConfigurationManager().isPlayerOpped(var3);
 		} else {
-			return isHost(var2, var3) || !"ban-ip".equals(var1) && !"pardon-ip".equals(var1) && isOperator(var2, var3);
+			return isHost(var2, var3) || !"ban-ip".equals(var1) && !"pardon-ip".equals(var1) && !"e4mc".equals(var1) && isOperator(var2, var3);
 		}
 	}
 

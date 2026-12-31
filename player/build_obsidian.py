@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -31,12 +32,30 @@ MAIN_CLASS = "net.minecraft.client.main.Main"
 DECOMPILER_URL = "https://github.com/ReSpouted/RetroMCP-Legacy/releases/download/v1.0.0/RetroMCP-Legacy-GUI.jar"
 DECOMPILER_SHA256 = "3ac54e9797a3f40082712fd490ff5a88aaab62c82580acedbf2ccac3190cfb26"
 
-# Open-source libraries the changed game needs beyond Mojang's, from Maven Central: name, SHA-1, size. Used by the
-# Celeritas terrain renderer (v0.0.8 on). fastutil is under the Apache License 2.0, JOML under the MIT licence.
+# Open-source libraries the changed game needs beyond Mojang's, from Maven Central: name, SHA-1, size. fastutil and
+# JOML are for the Celeritas terrain renderer (v0.0.8 on), Netty with QUIC for online worlds through e4mc (v0.0.18 on).
+# fastutil and Netty are under the Apache License 2.0, JOML under the MIT licence.
 MAVEN_URL = "https://repo1.maven.org/maven2/"
 EXTRA_LIBRARIES = [
     ("it.unimi.dsi:fastutil:7.1.0", "9835253257524c1be7ab50c057aa2d418fb72082", 17655579),
     ("org.joml:joml:1.10.5", "22566d58af70ad3d72308bab63b8339906deb649", 712082),
+    ("io.netty:netty-buffer:4.1.142.Final", "8892801c5a57e57ee0cf686ef8ff66c6a60ffa41", 365950),
+    ("io.netty:netty-codec:4.1.142.Final", "257dec211cf5ef34ee08c6237fb5fa31f9d67dbf", 366069),
+    ("io.netty:netty-common:4.1.142.Final", "ed4b59f9e00d614bfe53ba01ab231544128daa8b", 742245),
+    ("io.netty:netty-handler:4.1.142.Final", "bdad330f320c652902dab10a5902fae4f2493330", 598606),
+    ("io.netty:netty-resolver:4.1.142.Final", "cc35c3492d3822d77e2d8126ab154ec5437bbbe8", 37908),
+    ("io.netty:netty-transport:4.1.142.Final", "e1046979086ea66f248622326765cbf03c3fc8bf", 524519),
+    ("io.netty:netty-transport-native-unix-common:4.1.142.Final", "b4c15768cb8a91e199104bcb8c13d82108f05d18", 46072),
+    ("io.netty.incubator:netty-incubator-codec-classes-quic:0.0.75.Final", "bcb4499fa6dd6831e5b48e3ffdc649b02dfa29a5", 262642),
+]
+
+# The part of Netty made for one kind of computer each; only the matching ones are downloaded.
+SYSTEM_LIBRARIES = [
+    ("io.netty.incubator:netty-incubator-codec-native-quic:0.0.75.Final:windows-x86_64", "e8fdaf4e5cc51bd75ab7ab59bd6a3e18d0682a1c", 1494804),
+    ("io.netty.incubator:netty-incubator-codec-native-quic:0.0.75.Final:linux-x86_64", "3ae2af89777ce6eed143506312192a8a06f33050", 2722469),
+    ("io.netty.incubator:netty-incubator-codec-native-quic:0.0.75.Final:linux-aarch_64", "ff731acc945cc35271765bd2be7d1e495b2ecbbd", 2567212),
+    ("io.netty.incubator:netty-incubator-codec-native-quic:0.0.75.Final:osx-x86_64", "1a2e576050602e29136ef129515ef268e68f8655", 2470619),
+    ("io.netty.incubator:netty-incubator-codec-native-quic:0.0.75.Final:osx-aarch_64", "f024a27e9b1b8bc4c51e8c0d138dccbe384f1d1c", 2336728),
 ]
 
 INSTANCE_NAME = "Minecraft Obsidian Edition"
@@ -125,12 +144,25 @@ def find_libraries(prism):
     return libraries
 
 
+def system_libraries(system=None, machine=None):
+    """Those of SYSTEM_LIBRARIES that fit this computer. Without one, everything works except online worlds."""
+    system = system or platform.system()
+    machine = (machine or platform.machine()).lower()
+    if system == "Windows":
+        kinds = ["windows-x86_64"]  # Java 8 for ARM computers is this kind too
+    elif system == "Darwin":
+        kinds = ["osx-x86_64", "osx-aarch_64"]  # Java 8 can be either kind on newer Macs
+    else:
+        kinds = ["linux-aarch_64" if machine in ("aarch64", "arm64") else "linux-x86_64"]
+    return [library for library in SYSTEM_LIBRARIES if library[0].rsplit(":", 1)[1] in kinds]
+
+
 def get_extra_libraries(prism):
     """Downloads the extra libraries into Prism's own library folder, where Prism looks for them when the game starts."""
     libraries = []
-    for name, sha1, size in EXTRA_LIBRARIES:
-        group, artifact, version = name.split(":")
-        place = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}.jar"
+    for name, sha1, size in EXTRA_LIBRARIES + system_libraries():
+        group, artifact, version, *kind = name.split(":")
+        place = f"{group.replace('.', '/')}/{artifact}/{version}/{'-'.join([artifact, version, *kind])}.jar"
         file = prism / "libraries" / place
         if not file.is_file() or checksum(file, "sha1") != sha1:
             print(f"  Downloading {name} ({size // 1000000 or 1} MB)")

@@ -22,16 +22,27 @@ JAVA_ARGS_NEED=12000
 
 MC_VERSION="1.6.4"
 LWJGL_VERSION="2.9.4-nightly-20150209"
-# Libraries the game needs beyond Mojang's (Maven Central): name, version, SHA-1. From v0.0.8, for the Celeritas
-# terrain renderer. Prism downloads them for the installed game; the build scripts read them from work/libs.
-EXTRA_LIBRARIES="it.unimi.dsi:fastutil:7.1.0:9835253257524c1be7ab50c057aa2d418fb72082 org.joml:joml:1.10.5:22566d58af70ad3d72308bab63b8339906deb649"
+# Libraries the game needs beyond Mojang's (Maven Central): name, version, SHA-1. From v0.0.8 for the Celeritas terrain
+# renderer, from v0.0.18 Netty with QUIC for online worlds (e4mc); its last file, with a classifier after the SHA-1, is for this
+# computer's system. Prism downloads them for the installed game; the build scripts read them from work/libs.
+EXTRA_LIBRARIES="it.unimi.dsi:fastutil:7.1.0:9835253257524c1be7ab50c057aa2d418fb72082
+org.joml:joml:1.10.5:22566d58af70ad3d72308bab63b8339906deb649
+io.netty:netty-buffer:4.1.142.Final:8892801c5a57e57ee0cf686ef8ff66c6a60ffa41
+io.netty:netty-codec:4.1.142.Final:257dec211cf5ef34ee08c6237fb5fa31f9d67dbf
+io.netty:netty-common:4.1.142.Final:ed4b59f9e00d614bfe53ba01ab231544128daa8b
+io.netty:netty-handler:4.1.142.Final:bdad330f320c652902dab10a5902fae4f2493330
+io.netty:netty-resolver:4.1.142.Final:cc35c3492d3822d77e2d8126ab154ec5437bbbe8
+io.netty:netty-transport:4.1.142.Final:e1046979086ea66f248622326765cbf03c3fc8bf
+io.netty:netty-transport-native-unix-common:4.1.142.Final:b4c15768cb8a91e199104bcb8c13d82108f05d18
+io.netty.incubator:netty-incubator-codec-classes-quic:0.0.75.Final:bcb4499fa6dd6831e5b48e3ffdc649b02dfa29a5
+io.netty.incubator:netty-incubator-codec-native-quic:0.0.75.Final:3ae2af89777ce6eed143506312192a8a06f33050:linux-x86_64"
 EXTRA_LIBS_DIR="$ROOT/work/libs"
 # Prints the extra libraries' jar paths joined by ':' after checking each one's SHA-1.
 extra_classpath() {
-  local out="" lib group name version sha jar
+  local out="" lib group name version sha kind jar
   for lib in $EXTRA_LIBRARIES; do
-    IFS=: read -r group name version sha <<<"$lib"
-    jar="$EXTRA_LIBS_DIR/$name-$version.jar"
+    IFS=: read -r group name version sha kind <<<"$lib"
+    jar="$EXTRA_LIBS_DIR/$name-$version${kind:+-$kind}.jar"
     [ -f "$jar" ] || die "$jar is missing (from Maven Central: $group:$name:$version)"
     echo "$sha  $jar" | sha1sum --check --status || die "$jar does not match its expected checksum"
     out="$out:$jar"

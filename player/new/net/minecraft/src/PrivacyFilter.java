@@ -24,6 +24,8 @@ public class PrivacyFilter {
 	private static final Pattern UNKNOWN_HOST = Pattern.compile("(UnknownHostException: )\\S+");
 	private static final Pattern IPV4 = Pattern.compile("(?:[A-Za-z0-9._-]*/)?(?<![0-9.])(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?![0-9]|\\.[0-9])(?::[0-9]+)?");
 	private static final Pattern IPV6 = Pattern.compile("(?:[A-Za-z0-9._-]*/)?(?<![0-9A-Za-z:])[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4}){7}(?:%\\w+)?(?::[0-9]+)?");
+	/** Whoever has the address of an online world can knock at its door. */
+	private static final Pattern ONLINE_WORLD = Pattern.compile("(?i)[a-z0-9.-]+\\.e4mc\\.link(?::[0-9]+)?");
 	private static final Set secrets = new CopyOnWriteArraySet();
 	private static final Set playerNames = new CopyOnWriteArraySet();
 	private static final List playerPatterns = new CopyOnWriteArrayList();
@@ -66,6 +68,7 @@ public class PrivacyFilter {
 
 			var1 = USER_FOLDER.matcher(var1).replaceAll("$1[user]");
 			var1 = UNKNOWN_HOST.matcher(var1).replaceAll("$1" + Matcher.quoteReplacement(ADDRESS));
+			var1 = ONLINE_WORLD.matcher(var1).replaceAll(ADDRESS);
 			var1 = IPV4.matcher(var1).replaceAll(ADDRESS);
 			var1 = IPV6.matcher(var1).replaceAll(ADDRESS);
 

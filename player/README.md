@@ -9,7 +9,7 @@
 - Prism Launcher, with a plain 1.6.4 instance that has been launched once
 - A Java 8 JDK
 - Python 3.8 or newer
-- About 2 GB of free memory, and an internet connection for about 21 MB of downloads
+- About 2 GB of free memory, and an internet connection for about 26 MB of downloads
 
 ## Pointing to files yourself
 
@@ -31,7 +31,7 @@ python3 player/build_obsidian.py --prism "/path/to/PrismLauncher"
 ## What it does to your computer
 
 - Downloads one tool, the open-source decompiler [RetroMCP-Legacy](https://github.com/ReSpouted/RetroMCP-Legacy), and refuses to run it if its checksum is wrong.
-- Downloads two open-source libraries the game uses, fastutil and JOML, from Maven Central into Prism's library folder, and checks them the same way.
+- Downloads the open-source libraries the game uses (fastutil, JOML, and Netty for online worlds) from Maven Central into Prism's library folder, and checks them the same way.
 - Works in a temporary folder, which it deletes when it finishes. If the build fails, the folder is kept for its logs and the script says where it is.
 - Adds or updates only the "Minecraft Obsidian Edition" instance. Your other instances and your original jar are not changed.
 - When updating, keeps the last build as `minecraft-obsidian.jar.previous` in the instance's `libraries` folder.

@@ -32,15 +32,15 @@ if game_running; then die "the game is running; close it first"; fi
 # prism_env.sh), which Prism downloads from Maven Central and checks against their SHA-1. Rewritten on every install,
 # so a new version's libraries reach an existing instance.
 write_patch() {
-  local libs="" lib group name version sha jar path size
+  local libs="" lib group name version sha kind jar path size
   for lib in $EXTRA_LIBRARIES; do
-    IFS=: read -r group name version sha <<<"$lib"
-    jar="$EXTRA_LIBS_DIR/$name-$version.jar"
+    IFS=: read -r group name version sha kind <<<"$lib"
+    jar="$EXTRA_LIBS_DIR/$name-$version${kind:+-$kind}.jar"
     [ -f "$jar" ] || die "$jar is missing (from Maven Central: $group:$name:$version)"
     size=$(stat -c %s "$jar")
-    path="${group//.//}/$name/$version/$name-$version.jar"
+    path="${group//.//}/$name/$version/$name-$version${kind:+-$kind}.jar"
     libs="$libs${libs:+,}
-        { \"name\": \"$group:$name:$version\", \"downloads\": { \"artifact\": { \"url\": \"https://repo1.maven.org/maven2/$path\", \"sha1\": \"$sha\", \"size\": $size } } }"
+        { \"name\": \"$group:$name:$version${kind:+:$kind}\", \"downloads\": { \"artifact\": { \"url\": \"https://repo1.maven.org/maven2/$path\", \"sha1\": \"$sha\", \"size\": $size } } }"
   done
   cat > "$1.new" <<JSON
 {

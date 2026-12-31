@@ -1,5 +1,5 @@
 {
- "version": "v0.0.17",
+ "version": "v0.0.18",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -6611,6 +6611,65 @@
        24
       ],
       ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/CryptManager.java": {
+   "before": "36c3719c83afe2a24bf9fcb3079759ca661f9bedc88ba9f05a28cf2d159f75ce",
+   "after": "40a41a785d0a7f39fbdf00184d8cf0af2149bc38558601a80b65c43e9a5fbd51",
+   "edits": [
+    {
+     "line": 43,
+     "count": 0,
+     "check": "b4f388735e801f9a",
+     "write": [
+      "\t\treturn ",
+      [
+       1662,
+       1678,
+       "file"
+      ],
+      "1024",
+      [
+       1632,
+       1678,
+       "file"
+      ],
+      "int var1) {"
+     ]
+    },
+    {
+     "line": 45,
+     "count": 1,
+     "check": "1fbf8a8308312060",
+     "write": [
+      [
+       0,
+       19
+      ],
+      "var1);"
+     ]
+    },
+    {
+     "line": 47,
+     "count": 2,
+     "check": "5026bbff0c7c58c8",
+     "write": [
+      [
+       0,
+       36
+      ],
+      "var2",
+      [
+       40,
+       47
+      ],
+      "var2",
+      [
+       51,
+       70
+      ]
      ]
     }
    ]
@@ -16975,6 +17034,70 @@
     }
    ]
   },
+  "net/minecraft/src/GuiIngameMenu.java": {
+   "before": "d8ba27a16e03866aadc163017f5f7a2a7511272d1ce10c373d1cdfde586cfe3e",
+   "after": "977e0bd73d20f78469d902558c8bcc224f3d94f44d7c9b73a9c0e1d79bc2be4d",
+   "edits": [
+    {
+     "line": 25,
+     "count": 1,
+     "check": "66e0f4c5a8f04a4f",
+     "write": [
+      "\t\tboolean var4 ",
+      [
+       1189,
+       1219,
+       "file"
+      ],
+      [
+       1220,
+       1250,
+       "file"
+      ],
+      "isOnline();\n",
+      [
+       0,
+       16
+      ],
+      " var4 ||",
+      [
+       16,
+       88
+      ],
+      "\n\t\tvar3.f = var4 ? \"Online World\" : ",
+      [
+       1191,
+       1216,
+       "file"
+      ],
+      "? \"Play with Friends\" : var3.f;"
+     ]
+    },
+    {
+     "line": 55,
+     "count": 1,
+     "check": "9291f7813a20ddca",
+     "write": [
+      [
+       0,
+       28
+      ],
+      "(GuiScreen)(",
+      [
+       1220,
+       1250,
+       "file"
+      ],
+      "isOnline() ? new GuiOnlineWorld(this) : ",
+      [
+       28,
+       52
+      ],
+      ");"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/GuiMainMenu.java": {
    "before": "66e2bc050b231dc33148fed3af680d6487b60418dd204531ff4eec413e1de50f",
    "after": "d207429150f9d2597494b31af42d4c50f2fbb8afd99a38f8b09100bf2f750549",
@@ -17057,7 +17180,7 @@
   },
   "net/minecraft/src/GuiMultiplayer.java": {
    "before": "068141dc55da9132256d05f9a1635b48bda2b63712f4480d5d2873708accdaea",
-   "after": "398b5a4487f71a157e17a331af86ba02cecb5c6522683593096b66e9c8109f80",
+   "after": "19e8e6e8b1980d98a3a03de54abab25a046968dfa0128584e88b30a8b6055b97",
    "edits": [
     {
      "line": 10,
@@ -17113,6 +17236,19 @@
      "check": "af795e77253c3b37",
      "write": [
       "\t\t// MC-3575: the server list reacts to the second click while drawing, before that click is handed to\n\t\t// the open screen. Drop it here, or the connecting screen would receive it and press Cancel.\n\t\twhile(Mouse.next()) {\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 245,
+     "count": 0,
+     "check": "d032fde6b15ce2ae",
+     "write": [
+      "\t\t\tOnlineWorld.greet(var2",
+      [
+       8789,
+       8821,
+       "file"
+      ]
      ]
     }
    ]
@@ -17556,6 +17692,196 @@
        244
       ],
       ");"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/GuiShareToLan.java": {
+   "before": "54fd525e8d99ef5a64fcfee3972c7a95d02c98c67abd78911760d48289c290ad",
+   "after": "10e1d3eeb2f2c954383a2f81b508dae4b9a609f8120d60489833ad8f08288edc",
+   "edits": [
+    {
+     "line": 8,
+     "count": 0,
+     "check": "bfa8a6699f59c308",
+     "write": [
+      "\t/** Obsidian Edition: over the internet (OnlineWorld) or, as in the original, to the local network. Kept until the game closes. */\n\tprivate static boolean online = true;\n\tprivate static boolean ask = true",
+      [
+       112,
+       133,
+       "file"
+      ],
+      "buttonWhere",
+      [
+       112,
+       133,
+       "file"
+      ],
+      "buttonAsk;"
+     ]
+    },
+    {
+     "line": 15,
+     "count": 1,
+     "check": "686a149c5c0ec02e",
+     "write": [
+      [
+       0,
+       81
+      ],
+      "\"Open World\"));"
+     ]
+    },
+    {
+     "line": 17,
+     "count": 2,
+     "check": "f4ce06809db0bcb1",
+     "write": [
+      [
+       0,
+       76
+      ],
+      "114",
+      [
+       79,
+       217
+      ],
+      "114",
+      [
+       220,
+       277
+      ],
+      "\n\t\t",
+      [
+       606,
+       622,
+       "file"
+      ],
+      "buttonWhere = new GuiButton(105",
+      [
+       405,
+       429,
+       "file"
+      ],
+      "44, 310, 20, \"\"",
+      [
+       600,
+       622,
+       "file"
+      ],
+      "buttonAsk = new GuiButton(106",
+      [
+       405,
+       429,
+       "file"
+      ],
+      "138, 310, 20, \"\"));"
+     ]
+    },
+    {
+     "line": 23,
+     "count": 0,
+     "check": "3e58e230cb5bd21a",
+     "write": [
+      "\t\tthis.buttonWhere.f = \"Open To: \" + (online ? \"Friends Online\" : \"Local Network\");\n\t\tthis.buttonAsk.f = \"Ask Before Joining: ",
+      [
+       1009,
+       1028,
+       "file"
+      ],
+      "ask ? \"options.on\" : \"options.off\");\n\t\tthis.buttonAsk.drawButton = online;"
+     ]
+    },
+    {
+     "line": 49,
+     "count": 0,
+     "check": "f2bbfcce16448b35",
+     "write": [
+      "\t\t",
+      [
+       1528,
+       1549,
+       "file"
+      ],
+      "105) {\n\t\t\tonline = !online",
+      [
+       1824,
+       1873,
+       "file"
+      ],
+      "106) {\n\t\t\task = !ask",
+      [
+       1824,
+       1876,
+       "file"
+      ],
+      " && online",
+      [
+       1876,
+       1929,
+       "file"
+      ],
+      [
+       1943,
+       1973,
+       "file"
+      ],
+      "shareOnline",
+      [
+       1983,
+       2034,
+       "file"
+      ],
+      ", ask);"
+     ]
+    },
+    {
+     "line": 66,
+     "count": 2,
+     "check": "b5f280597ea8a2da",
+     "write": [
+      [
+       0,
+       45
+      ],
+      "\"Play with Friends\"",
+      [
+       78,
+       96
+      ],
+      "20",
+      [
+       98,
+       110
+      ],
+      "\n\t\t",
+      [
+       2490,
+       2533,
+       "file"
+      ],
+      "online ? \"Friends join from anywhere, with an address from e4mc.\" : \"Players on your own network can join.\", this.width / 2, 70, 10526880);\n\t\tif(online) {\n\t\t\t",
+      [
+       2490,
+       2533,
+       "file"
+      ],
+      "\"They need Obsidian Edition and their own account.\", this.width / 2, 81, 10526880);\n\t\t\t",
+      [
+       2490,
+       2533,
+       "file"
+      ],
+      "ask ? \"You decide about each player the first time they join.\" : \"Anyone who has the address can join.\", this.width / 2, 163, ask ? 10526880 : 16777045);\n\t\t}\n",
+      [
+       110,
+       214
+      ],
+      "100",
+      [
+       216,
+       228
+      ]
      ]
     }
    ]
@@ -18544,8 +18870,24 @@
   },
   "net/minecraft/src/IntegratedServer.java": {
    "before": "8ef673e473352cca636d05b94b037e8ccb60923b2aa859560873aca36eba7d6d",
-   "after": "7bdba5c2486d802968dee64bba2f6448efbaf12c806be6aa2c5ee2d18d7af402",
+   "after": "74f61c6c39eda557ebfcad653b6ce1d4a62ab251bcf7d94e4bb603bb38185755",
    "edits": [
+    {
+     "line": 4,
+     "count": 0,
+     "check": "8fe60734eb2dc2bd",
+     "write": [
+      "import java.util.ArrayList;\nimport java.util.Iterator;"
+     ]
+    },
+    {
+     "line": 14,
+     "count": 0,
+     "check": "858aa2f6c4d98fa9",
+     "write": [
+      "\tprivate boolean strongKeys;\n\tprivate int stopOnlineIn = -1;\n\tprivate volatile boolean stopOnlineAsked;"
+     ]
+    },
     {
      "line": 84,
      "count": 1,
@@ -18555,13 +18897,114 @@
       [
        10,
        24
-      ]
+      ],
+      "\n\t\tif(this.stopOnlineAsked) {\n\t\t\tthis.stopOnlineAsked = false;\n\t\t\tthis.sayGoodbye();\n\t\t\tthis.stopOnlineIn = 20;\n\t\t} else if(this.stopOnlineIn >= 0 && this.stopOnlineIn-- == 0) {\n\t\t\tOnlineWorld.closeFor(this",
+      [
+       4899,
+       4921,
+       "file"
+      ],
+      "false;\n\t\t}\n"
      ]
     },
     {
      "line": 138,
-     "count": 9,
-     "check": "ff54bc245a3b6bfa"
+     "count": 3,
+     "check": "d0a58a51ea7f9779",
+     "write": [
+      "\t/** Obsidian Edition: opens the world to friends over the internet instead (OnlineWorld). Nothing on the local network sees it. */\n\tboolean shareOnline(EnumGameType",
+      [
+       55,
+       60
+      ],
+      ", boolean var2, boolean var3",
+      [
+       60,
+       66
+      ],
+      "if(this.isPublic) {\n\t\t\treturn false;\n\t\t} else {\n\t\t\t",
+      [
+       4905,
+       4935,
+       "file"
+      ],
+      [
+       5037,
+       5074,
+       "file"
+      ],
+      [
+       95,
+       105
+      ],
+      "\t",
+      [
+       137,
+       142
+      ],
+      [
+       5090,
+       5151,
+       "file"
+      ],
+      "Moderation.opened(this);\n\t\t\tOnlineWorld.open(this, var3);\n\t\t\treturn true;\n\t\t}"
+     ]
+    },
+    {
+     "line": 143,
+     "count": 2,
+     "check": "cd0e6ee394caef0e",
+     "write": [
+      "\t",
+      [
+       8,
+       16
+      ],
+      "isOnline",
+      [
+       32,
+       46
+      ],
+      "this.isPublic && ",
+      [
+       4930,
+       4950,
+       "file"
+      ],
+      "= null;\n\t}\n\n\t/** Any thread: the guests are told, the address stops working, and the world goes on as single player. */\n\tvoid stopOnline() {\n\t\tif(this.isOnline()) {\n\t\t\tthis.stopOnlineAsked = true;\n\t\t}\n\t}\n\n\tprivate void sayGoodbye() {\n\t\t",
+      [
+       3232,
+       3262,
+       "file"
+      ],
+      "dropOnlineGuests(\"The host closed the world.\");\n\t\tIterator var1 = (new ArrayList(",
+      [
+       2299,
+       2330,
+       "file"
+      ],
+      "a)).iterator();\n\n\t\twhile(var1.hasNext()) {\n\t\t\tEntityPlayerMP var2 = (EntityPlayerMP)var1.next();\n\t\t\tif(!var2.getCommandSenderName().equals",
+      [
+       3044,
+       3066,
+       "file"
+      ],
+      ")) {\n\t\t\t\tvar2.playerNetServerHandler.kickPlayer(\"The host closed the world.\");\n\t\t\t}\n\t\t}\n\t}\n\n\t/** The original's key is short by today's standards. Longer ones take a moment to make, so only online worlds do. */\n\tsynchronized void useStrongKeys() {\n\t\tif(!this.strongKeys) {\n\t\t\t",
+      [
+       2805,
+       2850,
+       "file"
+      ],
+      "2048));\n\t\t\tthis.strongKeys = true;\n\t\t}"
+     ]
+    },
+    {
+     "line": 148,
+     "count": 0,
+     "check": "6c164c5fc76f3312",
+     "write": [
+      "\t\tif(this.isOnline()) {\n\t\t\treturn null;\n\t\t}\n"
+     ]
     },
     {
      "line": 156,
@@ -18569,6 +19012,19 @@
      "check": "024b9f4518b8136d",
      "write": [
       "\t\t\tModeration.opened(this);"
+     ]
+    },
+    {
+     "line": 167,
+     "count": 1,
+     "check": "7e7557f62bfbafa1",
+     "write": [
+      "\t\ttry {\n\t",
+      [
+       0,
+       21
+      ],
+      "\n\t\t} finally {\n\t\t\t// After the guests were told\n\t\t\tOnlineWorld.closeFor(this);\n\t\t}\n"
      ]
     },
     {
@@ -18600,8 +19056,24 @@
   },
   "net/minecraft/src/IntegratedServerListenThread.java": {
    "before": "6274874283f357d4459e868d6e728271e69ee10043a6f51ce346f12242b4bbba",
-   "after": "d9b7ec259f3cc91179b792bc1d6d7d0f11b5bcf0712d30232d00434fa3951c14",
+   "after": "5c3a7c2e70eace6f38a50cf9fba89febf121840dd45f78b843a340ec8bfed022",
    "edits": [
+    {
+     "line": 4,
+     "count": 0,
+     "check": "c61c66ffa7c7c671",
+     "write": [
+      "import java.util.ArrayList;\nimport java.util.List;"
+     ]
+    },
+    {
+     "line": 12,
+     "count": 0,
+     "check": "1082ad23ffaf9fbc",
+     "write": [
+      "\t/** Obsidian Edition: guests of an online world who are logging in (OnlineWorld). */\n\tprivate final List onlineGuests = new ArrayList();\n\tprivate static final int MOST_LOGGING_IN = 16;"
+     ]
+    },
     {
      "line": 13,
      "count": 1,
@@ -18619,17 +19091,51 @@
      ]
     },
     {
-     "line": 78,
+     "line": 47,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\tvoid forgetPlayers() {\n\t\tsuper.forgetPlayers(",
+      "\t/** Any thread. False if too many are logging in already. */\n\tboolean addOnlineGuest(OnlineSocket var1) {\n\t\tsynchronized(this.onlineGuests) {\n\t\t\tif(!this.isListening || this.onlineGuests.size() >= MOST_LOGGING_IN) {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\ttry {\n\t\t\t\tthis.onlineGuests.add(new NetLoginHandler(",
+      [
+       1295,
+       1321,
+       "file"
+      ],
+      ", var1, \"Online guest\"));\n\t\t\t\treturn true",
+      [
+       850,
+       887,
+       "file"
+      ],
+      "\treturn false;\n\t\t\t}\n\t\t}\n\t}\n\n\tprivate void handleOnlineGuests() {\n\t\tsynchronized(this.onlineGuests) {\n\t\t\tfor(int var2 = 0; var2 < this.onlineGuests.size(); ++var2) {\n\t\t\t\tNetLoginHandler var3 = (NetLoginHandler)this.onlineGuests.get(var2);\n\n\t\t\t\ttry {\n\t\t\t\t\tvar3.tryLogin();\n\t\t\t\t} catch (Exception var6) {\n\t\t\t\t\tvar3.kickUser(\"Internal server error\");\n\t\t\t\t\t",
+      [
+       1295,
+       1336,
+       "file"
+      ],
+      "logWarningException(\"Failed to handle packet for \" + var3.getUsernameAndAddress() + \": \" + var6, var6);\n\t\t\t\t}\n\n\t\t\t\tif(var3.finishedProcessing) {\n\t\t\t\t\tthis.onlineGuests.remove(var2--);\n\t\t\t\t}\n\n\t\t\t\tvar3.myTCPConnection.wakeThreads();\n\t\t\t}\n\t\t}\n\t}\n\n\tvoid dropOnlineGuests(String var1) {\n\t\tsynchronized(this.onlineGuests) {\n\t\t\tfor(int var3 = 0; var3 < this.onlineGuests.size(); ++var3) {\n\t\t\t\t((NetLoginHandler)this.onlineGuests.get(var3)).kickUser(var1);\n\t\t\t}\n\n\t\t\tthis.onlineGuests.clear();\n\t\t}\n\t}\n"
+     ]
+    },
+    {
+     "line": 75,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tthis.handleOnlineGuests();\n"
+     ]
+    },
+    {
+     "line": 76,
+     "count": 0,
+     "check": "03baf0b11d6511ba",
+     "write": [
+      "\t}\n\n\tvoid forgetPlayers() {\n\t\tsuper.forgetPlayers(",
       [
        479,
        508,
        "file"
       ],
-      ".closeConnections();\n\t}\n"
+      ".closeConnections();"
      ]
     }
    ]
@@ -21003,7 +21509,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "71b9cb732827688c5bf114ab01751cb30e2b02d65564c6c4d88cf3afcc7d555a",
+   "after": "51c239989af8e70ad6fd7dc232690821136e87fc36244db608527a7b16a47b83",
    "edits": [
     {
      "line": 17,
@@ -21035,7 +21541,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.17\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.18\";"
      ]
     },
     {
@@ -21483,7 +21989,7 @@
      "count": 0,
      "check": "078c4d4d1c05db81",
      "write": [
-      "\t\tif(VersionAssets.hasNew()) {\n\t\t\t",
+      "\t\tOnlineWorld.clientTick(this);\n\t\tif(VersionAssets.hasNew()) {\n\t\t\t",
       [
        8570,
        8597,
@@ -21680,8 +22186,31 @@
   },
   "net/minecraft/src/NetClientHandler.java": {
    "before": "25ef1155aa0f3321f10c0294753223634015cd3298eed52970a25c406bbf14ea",
-   "after": "5ea8e373ac46430b646c5b9733a32437413d749d60520cf606b6b2409577625c",
+   "after": "643a51381532c637f9b6c20db604e5cac8ac64884ee7d71b74347dc2cdbf58da",
    "edits": [
+    {
+     "line": 3,
+     "count": 1,
+     "check": "f837f73e7cb71342"
+    },
+    {
+     "line": 7,
+     "count": 2,
+     "check": "70da79813ec26415"
+    },
+    {
+     "line": 12,
+     "count": 2,
+     "check": "c99a26b3d7e0e3ae"
+    },
+    {
+     "line": 38,
+     "count": 0,
+     "check": "ba42098c88938c68",
+     "write": [
+      "\t/** Obsidian Edition: joining an online world (OnlineWorld). */\n\tprivate boolean online;"
+     ]
+    },
     {
      "line": 39,
      "count": 1,
@@ -21696,6 +22225,14 @@
        3582,
        "file"
       ]
+     ]
+    },
+    {
+     "line": 42,
+     "count": 0,
+     "check": "5c704015e25c12e7",
+     "write": [
+      "\t\tthis.online = OnlineWorld.isOnlineAddress(var2);\n\t\tOnlineWorld.greet(var4, var2, var3);"
      ]
     },
     {
@@ -21731,21 +22268,112 @@
      ]
     },
     {
-     "line": 103,
+     "line": 82,
      "count": 1,
-     "check": "decfb502e57a76ae",
+     "check": "869953ffd6639a94",
      "write": [
       [
        0,
-       10
+       5
       ],
-      "PrivacyFilter.clean(",
       [
-       10,
+       6,
        25
       ],
-      ");"
+      "\n\t\t\t// Without the proof, someone between the players could listen in, so an online world always asks for it\n\t\t\tif(this.online",
+      [
+       2780,
+       2832,
+       "file"
+      ],
+      [
+       16869,
+       16898,
+       "file"
+      ],
+      "\"This isn\\'t a safe Obsidian Edition world.\"});\n\t\t\t\treturn;\n\t\t\t}\n\t\t} else {"
      ]
+    },
+    {
+     "line": 84,
+     "count": 2,
+     "check": "1600644fe3002215",
+     "write": [
+      [
+       0,
+       17
+      ],
+      "MojangLogin.join(",
+      [
+       77,
+       118
+      ],
+      ", ",
+      [
+       3271,
+       3289,
+       "file"
+      ],
+      [
+       118,
+       127
+      ],
+      "var6 != null) {"
+     ]
+    },
+    {
+     "line": 94,
+     "count": 10,
+     "check": "8e655a6aa17b6eae",
+     "write": [
+      "\t",
+      [
+       3631,
+       3677,
+       "file"
+      ],
+      [
+       41,
+       46
+      ],
+      [
+       72,
+       78
+      ],
+      "if",
+      [
+       291,
+       297
+      ],
+      "online",
+      [
+       498,
+       505
+      ],
+      "// Encrypted from here on\n\t\t\t",
+      [
+       2895,
+       2915,
+       "file"
+      ],
+      "OnlineWorld.namePacket",
+      [
+       2665,
+       2700,
+       "file"
+      ],
+      "));"
+     ]
+    },
+    {
+     "line": 105,
+     "count": 1,
+     "check": "a32a3bb7121485eb"
+    },
+    {
+     "line": 107,
+     "count": 5,
+     "check": "e934def13c7ccca1"
     },
     {
      "line": 121,
@@ -22137,7 +22765,13 @@
        38207,
        "file"
       ],
-      "Riding.fromServer(this, var1.data);\n\t\t} else ",
+      "Riding.fromServer(this, var1.data);\n\t\t} else if(OnlineWorld.WAIT_CHANNEL",
+      [
+       38738,
+       38765,
+       "file"
+      ],
+      "a = \"Waiting for the host to let you in...\";\n\t\t} else ",
       [
        2,
        34
@@ -22148,14 +22782,22 @@
   },
   "net/minecraft/src/NetLoginHandler.java": {
    "before": "b09ada32c7c42020a2a2ae5bf3f94edf60dc9c8bc175f05de70d9a03fbd4bd85",
-   "after": "c0c1562d7448c900d6c18c8a66da4d39ad9302fec37b38e68e401e788988e773",
+   "after": "6db9d09cfae07cac1dd56bedc83b4dac7919231f45971a4a9813f68241e3dd7c",
    "edits": [
     {
      "line": 2,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "import java.io.IOException;"
+      "import com.google.common.base.Charsets;\nimport java.io.IOException;"
+     ]
+    },
+    {
+     "line": 26,
+     "count": 0,
+     "check": "cca36c54abd812c2",
+     "write": [
+      "\t/** Obsidian Edition: set for a guest of an online world (OnlineWorld), who has to prove who they are and be let in. */\n\tprivate final OnlineSocket online;\n\tprivate boolean waitsForHost;"
      ]
     },
     {
@@ -22171,6 +22813,257 @@
      ]
     },
     {
+     "line": 31,
+     "count": 0,
+     "check": "20495eb2d1181beb",
+     "write": [
+      "\t\tthis.online = var2 instanceof OnlineSocket ? (OnlineSocket)var2 : null;"
+     ]
+    },
+    {
+     "line": 34,
+     "count": 1,
+     "check": "b1a031334062b5b9",
+     "write": [
+      [
+       0,
+       23
+      ],
+      " && (this.online == null || this.mayComeIn())) {"
+     ]
+    },
+    {
+     "line": 38,
+     "count": 1,
+     "check": "5de7e7f3480b16fb",
+     "write": [
+      "\t\tif(",
+      [
+       1503,
+       1527,
+       "file"
+      ],
+      "&& this.online != null) {\n\t\t\treturn;\n\t\t}\n\n",
+      [
+       0,
+       26
+      ],
+      "(this.waitsForHost ? 2400 : 600)) {"
+     ]
+    },
+    {
+     "line": 46,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** The name is proven by now. Banned players don't get to bother the host. */\n\tprivate boolean mayComeIn() {\n\t\tif(!this.waitsForHost) {\n\t\t\t",
+      [
+       3202,
+       3320,
+       "file"
+      ],
+      "\tif(var1 != null",
+      [
+       1835,
+       1857,
+       "file"
+      ],
+      "var1);\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\n\t\tswitch(OnlineWorld.knock(this.g)) {\n\t\tcase OnlineWorld.YES:\n\t\t\treturn true;\n\t\tcase OnlineWorld.NO:\n\t\t\tthis.kickUser(\"The host didn\\'t let you in.\");\n\t\t\treturn false;\n\t\tdefault:\n\t\t\tif(!this.waitsForHost) {\n\t\t\t\tthis.waitsForHost = true;\n\t\t\t\tthis.loginTimer = 0;\n\t\t\t\t",
+      [
+       1386,
+       1426,
+       "file"
+      ],
+      "Packet250CustomPayload(OnlineWorld.WAIT_CHANNEL, new byte[0]));\n\t\t\t} else ",
+      [
+       1100,
+       1118,
+       "file"
+      ],
+      " % 200 == 0) {\n\t\t\t\t",
+      [
+       1386,
+       1426,
+       "file"
+      ],
+      "Packet0KeepAlive(0));\n\t\t\t}\n\n\t\t\treturn false;\n\t\t}\n\t}\n\n\tpublic void handleKeepAlive(Packet0KeepAlive ",
+      [
+       3144,
+       3169,
+       "file"
+      ],
+      "handleCustomPayload(Packet250CustomPayload var1) {\n\t\tif(this.online == null || !OnlineWorld.NAME_CHANNEL.equals(var1.a) || this.k == null || ",
+      [
+       2938,
+       2957,
+       "file"
+      ],
+      "|| var1.data == null) {\n\t\t\tthis.",
+      [
+       5163,
+       5180,
+       "file"
+      ],
+      "var1);\n\t\t} else if(var1.data[0] != OnlineWorld.VERSION",
+      [
+       1127,
+       1149,
+       "file"
+      ],
+      "You and the host need the same version of Obsidian Edition.\");\n\t\t} else {\n\t\t\tString var2 = new String(var1.data, 1, var1.data.length - 1, Charsets.UTF_8);\n\t\t\tif(MojangLogin.isName(var2)) {\n\t\t\t\tthis.g = var2;\n\t\t\t} else ",
+      [
+       1837,
+       1883,
+       "file"
+      ],
+      "\n\t\t}\n\t}\n"
+     ]
+    },
+    {
+     "line": 47,
+     "count": 0,
+     "check": "8f850350de83d86f",
+     "write": [
+      "\t\tif(this.waitsForHost) {\n\t\t\tOnlineWorld.left(this.g);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 62,
+     "count": 1,
+     "check": "22bd823a405a97e9",
+     "write": [
+      "\t\t\t// The name a guest of an online world gives here could be read on the way, so it isn't used: handleCustomPayload\n",
+      [
+       0,
+       12
+      ],
+      "this.online == null ? ",
+      [
+       12,
+       30
+      ],
+      " : \"\";"
+     ]
+    },
+    {
+     "line": 75,
+     "count": 1,
+     "check": "931056ec1d7f6114",
+     "write": [
+      [
+       0,
+       43
+      ],
+      " || this.online != null",
+      [
+       43,
+       84
+      ]
+     ]
+    },
+    {
+     "line": 102,
+     "count": 1,
+     "check": "15cf00d795de9f60",
+     "write": [
+      "\t\t\tif(this.online != null && this.g.length() == 0",
+      [
+       1835,
+       1858,
+       "file"
+      ],
+      "You need Minecraft: Obsidian Edition to join this world.\");\n\t\t\t} else ",
+      [
+       3,
+       35
+      ],
+      " || this.online != null) {"
+     ]
+    },
+    {
+     "line": 121,
+     "count": 0,
+     "check": "87f6b9d6d79a5b6b",
+     "write": [
+      "\t\t\t\tif(this.online != null) {\n\t\t\t\t\tthis.online.letIn();\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 130,
+     "count": 0,
+     "check": "fc2713c389cfea51",
+     "write": [
+      "\t\tif(this.waitsForHost) {\n\t\t\tOnlineWorld.left(this.g);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 137,
+     "count": 0,
+     "check": "49994b3092a00422",
+     "write": [
+      "\t\t\t// The usual text is the host's name and the world's; whoever finds an online world's address gets neither\n\t\t\tString var7 = this.online == null ? ",
+      [
+       4010,
+       4027,
+       "file"
+      ],
+      ": \"Minecraft: Obsidian Edition\";"
+     ]
+    },
+    {
+     "line": 138,
+     "count": 1,
+     "check": "495df588171c1c97",
+     "write": [
+      [
+       0,
+       11
+      ],
+      "var7",
+      [
+       27,
+       104
+      ]
+     ]
+    },
+    {
+     "line": 140,
+     "count": 1,
+     "check": "14c7b43f6c003ff0",
+     "write": [
+      [
+       0,
+       120
+      ],
+      "var7",
+      [
+       136,
+       225
+      ]
+     ]
+    },
+    {
+     "line": 165,
+     "count": 2,
+     "check": "2f9baa56527f118b",
+     "write": [
+      [
+       0,
+       21
+      ],
+      "var9",
+      [
+       25,
+       32
+      ],
+      "var9",
+      [
+       36,
+       55
+      ]
+     ]
+    },
+    {
      "line": 176,
      "count": 1,
      "check": "6fc1ee48fa47a566",
@@ -22180,6 +23073,20 @@
        9
       ],
       "\"A connecting player\";"
+     ]
+    },
+    {
+     "line": 203,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tstatic void setClientUsername",
+      [
+       5911,
+       5934,
+       "file"
+      ],
+      "String var1) {\n\t\tvar0.g = var1;\n\t}\n"
      ]
     }
    ]
@@ -22793,6 +23700,26 @@
        671,
        695
       ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/Packet.java": {
+   "before": "3d1db8b9262636203b4300186a30d2f51fe5b6b61be17819f7228fb006042276",
+   "after": "a8941bfbf9e9a02202c84c54644f7889e522272203362c0c0ab3bd24ce0dff71",
+   "edits": [
+    {
+     "line": 86,
+     "count": 0,
+     "check": "22ca30438a82bf74",
+     "write": [
+      "\t\t\t}\n\n\t\t\tif(var2 && var3 instanceof OnlineSocket && !((OnlineSocket)var3).mayReceive(var9",
+      [
+       2500,
+       2532,
+       "file"
+      ],
+      "Packet id \" + var9 + \" before login\");"
      ]
     }
    ]
@@ -27911,7 +28838,7 @@
   },
   "net/minecraft/src/ServerCommandManager.java": {
    "before": "e0a3d75f9dc1ec44a4ac55c70878440e102afcba6fe110961565ff1f09958ee7",
-   "after": "c315ff1b2b191cc3d1c4938026a75fe4ed624fd393ab2a0db9600a73bdca5b03",
+   "after": "7831c8e540f39feb2d66c96515ab96cb79a11a12b3ec40fe2e1a7617645e78e7",
    "edits": [
     {
      "line": 32,
@@ -27992,7 +28919,13 @@
      "count": 0,
      "check": "527f67c36a41b92e",
      "write": [
-      "\t\t\t// Obsidian Edition: for worlds that are open to others; Moderation says who may use them, and when\n\t\t\t",
+      "\t\t\t",
+      [
+       220,
+       245,
+       "file"
+      ],
+      "CommandE4mc());\n\t\t\t// Obsidian Edition: for worlds that are open to others; Moderation says who may use them, and when\n\t\t\t",
       [
        2042,
        2117,
@@ -29864,6 +30797,28 @@
     }
    ]
   },
+  "net/minecraft/src/ThreadConnectToServer.java": {
+   "before": "ee6a833f3351e2bed824bd5464f60be6858a9e260cf7033a57e39b6774873de3",
+   "after": "8f529e501519bfe2c327edbe76263b5ece65668d1ffafe3ba98fbad65b3bdc28",
+   "edits": [
+    {
+     "line": 23,
+     "count": 1,
+     "check": "412711692d7e45fe",
+     "write": [
+      [
+       0,
+       101
+      ],
+      " OnlineWorld.isOnlineAddress(this.a) ? \"\" :",
+      [
+       101,
+       197
+      ]
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/ThreadDownloadImageData.java": {
    "before": "4f604453011879d06df41f58c4db00b6accf565dd7da0bbca8d9f8a6c4fcf2d6",
    "after": "5184fc8e822ecdcecfce05c33770c9e90c8e832dec9a0b72fa4f17102ba79b4f",
@@ -29947,6 +30902,83 @@
        54
       ],
       "throws IOException {"
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/ThreadLoginVerifier.java": {
+   "before": "68f0c2253b23abfce4a5d8df8a5a9d5b8667d2845351d557a5f3f9bc8f67b74a",
+   "after": "5f73ed2e0b690d2392a91aa3df9ca7e0ed0e513abe0e88250eaf82561bb83940",
+   "edits": [
+    {
+     "line": 2,
+     "count": 2,
+     "check": "fc0209787a33b34b"
+    },
+    {
+     "line": 5,
+     "count": 2,
+     "check": "c99a26b3d7e0e3ae"
+    },
+    {
+     "line": 18,
+     "count": 5,
+     "check": "d168016bb191d627",
+     "write": [
+      "\t\t\tString var4 = MojangLogin.joined",
+      [
+       99,
+       154
+      ],
+      [
+       198,
+       204
+      ],
+      [
+       301,
+       377
+      ],
+      [
+       447,
+       455
+      ],
+      [
+       469,
+       473
+      ],
+      " == null) {"
+     ]
+    },
+    {
+     "line": 27,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t",
+      [
+       421,
+       437,
+       "file"
+      ],
+      "setClientUsername",
+      [
+       1208,
+       1228,
+       "file"
+      ],
+      "var4);\n"
+     ]
+    },
+    {
+     "line": 29,
+     "count": 1,
+     "check": "71259b8804d6cf84",
+     "write": [
+      [
+       0,
+       58
+      ],
+      "Mojang\\'s login service can\\'t be reached.\");"
      ]
     }
    ]

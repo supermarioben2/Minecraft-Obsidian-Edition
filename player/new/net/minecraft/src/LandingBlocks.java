@@ -68,7 +68,7 @@ final class LandingBlocks {
 	}
 
 	/** Draws the landed blocks whose chunk doesn't show them yet; called with the other entities. */
-	static void render(World var0, float var1) {
+	static void render(World var0, float var1, Vec3 var7, ICamera var8) {
 		for(int var2 = landed.size() - 1; var2 >= 0; --var2) {
 			EntityFallingSand var3 = (EntityFallingSand)landed.get(var2);
 			long var4 = var0.getTotalWorldTime() - ((Long)landedAt.get(var2)).longValue();
@@ -77,7 +77,8 @@ final class LandingBlocks {
 				landed.remove(var2);
 				landedAt.remove(var2);
 				waitFor.remove(var3);
-			} else {
+			} else if(var3.isInRangeToRenderVec3D(var7) && var8.isBoundingBoxInFrustum(var3.boundingBox)) {
+				// only where it can be seen, as other entities
 				RenderManager.instance.renderEntity(var3, var1);
 			}
 		}

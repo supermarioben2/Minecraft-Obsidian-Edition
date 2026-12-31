@@ -15,6 +15,8 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 	private static final int ALPHA = -1;
 	private final World world;
 	private final BetaBiomes biomes;
+	private final long seed;
+	private final boolean structures;
 	private final WorldGenerator clay = new WorldGenMinable(Block.blockClay.blockID, 32, Block.sand.blockID);
 	private final WorldGenerator dirt = new WorldGenMinable(Block.dirt.blockID, 32);
 	private final WorldGenerator gravel = new WorldGenMinable(Block.gravel.blockID, 32);
@@ -46,9 +48,15 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 	private int z;
 
 	public ChunkProviderBeta(World world, long seed, boolean structures) {
-		super(world, seed, structures);
+		this(world, seed, structures, world.getWorldChunkManager());
+	}
+
+	private ChunkProviderBeta(World world, long seed, boolean structures, WorldChunkManager biomes) {
+		super(world, seed, structures, biomes);
 		this.world = world;
-		this.biomes = (BetaBiomes)world.getWorldChunkManager();
+		this.seed = seed;
+		this.structures = structures;
+		this.biomes = (BetaBiomes)biomes;
 		this.villageGenerator = new MapGenVillage() {
 			protected boolean canSpawnStructureAtCoords(int cx, int cz) {
 				return super.canSpawnStructureAtCoords(cx, cz) && ChunkProviderBeta.this.biomes.isFirm(cx * 16 + 8, cz * 16 + 8);
@@ -59,6 +67,10 @@ public class ChunkProviderBeta extends ChunkProviderGenerate {
 				return super.canSpawnStructureAtCoords(cx, cz) && ChunkProviderBeta.this.biomes.isFirm(cx * 16 + 8, cz * 16 + 8);
 			}
 		};
+	}
+
+	public LandMaker another() {
+		return new ChunkProviderBeta(this.world, this.seed, this.structures, WorldProvider.moreBiomes(this.world));
 	}
 
 	public void generateTerrain(int cx, int cz, byte[] blocks) {

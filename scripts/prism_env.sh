@@ -13,6 +13,13 @@ PRISM_DIR="${PRISM_DIR:-$HOME/.var/app/net.lutris.Lutris/data/PrismLauncher}"
 INSTANCE_NAME="Minecraft Obsidian Edition"
 INSTANCE_DIR="$PRISM_DIR/instances/$INSTANCE_NAME"
 
+# Memory for the game, in MB, and how Java cleans it up. Measured at Render Distance Very Far: with the whole 4 GB from the
+# start and a small, fixed part for short-lived data, flying has no 60 ms freezes for full clean-ups. The FPS stay the same.
+MAX_MEMORY=4096
+JAVA_ARGS="-Xmn384m -XX:InitialTenuringThreshold=2 -XX:MaxTenuringThreshold=2"
+# Only for computers with at least this much memory (MB): the game really comes to use its 4 GB.
+JAVA_ARGS_NEED=12000
+
 MC_VERSION="1.6.4"
 LWJGL_VERSION="2.9.4-nightly-20150209"
 # Libraries the game needs beyond Mojang's (Maven Central): name, version, SHA-1. From v0.0.8, for the Celeritas

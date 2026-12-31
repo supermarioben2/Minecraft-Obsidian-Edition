@@ -12,7 +12,7 @@ final class SettingDescriptions {
 	static String[] get(EnumOptions option) {
 		switch(option) {
 		// the first page
-		case RENDER_DISTANCE: return new String[]{"How far you can see. Lower is faster.", "options.renderDistance.far", "about 160 blocks", "options.renderDistance.normal", "128 blocks", "options.renderDistance.short", "64 blocks", "options.renderDistance.tiny", "32 blocks"};
+		case RENDER_DISTANCE: return new String[]{"How far you can see. Lower is faster.", "Very Far", "up to 512 blocks, less if the game has little memory. Needs the Celeritas renderer", "options.renderDistance.far", "about 160 blocks", "options.renderDistance.normal", "128 blocks", "options.renderDistance.short", "64 blocks", "options.renderDistance.tiny", "32 blocks"};
 		case GUI_SCALE: return new String[]{"The size of menus, text and the hotbar.", "options.guiScale.auto", "as large as fits the window", "options.guiScale.small", "normal pixels", "options.guiScale.normal", "twice as large", "options.guiScale.large", "three times as large"};
 		case USE_FULLSCREEN: return new String[]{"Whether the game fills the whole screen. F11 does the same.", ON, "the whole screen", OFF, "a window"};
 		case FPS_DISPLAY: return new String[]{"Shows how fast the game runs, in the top left corner.", "Off", "nothing", "Counter", "frames per second", "Graph", "how long each frame took", "Counter + Graph", "both"};

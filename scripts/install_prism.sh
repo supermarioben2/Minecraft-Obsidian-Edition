@@ -60,6 +60,27 @@ JSON
   mv -f "$1.new" "$1"
 }
 
+enough_memory() { [ "$(awk '/^MemTotal/ { print int($2 / 1024) }' /proc/meminfo)" -ge "$JAVA_ARGS_NEED" ]; }
+
+# Gives an existing instance the Java settings of prism_env.sh, but only if its own are still those this script once made.
+# Prism keeps them in memory and would write the old ones back, so it must be closed.
+tune_java() {
+  local cfg="$INSTANCE_DIR/instance.cfg"
+  if grep -qxF "JvmArgs=\"$JAVA_ARGS\"" "$cfg" || grep -qxF "JvmArgs=$JAVA_ARGS" "$cfg"; then echo "Java settings: already set."; return; fi
+  if ! enough_memory; then echo "Java settings: left alone, as this computer has little memory."; return; fi
+  if ! grep -qx "OverrideMemory=true" "$cfg" || ! grep -qx "MinMemAlloc=1024" "$cfg" || ! grep -qx "MaxMemAlloc=$MAX_MEMORY" "$cfg" ||
+    grep -qx "OverrideJavaArgs=true" "$cfg" || grep -q "^JvmArgs=." "$cfg"; then
+    echo "Java settings: left alone, as they were changed by hand."
+    return
+  fi
+  if pgrep -i "^prismlauncher" >/dev/null; then echo "Java settings: NOT set. Close Prism Launcher and run this again."; return; fi
+  sed -e "s/^MinMemAlloc=.*/MinMemAlloc=$MAX_MEMORY/" -e "/^OverrideJavaArgs=/d" -e "/^JvmArgs=/d" \
+    -e "s/^OverrideMemory=true$/&\nOverrideJavaArgs=true\nJvmArgs=\"$JAVA_ARGS\"/" "$cfg" > "$cfg.new"
+  cp "$cfg" "$cfg.previous"
+  mv -f "$cfg.new" "$cfg"
+  echo "Java settings: set (the old ones are in instance.cfg.previous)."
+}
+
 if [ "${1:-}" = "--rollback" ]; then
   [ -f "$PREVIOUS" ] || die "there is no previous jar to go back to"
   mv "$INSTALLED" "$INSTALLED.swap"
@@ -92,7 +113,12 @@ JSON
 
   {
     printf '%s\n' "[General]" "ConfigVersion=1.2" "InstanceType=OneSix" "name=$INSTANCE_NAME" \
-      "iconKey=default" "OverrideMemory=true" "MinMemAlloc=1024" "MaxMemAlloc=4096"
+      "iconKey=default" "OverrideMemory=true" "MaxMemAlloc=$MAX_MEMORY"
+    if enough_memory; then
+      printf '%s\n' "MinMemAlloc=$MAX_MEMORY" "OverrideJavaArgs=true" "JvmArgs=\"$JAVA_ARGS\""
+    else
+      echo "MinMemAlloc=1024"
+    fi
     # Use Prism's own Temurin 8 if present; otherwise Prism picks a Java 8 itself.
     for java in "$PRISM_DIR"/java/eclipse_temurin_jre8*/bin/java; do
       if [ -x "$java" ]; then
@@ -108,10 +134,12 @@ JSON
 elif cmp -s "$DIST_DIR/$JAR_NAME" "$INSTALLED"; then
   write_patch "$PATCH_FILE"
   echo "This build is already installed."
+  tune_java
 else
   cp "$DIST_DIR/$JAR_NAME" "$INSTALLED.new"
   if [ -f "$INSTALLED" ]; then mv -f "$INSTALLED" "$PREVIOUS"; fi
   mv "$INSTALLED.new" "$INSTALLED"
   write_patch "$PATCH_FILE"
   echo "Updated Prism instance: $INSTANCE_NAME (previous jar kept)"
+  tune_java
 fi

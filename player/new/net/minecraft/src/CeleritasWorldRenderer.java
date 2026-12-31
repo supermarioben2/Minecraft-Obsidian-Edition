@@ -32,7 +32,12 @@ final class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Cele
 	}
 
 	/** The render distance in chunks: half the width of the square of chunks the vanilla renderer keeps. */
-	static int renderDistanceChunks(GameSettings var0) {
+	static int renderDistanceChunks(GameSettings var0, World var3) {
+		int var2 = VeryFar.chunksIn(var3);
+		if(var2 > 0) {
+			return var2;
+		}
+
 		int var1 = 64 << 3 - var0.renderDistance;
 		if(var1 > 400) {
 			var1 = 400;
@@ -42,7 +47,7 @@ final class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Cele
 	}
 
 	public int getEffectiveRenderDistance() {
-		return renderDistanceChunks(this.mc.gameSettings);
+		return renderDistanceChunks(this.mc.gameSettings, this.world);
 	}
 
 	public int getMinimumBuildHeight() {

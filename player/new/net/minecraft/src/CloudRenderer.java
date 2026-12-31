@@ -203,7 +203,7 @@ public class CloudRenderer implements ResourceManagerReloadListener {
 		int quality = this.mc.gameSettings.fancyGraphics ? 2 : 1;
 		boolean enabled = this.mc.gameSettings.shouldRenderClouds() && this.mc.theWorld != null && this.mc.theWorld.provider.isSurfaceWorld();
 		// 1.6.4's Far, Normal, Short and Tiny are 16, 8, 4 and 2 chunks.
-		int distance = 16 >> (this.mc.gameSettings.renderDistance & 3);
+		int distance = Math.max(16 >> (this.mc.gameSettings.renderDistance & 3), VeryFar.chunksIn(this.mc.theWorld));
 		if(this.isBuilt() && (!enabled || quality != this.cloudMode || distance != this.renderDistance)) {
 			this.dispose();
 		}

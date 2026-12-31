@@ -1,5 +1,5 @@
 {
- "version": "v0.0.16",
+ "version": "v0.0.17",
  "sourceFiles": 1562,
  "delete": [
   "net/minecraft/src/GuiSnooper.java",
@@ -57,7 +57,7 @@
   },
   "net/minecraft/server/MinecraftServer.java": {
    "before": "e7b64f5de3cc410a8d09299ec40e7093d90e61026927319315d619c05f3ec37c",
-   "after": "369cd10f9829efb7479c85c99b855ab633b33f97ce8d343fcf8d46a02605c858",
+   "after": "631877606b8e35f475ce7214a8e75131310b6e7dd5ffc4899c834cb94174ecbe",
    "edits": [
     {
      "line": 2,
@@ -110,6 +110,20 @@
      "check": "63611468438485f6"
     },
     {
+     "line": 207,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\t\t\t// Obsidian Edition: the next ones are prepared meanwhile on other threads (LandAhead)\n\t\t\t\tfor(int var15 = var5; var15 < var5 + 48 && var15 < 625; ++var15) {\n\t\t\t\t\t",
+      [
+       7178,
+       7206,
+       "file"
+      ],
+      "prepareChunk(var8.posX - 192 + var15 / 25 * 16 >> 4, var8.posZ - 192 + var15 % 25 * 16 >> 4);\n\t\t\t\t}\n"
+     ]
+    },
+    {
      "line": 236,
      "count": 0,
      "check": "e3b0c44298fc1c14",
@@ -160,9 +174,38 @@
      ]
     },
     {
-     "line": 280,
+     "line": 260,
+     "count": 0,
+     "check": "e055f5843c453f8d",
+     "write": [
+      "\t\tfor(int var3 = 0; ",
+      [
+       17011,
+       17040,
+       "file"
+      ],
+      [
+       22105,
+       22193,
+       "file"
+      ],
+      [
+       22154,
+       22177,
+       "file"
+      ],
+      [
+       7182,
+       7206,
+       "file"
+      ],
+      "stopPreparing();\n\t\t\t}\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 278,
      "count": 4,
-     "check": "6175acdda536f726"
+     "check": "b11db2bc8a0da722"
     },
     {
      "line": 309,
@@ -367,7 +410,7 @@
   },
   "net/minecraft/src/AnvilChunkLoader.java": {
    "before": "e202d5f9ab4db9c9ef6f13346cd3697fd9b2ec04371be4b46e71b6f1ebca368a",
-   "after": "032c4d1d75e61684f1e3fb359a589e2b8416522061f93de3d31003758dd99669",
+   "after": "2b077ac195884de586d56c5e602a84453ae8470b734e8b2bb48d51c3b3c9b8e0",
    "edits": [
     {
      "line": 19,
@@ -384,17 +427,109 @@
      ]
     },
     {
-     "line": 36,
+     "line": 25,
      "count": 0,
-     "check": "0812d29fe1d20c13",
+     "check": "11d04560b440adb5",
      "write": [
-      "\t\t\t}\n\n\t\t\tif(var4 == null && this.writing != null && this.writing",
+      "\t\t",
+      [
+       658,
+       680,
+       "file"
+      ],
+      "this.readSaved(var2, var3);\n\t\treturn var4 == null ? null : ",
+      [
+       1287,
+       1346,
+       "file"
+      ],
+      "/** Obsidian Edition: what was saved of this chunk, or null. Any thread may ask. */\n\tNBTTagCompound readSaved(",
+      [
+       615,
+       655,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 37,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\tif(var4 == null && this.writing != null && this.writing",
       [
        931,
        968,
        "file"
       ],
-      "var4 = this.writing.nbtTags;"
+      "var4 = this.writing.nbtTags;\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 48,
+     "count": 1,
+     "check": "b6091cf3940094c0",
+     "write": [
+      [
+       0,
+       9
+      ],
+      "var4;\n\t}\n\n\t/** Obsidian Edition: the land of a saved chunk, without touching the world; null if something about it isn't as it should be. */\n\tChunk beginChunk",
+      [
+       1385,
+       1443,
+       "file"
+      ],
+      "NBTTagCompound var5 = ",
+      [
+       1613,
+       1641,
+       "file"
+      ],
+      ";\n\t\treturn var5",
+      [
+       1641,
+       1660,
+       "file"
+      ],
+      " && var5",
+      [
+       7073,
+       7092,
+       "file"
+      ],
+      " == var2 && var5",
+      [
+       7111,
+       7130,
+       "file"
+      ],
+      " == var3 ? ",
+      [
+       9,
+       14
+      ],
+      "readLand(var1, var5) : null;\n\t}\n\n\t/** Then, on the world's thread, what lives and stands in it. */\n\tvoid finishChunk",
+      [
+       2321,
+       2344,
+       "file"
+      ],
+      [
+       4188,
+       4215,
+       "file"
+      ],
+      "this.readThings",
+      [
+       37,
+       54
+      ],
+      [
+       1852,
+       1878,
+       "file"
+      ]
      ]
     },
     {
@@ -423,17 +558,25 @@
      ]
     },
     {
-     "line": 121,
+     "line": 122,
      "count": 0,
-     "check": "e409215c173a7eb7",
+     "check": "4ffaefcc81db12fe",
      "write": [
-      "\t\t\t}\n\n\t\t\t",
+      "\n\t\t\t",
       [
        3351,
        3375,
        "file"
       ],
-      "\tthis.writing = null;"
+      "\tthis.writing = null;\n\t\t\t}"
+     ]
+    },
+    {
+     "line": 125,
+     "count": 0,
+     "check": "d9834a7d8f723e89",
+     "write": [
+      "\t}\n\n\tprivate static final int MANY = 100;\n\n\t/** Obsidian Edition: whether so much waits to be written that it takes up a lot of memory. */\n\tboolean isBehind() {\n\t\tsynchronized(this.c) {\n\t\t\treturn this.a.size() > MANY;\n\t\t}"
      ]
     },
     {
@@ -541,6 +684,19 @@
      ]
     },
     {
+     "line": 236,
+     "count": 0,
+     "check": "29eab3ab3464b460",
+     "write": [
+      "\t\treturn this.readThings(var1, this.readLand(var1, var2), var2);\n\t}\n\n\tprivate Chunk readLand",
+      [
+       7020,
+       7055,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 241,
      "count": 0,
      "check": "0a83bbdeff95cb82",
@@ -625,6 +781,25 @@
        "file"
       ],
       "ObsidianSnow\"), 4);\n\t\t\t\tvar13.checkSnow();\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 271,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\treturn var5;\n\t}\n\n\tprivate Chunk readThings",
+      [
+       2321,
+       2340,
+       "file"
+      ],
+      "var5",
+      [
+       2774,
+       2798,
+       "file"
+      ]
      ]
     }
    ]
@@ -2307,7 +2482,7 @@
   },
   "net/minecraft/src/BlockSand.java": {
    "before": "175f860bbdb6391e9f6bc3a19744737a7ffe06d815a15dcd83835031a2643baf",
-   "after": "2854f6b71c15dd2c7232fd31e82e4f90744625850ee72afcc8202c1b7b86b903",
+   "after": "a4c6bae33348d8150280d9f21cf6a42d81881bb8739340ea7a32e3a033654b0f",
    "edits": [
     {
      "line": 17,
@@ -2332,6 +2507,23 @@
        80
       ],
       "\n\t\t}"
+     ]
+    },
+    {
+     "line": 34,
+     "count": 1,
+     "check": "c417c6df55292105",
+     "write": [
+      "\t\t\t// Obsidian Edition: in new land nobody has been given yet it falls at once, as it did where the land around wasn't there\n\t\t\t// yet. Now that land comes faster, thousands of blocks would fall one by one instead, and all be drawn.\n",
+      [
+       0,
+       20
+      ],
+      " && !var1.isUnseen(var2, var4)",
+      [
+       20,
+       126
+      ]
      ]
     }
    ]
@@ -2778,7 +2970,7 @@
   },
   "net/minecraft/src/Chunk.java": {
    "before": "92df80c70bdae1de1db51d4a9bb1d4a9a2f07600fa6bbfa9eff777de904b3953",
-   "after": "c048c3d44069dec463be8d2af326cbf3eb0bea25e54787279f99c1a9ee9966f6",
+   "after": "2606898f78964efa620b562ffa48f82fbea6a95a09c88e782ce33b22551654aa",
    "edits": [
     {
      "line": 16,
@@ -2794,6 +2986,14 @@
      "check": "093c59e70c321730",
      "write": [
       "\t// Black sky-light patches: true once the sky light has been finished with every chunk it depends on in place. Saved.\n\tpublic boolean skyLightFinished;\n\t/** Obsidian Edition: where light changed next to missing land, for each side: the sections' bits, sky light then block light. Saved. See LightEngine. */\n\tint[] lightEdges;\n\t/** Obsidian Edition: saved before v0.0.13, or by another version: its light may have old faults anywhere, and is checked in full once. */\n\tboolean lightFromBefore;\n\t/** Obsidian Edition: when a player first had to wait for this chunk's light (world time), or 0. See EntityPlayerMP.isLightComing. */\n\tlong waitedForLightSince;"
+     ]
+    },
+    {
+     "line": 32,
+     "count": 0,
+     "check": "2b7a98d4d00340d7",
+     "write": [
+      "\n\t/** Obsidian Edition: made since the world was opened, and no player has been given it yet. */\n\tboolean unseen;\n\n\t/** Obsidian Edition: where the random numbers were when this land was done (ChunkProviderHell). */\n\tlong landRandom;"
      ]
     },
     {
@@ -3401,6 +3601,84 @@
      ]
     },
     {
+     "line": 341,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition: what is left of ",
+      [
+       9590,
+       9612,
+       "file"
+      ],
+      " when a plain solid block of new land becomes another one, such as\n\t * stone that becomes ore: neither light nor heights change (WorldGenMinable).\n\t */\n\tvoid swapPlain",
+      [
+       23087,
+       23108,
+       "file"
+      ],
+      " ",
+      [
+       9617,
+       9667,
+       "file"
+      ],
+      "var1.setExtBlockID",
+      [
+       13886,
+       13919,
+       "file"
+      ],
+      "var1",
+      [
+       10990,
+       11011,
+       "file"
+      ],
+      [
+       13887,
+       13910,
+       "file"
+      ],
+      "0);\n\t\tif(var1.snow != null && var1.setSnow",
+      [
+       13886,
+       13910,
+       "file"
+      ],
+      "0)",
+      [
+       6856,
+       6877,
+       "file"
+      ],
+      "snowChanged",
+      [
+       4665,
+       4688,
+       "file"
+      ],
+      "var2, var3",
+      [
+       4692,
+       4716,
+       "file"
+      ],
+      "var4);\n\t\t}\n\n\t\t",
+      [
+       4314,
+       4352,
+       "file"
+      ],
+      "var4);\n\t\t",
+      [
+       3074,
+       3101,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 360,
      "count": 2,
      "check": "00837b1bfb1620fc",
@@ -3853,6 +4131,33 @@
      ]
     },
     {
+     "line": 804,
+     "count": 0,
+     "check": "7100b33d5d19143a",
+     "write": [
+      "\t\t// Obsidian Edition: often only the light is new (WorldServer.finishSkyLight), and what is worked out from the blocks still right\n\t\tboolean var12 = var4 || var3 != 0;"
+     ]
+    },
+    {
+     "line": 813,
+     "count": 0,
+     "check": "d341075b6f916aa6",
+     "write": [
+      "\t\t\t\tvar12 = var12 ",
+      [
+       27103,
+       27125,
+       "file"
+      ],
+      [
+       25187,
+       25219,
+       "file"
+      ],
+      ";\n\n\t\t\t\tfor(int var13 = 0; !var12 && var13 < var8.length; ++var13) {\n\t\t\t\t\tvar12 = var8[var13] != var1[var5 + var13];\n\t\t\t\t}\n"
+     ]
+    },
+    {
      "line": 824,
      "count": 2,
      "check": "73824a4e19903c70",
@@ -3951,6 +4256,47 @@
        97
       ]
      ]
+    },
+    {
+     "line": 870,
+     "count": 3,
+     "check": "00d3944c216e87b1",
+     "write": [
+      "\t\tif(var12) {\n\t",
+      [
+       0,
+       60
+      ],
+      "\t",
+      [
+       60,
+       133
+      ],
+      "\t",
+      [
+       133,
+       180
+      ],
+      "\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 874,
+     "count": 0,
+     "check": "4ffaefcc81db12fe",
+     "write": [
+      "\n\t\t\t",
+      [
+       25631,
+       25656,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 876,
+     "count": 1,
+     "check": "a7f555a1a6608d14"
     },
     {
      "line": 903,
@@ -4099,13 +4445,34 @@
   },
   "net/minecraft/src/ChunkProviderEnd.java": {
    "before": "09a1efa81f6e724f6acc9f24559d600fb1f42858e9d9beef0c03f9f24872edcc",
-   "after": "341940d37c49771f41b69d4c02f9fa73d79af497468a6a298b299836465c242f",
+   "after": "db1701707e4913a9fffeeb210c0853a61c4492fa9f6ed2080007f0226e2105b0",
    "edits": [
+    {
+     "line": 5,
+     "count": 1,
+     "check": "17b2eb223ac6a856",
+     "write": [
+      [
+       0,
+       41
+      ],
+      "LandMaker {"
+     ]
+    },
+    {
+     "line": 13,
+     "count": 0,
+     "check": "e6616e82a60cad41",
+     "write": [
+      "\tprivate final long seed;"
+     ]
+    },
     {
      "line": 24,
      "count": 1,
      "check": "27f4b0306570a530",
      "write": [
+      "\t\tthis.seed = var2;\n",
       [
        0,
        15
@@ -4114,6 +4481,42 @@
       [
        21,
        28
+      ]
+     ]
+    },
+    {
+     "line": 134,
+     "count": 0,
+     "check": "8a45ae3b4b58f80b",
+     "write": [
+      "\t\treturn this.beginChunk",
+      [
+       4081,
+       4107,
+       "file"
+      ],
+      "LandMaker another() {\n\t\treturn new ",
+      [
+       622,
+       639,
+       "file"
+      ],
+      [
+       8116,
+       8136,
+       "file"
+      ],
+      "seed);\n\t}\n\n\tpublic Chunk finishChunk(Chunk var1) {\n\t\t",
+      [
+       7787,
+       7812,
+       "file"
+      ],
+      "Chunk beginChunk",
+      [
+       4032,
+       4054,
+       "file"
       ]
      ]
     },
@@ -4219,7 +4622,7 @@
   },
   "net/minecraft/src/ChunkProviderGenerate.java": {
    "before": "eba5e997b4b4d0a02c726488b2c58e8faf06415118b8ec463cce31494ad35be0",
-   "after": "88704a81f771c2a174e3e6f5baaedf22a88678e4007dc60395a40a7d3f49fb39",
+   "after": "2920d938b4b172005f3f8fba9497137120bee22dc30ff675f989a4ba28ca1fe7",
    "edits": [
     {
      "line": 2,
@@ -4235,14 +4638,22 @@
      ]
     },
     {
-     "line": 6,
-     "count": 1,
-     "check": "013f0716ee64a798",
+     "line": 5,
+     "count": 2,
+     "check": "a98cb575ccb5591d",
      "write": [
-      "\t",
       [
-       9,
-       18
+       0,
+       46
+      ],
+      "LandMaker",
+      [
+       60,
+       64
+      ],
+      [
+       72,
+       81
       ]
      ]
     },
@@ -4307,6 +4718,46 @@
      ]
     },
     {
+     "line": 33,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: the world's, or its own on another thread. */\n\tprivate final ",
+      [
+       2008,
+       2025,
+       "file"
+      ],
+      " biomeSource;\n\tprivate final long seed;\n"
+     ]
+    },
+    {
+     "line": 34,
+     "count": 0,
+     "check": "38bda4350c37873f",
+     "write": [
+      "\t\tthis(var1, var2, var4, var1",
+      [
+       2004,
+       2027,
+       "file"
+      ],
+      ");\n\t}\n\n\t",
+      [
+       1220,
+       1277,
+       "file"
+      ],
+      ", ",
+      [
+       2008,
+       2025,
+       "file"
+      ],
+      " var5) {\n\t\tthis.biomeSource = var5;\n\t\tthis.seed = var2;"
+     ]
+    },
+    {
      "line": 36,
      "count": 1,
      "check": "1ac3098e617abce8",
@@ -4329,7 +4780,25 @@
        1007,
        "file"
       ],
-      " : null;\n",
+      " : null",
+      [
+       6649,
+       6672,
+       "file"
+      ],
+      "biomes = var5;\n\t\tif(",
+      [
+       6723,
+       6743,
+       "file"
+      ],
+      " != null) {\n\t\t\t",
+      [
+       6723,
+       6744,
+       "file"
+      ],
+      "biomes = var5;\n\t\t}\n\n",
       [
        0,
        15
@@ -4338,6 +4807,22 @@
       [
        21,
        28
+      ]
+     ]
+    },
+    {
+     "line": 53,
+     "count": 1,
+     "check": "0f53ae0f6cd2369d",
+     "write": [
+      [
+       0,
+       34
+      ],
+      "biomeSource",
+      [
+       65,
+       163
       ]
      ]
     },
@@ -4374,9 +4859,110 @@
      ]
     },
     {
-     "line": 186,
+     "line": 180,
+     "count": 0,
+     "check": "8a45ae3b4b58f80b",
+     "write": [
+      "\t\treturn this.finishChunk(this.beginChunk(var1, var2));\n\t}\n\n\tpublic LandMaker another() {\n\t\t",
+      [
+       90,
+       112,
+       "file"
+      ],
+      "var1 = new ",
+      [
+       1220,
+       1242,
+       "file"
+      ],
+      [
+       11548,
+       11568,
+       "file"
+      ],
+      "seed, ",
+      [
+       1307,
+       1330,
+       "file"
+      ],
+      ", WorldProvider.moreBiomes(this.worldObj));\n\t\tif(var1.caveGenerator instanceof MapGenCaves) {\n\t\t\t((MapGenCaves)var1.caveGenerator).share(",
+      [
+       6653,
+       6671,
+       "file"
+      ],
+      ");\n\t\t",
+      [
+       10898,
+       10928,
+       "file"
+      ],
+      "Chunk finishChunk(Chunk var1",
+      [
+       14589,
+       14686,
+       "file"
+      ],
+      ".xPosition, var1.zPosition",
+      [
+       14692,
+       14768,
+       "file"
+      ],
+      ".xPosition, var1.zPosition",
+      [
+       14774,
+       14853,
+       "file"
+      ],
+      ".xPosition, var1.zPosition",
+      [
+       14859,
+       14944,
+       "file"
+      ],
+      ".xPosition, var1.zPosition",
+      [
+       14950,
+       14973,
+       "file"
+      ],
+      "\t",
+      [
+       10903,
+       10928,
+       "file"
+      ],
+      "Chunk beginChunk",
+      [
+       6247,
+       6277,
+       "file"
+      ],
+      "biomeSource.cleanupCache();"
+     ]
+    },
+    {
+     "line": 183,
      "count": 1,
-     "check": "d9e1e32ba2513e6b",
+     "check": "89c991c3572b7daa",
+     "write": [
+      [
+       0,
+       34
+      ],
+      "biomeSource",
+      [
+       65,
+       145
+      ]
+     ]
+    },
+    {
+     "line": 186,
+     "count": 6,
+     "check": "5488399bd8146df9",
      "write": [
       "\t\tif(",
       [
@@ -4388,8 +4974,7 @@
       [
        0,
        71
-      ],
-      "\n\t\t}\n"
+      ]
      ]
     },
     {
@@ -4605,7 +5190,7 @@
   },
   "net/minecraft/src/ChunkProviderHell.java": {
    "before": "80c540ec8b35891262eb982ebdb3a2f0952eb5d5d02900d8855e4ae65946afeb",
-   "after": "47faaf52cbb1dfda7448eeccfecd793ee0cbf6b6600f15438ac69bc396fdf477",
+   "after": "d2e6aad23b872e10cfb422fd039bd9e8d68ab356fcf301415e3f76ad427994fb",
    "edits": [
     {
      "line": 2,
@@ -4621,11 +5206,28 @@
      ]
     },
     {
+     "line": 5,
+     "count": 2,
+     "check": "49f66b6771665055",
+     "write": [
+      [
+       0,
+       42
+      ],
+      "LandMaker",
+      [
+       56,
+       68
+      ],
+      "FastRandom i;"
+     ]
+    },
+    {
      "line": 17,
      "count": 0,
      "check": "7d0dd809a025b768",
      "write": [
-      "\tprivate final boolean hasFortresses;"
+      "\tprivate final boolean hasFortresses;\n\tprivate final long seed;"
      ]
     },
     {
@@ -4633,7 +5235,7 @@
      "count": 1,
      "check": "27f4b0306570a530",
      "write": [
-      "\t\tthis.hasFortresses = var1.getWorldInfo().getStructures().fortresses;\n",
+      "\t\tthis.hasFortresses = var1.getWorldInfo().getStructures().fortresses;\n\t\tthis.seed = var2;\n",
       [
        0,
        15
@@ -4660,24 +5262,56 @@
      ]
     },
     {
+     "line": 180,
+     "count": 0,
+     "check": "8a45ae3b4b58f80b",
+     "write": [
+      "\t\treturn this.finishChunk(this.beginChunk(var1, var2));\n\t}\n\n\tpublic LandMaker another() {\n\t\treturn new ",
+      [
+       984,
+       1002,
+       "file"
+      ],
+      [
+       10381,
+       10401,
+       "file"
+      ],
+      "seed);\n\t}\n\n\tpublic Chunk finishChunk(Chunk var1) {\n\t\t// What grows in the Nether goes on with the random numbers of the land made last\n\t\tthis.i.goOnFrom(var1.landRandom);\n\t\tif(this.hasFortresses) {\n\t\t\t",
+      [
+       6658,
+       6713,
+       "file"
+      ],
+      ".xPosition, var1.zPosition, (byte[])null);\n\t\t",
+      [
+       10094,
+       10124,
+       "file"
+      ],
+      "Chunk beginChunk",
+      [
+       6249,
+       6271,
+       "file"
+      ]
+     ]
+    },
+    {
      "line": 185,
      "count": 1,
-     "check": "7d790db87dbe2a2d",
-     "write": [
-      "\t\tif(this.hasFortresses) {\n\t",
-      [
-       0,
-       71
-      ],
-      "\n\t\t}\n"
-     ]
+     "check": "7d790db87dbe2a2d"
     },
     {
      "line": 194,
      "count": 1,
      "check": "21b4cbefa3c803a6",
      "write": [
-      "\t\t// Nether light: WorldServer.finishSkyLight works it out once, instead of 512 ticks of checks"
+      [
+       0,
+       7
+      ],
+      "landRandom = this.i.where();\n\t\t// Nether light: WorldServer.finishSkyLight works it out once, instead of 512 ticks of checks"
      ]
     },
     {
@@ -4778,7 +5412,7 @@
   },
   "net/minecraft/src/ChunkProviderServer.java": {
    "before": "6fe2ed55a2fd2b22d83576b7dd75d8e20d62c0558b99ee5334df6b9451db0cb6",
-   "after": "8fc982c79a54db330024c29768596ddc04b6fbe372c1d4ae10e3d73986a48d76",
+   "after": "f2d752f458743002b93c897659309f2bf634f23091fc8db84618697616a8ee5c",
    "edits": [
     {
      "line": 4,
@@ -4818,7 +5452,19 @@
      "count": 0,
      "check": "ccab2fd9166c2957",
      "write": [
-      "\t\tthis.landSnow = new LandSnow(this, var1, var3);\n\t}\n\n\t/** Obsidian Edition: finishes the snow of new land once the land around it is there. */\n\tprivate final LandSnow landSnow;\n\n\t/** Obsidian Edition: this chunk, or null while it isn't loaded. */\n\tChunk getIfLoaded",
+      "\t\tthis.landSnow = new LandSnow(this, var1, var3);\n\t\tthis.landAhead = LandAhead.of",
+      [
+       4379,
+       4400,
+       "file"
+      ],
+      "}\n\n\t/** Obsidian Edition: finishes the snow of new land once the land around it is there. */\n\tprivate final LandSnow landSnow;\n\n\t/** Obsidian Edition: makes and reads chunks ahead on other threads; null where that can't be done. */\n\tfinal LandAhead landAhead;\n\n\t/** Obsidian Edition: this chunk will be needed soon, so another thread may begin with it. */\n\tpublic void prepareChunk",
+      [
+       933,
+       966,
+       "file"
+      ],
+      "landAhead != null && this.findChunk(var1, var2) == null) {\n\t\t\tthis.landAhead.ask(var1, var2);\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: before the files of the world are closed. */\n\tpublic void stopPreparing() {\n\t\tif(this.landAhead != null) {\n\t\t\tthis.landAhead.close();\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: this chunk, or null while it isn't loaded. */\n\tChunk getIfLoaded",
       [
        801,
        838,
@@ -4878,6 +5524,97 @@
        80
       ],
       " != null;"
+     ]
+    },
+    {
+     "line": 31,
+     "count": 0,
+     "check": "db4bc094158f9a0c",
+     "write": [
+      "\t\tif(!this.staysLoaded(var1, var2)) ",
+      [
+       1320,
+       1404,
+       "file"
+      ],
+      "/** The land around the spawn point is never unloaded. */\n\tboolean staysLoaded",
+      [
+       801,
+       823,
+       "file"
+      ]
+     ]
+    },
+    {
+     "line": 36,
+     "count": 5,
+     "check": "6d0fda9b6f9064a5",
+     "write": [
+      "\t\t\treturn ",
+      [
+       6,
+       11
+      ],
+      ">=",
+      [
+       12,
+       19
+      ],
+      "&&",
+      [
+       21,
+       27
+      ],
+      "<=",
+      [
+       28,
+       34
+      ],
+      "&& var5 >= -var6 &&",
+      [
+       36,
+       43
+      ],
+      "=",
+      [
+       59,
+       64
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 43,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\treturn false;"
+     ]
+    },
+    {
+     "line": 60,
+     "count": 1,
+     "check": "5e89ef26f3641335",
+     "write": [
+      "\t\t\tvar5 = this.landAhead == null ? null : this.landAhead.take",
+      [
+       1849,
+       1886,
+       "file"
+      ],
+      [
+       0,
+       45
+      ],
+      "\n\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 67,
+     "count": 0,
+     "check": "c1ee2779405e15ff",
+     "write": [
+      "\t\t\t\t\t\tvar5.unseen = true;"
      ]
     },
     {
@@ -8557,7 +9294,7 @@
   },
   "net/minecraft/src/EntityPlayerMP.java": {
    "before": "9c65f8bcbb1d1e8426df4b000079c0e64e14a7054213755d07a6a85b409bc12e",
-   "after": "6f00d16e315d95ef1ed9d675a1acf4fb25ae286c8354820680bfba4cdfa20cf7",
+   "after": "e513889c9d1ee61845f0d6098686f5aa3d24af0a426cdb58633d0e7e5fbc75c3",
    "edits": [
     {
      "line": 20,
@@ -8577,23 +9314,31 @@
      ]
     },
     {
+     "line": 29,
+     "count": 0,
+     "check": "e9430d9c68d577a9",
+     "write": [
+      "\t/** Obsidian Edition: how far this player's own game shows land with Very Far, in chunks, or 0. */\n\tint veryFar;\n\t/** Obsidian Edition: how many chunks around this player they are sent now (PlayerManager). */\n\tint viewRadius;"
+     ]
+    },
+    {
      "line": 98,
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\tprivate static final long SEND_NANOS_PER_TICK = 5000000L;\n\tprivate static final long LONGEST_LIGHT_WAIT = 100L;\n\n\t/**\n\t * Obsidian Edition: whether this chunk's light will be right soon, so that it is better sent then, once, than now and again\n\t * afterwards. At the edge of what the player sees the chunks it needs don't come, so there it is only waited for\n\t * while chunks around it still load.\n\t */\n\tprivate boolean isLightComing(Chunk var1) {\n\t\tif(var1.skyLightFinished) {\n\t\t\treturn false;\n\t\t}\n\n\t\tPlayerManager var5 = ",
+      "\tprivate static final long SEND_NANOS_PER_TICK = 5000000L;\n\tprivate static final long LONGEST_LIGHT_WAIT = 100L;\n\tprivate static final long STANDS_STILL = 20L;\n\n\t/** Obsidian Edition: where the player has stayed, and since when. */\n\tprivate double stoodAtX;\n\tprivate double stoodAtZ;\n\tprivate long stoodSince;\n\n\t/** Whether they have stayed within a few steps for a second: then distant land may come faster, and nothing more is coming. */\n\tprivate boolean standsStill() {\n\t\tlong var1 = this.worldObj.getTotalWorldTime();\n\t\tif(Math.abs(this.posX - this.stoodAtX) > 2.0D || Math.abs(this.posZ - this.stoodAtZ) > 2.0D || this.stoodSince > var1) {\n\t\t\tthis.stoodAtX = this.posX;\n\t\t\tthis.stoodAtZ = this.posZ;\n\t\t\tthis.stoodSince = var1;\n\t\t}\n\n\t\treturn var1 - this.stoodSince >= STANDS_STILL;\n\t}\n\n\t/**\n\t * Obsidian Edition: whether this chunk's light will be right soon, so that it is better sent then, once, than now and again\n\t * afterwards. At the edge of what the player sees the chunks it needs don't come, so there it is only waited for\n\t * while chunks around it still load. With Very Far the wait is worth it there too: a player who moves on gets each chunk with\n\t * the right light, once, and at that distance nobody sees two rows come a little later.\n\t */\n\tprivate boolean isLightComing(Chunk var1) {\n\t\tif(var1.skyLightFinished) {\n\t\t\treturn false;\n\t\t}\n\n\t\tPlayerManager var5 = ",
       [
        4208,
        4237,
        "file"
       ],
-      "getPlayerManager();\n\t\tint var2 = var5.getViewRadius() - 2;\n\t\tif((Math.abs(var1.xPosition - ((int)this.managedPosX >> 4)) > var2 || Math.abs(var1.zPosition - ((int)this.managedPosZ >> 4)) > var2) && !var5.isWaitingToLoadNear(var1.xPosition, var1.zPosition",
+      "getPlayerManager();\n\t\tif(!var5.isVeryFar(this) && !PlayerManager.isInView(Math.abs(var1.xPosition - ((int)this.managedPosX >> 4)) + 2, Math.abs(var1.zPosition - ((int)this.managedPosZ >> 4)) + 2, this.viewRadius) && !var5.isWaitingToLoadNear(var1.xPosition, var1.zPosition",
       [
        7926,
        7951,
        "file"
       ],
-      "\n\n\t\tlong var3 = this.worldObj.getTotalWorldTime();\n\t\tif(var1.waitedForLightSince == 0L || var1.waitedForLightSince > var3) {\n\t\t\tvar1.waitedForLightSince = var3;\n\t\t}\n\n\t\treturn var3 - var1.waitedForLightSince < LONGEST_LIGHT_WAIT;\n\t}\n\n\t/**\n\t * Obsidian Edition: the original sent up to 5 chunks each tick, however fast or slow the connection. Now it is up to 4 times\n\t * that while the player's connection keeps up, and none while much is still on its way (TcpConnection.hasRoomForChunks).\n\t * The idea is from Minecraft Silver Edition (MIT licence).\n\t */\n\tprivate void sendWaitingChunks() {\n\t\tif(",
+      "\n\n\t\tlong var3 = this.worldObj.getTotalWorldTime();\n\t\tif(this.standsStill() && !var5.isWaitingToLoad() && !PlayerManager.isInView(Math.abs(var1.xPosition - ((int)this.managedPosX >> 4)) + 2, Math.abs(var1.zPosition - ((int)this.managedPosZ >> 4)) + 2, this.viewRadius)) {\n\t\t\t// Nothing more comes, unless the player moves on\n\t\t\treturn false;\n\t\t}\n\n\t\tif(var1.waitedForLightSince == 0L || var1.waitedForLightSince > var3) {\n\t\t\tvar1.waitedForLightSince = var3;\n\t\t}\n\n\t\treturn var3 - var1.waitedForLightSince < LONGEST_LIGHT_WAIT;\n\t}\n\n\t/**\n\t * Obsidian Edition: the original sent up to 5 chunks each tick, however fast or slow the connection. Now it is up to 4 times\n\t * that while the player's connection keeps up, and none while much is still on its way (TcpConnection.hasRoomForChunks).\n\t * The idea is from Minecraft Silver Edition (MIT licence).\n\t */\n\tprivate void sendWaitingChunks() {\n\t\tif(",
       [
        3749,
        3772,
@@ -8605,7 +9350,13 @@
        22652,
        "file"
       ],
-      ";\n\t\tint var2 = var1 instanceof MemoryConnection || var1 instanceof TcpConnection ? 4 : 1;\n\t\tlong var3 = System.nanoTime();\n\t\tIterator var5 ",
+      ";\n\t\t// Each frame of the game takes in all that a tick sent, so distant land comes little by little while the player moves\n\t\tint var2 = (var1 instanceof MemoryConnection || var1 instanceof TcpConnection) && !",
+      [
+       4208,
+       4237,
+       "file"
+      ],
+      "getPlayerManager().onlyEdgeWaits(this) ? 4 : (this.standsStill() ? 3 : 1);\n\t\tlong var3 = System.nanoTime();\n\t\tIterator var5 ",
       [
        3823,
        3844,
@@ -8658,7 +9409,7 @@
        4188,
        "file"
       ],
-      ";\n\t\t\t\t\tif(this.isLightComing(var10)) {\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\n\t\t\t\t\tvar7.add(var10",
+      ";\n\t\t\t\t\tif(this.isLightComing(var10)) {\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\n\t\t\t\t\tvar10.unseen = false;\n\t\t\t\t\tvar7.add(var10",
       [
        4188,
        4365,
@@ -8781,6 +9532,14 @@
       ],
       ");"
      ]
+    },
+    {
+     "line": 633,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tthis.veryFar = var1.getVeryFar();"
+     ]
     }
    ]
   },
@@ -8820,7 +9579,7 @@
   },
   "net/minecraft/src/EntityRenderer.java": {
    "before": "e662e8479d0e383fa3baddf88226ca7761442b334634af294c6f558be91a4deb",
-   "after": "c8869c4e7b2cb84676ed06124ba7a6bd98abbf6edfb7dfdceec4fb293ac03cea",
+   "after": "469ab324d2153cafd9e581eb1bc42af74fc4ba3846390a2a8e5db3a27daea72e",
    "edits": [
     {
      "line": 53,
@@ -9133,11 +9892,31 @@
      ]
     },
     {
-     "line": 355,
-     "count": 2,
-     "check": "d754126adb5c1de9",
+     "line": 354,
+     "count": 3,
+     "check": "b6fedb44e06af664",
      "write": [
-      "\t\tSceneState.begin();"
+      [
+       0,
+       33
+      ],
+      "Math.max",
+      [
+       33,
+       76
+      ],
+      ", VeryFar.chunksIn",
+      [
+       4693,
+       4710,
+       "file"
+      ],
+      ") * 16",
+      [
+       76,
+       81
+      ],
+      "SceneState.begin();"
      ]
     },
     {
@@ -10275,7 +11054,7 @@
        0,
        5
       ],
-      "SceneState.setFog",
+      "// Obsidian Edition: the sky is as large as ever, so Very Far leaves the haze at its edge as it is with Far\n\t\t\t\t\tSceneState.setFog",
       [
        16,
        48
@@ -10283,6 +11062,16 @@
       "SceneState.setFog",
       [
        59,
+       77
+      ],
+      "Math.min(",
+      [
+       77,
+       81
+      ],
+      ", 256.0F)",
+      [
+       81,
        90
       ]
      ]
@@ -10700,14 +11489,14 @@
   },
   "net/minecraft/src/EntityZombie.java": {
    "before": "697a82e91e5e4dc93d8efa79d6bbf2311e072113f94d45e7cc5eea10dec4a21c",
-   "after": "a056f1c92b344747c6fb23868f43cba2ca7ef73cc4bac27c570c3e2ed49effbf",
+   "after": "db75507c688117b762c8431ef9ace96748048298479b65ea3604198ce70088a2",
    "edits": [
     {
-     "line": 54,
+     "line": 56,
      "count": 0,
-     "check": "d9834a7d8f723e89",
+     "check": "e3b0c44298fc1c14",
      "write": [
-      "\t}\n\n\t/** MC-4150: baby zombies drop loot and experience. As in 1.7, they give 2.5 times the base experience. */\n\t",
+      "\t/** MC-4150: baby zombies drop loot and experience. As in 1.7, they give 2.5 times the base experience. */\n\t",
       [
        2372,
        2390,
@@ -10719,7 +11508,20 @@
        11004,
        "file"
       ],
-      "int var2 = super.getExperiencePoints(var1);\n\t\treturn this.isChild() ? var2 + (int)((float)this.experienceValue * 1.5F) : var2;"
+      "int var2 = super.getExperiencePoints(var1);\n\t\treturn this.isChild() ? var2 + (int)((float)this.experienceValue * 1.5F) : var2;\n\t}\n"
+     ]
+    },
+    {
+     "line": 81,
+     "count": 1,
+     "check": "fa569f589fa55ef2",
+     "write": [
+      "\t\t// Obsidian Edition: young zombies burn as well, by the same rules. The original spared them.\n",
+      [
+       0,
+       57
+      ],
+      ") {"
      ]
     }
    ]
@@ -11613,8 +12415,16 @@
   },
   "net/minecraft/src/GameSettings.java": {
    "before": "012e81bb3acb84ae9ce807b53c9fd7a74d2b0099a990c36cb9a503e534e098ba",
-   "after": "4262697d6aab33ab3415d604d6875978bc5f394ec57d747e787f0cbba3c33aaa",
+   "after": "bb0a267a54a925a1b39f13f4f3b405da43daa02d4812a2948149d0e09cc42a34",
    "edits": [
+    {
+     "line": 24,
+     "count": 0,
+     "check": "1a10a0450118ccda",
+     "write": [
+      "\t/** Obsidian Edition: Very Far. renderDistance is then 0, Far, for everything that has no use for more (VeryFar). */\n\tpublic boolean veryFar;"
+     ]
+    },
     {
      "line": 38,
      "count": 1,
@@ -11896,6 +12706,25 @@
        "file"
       ],
       "SWING_FATIGUE) {\n\t\t\tthis.swingSpeeds.fatigue = Math.round(var2 * (float)(SwingSpeeds.LONGEST + 1)) - 1;"
+     ]
+    },
+    {
+     "line": 174,
+     "count": 1,
+     "check": "fe494d37d989931c",
+     "write": [
+      "\t\t\t// Very Far, Far, Normal, Short, Tiny\n\t\t\tint var3 = Math.floorMod((this.veryFar ? 0 : (",
+      [
+       6475,
+       6495,
+       "file"
+      ],
+      "& 3) + 1) + var2, 5);\n\t\t\tthis.veryFar = var3 == 0;\n",
+      [
+       0,
+       25
+      ],
+      "Math.max(var3 - 1, 0);"
      ]
     },
     {
@@ -13360,6 +14189,23 @@
      ]
     },
     {
+     "line": 324,
+     "count": 1,
+     "check": "bf76e94e66818d82",
+     "write": [
+      [
+       0,
+       16
+      ],
+      " (this.veryFar ? \"Very Far\" :",
+      [
+       16,
+       56
+      ],
+      ");"
+     ]
+    },
+    {
      "line": 347,
      "count": 0,
      "check": "3713bbfd76dcaac1",
@@ -13393,6 +14239,25 @@
        "file"
       ],
       "String.valueOf(speed));"
+     ]
+    },
+    {
+     "line": 394,
+     "count": 0,
+     "check": "700e5087d35ac45a",
+     "write": [
+      "\t\t\t\t\t",
+      [
+       13081,
+       13108,
+       "file"
+      ],
+      "veryFar\")) {\n\t\t\t\t\t\tthis.veryFar ",
+      [
+       13539,
+       13564,
+       "file"
+      ]
      ]
     },
     {
@@ -14030,6 +14895,14 @@
      ]
     },
     {
+     "line": 568,
+     "count": 0,
+     "check": "06bddad250149a8b",
+     "write": [
+      "\t\t\tvar1.println(\"veryFar:\" + this.veryFar);"
+     ]
+    },
+    {
      "line": 569,
      "count": 0,
      "check": "4e39b41ab98260b0",
@@ -14466,6 +15339,18 @@
      "line": 587,
      "count": 1,
      "check": "92802a3d9d73e804"
+    },
+    {
+     "line": 618,
+     "count": 1,
+     "check": "7b8ab4c048170b82",
+     "write": [
+      [
+       0,
+       170
+      ],
+      ".setVeryFar(VeryFar.update(this)));"
+     ]
     }
    ]
   },
@@ -16929,7 +17814,7 @@
   },
   "net/minecraft/src/GuiVideoSettings.java": {
    "before": "aa35d93f908b7ba0d53155509dd20b97c96ccbbec2b92f69db025accaa0d5614",
-   "after": "34229a0de2c0644f08a5804aa74e21bba68bbe6f9e37d948053f81fcf96e8fdf",
+   "after": "4f359c045146b1dc88adb863b65ee4456de11a3b28d23e49119dc76c4d08e82b",
    "edits": [
     {
      "line": 2,
@@ -17105,7 +17990,7 @@
        851,
        "file"
       ],
-      "))))))));\n\t}\n\n\t/** Other names under which the search finds a setting. */\n\tprivate static String getOtherNames(EnumOptions option) {\n\t\tswitch(option) {\n\t\tcase RENDER_DISTANCE: return \"view distance\";\n\t\tcase GUI_SCALE: return \"interface size\";\n\t\tcase USE_FULLSCREEN: return \"full screen window\";\n\t\tcase FPS_DISPLAY: return \"frame rate framerate counter graph\";\n\t\tcase GRAPHICS: return \"fancy fast leaves\";\n\t\tcase FRAMERATE_LIMIT: return \"max fps limit frame rate framerate\";\n\t\tcase ENABLE_VSYNC: return \"vertical sync\";\n\t\tcase LOW_LATENCY_VSYNC: return \"vertical sync input lag delay mouse\";\n\t\tcase SCREEN_GAMMA: return \"brightness screen monitor contrast\";\n\t\tcase MIPMAPS: return \"textures flicker shimmer distance mip mapping\";\n\t\tcase ANISOTROPIC: return \"filtering af textures\";\n\t\tcase ANTIALIASING: return \"anti-aliasing aa fxaa smaa msaa multisampling smooth jagged edges\";\n\t\tcase ",
+      "))))))));\n\t}\n\n\t/** Other names under which the search finds a setting. */\n\tprivate static String getOtherNames(EnumOptions option) {\n\t\tswitch(option) {\n\t\tcase RENDER_DISTANCE: return \"view distance very far chunks\";\n\t\tcase GUI_SCALE: return \"interface size\";\n\t\tcase USE_FULLSCREEN: return \"full screen window\";\n\t\tcase FPS_DISPLAY: return \"frame rate framerate counter graph\";\n\t\tcase GRAPHICS: return \"fancy fast leaves\";\n\t\tcase FRAMERATE_LIMIT: return \"max fps limit frame rate framerate\";\n\t\tcase ENABLE_VSYNC: return \"vertical sync\";\n\t\tcase LOW_LATENCY_VSYNC: return \"vertical sync input lag delay mouse\";\n\t\tcase SCREEN_GAMMA: return \"brightness screen monitor contrast\";\n\t\tcase MIPMAPS: return \"textures flicker shimmer distance mip mapping\";\n\t\tcase ANISOTROPIC: return \"filtering af textures\";\n\t\tcase ANTIALIASING: return \"anti-aliasing aa fxaa smaa msaa multisampling smooth jagged edges\";\n\t\tcase ",
       [
        574,
        593,
@@ -17517,6 +18402,123 @@
        75,
        106,
        "file"
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/IntCache.java": {
+   "before": "c63ec678f39a564a4d38802276de9cb6d1689416330fc066eb325952dcaa2074",
+   "after": "0ede865c96807aacff780124c2a46e20e03ebda2a3c501cc8299ccdb6069cf44",
+   "edits": [
+    {
+     "line": 5,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "/**\n * Obsidian Edition: each thread has arrays of its own. The original had one lot for all, with locks, and a thread that began\n * anew gave away the arrays another one was still working with.\n */"
+     ]
+    },
+    {
+     "line": 6,
+     "count": 5,
+     "check": "eb9602a22dd80676",
+     "write": [
+      [
+       0,
+       15
+      ],
+      " final ThreadLocal<IntCache> OF_THREAD = new ThreadLocal<IntCache>() {\n\t\tprotected IntCache initialValue() {\n\t\t\treturn new IntCache();\n\t\t}\n\t};\n\tprivate",
+      [
+       15,
+       49
+      ],
+      "final",
+      [
+       55,
+       91
+      ],
+      "final",
+      [
+       97,
+       133
+      ],
+      "final",
+      [
+       139,
+       175
+      ],
+      "final",
+      [
+       181,
+       207
+      ]
+     ]
+    },
+    {
+     "line": 12,
+     "count": 1,
+     "check": "803bdf3225e9bdb5",
+     "write": [
+      [
+       0,
+       14
+      ],
+      [
+       27,
+       57
+      ],
+      "\n\t\treturn OF_THREAD.get().get(var0);\n\t}\n\n\tpublic static ",
+      [
+       942,
+       967,
+       "file"
+      ],
+      "OF_THREAD.get().reset",
+      [
+       1123,
+       1146,
+       "file"
+      ],
+      [
+       1159,
+       1192,
+       "file"
+      ],
+      "OF_THREAD.get().describe();\n\t}\n\n\tprivate int[] get(int var0) {"
+     ]
+    },
+    {
+     "line": 42,
+     "count": 1,
+     "check": "d2bec22a473eb094",
+     "write": [
+      "\tprivate",
+      [
+       27,
+       33
+      ],
+      "reset",
+      [
+       46,
+       50
+      ]
+     ]
+    },
+    {
+     "line": 57,
+     "count": 1,
+     "check": "c635e05247f97cce",
+     "write": [
+      "\tprivate",
+      [
+       27,
+       35
+      ],
+      "describe",
+      [
+       47,
+       51
       ]
      ]
     }
@@ -18672,7 +19674,7 @@
   },
   "net/minecraft/src/MapGenBase.java": {
    "before": "e45127b3a6f15fd8ddb6290094eaa6aca052685fb3e5a5b5214dd21727bd4a21",
-   "after": "d834e3e7c8bc6c665cc508b8a752ed96df7239396363828b5c61b80f150efe25",
+   "after": "fdb62f3391468715d570d633520a8aa7372cf86e4e5edc37f43284380e648d5e",
    "edits": [
     {
      "line": 6,
@@ -18685,13 +19687,373 @@
       ],
       "FastRandom();"
      ]
+    },
+    {
+     "line": 8,
+     "count": 0,
+     "check": "a3029bce9c57e3dc",
+     "write": [
+      "\t/** Obsidian Edition: the biomes of the land being made, set by what makes it. Caves on other threads have their own (LandAhead). */\n\tWorldChunkManager biomes;"
+     ]
     }
    ]
   },
   "net/minecraft/src/MapGenCaves.java": {
    "before": "292dde1b8b9c0d4c341378d43de0559819efd3c92f3494da0e54682a27504ea4",
-   "after": "e688363b6cc72db102c3700390766b363928782bca2da2ff1dd097f868270bb5",
+   "after": "6ae6be965ef181778eeb1c42bb85ceded039ff8ca4ee5b66be6cad96388ad473",
    "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "ArrayList;\n",
+      [
+       28,
+       45,
+       "file"
+      ],
+      "Arrays;"
+     ]
+    },
+    {
+     "line": 3,
+     "count": 0,
+     "check": "a873d007c7e20567",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "concurrent.atomic.AtomicReferenceArray;"
+     ]
+    },
+    {
+     "line": 4,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "/**\n * Obsidian Edition: the original followed every tunnel again for each of the 289 chunks it might reach. Here it is followed once\n * and its way is kept, shared by all threads that make this world's land. What is dug is the same to the last block, with the\n * original's habit of leaving a tunnel, and its branches, where it can't come back to the chunk being made. MapGenBetaCaves\n * already did so; that every thread can share it, and the test on a whole tunnel first, are ideas from Generator Accelerator\n * (own code, see docs/licences/GENERATOR-ACCELERATOR.md).\n */"
+     ]
+    },
+    {
+     "line": 5,
+     "count": 2,
+     "check": "4f579632a680c155",
+     "write": [
+      "\tprivate static final Tunnel[] NONE = new Tunnel[0];\n\t/** For 64 by 64 chunks. */\n\tprivate static final int SIDE = 64;\n\n\t/** The tunnels that begin in a chunk. Never changed once it is made, so threads can share it. */\n\tprivate static final class Start {\n\t\tprivate final int x;\n\t\tprivate final int z;\n\t\tprivate final Tunnel[] tunnels;\n\n\t\tprivate Start(int",
+      [
+       42,
+       53
+      ],
+      "var2, Tunnel[] var3",
+      [
+       120,
+       126
+      ],
+      "\t",
+      [
+       126,
+       131
+      ],
+      "x = ",
+      [
+       148,
+       152
+      ],
+      ";\n\t\t\tthis.z = var2;\n\t\t\tthis.tunnels =",
+      [
+       153,
+       158
+      ],
+      ";\n\t\t}"
+     ]
+    },
+    {
+     "line": 9,
+     "count": 3,
+     "check": "5aad9dea8d394a67",
+     "write": [
+      "\tprivate static final class Tunnel {\n\t\t/** For each hollow its middle and how wide it is to the side. */\n\t\tprivate double[] hollows = new double[64 * 4];\n\t\tprivate short[] steps = new short[64];\n\t\tprivate int count;\n\t\tprivate double flatness;\n\t\tprivate int end;\n\t\tprivate float width;\n\t\tprivate boolean room;\n\t\t/** Where it splits in two, or null. */\n\t\tprivate Tunnel left;\n\t\tprivate Tunnel right;\n\t\t/** As far as it, or its branches, can dig. */\n\t\tprivate double minX = Double.MAX_VALUE;\n\t\tprivate double minZ = Double.MAX_VALUE;\n\t\tprivate double maxX = -Double.MAX_VALUE;\n\t\tprivate double maxZ = -Double.MAX_VALUE;\n\n\t\tprivate",
+      [
+       10,
+       16
+      ],
+      "add(int var1, double var2, double var4",
+      [
+       180,
+       206,
+       "file"
+      ],
+      ") {\n\t\t\tif(this.count == this.steps.length) {\n\t\t\t\tthis.steps = Arrays.copyOf(this.steps, this.count * 2);\n\t\t\t\tthis.hollows = Arrays.copyOf(this.hollows, this.count * 8);\n\t\t\t}\n\n\t\t\tint var10 = this.count * 4;\n\t\t\tthis.steps[this.count++] = (short)var1;\n\t\t\tthis.hollows[var10] = var2;\n\t\t\tthis.hollows[var10 + 1] = var4;\n\t\t\tthis.hollows[var10 + 2] = var6;\n\t\t\tthis.hollows[var10 + 3] = var8;\n\t\t\tdouble var11 = 16.0D + var8 * 2.0D;\n\t\t\tthis.minX = Math.min(this.minX, var2 - var11);\n\t\t\tthis.minZ = Math.min(this.minZ, var6 - var11);\n\t\t\tthis.maxX = Math.max(this.maxX, var2 + var11);\n\t\t\tthis.maxZ = Math.max(this.maxZ, var6 + var11);\n\t\t}\n\n\t\tprivate void finish() {\n\t\t\tthis.steps = Arrays.copyOf(this.steps, this.count);\n\t\t\tthis.hollows = Arrays.copyOf(this.hollows, this.count * 4);\n\n\t\t\tfor(int var1 = 0; this.left != null && var1 < 2; ++var1) {\n\t\t\t\tTunnel var2 = var1 == 0 ? this.left : this.right;\n\t\t\t\tthis.minX = Math.min(this.minX, var2.minX);\n\t\t\t\tthis.minZ = Math.min(this.minZ, var2.minZ);\n\t\t\t\tthis.maxX = Math.max(this.maxX, var2.maxX);\n\t\t\t\tthis.maxZ = Math.max(this.maxZ, var2.maxZ);\n\t\t\t}\n\t\t}\n\t}\n\n\tprivate AtomicReferenceArray<Start> starts = new AtomicReferenceArray<Start>(SIDE * SIDE);\n\tprivate ",
+      [
+       33,
+       38
+      ],
+      "seedX;\n\tprivate long seedZ;\n\n\t/** Uses the same kept tunnels as this one, which makes the same world's land. */\n\tvoid share(MapGenBase ",
+      [
+       38,
+       42
+      ],
+      ") {\n\t\tif(var1 instanceof MapGenCaves) {\n\t\t\tthis.starts = ((MapGenCaves)var1).starts;\n\t\t}\n\t}\n\n\tpublic void generate(IChunkProvider var1, World var2",
+      [
+       42,
+       75
+      ],
+      ") {\n\t\tif(this.worldObj != var2) {\n\t\t\tthis.worldObj = var2;\n\t\t\tthis.b.setSeed(var2.getSeed());\n\t\t\tthis.seedX = ",
+      [
+       5879,
+       5896,
+       "file"
+      ],
+      ";\n\t\t\tthis.seedZ = ",
+      [
+       5879,
+       5896,
+       "file"
+      ],
+      ";\n\t\t}\n\n\t\tdouble var6 ",
+      [
+       565,
+       601,
+       "file"
+      ],
+      "var8 ",
+      [
+       607,
+       634,
+       "file"
+      ],
+      "\n\t\tfor(int var10 = var3 - this.range; var10 <= var3 + this.range; ++var10) {\n\t\t\tfor(int var11 = var4 - this.range; var11 <= var4 + this.range; ++var11) {\n\t\t\t\tTunnel[] var12 = this.tunnelsFrom(var10, var11);\n\n\t\t\t\tfor(int var13 = 0; var13 < var12.length; ++var13) {\n\t\t\t\t\tthis.dig(var12[var13], var3, var4, var6, var8, var5);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\tprivate Tunnel[] tunnelsFrom(int var1, int var2) {\n\t\tint var3 = var1 & SIDE - 1 | (var2 & SIDE - 1) * SIDE;\n\t\tStart var4 = this.starts.get(var3);\n\t\tif(var4 == null || var4.x != var1 || var4.z != var2) {\n\t\t\tvar4 = new Start(var1, var2, this.follow(var1, var2));\n\t\t\tthis.starts.set(var3, var4);\n\t\t}\n\n\t\treturn var4.tunnels;\n\t}\n\n\tprivate void dig(Tunnel ",
+      [
+       143,
+       169,
+       "file"
+      ],
+      "double var19, double var21, byte[] var5) {\n\t\tif(var19 < var1.minX || var19 > var1.maxX || var21 < var1.minZ || var21 > var1.maxZ) {\n\t\t\treturn;\n\t\t}\n\n\t\tfor(int var2 = 0; var2 < var1.count; ++var2) {\n\t\t\tdouble var6 = var1.hollows[var2 * 4];\n\t\t\tdouble var10 = var1.hollows[var2 * 4 + 2];\n\t\t\t",
+      [
+       2202,
+       2234,
+       "file"
+      ],
+      [
+       2235,
+       2268,
+       "file"
+      ],
+      [
+       2269,
+       2297,
+       "file"
+      ],
+      ".end - var1.steps[var2]);\n\t\t\t",
+      [
+       2313,
+       2341,
+       "file"
+      ],
+      ".width + 2.0F + 16.0F);\n\t\t\t",
+      [
+       2364,
+       2436,
+       "file"
+      ],
+      "return;\n\t\t\t}\n\n\t\t\tdouble var29 = var1.hollows[var2 * 4 + 3];\n\t\t\t",
+      [
+       2456,
+       2625,
+       "file"
+      ],
+      "if(this.hollow(",
+      [
+       254,
+       278,
+       "file"
+      ],
+      "var1.hollows[var2 * 4 + 1], var10, var29, var29 * var1.flatness) && var1.room) {\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif(var1.left != null) {\n\t\t\tthis.dig(var1.left, var3, var4, var19, var21, var5);\n\t\t\tthis.dig(var1.right, var3, var4, var19, var21, var5);\n\t\t}\n\t}\n\n\t/** Whether it was dug: not where there is water. */\n\tprivate boolean hollow(",
+      [
+       400,
+       473,
+       "file"
+      ],
+      "double var29, double var31) {\n\t\t",
+      [
+       2626,
+       2695,
+       "file"
+      ],
+      [
+       2698,
+       2767,
+       "file"
+      ],
+      [
+       2770,
+       2827,
+       "file"
+      ],
+      [
+       2830,
+       2887,
+       "file"
+      ],
+      [
+       2890,
+       2960,
+       "file"
+      ],
+      [
+       2963,
+       3033,
+       "file"
+      ],
+      "if(var55 < 0) {\n\t\t\tvar55 = 0;\n\t\t}\n\n\t\tif(var36 > 16) {\n\t\t\tvar36 = 16;\n\t\t}\n\n\t\tif(var56 < 1) {\n\t\t\tvar56 = 1;\n\t\t}\n\n\t\tif(var38 > 120) {\n\t\t\tvar38 = 120;\n\t\t}\n\n\t\tif(var57 < 0) {\n\t\t\tvar57 = 0;\n\t\t}\n\n\t\tif(var40 > 16) {\n\t\t\tvar40 = 16;\n\t\t}\n\n\t\t",
+      [
+       3320,
+       3346,
+       "file"
+      ],
+      "int var42;\n\t\tint var45;\n\t\t",
+      [
+       3381,
+       3439,
+       "file"
+      ],
+      [
+       3442,
+       3505,
+       "file"
+      ],
+      [
+       3508,
+       3581,
+       "file"
+      ],
+      [
+       3584,
+       3633,
+       "file"
+      ],
+      [
+       3636,
+       3674,
+       "file"
+      ],
+      [
+       3677,
+       3774,
+       "file"
+      ],
+      "var58 = true;\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\t",
+      [
+       3812,
+       3924,
+       "file"
+      ],
+      "var44 = var56;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif(!var58) {\n\t\t\t",
+      [
+       4012,
+       4061,
+       "file"
+      ],
+      [
+       4064,
+       4137,
+       "file"
+      ],
+      [
+       4140,
+       4190,
+       "file"
+      ],
+      [
+       4193,
+       4267,
+       "file"
+      ],
+      [
+       4270,
+       4323,
+       "file"
+      ],
+      [
+       4326,
+       4354,
+       "file"
+      ],
+      [
+       4357,
+       4406,
+       "file"
+      ],
+      [
+       4409,
+       4470,
+       "file"
+      ],
+      [
+       4473,
+       4534,
+       "file"
+      ],
+      [
+       4537,
+       4621,
+       "file"
+      ],
+      [
+       4624,
+       4658,
+       "file"
+      ],
+      [
+       4661,
+       4705,
+       "file"
+      ],
+      "var49 = true;\n\t\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t\t",
+      [
+       4747,
+       4854,
+       "file"
+      ],
+      "if(var50 < 10) {\n\t\t\t\t\t\t\t\t\t\t",
+      [
+       4887,
+       4942,
+       "file"
+      ],
+      "} else {\n\t\t\t\t\t\t\t\t\t\tvar5[var48] = 0;\n\t\t\t\t\t\t\t\t\t\t",
+      [
+       4997,
+       5061,
+       "file"
+      ],
+      [
+       5064,
+       5087,
+       "file"
+      ],
+      "biomes.getBiomeGenAt",
+      [
+       5116,
+       5175,
+       "file"
+      ],
+      "}\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t--var48;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\n\t\t\treturn true;\n\t\t}\n\n\t\treturn false;\n\t}\n\n\t/** Follows a tunnel to its end. */\n\tprivate Tunnel follow(long var1",
+      [
+       75,
+       196
+      ],
+      "Tunnel var3 = new Tunnel();"
+     ]
+    },
     {
      "line": 14,
      "count": 1,
@@ -18706,6 +20068,207 @@
        27,
        34
       ]
+     ]
+    },
+    {
+     "line": 20,
+     "count": 1,
+     "check": "23337e52d8bb3f13"
+    },
+    {
+     "line": 23,
+     "count": 1,
+     "check": "505112eb9c1e7a1b",
+     "write": [
+      "\t\t\tvar3.room",
+      [
+       8,
+       16
+      ]
+     ]
+    },
+    {
+     "line": 26,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tvar3.flatness = var17;\n\t\tvar3.width = var12;\n\t\tvar3.end = var16;"
+     ]
+    },
+    {
+     "line": 30,
+     "count": 1,
+     "check": "238ec1e180ec01a4"
+    },
+    {
+     "line": 48,
+     "count": 4,
+     "check": "406fad5f6e64f468",
+     "write": [
+      [
+       0,
+       7
+      ],
+      "var3.room",
+      [
+       12,
+       67
+      ],
+      "var3.left = ",
+      [
+       67,
+       72
+      ],
+      "follow",
+      [
+       88,
+       105
+      ],
+      [
+       123,
+       247
+      ],
+      "var3.right = ",
+      [
+       247,
+       252
+      ],
+      "follow",
+      [
+       268,
+       285
+      ],
+      [
+       303,
+       427
+      ],
+      "break;"
+     ]
+    },
+    {
+     "line": 54,
+     "count": 101,
+     "check": "0f7b2989e4b1fcc2",
+     "write": [
+      [
+       0,
+       6
+      ],
+      "var3.room",
+      [
+       11,
+       44
+      ],
+      "var3.add(var15,",
+      [
+       58,
+       63
+      ],
+      ", var8,",
+      [
+       91,
+       97
+      ],
+      ",",
+      [
+       510,
+       517
+      ],
+      ";"
+     ]
+    },
+    {
+     "line": 158,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tvar3.finish();\n\t\treturn var3;"
+     ]
+    },
+    {
+     "line": 160,
+     "count": 1,
+     "check": "338f69a9d59185d6",
+     "write": [
+      "\t/** All tunnels that begin in this chunk. */\n\tprivate Tunnel[] follow(",
+      [
+       46,
+       64
+      ],
+      ") {\n\t\tthis.b.setSeed((long)var2 * this.seedX ^ (long)var3 * this.seedZ ^ this.worldObj.getSeed());"
+     ]
+    },
+    {
+     "line": 165,
+     "count": 0,
+     "check": "3713bbfd76dcaac1",
+     "write": [
+      "\n\t\tif(var7 == 0) {\n\t\t\treturn NONE;\n\t\t}\n\n\t\tArrayList<Tunnel> var20 = new ArrayList<Tunnel>();"
+     ]
+    },
+    {
+     "line": 172,
+     "count": 1,
+     "check": "b2f8aef01c189023",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "var20.add(",
+      [
+       4,
+       9
+      ],
+      "follow",
+      [
+       30,
+       50
+      ],
+      [
+       68,
+       86
+      ],
+      [
+       289,
+       350,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 184,
+     "count": 1,
+     "check": "79cb6da7ec224704",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "var20.add(",
+      [
+       4,
+       9
+      ],
+      "follow",
+      [
+       25,
+       43
+      ],
+      [
+       61,
+       115
+      ],
+      ");"
+     ]
+    },
+    {
+     "line": 188,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\treturn var20.toArray(NONE);"
      ]
     }
    ]
@@ -18783,7 +20346,7 @@
   },
   "net/minecraft/src/MapGenRavine.java": {
    "before": "2900e93614f3a4124a9d65260993a9438d8831be2c19f8dbf51998d4a5125f44",
-   "after": "8277a8f7f4c77fa3db56954701e5d905f2eb6f7c799a9935673ef1e416a45e4f",
+   "after": "f137e3991262d93103bacb8d927ebf9d492b33bb4fbce757b1d8007c6837f9b0",
    "edits": [
     {
      "line": 8,
@@ -18798,6 +20361,22 @@
       [
        27,
        34
+      ]
+     ]
+    },
+    {
+     "line": 135,
+     "count": 1,
+     "check": "6ed7b7c2d98fa309",
+     "write": [
+      [
+       0,
+       37
+      ],
+      "biomes.getBiomeGenAt",
+      [
+       66,
+       114
       ]
      ]
     }
@@ -18929,8 +20508,172 @@
   },
   "net/minecraft/src/MapGenStructure.java": {
    "before": "5127f34c4cc5d6afb741c77e244935c4e5501bff6a7ee8461ec2851023e52cd2",
-   "after": "53140cbe6d3f70110ae534656f473ff0cc40ade612ae9b115927570b3e67bc55",
+   "after": "c0df05d680a87fd99d92f11ab8a7749a7357720d2535ba3bf2b6f3177e6af01e",
    "edits": [
+    {
+     "line": 2,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      [
+       28,
+       45,
+       "file"
+      ],
+      "Collections;"
+     ]
+    },
+    {
+     "line": 14,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\tprivate static final int SIDE = 64;\n\t/** Obsidian Edition: the chunks last looked at, for 64 by 64: whether a structure begins there never changes. */\n\tprivate long[] looked;\n\n\t/**\n\t * Obsidian Edition: the original asked again whether a structure begins in each of the 289 chunks around for every chunk of\n\t * land. Nearly all of them were asked for the chunk before.\n\t */\n\tpublic void generate(IChunkProvider var1, World ",
+      [
+       389,
+       415,
+       "file"
+      ],
+      "byte[] var5) {\n\t\tif(this.looked == null) {\n\t\t\tthis.looked = new long[SIDE * SIDE];\n\n\t\t\tfor(int var6 = 0; var6 < this.looked.length; ++var6) {\n\t\t\t\t// a chunk that belongs in another place, so never a right answer\n\t\t\t\tthis.looked[var6] = ",
+      [
+       5920,
+       5954,
+       "file"
+      ],
+      " + 1, 0);\n\t\t\t}\n\t\t}\n\n\t\tthis.worldObj = var2",
+      [
+       3461,
+       3480,
+       "file"
+      ],
+      "var2",
+      [
+       3484,
+       3504,
+       "file"
+      ],
+      [
+       3537,
+       3577,
+       "file"
+      ],
+      [
+       3511,
+       3530,
+       "file"
+      ],
+      "\n\t\tfor(int var11 = var3 - this.range; var11 <= var3 + this.range; ++var11) {\n\t\t\tfor(int var12 = var4 - this.range; var12 <= var4 + this.range; ++var12) {\n\t\t\t\tlong var13 = ",
+      [
+       506,
+       536,
+       "file"
+      ],
+      "var11, var12);\n\t\t\t\tint var15 = var11 & SIDE - 1 | (var12 & SIDE - 1) * SIDE;\n\t\t\t\tif(this.looked[var15] != var13) {\n\t\t\t\t\tthis.b.setSeed((long)var11 * var7 ^ (long)var12 * var9 ^ var2.getSeed());\n\t\t\t\t\t",
+      [
+       3695,
+       3718,
+       "file"
+      ],
+      "var2, var11, var12, var3, var4, var5);\n\t\t\t\t\tthis.looked[var15] = var13;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/**\n\t * Obsidian Edition: which structures reach into the land that is decorated with a chunk: one, or that there are several. The\n\t * original looked through every structure ever found in the world for each new chunk, so land came slower the more of a world\n\t * had been seen. Later versions, which C2ME and Generator Accelerator build on, note them with each chunk too.\n\t */\n\tprivate final LongHashMap reaching = new LongHashMap();\n\n\tprivate void add",
+      [
+       6033,
+       6084,
+       "file"
+      ],
+      [
+       710,
+       759,
+       "file"
+      ],
+      "var1, var2)), var3);\n\t\t",
+      [
+       1979,
+       1999,
+       "file"
+      ],
+      " var4 = var3",
+      [
+       1866,
+       1883,
+       "file"
+      ],
+      ";\n\t\tif(var4 == null || !var3",
+      [
+       4052,
+       4081,
+       "file"
+      ],
+      "return;\n\t\t}\n\n\t\tfor(int var5 = var4.minX - 8 >> 4; var5 <= var4.maxX - 8 >> 4; ++var5) {\n\t\t\tfor(int var6 = var4.minZ - 8 >> 4; var6 <= var4.maxZ - 8 >> 4; ++var6) {\n\t\t\t\tlong var7 = ",
+      [
+       506,
+       536,
+       "file"
+      ],
+      "var5, var6);\n\t\t\t\tObject var9 = this.reaching.getValueByKey(var7);\n\t\t\t\tif(var9 == null) {\n\t\t\t\t\tthis.reaching.add(var7, var3);\n\t\t\t\t} else {\n\t\t\t\t\tthis.reaching.remove(var7);\n\t\t\t\t\tthis.reaching.add(var7, SEVERAL);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/** Then all have to be looked through, as their order counts. */\n\tprivate static final Object SEVERAL = new Object();\n\n\t/** The structures to look through for this block. */\n\tprivate Iterator near",
+      [
+       6250,
+       6270,
+       "file"
+      ],
+      " {\n\t\tObject var3 = this.reaching.getValueByKey",
+      [
+       505,
+       536,
+       "file"
+      ],
+      "var1 - 8 >> 4, var2 - 8 >> 4));\n\t\treturn var3 == null ? Collections.emptyIterator() : (var3 == SEVERAL ? ",
+      [
+       1717,
+       1743,
+       "file"
+      ],
+      " : Collections.singleton(var3).iterator());\n\t}\n"
+     ]
+    },
+    {
+     "line": 22,
+     "count": 1,
+     "check": "10574b05a41fb1fe",
+     "write": [
+      [
+       0,
+       10
+      ],
+      "add",
+      [
+       58,
+       69
+      ],
+      [
+       71,
+       79
+      ]
+     ]
+    },
+    {
+     "line": 43,
+     "count": 1,
+     "check": "df9967f47db62fd9",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "near(var5, var6);"
+     ]
+    },
+    {
+     "line": 63,
+     "count": 1,
+     "check": "eae7182dbe1f2f88",
+     "write": [
+      [
+       0,
+       23
+      ],
+      "near(var1, var3);"
+     ]
+    },
     {
      "line": 166,
      "count": 0,
@@ -18997,6 +20740,82 @@
        "file"
       ],
       "))) {\n\t\t\t\t\t\t\t\tvar14 = var27;\n\t\t\t\t\t\t\t\tvar15 = var25;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn var14;\n\t}\n"
+     ]
+    },
+    {
+     "line": 188,
+     "count": 1,
+     "check": "aa85140103da91e6",
+     "write": [
+      [
+       0,
+       12
+      ],
+      "add",
+      [
+       60,
+       71
+      ],
+      [
+       73,
+       81
+      ]
+     ]
+    },
+    {
+     "line": 198,
+     "count": 1,
+     "check": "3d5d1e1c4dd7f7d7",
+     "write": [
+      [
+       0,
+       22
+      ],
+      "changed",
+      [
+       35,
+       40
+      ],
+      [
+       66,
+       80
+      ]
+     ]
+    }
+   ]
+  },
+  "net/minecraft/src/MapGenStructureData.java": {
+   "before": "a1fe688bc63a04445b563803a4dfa55bc017fcd07ea00c9ddef75ea0b0d10757",
+   "after": "5aea7ba7707af5c733297da9c2deebbc215d4320aaf468e71e501350decf8493",
+   "edits": [
+    {
+     "line": 1,
+     "count": 0,
+     "check": "93560e4ddc899cbb",
+     "write": [
+      "\nimport java.util.Iterator;\nimport java.util.LinkedHashMap;\nimport java.util.Map;"
+     ]
+    },
+    {
+     "line": 13,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/**\n\t * Obsidian Edition: structures that changed since they were last written down here. The original did that with a whole village\n\t * or mineshaft again for every chunk it reaches; now it is done once, when the world is saved.\n\t */\n\tprivate final Map changed = new LinkedHashMap();\n\n\tvoid changed(StructureStart ",
+      [
+       472,
+       502,
+       "file"
+      ],
+      "this.changed.put(var1, new ChunkCoordIntPair(var2, var3));\n\t}\n"
+     ]
+    },
+    {
+     "line": 14,
+     "count": 0,
+     "check": "4548879bc04637f9",
+     "write": [
+      "\t\tIterator var2 = this.changed.entrySet().iterator();\n\n\t\twhile(var2.hasNext()) {\n\t\t\tMap.Entry var3 = (Map.Entry)var2.next();\n\t\t\tChunkCoordIntPair var4 = (ChunkCoordIntPair)var3.getValue();\n\t\t\tthis.func_143043_a(((StructureStart)var3.getKey()).func_143021_a(var4.chunkXPos, var4.chunkZPos), var4.chunkXPos, var4.chunkZPos);\n\t\t}\n\n\t\tthis.changed.clear();"
      ]
     }
    ]
@@ -19184,7 +21003,7 @@
   },
   "net/minecraft/src/Minecraft.java": {
    "before": "0dfd14151384560475a2cef5bf465ce1a86a65e70753a03232d8bc54f16232a4",
-   "after": "09179d29b14adcb30f81285b28b9b1283c1e4b2435149d1413c2495e99b8ab76",
+   "after": "71b9cb732827688c5bf114ab01751cb30e2b02d65564c6c4d88cf3afcc7d555a",
    "edits": [
     {
      "line": 17,
@@ -19216,7 +21035,7 @@
        1135,
        "file"
       ],
-      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.16\";"
+      "String OBSIDIAN_EDITION_TITLE = \"Minecraft: Obsidian Edition v0.0.17\";"
      ]
     },
     {
@@ -20978,6 +22797,54 @@
     }
    ]
   },
+  "net/minecraft/src/Packet204ClientInfo.java": {
+   "before": "fbe4d0085e916eea715dc41442f8fe275595cd46cb74929a8ec73a7b1a6662ee",
+   "after": "0b5af0c33083402ae218746c32ae34fc103c2e2ac39613761d3bd28e7bd1cfa0",
+   "edits": [
+    {
+     "line": 13,
+     "count": 0,
+     "check": "e0f9b1fe82bd53eb",
+     "write": [
+      "\t/** Obsidian Edition: up to how many chunks away Very Far shows land, or 0. Sent in bits that the original leaves alone. */\n\tprivate int veryFar;"
+     ]
+    },
+    {
+     "line": 32,
+     "count": 0,
+     "check": "b561c80be6c16cbd",
+     "write": [
+      "\t\tthis.veryFar = (var2 >> 4 & 7) * 8;"
+     ]
+    },
+    {
+     "line": 39,
+     "count": 1,
+     "check": "c6093bd685285681",
+     "write": [
+      [
+       0,
+       68
+      ],
+      " | this.veryFar / 8 << 4);"
+     ]
+    },
+    {
+     "line": 72,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t",
+      [
+       123,
+       143,
+       "file"
+      ],
+      "setVeryFar(int var1) {\n\t\tthis.veryFar = var1;\n\t\treturn this;\n\t}\n\n\tint getVeryFar() {\n\t\treturn this.veryFar;\n\t}\n"
+     ]
+    }
+   ]
+  },
   "net/minecraft/src/Packet23VehicleSpawn.java": {
    "before": "e407dff331f610690d87e08fea4f8cc1681ed3b88a675948e1a7019cbd1bb308",
    "after": "72d158ef4a88973c49b84670b8d2f93a4dc18577aae5a01d62e73b31ca82398d",
@@ -21810,7 +23677,7 @@
   },
   "net/minecraft/src/PlayerInstance.java": {
    "before": "90dad99aea906a14b43c0e4e8eb51efeb2013739bb18de8fe42ecf0879c5421a",
-   "after": "89721ee0af87d86922465854973e9b23393e609977b4e421147c5fef52f165f7",
+   "after": "e8a30b4e1e5b09491d613ea2e9a67eccfe4e7551811c2dc0143aae0f642ea016",
    "edits": [
     {
      "line": 19,
@@ -21828,7 +23695,7 @@
        0,
        73
       ],
-      "\n\t\t} else {\n\t\t\tvar1.loadLater(this);\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: how far the nearest player is from this chunk, while it waits to be loaded (PlayerManager.loadWaitingChunks). */\n\tdouble waitingDistance;\n\n\t/** Obsidian Edition: chunks are loaded over several ticks, so this one may not be there yet. */\n\tboolean isLoaded() {\n\t\treturn ",
+      "\n\t\t} else {\n\t\t\tvar1.loadLater(this);\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: how far the nearest player is from this chunk, while it waits to be loaded (PlayerManager.loadWaitingChunks). */\n\tdouble waitingDistance;\n\n\t/** Obsidian Edition: where this is in the list of its PlayerManager. */\n\tint place;\n\n\t/** Obsidian Edition: chunks are loaded over several ticks, so this one may not be there yet. */\n\tboolean isLoaded() {\n\t\treturn ",
       [
        1925,
        1991,
@@ -21884,13 +23751,22 @@
      ]
     },
     {
-     "line": 46,
-     "count": 1,
-     "check": "8185b5064ce63e97",
+     "line": 45,
+     "count": 2,
+     "check": "669516997848b4c3",
      "write": [
       [
        0,
-       33
+       4
+      ],
+      [
+       38,
+       59
+      ],
+      ".forget",
+      [
+       67,
+       108
       ],
       " || this.snowCount > 0) {"
      ]
@@ -22068,8 +23944,13 @@
   },
   "net/minecraft/src/PlayerManager.java": {
    "before": "71554adf0cf609abafeb7da407667dada1e08d3d3a7bdc04b2bca78226919bdc",
-   "after": "029ec6f2af0df9ba4efe1185676d9febb90109905d0f366639f64ca28fe851c5",
+   "after": "991b3d67a3d80265b1217b88f42a14e822f005a4cbfd22de34e9684466383b99",
    "edits": [
+    {
+     "line": 13,
+     "count": 1,
+     "check": "b409bff7c2b1ebc7"
+    },
     {
      "line": 30,
      "count": 0,
@@ -22087,7 +23968,7 @@
        202,
        "file"
       ],
-      "static final long LOAD_NANOS_PER_TICK = 20000000L;\n\n\tvoid loadLater(",
+      "static final long LOAD_NANOS_PER_TICK = 20000000L;\n\t/** With Very Far, while only the edge of the view is missing, as when flying: enough for that, without holding anything up. */\n\tprivate static final long LOAD_FAR_NANOS_PER_TICK = 8000000L;\n\tprivate static final int MOST_AT_EDGE = 260;\n\n\tvoid loadLater(",
       [
        5494,
        5513,
@@ -22117,7 +23998,7 @@
        4672,
        "file"
       ],
-      "var1);\n\t\t\tvar1.sendLandAround();\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: whether chunks that decorate or light this one still wait to be loaded. */\n\tboolean isWaitingToLoadNear",
+      "var1);\n\t\t\tvar1.sendLandAround();\n\t\t}\n\n\t}\n\n\t/** Obsidian Edition: whether any chunk in this world still waits to be loaded. */\n\tboolean isWaitingToLoad() {\n\t\treturn !this.waitingToLoad.isEmpty();\n\t}\n\n\t/** Obsidian Edition: whether chunks that decorate or light this one still wait to be loaded. */\n\tboolean isWaitingToLoadNear",
       [
        1638,
        1657,
@@ -22141,7 +24022,30 @@
        2308,
        "file"
       ],
-      "if(!this.waitingToLoad.isEmpty()) {\n\t\t\tfor(int var2 = 0; var2 < 25; ++var2) {\n\t\t\t\tint var3 = (",
+      "if(!this.waitingToLoad.isEmpty()) {\n\t\t\tLandAhead ",
+      [
+       1448,
+       1475,
+       "file"
+      ],
+      [
+       1541,
+       1564,
+       "file"
+      ],
+      "landAhead;\n\n\t\t\tfor(int var6 = 0; var5 != null && var6 < 25; ++var6) {\n\t\t\t\tint var7 = (",
+      [
+       2319,
+       2338,
+       "file"
+      ],
+      ") + var6 % 5 - 2;\n\t\t\t\tint var8 = (",
+      [
+       2353,
+       2372,
+       "file"
+      ],
+      ") + var6 / 5 - 2;\n\t\t\t\tif(this.isWaitingToLoad(var7, var8)) {\n\t\t\t\t\tvar5.ask(var7, var8);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tfor(int var2 = 0; var2 < 25; ++var2) {\n\t\t\t\tint var3 = (",
       [
        2319,
        2338,
@@ -22176,13 +24080,254 @@
        2261,
        "file"
       ],
-      "int getViewRadius() {\n\t\treturn ",
+      "boolean isVeryFar",
+      [
+       2282,
+       2308,
+       "file"
+      ],
+      "return var1.viewRadius > ",
       [
        2889,
        2913,
        "file"
       ],
-      "}\n\n\t/**\n\t * Obsidian Edition: the original loaded, or made, every chunk that came into view in the tick a player came near it: a whole\n\t * row, or after a teleport all of them, and the world stood still meanwhile. Now each tick loads some, nearest to a\n\t * player first. The idea is from Minecraft Silver Edition (MIT licence).\n\t */\n\tprivate void loadWaitingChunks() {\n\t\tif(this.waitingToLoad.isEmpty()) {\n\t\t\treturn;\n\t\t}\n\n\t\tlong var1 = System.nanoTime();\n\t\tArrayList var3 = new ArrayList(this.waitingToLoad.size());\n\n\t\tfor(int var4 = 0; var4 < this.waitingToLoad.size(); ++var4) {\n\t\t\tPlayerInstance var5 ",
+      "}\n\n\tprivate boolean isFar(double var1) {\n\t\tdouble var3 = (double)(",
+      [
+       741,
+       763,
+       "file"
+      ],
+      "* 16 + 16);\n\t\treturn var1 > var3 * var3;\n\t}\n\n\t/** Obsidian Edition: whether all that this player still waits for are some chunks at the edge of what Very Far shows. */\n\tboolean onlyEdgeWaits",
+      [
+       2282,
+       2308,
+       "file"
+      ],
+      "if(!this.isVeryFar(var1) || var1.f.isEmpty() || var1.f.size() >= MOST_AT_EDGE) {\n\t\t\treturn false;\n\t\t}\n\n\t\t// They are in order, nearest first\n\t\t",
+      [
+       3014,
+       3032,
+       "file"
+      ],
+      "var2 = (",
+      [
+       3014,
+       3031,
+       "file"
+      ],
+      ")var1.f.iterator().next();\n\t\tdouble var3 = (double)var2.getCenterXPos() ",
+      [
+       4796,
+       4818,
+       "file"
+      ],
+      "var5 = (double)var2.getCenterZPosition() - var1.posZ;\n\t\treturn this.isFar(var3 * var3 + var5 * var5);\n\t}\n\n\t/** Obsidian Edition: whether anyone in this world sees further than the world goes on. */\n\tprivate boolean anyVeryFar;\n\n\t/**\n\t * Obsidian Edition: the chunks that are sent to a player: a square as in the original or, from further away than it ever had,\n\t * a circle, as that is all the terrain renderer draws.\n\t */\n\tstatic boolean isInView(int var0, int var1, int var2) {\n\t\treturn var0 >= -var2 && var0 <= var2 && var1 >= -var2 && var1 <= var2 && (var2 <= 15 || var0 * var0 + var1 * var1 <= (var2 + 1) * (var2 + 1));\n\t}\n\n\t/**\n\t * Obsidian Edition: how many chunks around them this player should have. With Very Far (VeryFar) the player whose world it is\n\t * has as many as their game shows, and guests who chose it too no more than that.\n\t */\n\tprivate int getWantedRadius",
+      [
+       2282,
+       2319,
+       "file"
+      ],
+      "VeryFar.wanted();\n\t\tif(var2 == 0 || !(",
+      [
+       940,
+       960,
+       "file"
+      ],
+      [
+       830,
+       851,
+       "file"
+      ],
+      "instanceof IntegratedServer) || !VeryFar.showsMoreIn(",
+      [
+       1455,
+       1483,
+       "file"
+      ],
+      ")) {\n\t\t\treturn ",
+      [
+       2889,
+       2914,
+       "file"
+      ],
+      "}\n\n\t\tif(var1.playerNetServerHandler == null || !(var1.playerNetServerHandler.netManager instanceof MemoryConnection)) {\n\t\t\tvar2 = Math.min(var2, var1.veryFar);\n\t\t}\n\n\t\treturn Math.max(",
+      [
+       741,
+       762,
+       "file"
+      ],
+      ", var2);\n\t}\n\n\t/** Obsidian Edition: follows the setting while the world runs. */\n\tprivate void updateRadii() {\n\t\tthis.anyVeryFar = false;\n\n\t\tfor(int var1 = 0; var1 < this.b.size(); ++var1) {\n\t\t\tEntityPlayerMP var2 = (EntityPlayerMP)this.b.get(var1);\n\t\t\tint var3 = this.getWantedRadius(var2);\n\t\t\tif(var3 != var2.viewRadius) {\n\t\t\t\tint var4 = (int)var2",
+      [
+       4944,
+       4966,
+       "file"
+      ],
+      "\tint var5 = (int)var2",
+      [
+       4987,
+       5009,
+       "file"
+      ],
+      "\tint var6 = var2.viewRadius;\n\t\t\t\tvar2.viewRadius = var3;\n\t\t\t\tthis.moveView(var2, var4, var5, var6, var4, var5);\n\t\t\t\tthis.sortChunkQueue(var2, var4, var5);\n\t\t\t}\n\n\t\t\tthis.anyVeryFar |= var3 > ",
+      [
+       2889,
+       2914,
+       "file"
+      ],
+      "}\n\n\t}\n\n\t/** Obsidian Edition: takes the chunks that go out of a player's view from them and gives them those that come into it. */\n\tprivate void moveView",
+      [
+       5825,
+       5865,
+       "file"
+      ],
+      [
+       4473,
+       4493,
+       "file"
+      ],
+      ", int var6) {\n\t\tint var7 = var1.viewRadius;\n\n\t\tfor(int var8 = var5 - var7; var8 <= var5 + var7; ++var8) {\n\t\t\tfor(int var9 = var6 - var7; var9 <= var6 + var7; ++var9) {\n\t\t\t\tif(isInView(var8 - var5, var9 - var6, var7) && !isInView(var8 - var2, var9 - var3, var4)) {\n\t\t\t\t\t",
+      [
+       2129,
+       2152,
+       "file"
+      ],
+      "var8, var9",
+      [
+       5377,
+       5406,
+       "file"
+      ],
+      "}\n\t\t\t}\n\t\t}\n\n\t\tfor(int var10 = var2 - var4; var10 <= var2 + var4",
+      [
+       3233,
+       3265,
+       "file"
+      ],
+      "var3 - var4; var11 <= var3 + var4; ++var11) {\n\t\t\t\tif(isInView(var10 - var2, var11 - var3, var4) && !isInView(var10 - var5, var11 - var6, var7)) {\n\t\t\t\t\tPlayerInstance var12 ",
+      [
+       2127,
+       2152,
+       "file"
+      ],
+      "var10, var11, false);\n\t\t\t\t\tif(var12 != null) {\n\t\t\t\t\t\tvar12",
+      [
+       5618,
+       5644,
+       "file"
+      ],
+      "}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t}\n\n\t/**\n\t * Obsidian Edition: whether a place, or one so many blocks around it, is only loaded because a player sees very far, and wouldn't\n\t * be with Far. Mobs, machines and waiting block updates stand still there, as they do in land that isn't loaded: ten times\n\t * as many of them would slow the game down, and animals would stop appearing near the player with so many in the world.\n\t */\n\tboolean isOnlySeen",
+      [
+       2024,
+       2059,
+       "file"
+      ],
+      "if(!this.anyVeryFar) {\n\t\t\treturn false;\n\t\t}\n\n\t\tint var4 = var1 - var3 >> 4;\n\t\tint var5 = var1 + var3 >> 4;\n\t\tint var6 = var2 - var3 >> 4;\n\t\tint var7 = var2 + var3 >> 4;\n\n\t\tfor(int var8 = 0; var8 < this.b.size(); ++var8) {\n\t\t\tif(this.isNear((EntityPlayerMP)this.b.get(var8), var4, var6) && this.isNear((EntityPlayerMP)this.b.get(var8), var5, var7)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\n\t\t// Between two players, or a player and the land around the spawn point, which always stays loaded\n\t\treturn !this.isLoadedWithFar(var4, var6) || !this.isLoadedWithFar(var5, var7) || !this.isLoadedWithFar(var4, var7) || !this.isLoadedWithFar(var5, var6",
+      [
+       4412,
+       4436,
+       "file"
+      ],
+      "isNear",
+      [
+       5825,
+       5871,
+       "file"
+      ],
+      "int var4 = var2 - (",
+      [
+       3993,
+       4019,
+       "file"
+      ],
+      ");\n\t\tint var5 = var3 - (",
+      [
+       4034,
+       4060,
+       "file"
+      ],
+      ");\n\t\tint var6 ",
+      [
+       2887,
+       2914,
+       "file"
+      ],
+      "return var4 >= -var6 && var4 <= var6 && var5 >= -var6 && var5 <= var6",
+      [
+       4413,
+       4436,
+       "file"
+      ],
+      "isLoadedWithFar",
+      [
+       1638,
+       1657,
+       "file"
+      ],
+      ") {\n\t\tfor(int ",
+      [
+       1114,
+       1136,
+       "file"
+      ],
+      "b",
+      [
+       1137,
+       1159,
+       "file"
+      ],
+      "if(this.isNear((EntityPlayerMP)this.b.get(var3), var1, var2)) {\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\t",
+      [
+       855,
+       881,
+       "file"
+      ],
+      [
+       1540,
+       1564,
+       "file"
+      ],
+      "staysLoaded(var1, var2);\n\t}\n\n\t/** Obsidian Edition: takes a chunk out of the list. The original looked through all of it. */\n\tvoid forget(",
+      [
+       5494,
+       5513,
+       "file"
+      ],
+      [
+       5865,
+       5886,
+       "file"
+      ],
+      "var2 ",
+      [
+       1165,
+       1190,
+       "file"
+      ],
+      "remove(this.e.size() - 1);\n\t\tif(var2 != var1) {\n\t\t\tthis.e.set(var1.place, var2);\n\t\t\tvar2.place = var1.place;\n\t\t}\n\n\t}\n\n\t/**\n\t * Obsidian Edition: the original loaded, or made, every chunk that came into view in the tick a player came near it: a whole\n\t * row, or after a teleport all of them, and the world stood still meanwhile. Now each tick loads some, nearest to a\n\t * player first. The idea is from Minecraft Silver Edition (MIT licence).\n\t *\n\t * Other threads prepare the next ones meanwhile (LandAhead), and those that are ready come first.\n\t */\n\tprivate void loadWaitingChunks() {\n\t\tLandAhead var17 ",
+      [
+       938,
+       960,
+       "file"
+      ],
+      [
+       1541,
+       1564,
+       "file"
+      ],
+      "landAhead;\n\t\t",
+      [
+       5585,
+       5608,
+       "file"
+      ],
+      "var17.begin();\n\t\t}\n\n\t\tif(this.waitingToLoad.isEmpty()) {\n\t\t\t",
+      [
+       5585,
+       5609,
+       "file"
+      ],
+      "var17.forgetOthers();\n\t\t\t}\n\n\t\t\treturn;\n\t\t}\n\n\t\tlong var1 = System.nanoTime();\n\t\tArrayList var3 = new ArrayList(this.waitingToLoad.size());\n\n\t\tfor(int var4 = 0; var4 < this.waitingToLoad.size(); ++var4) {\n\t\t\tPlayerInstance var5 ",
       [
        1165,
        1188,
@@ -22229,7 +24374,37 @@
        1183,
        "file"
       ],
-      "var2).waitingDistance);\n\t\t\t}\n\t\t});\n\t\tint var14 = 0;\n\n\t\twhile(var14 < var3.size()) {\n\t\t\t",
+      "var2).waitingDistance);\n\t\t\t}\n\t\t});\n\t\tint var14 = 0;\n\t\tboolean var18 = var3.size() < MOST_AT_EDGE && !var3.isEmpty() && this.isFar((",
+      [
+       1167,
+       1183,
+       "file"
+      ],
+      "var3.get(0)).waitingDistance);\n\t\tlong var16 = var18 ? LOAD_FAR_NANOS_PER_TICK : LOAD_NANOS_PER_TICK;\n\t\tArrayList var19 = new ArrayList(LandAhead.MOST);\n\t\tboolean var20 = false;\n\n\t\twhile(true) {\n\t\t\t// the nearest ones that aren't loaded yet, and nearly as many on their way\n\t\t\twhile(var14 < var3.size() && var19.size() < (var17 == null ? 1 : LandAhead.MOST)",
+      [
+       4250,
+       4273,
+       "file"
+      ],
+      "var21 ",
+      [
+       1165,
+       1183,
+       "file"
+      ],
+      "var3.get(var14++);\n\t\t\t\tvar19.add(var21);\n\t\t\t\tif(var17 != null && !var21.isLoaded()) {\n\t\t\t\t\t",
+      [
+       3014,
+       3032,
+       "file"
+      ],
+      "var22 ",
+      [
+       3037,
+       3071,
+       "file"
+      ],
+      "var21);\n\t\t\t\t\tvar17.ask(var22.chunkXPos, var22.chunkZPos);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tint var23 = this.chooseNext(var19, var17, var18 && (var20 || this.ticksWithoutLoading < 3));\n\t\t\tif(var23 < 0) {\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\t",
       [
        3014,
        3032,
@@ -22246,7 +24421,7 @@
        1183,
        "file"
       ],
-      "var3.get(var14++))",
+      "var19.remove(var23))",
       [
        769,
        793,
@@ -22257,7 +24432,36 @@
        1564,
        "file"
       ],
-      "loadChunk(var15.chunkXPos, var15.chunkZPos);\n\t\t\tif(System.nanoTime() - var1 > LOAD_NANOS_PER_TICK) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\n\t\tthis.waitingToLoad.clear();\n\t\tthis.waitingToLoad.addAll(var3.subList(var14, var3.size()));\n\t}\n"
+      "loadChunk(var15.chunkXPos, var15.chunkZPos);\n\t\t\tvar20 = true;\n\t\t\tif(System.nanoTime() - var1 > var16) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\n\t\tthis.ticksWithoutLoading = var20 ? 0 : this.ticksWithoutLoading + 1;\n\t\t",
+      [
+       5585,
+       5608,
+       "file"
+      ],
+      "var17.forgetOthers();\n\t\t}\n\n\t\tthis.waitingToLoad.clear();\n\t\tthis.waitingToLoad.addAll(var19);\n\t\tthis.waitingToLoad.addAll(var3.subList(var14, var3.size()));\n\t}\n\n\tprivate int ticksWithoutLoading;\n\n\t/**\n\t * Obsidian Edition: which of the nearest waiting chunks to load now: one that is ready, else one that nobody has begun, else\n\t * the first. With var3 only one that is ready; -1 if there is none.\n\t */\n\tprivate int chooseNext(List var1, LandAhead ",
+      [
+       1653,
+       1677,
+       "file"
+      ],
+      "if(var1.isEmpty() || var2 == null) {\n\t\t\treturn var1.size() - 1;\n\t\t}\n\n\t\tint var4 = -1;\n\n\t\tfor(int var5 = 0; var5 < var1.size(); ++var5) {\n\t\t\t",
+      [
+       3014,
+       3032,
+       "file"
+      ],
+      "var6 ",
+      [
+       3037,
+       3071,
+       "file"
+      ],
+      [
+       1167,
+       1183,
+       "file"
+      ],
+      "var1.get(var5));\n\t\t\tif(var2.isReady(var6.chunkXPos, var6.chunkZPos)) {\n\t\t\t\treturn var5;\n\t\t\t}\n\n\t\t\tif(var4 < 0 && !var2.isRunning(var6.chunkXPos, var6.chunkZPos)) {\n\t\t\t\tvar4 = var5;\n\t\t\t}\n\t\t}\n\n\t\treturn var3 ? -1 : Math.max(var4, 0);\n\t}\n"
      ]
     },
     {
@@ -22265,15 +24469,15 @@
      "count": 0,
      "check": "a520e4b82c5ee0d3",
      "write": [
-      "\t\tthis.loadWaitingChunks();"
+      "\t\tthis.updateRadii();\n\t\tthis.loadWaitingChunks();"
      ]
     },
     {
-     "line": 55,
+     "line": 59,
      "count": 0,
-     "check": "4ffaefcc81db12fe",
+     "check": "e3b0c44298fc1c14",
      "write": [
-      "\t\t}\n\n\t}\n\n\t/** Black sky-light patches: sends these 16-block sections of a chunk again to the players who already have it. */\n\t/** Nether light: whether a player has been sent this chunk already. */\n\tboolean isChunkSent",
+      "\t/** Black sky-light patches: sends these 16-block sections of a chunk again to the players who already have it. */\n\t/** Nether light: whether a player has been sent this chunk already. */\n\tboolean isChunkSent",
       [
        1638,
        1657,
@@ -22301,7 +24505,33 @@
        5916,
        "file"
       ],
-      "var1, var2, false);\n\t\tif(var4 != null) {\n\t\t\tvar4.resendSections(var3);"
+      "var1, var2, false);\n\t\tif(var4 != null) {\n\t\t\tvar4.resendSections(var3);\n\t\t}\n\n\t}\n"
+     ]
+    },
+    {
+     "line": 65,
+     "count": 0,
+     "check": "1772674d46fe1a66",
+     "write": [
+      "\t\t\tvar6.place = this.e.size();"
+     ]
+    },
+    {
+     "line": 87,
+     "count": 6,
+     "check": "d179028c4ef974fa",
+     "write": [
+      "\t\tvar1.viewRadius = ",
+      [
+       24,
+       29
+      ],
+      "getWantedRadius",
+      [
+       245,
+       255
+      ],
+      "this.moveView(var1, var2, var3, -1, var2, var3);"
      ]
     },
     {
@@ -22314,19 +24544,218 @@
     },
     {
      "line": 98,
-     "count": 1,
-     "check": "ec450471aeaaaec6",
+     "count": 12,
+     "check": "7e3391f15ff67ac1",
      "write": [
-      "\t\tjava.util.Set",
-      [
-       11,
-       23
-      ],
-      "java.util.HashSet",
+      "\t\tthis.sortChunkQueue",
       [
        32,
-       41
-      ]
+       37
+      ],
+      ",",
+      [
+       106,
+       126
+      ],
+      ",",
+      [
+       140,
+       160
+      ],
+      [
+       293,
+       297
+      ],
+      "}"
+     ]
+    },
+    {
+     "line": 111,
+     "count": 4,
+     "check": "0c04a774ad3e1415",
+     "write": [
+      "\t/**\n\t * Obsidian Edition: puts the chunks that wait to be sent to a player in order, nearest first. The original looked up every\n\t * chunk in view for this, each time a player came into another chunk, and sent them in a square spiral.\n\t */\n\tprivate void sortChunkQueue",
+      [
+       5825,
+       5847,
+       "file"
+      ],
+      "final ",
+      [
+       2,
+       6
+      ],
+      "var2, final int var3) {\n\t\tif(var1.f.size() > 1",
+      [
+       56,
+       63
+      ],
+      "ArrayList var4 ",
+      [
+       2835,
+       2862,
+       "file"
+      ],
+      "\tjava.util.Collections.sort(var4, new java.util.Comparator(",
+      [
+       100,
+       108
+      ],
+      "private int distance(Object var1) {\n\t\t\t\t\tint var4 = ((",
+      [
+       3014,
+       3031,
+       "file"
+      ],
+      ")var1).chunkXPos - var2;\n\t\t\t\t\tint var5 = ((",
+      [
+       3014,
+       3031,
+       "file"
+      ],
+      ")var1).chunkZPos - ",
+      [
+       145,
+       149
+      ],
+      ";\n\t\t\t\t\treturn var4 * var4 + var5 * var5;\n\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 116,
+     "count": 7,
+     "check": "a75c5b3a5d860c8a",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "public ",
+      [
+       8,
+       12
+      ],
+      "compare(Object var1, Object var2",
+      [
+       45,
+       54
+      ],
+      "return ",
+      [
+       139,
+       144
+      ],
+      "distance(var1) - this.distance(var2);"
+     ]
+    },
+    {
+     "line": 124,
+     "count": 12,
+     "check": "9f34d5e6beb1c73c",
+     "write": [
+      [
+       0,
+       4
+      ],
+      ");\n",
+      [
+       287,
+       297
+      ],
+      "clear(",
+      [
+       305,
+       311
+      ],
+      "var1.f.addAll(var4);"
+     ]
+    },
+    {
+     "line": 144,
+     "count": 3,
+     "check": "6b02011f2a0c0f0c",
+     "write": [
+      [
+       0,
+       24
+      ],
+      "var1.viewRadius",
+      [
+       45,
+       62
+      ],
+      "var1.viewRadius",
+      [
+       83,
+       120
+      ],
+      "var1.viewRadius",
+      [
+       141,
+       158
+      ],
+      "var1.viewRadius",
+      [
+       179,
+       217
+      ],
+      "isInView(var4 - var2, var5 - var3, var1.viewRadius) ? ",
+      [
+       217,
+       258
+      ],
+      " : null;"
+     ]
+    },
+    {
+     "line": 154,
+     "count": 6,
+     "check": "a8871e235659dbf8"
+    },
+    {
+     "line": 171,
+     "count": 19,
+     "check": "ad7db171c11e2f10",
+     "write": [
+      [
+       96,
+       102
+      ],
+      "var2",
+      [
+       107,
+       111
+      ],
+      "var10",
+      [
+       112,
+       116
+      ],
+      "var3",
+      [
+       121,
+       125
+      ],
+      "var11",
+      [
+       126,
+       134
+      ],
+      [
+       277,
+       282
+      ],
+      "moveView(var1",
+      [
+       303,
+       319
+      ],
+      "var1.viewRadius",
+      [
+       457,
+       469
+      ],
+      ");"
      ]
     },
     {
@@ -22336,6 +24765,11 @@
      "write": [
       "\t\t\t\tthis.loadAround(var1);"
      ]
+    },
+    {
+     "line": 214,
+     "count": 4,
+     "check": "08840adfc84e539b"
     }
    ]
   },
@@ -23963,8 +26397,16 @@
   },
   "net/minecraft/src/RenderGlobal.java": {
    "before": "b7988035ee50d755b3a69b9f6f65d73fc64441b7ca5f69ed709bab12b1a19dc1",
-   "after": "c29e5088c02f5ea117e960e2d5f382c86eaf44415b7121f9dd22a99e86464169",
+   "after": "a04b3ae74374ea6b29e0e8adcc0274a876e1aa147f2d6653e4f2855a94c46fb3",
    "edits": [
+    {
+     "line": 47,
+     "count": 0,
+     "check": "f4156d6fd5de2899",
+     "write": [
+      "\tprivate int veryFar;"
+     ]
+    },
     {
      "line": 50,
      "count": 0,
@@ -24137,6 +26579,20 @@
      ]
     },
     {
+     "line": 196,
+     "count": 0,
+     "check": "e18ff9cebd1c25a9",
+     "write": [
+      "\t\t\tthis.veryFar = VeryFar.update",
+      [
+       6777,
+       6798,
+       "file"
+      ],
+      ");"
+     ]
+    },
+    {
      "line": 211,
      "count": 2,
      "check": "0410b7720b886249"
@@ -24290,10 +26746,10 @@
       "\t\t\tLandingBlocks.render",
       [
        71024,
-       71044,
+       71046,
        "file"
       ],
-      "); // Landing blocks: until their chunk is redrawn"
+      "var1, var2); // Landing blocks: until their chunk is redrawn"
      ]
     },
     {
@@ -24335,16 +26791,40 @@
       ],
       [
        15467,
-       15511,
+       15504,
        "file"
       ],
-      "\t",
+      " || VeryFar.update",
+      [
+       6777,
+       6798,
+       "file"
+      ],
+      ") != this.veryFar) {\n\t\t\t\t",
       [
        6653,
        6677,
        "file"
       ],
       "\t}\n\n\t\t\treturn this.celeritasSortAndRender(var1, var2, var3);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 413,
+     "count": 1,
+     "check": "15d7b4c27d673ca9",
+     "write": [
+      [
+       0,
+       63
+      ],
+      " || VeryFar.update",
+      [
+       6777,
+       6798,
+       "file"
+      ],
+      ") != this.veryFar) {"
      ]
     },
     {
@@ -27504,7 +29984,7 @@
   },
   "net/minecraft/src/ThreadedFileIOBase.java": {
    "before": "2e8b56fe9d1fd6472a4d6c23783f6ab7ecf6c35a088990f02102a8145c932e33",
-   "after": "04f3a55252529f23a0c6f9c6cefd9e58371f1d231d513744da133c64b421bb79",
+   "after": "b0b71b0f9fcf1b786a4e4715681cec8ab62421fd212acfd9dc8d02586dcaf4ad",
    "edits": [
     {
      "line": 31,
@@ -27518,6 +29998,23 @@
        "file"
       ],
       ") {\n\t\t\t\t\tthis.queueIO(var2);\n\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 35,
+     "count": 1,
+     "check": "1c4df31e49e8a3b2",
+     "write": [
+      "\t\t\t\t// Obsidian Edition: the original always rested here, and with much new land what waited to be written piled up in memory\n",
+      [
+       0,
+       38
+      ],
+      "|| var2 instanceof AnvilChunkLoader && ((AnvilChunkLoader)var2).isBehind() ",
+      [
+       38,
+       50
+      ]
      ]
     },
     {
@@ -27775,7 +30272,7 @@
   },
   "net/minecraft/src/World.java": {
    "before": "d28a952b7d98abebacbdbef559cb2edf277d1d10256e199936c9000ba82f7312",
-   "after": "39f2b348b8448986fc4c82b4aab68ebe93a4f89e4e5a6f1c191fb379068aec1c",
+   "after": "bdd5fd9aee49966795fba23d5cbb0c6fcc551dd7666a37cc9addf5df56b059e9",
    "edits": [
     {
      "line": 51,
@@ -27979,6 +30476,36 @@
      ]
     },
     {
+     "line": 358,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: whether this is in new land that no player has been given yet. */\n\tboolean isUnseen",
+      [
+       7471,
+       7503,
+       "file"
+      ],
+      [
+       8603,
+       8621,
+       "file"
+      ],
+      [
+       7620,
+       7670,
+       "file"
+      ],
+      ".unseen;\n\t}\n\n\t/** Obsidian Edition: whether anyone has been given this chunk, so that they have to be told of changes in it. */\n\tboolean isChunkShown",
+      [
+       7471,
+       7503,
+       "file"
+      ],
+      "true;\n\t}\n"
+     ]
+    },
+    {
      "line": 379,
      "count": 1,
      "check": "1cb5423de3fcd899",
@@ -28163,6 +30690,24 @@
        25
       ],
       ".size() > 4 ? new HashSet(this.f) : this.f);\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 1322,
+     "count": 1,
+     "check": "a2c00e8d40e7ac0c",
+     "write": [
+      [
+       0,
+       104
+      ],
+      " && !this.isOnlySeen",
+      [
+       38922,
+       38941,
+       "file"
+      ],
+      "zCoord, 0)) {"
      ]
     },
     {
@@ -28387,6 +30932,44 @@
      "line": 2186,
      "count": 66,
      "check": "d6139bce8b3736cb"
+    },
+    {
+     "line": 2338,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: whether this place, or one so many blocks around it, is only loaded to be seen from afar (PlayerManager.isOnlySeen). */\n\tboolean isOnlySeen",
+      [
+       6192,
+       6234,
+       "file"
+      ],
+      "false;\n\t}\n"
+     ]
+    },
+    {
+     "line": 2343,
+     "count": 1,
+     "check": "5b87296623ba488b",
+     "write": [
+      [
+       0,
+       128
+      ],
+      " && !this.isOnlySeen",
+      [
+       85068,
+       85093,
+       "file"
+      ],
+      "var4.posX",
+      [
+       85097,
+       85124,
+       "file"
+      ],
+      "var4.posZ), 0)) {"
+     ]
     },
     {
      "line": 2747,
@@ -28671,7 +31254,7 @@
   },
   "net/minecraft/src/WorldGenMinable.java": {
    "before": "9fe01539782d0745ffaf6fec16a3a15e9b6e01c1dd4d79fcb35ba3403122ad7f",
-   "after": "f844ec3d8ec322537cddcf913d2290f893bdbc48b3b6251aecc881fefbf0cf5c",
+   "after": "d9765eb9b42d1c66387dc50807fbf8ddb80f5619c6bffe4fb79b7aaf5cccdaf8",
    "edits": [
     {
      "line": 8,
@@ -28686,7 +31269,7 @@
      "count": 0,
      "check": "e3b0c44298fc1c14",
      "write": [
-      "\t\t// Obsidian Edition: the chunk of the last block, as most blocks looked at lie in the same one\n\t\tChunk var47 = null;\n"
+      "\t\tif(var1.makingLand && this.canSwap()) {\n\t\t\tthis.generateRows(var1, var2, var7, var9, var11, var13, var15, var17);\n\t\t\treturn true;\n\t\t}\n\n\t\t// Obsidian Edition: the chunk of the last block, as most blocks looked at lie in the same one\n\t\tChunk var47 = null;\n"
      ]
     },
     {
@@ -28749,6 +31332,175 @@
        273
       ],
       "\n\t\t\t\t\t\t\t\t\t}"
+     ]
+    },
+    {
+     "line": 62,
+     "count": 0,
+     "check": "a32a3bb7121485eb",
+     "write": [
+      "\n\t/** Obsidian Edition: for generateRows, a row of bits for each x and y: which z the vein covers. */\n\tprivate long[] rows = new long[256];\n\n\t/** Whether nothing but the number of a block changes: both are plain solid blocks that don't shine and hold nothing. */\n\tprivate boolean canSwap() {\n\t\treturn ",
+      [
+       375,
+       395,
+       "file"
+      ],
+      "<= 48 && isPlain(",
+      [
+       345,
+       364,
+       "file"
+      ],
+      ") && isPlain(",
+      [
+       2686,
+       2706,
+       "file"
+      ],
+      ";\n\t}\n\n\tprivate static boolean isPlain(int var0) {\n\t\treturn var0 > 0 && var0 < 256 && Block.lightOpacity[var0] >= 15 && Block.lightValue[var0] == 0 && !(Block.blocksList[var0] instanceof ITileEntityProvider) && !Block.blocksList[var0].getTickRandomly();\n\t}\n\n\t/**\n\t * Obsidian Edition: the same vein, for new land. It is a chain of balls that overlap a lot, and the original looked at every\n\t * block again for each of them. Here the balls are first put together as rows of bits, so each block is looked at once, and\n\t * straight in its section of the chunk. The idea is from Generator Accelerator, the code is our own (docs/licences/GENERATOR-ACCELERATOR.md).\n\t */\n\tprivate void generateRows",
+      [
+       461,
+       487,
+       "file"
+      ],
+      "double x1, double x2, double z1, double z2, double y1, double y2) {\n\t\tint blocks ",
+      [
+       1126,
+       1148,
+       "file"
+      ],
+      "\n\t\t// no ball reaches further than this from the line between the ends\n\t\tint reach = blocks / 16 + 3;\n\t\tint fromX ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "Math.min(x1, x2)) - reach;\n\t\tint fromY ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "Math.min(y1, y2)) - reach;\n\t\tint fromZ ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "Math.min(z1, z2)) - reach;\n\t\tint wide ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "Math.max(x1, x2)) + reach + 1 - fromX;\n\t\tint high ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "Math.max(y1, y2)) + reach + 1 - fromY;\n\t\tif(isAbove(var1, fromX, fromZ, fromX + wide - 1, fromZ + ",
+      [
+       1766,
+       1790,
+       "file"
+      ],
+      "Math.max(z1, z2)) - ",
+      [
+       1766,
+       1790,
+       "file"
+      ],
+      "Math.min(z1, z2)) + 2 * reach, fromY)) {\n\t\t\t// all in the air: only the random numbers go on as if it had been made\n\t\t\tfor(int i = 0; i <= blocks; ++i) {\n\t\t\t\t",
+      [
+       1442,
+       1459,
+       "file"
+      ],
+      ";\n\t\t\t}\n\n\t\t\treturn;\n\t\t}\n\n\t\tif(this.rows.length < wide * high) {\n\t\t\tthis.rows = new long[wide * high];\n\t\t}\n\n\t\tlong[] rows = this.rows;\n\t\tjava.util.Arrays.fill(rows, 0, wide * high, 0L);\n\t\tdouble[] depths = this.depths;\n\n\t\tfor(int i = 0; i <= blocks; ++i) {\n\t\t\tdouble x = x1 + (x2 - x1) * (double)i / (double)blocks;\n\t\t\tdouble y = y1 + (y2 - y1) * (double)i / (double)blocks;\n\t\t\tdouble z = z1 + (z2 - z1) * (double)i / (double)blocks;\n\t\t\tdouble size ",
+      [
+       1440,
+       1470,
+       "file"
+      ],
+      "blocks / 16.0D;\n\t\t\tdouble across ",
+      [
+       1515,
+       1548,
+       "file"
+      ],
+      "i ",
+      [
+       1554,
+       1580,
+       "file"
+      ],
+      "blocks) + 1.0F) * size + 1.0D;\n\t\t\tdouble half = across / 2.0D;\n\t\t\tint left ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "x - half);\n\t\t\tint right ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "x + half);\n\t\t\tint bottom ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "y - half);\n\t\t\tint top ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "y + half);\n\t\t\tint back ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "z - half);\n\t\t\tint count ",
+      [
+       1764,
+       1790,
+       "file"
+      ],
+      "z + half) - back + 1;\n\t\t\tif(depths.length < count) {\n\t\t\t\tdepths = this.depths = new double[count * 2];\n\t\t\t}\n\n\t\t\tfor(int k = 0; k < count; ++k) {\n\t\t\t\tdouble dz = ((double)(back + k) + 0.5D - z) / half;\n\t\t\t\tdepths[k] = dz * dz;\n\t\t\t}\n\n\t\t\tfor(int bx = left; bx <= right; ++bx) {\n\t\t\t\tdouble dx = ((double)bx + 0.5D - x) / half;\n\t\t\t\tdx *= dx;\n\t\t\t\tif(dx < 1.0D) {\n\t\t\t\t\tfor(int by = bottom; by <= top; ++by) {\n\t\t\t\t\t\tdouble dy = ((double)by + 0.5D - y) / half;\n\t\t\t\t\t\tdouble flat = dx + dy * dy;\n\t\t\t\t\t\tif(flat < 1.0D) {\n\t\t\t\t\t\t\t// what is covered is always one piece\n\t\t\t\t\t\t\tint first = 0;\n\t\t\t\t\t\t\tint last = count - 1;\n\t\t\t\t\t\t\twhile(first <= last && !(flat + depths[first] < 1.0D)) {\n\t\t\t\t\t\t\t\t++first;\n\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\twhile(last >= first && !(flat + depths[last] < 1.0D)) {\n\t\t\t\t\t\t\t\t--last;\n\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\tif(first <= last) {\n\t\t\t\t\t\t\t\trows[(bx - fromX) * high + by - fromY] |= -1L >>> 63 - (last - first) << back + first - fromZ;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tBlock block = Block.blocksList[",
+      [
+       345,
+       364,
+       "file"
+      ],
+      "];\n\t\t// only sand and gravel do anything when they are put somewhere\n\t\tboolean falls = block instanceof BlockSand;\n\t\tChunk chunk = null;\n\t\tboolean shown = false;\n\n\t\tfor(int i = 0; i < wide; ++i) {\n\t\t\tint bx = fromX + i;\n\n\t\t\tfor(int j = Math.max(0, -fromY); j < high && fromY + j < 256; ++j) {\n\t\t\t\tlong row = rows[i * high + j];\n\t\t\t\tint by = fromY + j;\n\n\t\t\t\twhile(row != 0L) {\n\t\t\t\t\tint bz = fromZ + Long.numberOfTrailingZeros(row);\n\t\t\t\t\tif(chunk == null || chunk.xPosition != bx >> 4 || chunk.zPosition != bz >> 4) {\n\t\t\t\t\t\tif(bx < -30000000 || bz < -30000000 || bx >= 30000000 || bz >= 30000000) {\n\t\t\t\t\t\t\trow &= row - 1L;\n\t\t\t\t\t\t\tcontinue;\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\tchunk = var1.getChunkFromChunkCoords(bx >> 4, bz >> 4);\n\t\t\t\t\t\tshown = var1.isChunkShown(bx >> 4, bz >> 4);\n\t\t\t\t\t}\n\n\t\t\t\t\tExtendedBlockStorage section = chunk.getBlockStorageArray()[by >> 4];\n\t\t\t\t\tif(section == null) {\n\t\t\t\t\t\t// nothing here to replace as far as the end of the chunk\n\t\t\t\t\t\tint skip = 16 - (bz & 15);\n\t\t\t\t\t\trow = skip >= 64 ? 0L : row >>> bz - fromZ + skip << bz - fromZ + skip;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\n\t\t\t\t\trow &= row - 1L;\n\t\t\t\t\tif(section.getExtBlockID(bx & 15, by & 15, bz & 15",
+      [
+       2681,
+       2715,
+       "file"
+      ],
+      "if(by >= chunk.heightMap[(bz & 15) << 4 | bx & 15]) {\n\t\t\t\t\t\t\t// the height of new land can be one too low here, and this is where the original put it right\n\t\t\t\t\t\t\tvar1.setBlock(bx, by, bz",
+      [
+       2751,
+       2788,
+       "file"
+      ],
+      "continue;\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\tchunk.swapPlain(section, bx & 15, by, bz & 15",
+      [
+       2751,
+       2772,
+       "file"
+      ],
+      ");\n\t\t\t\t\t\tif(shown) {\n\t\t\t\t\t\t\tvar1.markBlockForUpdate(bx, by, bz);\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\tif(falls) {\n\t\t\t\t\t\t\tblock.onBlockAdded(var1, bx, by, bz);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\t/** Whether there is nothing solid from this height on up. The heights of new land can be one too low. */\n\tprivate static boolean isAbove(World var0, int fromX, int fromZ, int toX, int toZ, int y) {\n\t\tfor(int cx = fromX >> 4; cx <= toX >> 4; ++cx) {\n\t\t\tfor(int cz = fromZ >> 4; cz <= toZ >> 4; ++cz) {\n\t\t\t\tif(!var0.chunkExists(cx, cz)) {\n\t\t\t\t\t// must not be loaded just for this\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\n\t\t\t\tChunk chunk = var0.getChunkFromChunkCoords(cx, cz);\n\t\t\t\tif(chunk.getTopFilledSegment() + 16 <= y) {\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\n\t\t\t\tfor(int x = Math.max(fromX, cx << 4); x <= Math.min(toX, cx << 4 | 15); ++x) {\n\t\t\t\t\tfor(int z = Math.max(fromZ, cz << 4); z <= Math.min(toZ, cz << 4 | 15); ++z) {\n\t\t\t\t\t\tif(chunk.heightMap[(z & 15) << 4 | x & 15] + 1 > y) {\n\t\t\t\t\t\t\treturn false;\n\t\t\t\t\t\t",
+      [
+       2806,
+       2848,
+       "file"
+      ]
      ]
     }
    ]
@@ -29014,7 +31766,7 @@
   },
   "net/minecraft/src/WorldProvider.java": {
    "before": "3f1aca8f5f0009393b55307ad444d92614d5c417f4aeca19b557187a19eb04be",
-   "after": "dd91e62e6e2a7edaf671ea1fa2d2a9d842004b5be264a78f0fc70537ed6eed03",
+   "after": "9073ffe0753ec3b1c827a8bb706a8b0f63d36d1bf2ea6ed6d736842d4e82724c",
    "edits": [
     {
      "line": 36,
@@ -29045,6 +31797,38 @@
        "file"
       ],
       ");"
+     ]
+    },
+    {
+     "line": 42,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t/** Obsidian Edition: this world's biomes once more, for making land on another thread. */\n\tstatic ",
+      [
+       276,
+       294,
+       "file"
+      ],
+      "moreBiomes(World var0) {\n\t\tif(var0.getWorldChunkManager() instanceof ",
+      [
+       1299,
+       1320,
+       "file"
+      ],
+      ") {\n\t\t\t// one biome everywhere, and nothing kept\n\t\t\treturn var0.getWorldChunkManager();\n\t\t}\n\n\t\treturn var0.getWorldChunkManager() instanceof BetaBiomes ? new BetaBiomes(var0.getSeed(), var0",
+      [
+       593,
+       625,
+       "file"
+      ],
+      ") : ",
+      [
+       1410,
+       1432,
+       "file"
+      ],
+      "var0);\n\t}\n"
      ]
     },
     {
@@ -29194,7 +31978,7 @@
   },
   "net/minecraft/src/WorldServer.java": {
    "before": "eaf38591e342768b31b441737aca0121259aee638c4588ea292f9bfdd7a48a53",
-   "after": "913278e1c46aa3675730a65fd482572f27f3e967b1cc903b4a5c6d9a786a5427",
+   "after": "58517f91101dd73f35afabc7dbd361cf893b2f3dd9b9c5e0750f82e256f7ad26",
    "edits": [
     {
      "line": 21,
@@ -29273,7 +32057,24 @@
        4149,
        "file"
       ],
-      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/**\n\t * Nether light: lava, glowstone and fire put into new land light up chunks that players may have already, and nothing\n\t * tells their games. The same goes for the shade of trees and hills. Returns false if something else is recording already.\n\t */\n\tboolean startRecordingNewLand() {\n\t\tif(this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** As startRecordingNewLand, for light that waits to be worked out already. */\n\tboolean startRecordingWaitingLight() {\n\t\tif(this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
+      "resendChunkSections((int)(var3 & 4294967295L), (int)(var3 >>> 32), ((Integer)var2.getValue()).intValue());\n\t\t}\n\n\t\tthis.skyLightChanges = null;\n\t}\n\n\t/**\n\t * Nether light: lava, glowstone and fire put into new land light up chunks that players may have already, and nothing\n\t * tells their games. The same goes for the shade of trees and hills. Returns false if something else is recording already.\n\t */\n\tboolean isChunkShown",
+      [
+       9436,
+       9455,
+       "file"
+      ],
+      [
+       22140,
+       22174,
+       "file"
+      ],
+      " == null || ",
+      [
+       4127,
+       4149,
+       "file"
+      ],
+      "isChunkSent(var1, var2);\n\t}\n\n\tboolean startRecordingNewLand() {\n\t\tif(this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.lightEngine.settle();\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** As startRecordingNewLand, for light that waits to be worked out already. */\n\tboolean startRecordingWaitingLight() {\n\t\tif(this.skyLightChanges != null) {\n\t\t\treturn false;\n\t\t}\n\n\t\tthis.startSkyLightRecording();\n\t\treturn true;\n\t}\n\n\t/** Nether light: corrected sections that players must be sent again, by chunk: the sections' bits, and the tick they were first corrected in. */\n\tprivate final java.util.Map lightToSend = new java.util.HashMap()",
       [
        956,
        980,
@@ -29285,9 +32086,9 @@
        980,
        "file"
       ],
-      "long LIGHT_NANOS_PER_TICK = 5000000L;\n\n\t/**\n\t * Nether light: a chunk's light changes again when the chunks next to it are finished, so its corrections wait for them.\n\t * Chunks that no player has yet need none.\n\t */\n\tvoid keepRecordedLight() {\n\t\tthis.lightEngine.settle",
+      "long LIGHT_NANOS_PER_TICK = 5000000L;\n\n\t/**\n\t * Nether light: a chunk's light changes again when the chunks next to it are finished, so its corrections wait for them.\n\t * Chunks that no player has yet need none.\n\t */\n\tvoid keepRecordedLight() {\n\t\tthis.lightEngine.settle();\n\t\tif(this.lightToSend == null) {\n\t\t\t// The spawn point is looked for while this world is still being constructed, and land can be decorated for that.\n\t\t\t// There are no players yet who would have to be told of its light.\n\t\t\tthis.skyLightChanges = null;\n\t\t\treturn;\n\t\t}\n\n\t\t",
       [
-       4885,
+       4891,
        4912,
        "file"
       ],
@@ -29660,6 +32461,39 @@
      ]
     },
     {
+     "line": 378,
+     "count": 1,
+     "check": "168b5ec34668f334",
+     "write": [
+      [
+       0,
+       4
+      ],
+      "if(this.isOnlySeen",
+      [
+       12426,
+       12445,
+       "file"
+      ],
+      "zCoord, 0)) {\n\t\t\t\t\t// Obsidian Edition: waits until a player comes nearer\n\t\t\t\t\t",
+      [
+       9676,
+       9713,
+       "file"
+      ],
+      [
+       13228,
+       13281,
+       "file"
+      ],
+      "40, var4.priority);\n\t\t\t\t} else ",
+      [
+       4,
+       151
+      ]
+     ]
+    },
+    {
      "line": 380,
      "count": 1,
      "check": "7f2aef332819420f",
@@ -29744,6 +32578,39 @@
        27
       ],
       "\n\t\t\t\t\t\t}\n"
+     ]
+    },
+    {
+     "line": 457,
+     "count": 0,
+     "check": "e3b0c44298fc1c14",
+     "write": [
+      "\t\tif(var2 && !(var1 instanceof EntityPlayer) && this.isOnlySeen(MathHelper.floor_double(var1.posX), MathHelper.floor_double(var1.posZ), 32)) {\n\t\t\treturn;\n\t\t}\n"
+     ]
+    },
+    {
+     "line": 458,
+     "count": 0,
+     "check": "9e840db4fa1d3682",
+     "write": [
+      "\t}\n\n\tboolean isOnlySeen",
+      [
+       9436,
+       9465,
+       "file"
+      ],
+      [
+       22140,
+       22174,
+       "file"
+      ],
+      " != null && ",
+      [
+       4127,
+       4149,
+       "file"
+      ],
+      "isOnlySeen(var1, var2, var3);"
      ]
     },
     {

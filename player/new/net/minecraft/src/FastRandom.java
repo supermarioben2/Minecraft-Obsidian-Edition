@@ -26,6 +26,15 @@ final class FastRandom extends Random {
 		this.state = (var1 ^ MULTIPLIER) & MASK;
 	}
 
+	/** Where it is in its row of numbers, so that another one can go on from there. */
+	long where() {
+		return this.state;
+	}
+
+	void goOnFrom(long var1) {
+		this.state = var1;
+	}
+
 	protected int next(int var1) {
 		long var2 = this.state * MULTIPLIER + 11L & MASK;
 		this.state = var2;
